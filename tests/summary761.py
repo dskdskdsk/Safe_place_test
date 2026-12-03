@@ -73,7 +73,8 @@ try:
             assert shells.count() == 2
             assert page.locator(".summary-entry-text-shell.is-overflowing").count() == 2
             assert page.locator(".summary-entry-text.is-collapsed").count() == 2
-            assert page.locator("[data-se-text-toggle]").first.inner_text() == "Показати повністю"
+            assert page.locator(".summary-entry-expand").count() == 0
+            assert shells.first.get_attribute("aria-label") == "Розгорнути повідомлення"
 
             page.locator("[data-se-text]").first.click()
             page.wait_for_timeout(40)
@@ -96,7 +97,12 @@ try:
 
             page.evaluate("S.settings.lang='en'; summaryEditingId=null; expandedSummaryEntryId=null; renderSummaryEntries()")
             page.wait_for_timeout(80)
-            assert page.locator("[data-se-text-toggle]").first.inner_text() == "Show full text"
+            assert shells.first.get_attribute("aria-label") == "Expand message"
+            assert "Show full text" not in page.locator("#summary-entries").inner_text()
+            shells.first.focus()
+            shells.first.press("Enter")
+            page.wait_for_timeout(40)
+            assert "is-expanded" in (shells.first.get_attribute("class") or "")
             assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth")
             assert not errors, errors
             context.close()
@@ -106,4 +112,4 @@ finally:
     server.shutdown()
     server.server_close()
 
-print("PASS: 76.1 growing editors and ten-line message collapse at 320/390/428 px")
+print("PASS: 76.2 growing editors and quiet ten-line message collapse at 320/390/428 px")

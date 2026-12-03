@@ -43,6 +43,7 @@ try:
         context = browser.new_context()
         page = context.new_page()
         page.goto(url)
+        expected_version = page.evaluate("APP_VERSION")
         page.evaluate("async () => { await navigator.serviceWorker.ready }")
         page.reload()
         page.wait_for_function("navigator.serviceWorker.controller !== null")
@@ -53,11 +54,11 @@ try:
         elapsed = time.monotonic() - started
 
         assert elapsed < 1.5, f"cached navigation waited for network: {elapsed:.2f}s"
-        assert page.evaluate("APP_VERSION") == "75.11"
+        assert page.evaluate("APP_VERSION") == expected_version
 
         context.set_offline(True)
         page.reload(wait_until="domcontentloaded", timeout=1500)
-        assert page.evaluate("APP_VERSION") == "75.11"
+        assert page.evaluate("APP_VERSION") == expected_version
 
         context.close()
         browser.close()

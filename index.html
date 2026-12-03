@@ -1,7 +1,10 @@
 <!DOCTYPE html>
 <!--
-  ЩОДЕННИК · ВЕРСІЯ 75.11
-  Файл: 75.11_offline-launch.html
+  ЩОДЕННИК · ВЕРСІЯ 76.1
+  Файл: 76.1_day-description.html
+  Зміни 76.1 — Day description:
+  Поля створення й редагування повідомлень ростуть разом із текстом до восьми рядків.
+  Повідомлення довші за десять рядків згортаються та відкриваються натисканням на текст.
   Зміни 75.11 — Offline launch:
   Застосунок одразу відкриває локально збережений екран, не очікуючи тайм-ауту мережі.
   Свіжий HTML оновлюється у фоні; сторінка входу або зовнішній редирект не замінюють офлайн-кеш.
@@ -376,7 +379,7 @@ if(remBtn)remBtn.addEventListener('click',()=>{requirePinVerification(()=>{const
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Щоденник">
-<title>Safe Place · 75.11 Offline launch</title>
+<title>Safe Place · 76.1 Day description</title>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="rgb(250 249 245)">
 <link rel="apple-touch-icon" href="/icon-192.png">
@@ -1199,7 +1202,13 @@ a,button,[role=button]{transition:color var(--tr),background var(--tr),border-co
 .summary-entry-btn{width:36px;height:36px;border-radius:50%;border:none;background:oklch(100% 0 0/.16);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;font-size:11px}
 .summary-entry-btn:hover{background:oklch(100% 0 0/.3)}
 .summary-entry-text{font-size:var(--sm);line-height:1.55;white-space:pre-wrap;overflow-wrap:break-word;word-break:normal;hyphens:none;order:1}
-.summary-entry-edit{min-height:90px;margin-top:2px;color:var(--tx);width:100%;overflow-wrap:anywhere;word-break:break-word;white-space:pre-wrap}
+.summary-entry-text-shell{position:relative;order:1}
+.summary-entry-text-shell.is-overflowing{cursor:pointer}
+.summary-entry-text.is-collapsed{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:10;overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 calc(100% - 1.9em),transparent 100%);mask-image:linear-gradient(to bottom,#000 0,#000 calc(100% - 1.9em),transparent 100%)}
+.summary-entry-expand{display:none;align-items:center;min-height:30px;margin-top:2px;padding:4px 0 0;border:0;background:none;color:oklch(100% 0 0/.82);font-size:var(--xs);font-weight:700;cursor:pointer;text-align:left}
+.summary-entry-text-shell.is-overflowing .summary-entry-expand{display:inline-flex}
+#day-summary,.summary-entry-edit{line-height:1.45}
+.summary-entry-edit{min-height:90px;max-height:none;margin-top:2px;color:var(--tx);width:100%;overflow-y:hidden;overflow-wrap:anywhere;word-break:break-word;white-space:pre-wrap}
 .summary-entries-loadmore{align-self:center;margin:var(--s2) 0;font-size:var(--xs);font-weight:600;color:var(--pri);background:oklch(from var(--pri) l c h/.08);border:1px solid oklch(from var(--pri) l c h/.25);border-radius:var(--rf);padding:6px var(--s4);cursor:pointer}
 .summary-page-controls{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);margin:var(--s2) 0}
 .summary-page-btn{padding:6px var(--s3);border-radius:var(--rf);border:1px solid var(--bdr);background:var(--off);color:var(--tx);font-size:var(--xs);cursor:pointer}
@@ -1349,6 +1358,7 @@ body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none
 [data-theme="light"] :is(.status-chip:not(.sel-work):not(.sel-home):not(.sel-travel):not(.sel-other):not(.cs-sel),.echip.unsel){background:var(--off);border-color:var(--div)}
 [data-theme="light"] .summary-entry{background:var(--off);color:var(--tx);border:1px solid var(--div);border-left:3px solid var(--clay);box-shadow:none;padding:var(--s3)}
 [data-theme="light"] .summary-entry-time{color:var(--txf)}
+[data-theme="light"] .summary-entry-expand{color:var(--pri)}
 [data-theme="light"] .summary-entry-btn{background:var(--surface);color:var(--txm);border:1px solid var(--div)}
 [data-theme="light"] .summary-entry-btn:hover{background:var(--prilo);color:var(--pri)}
 [data-theme="light"] .summary-entry-del-armed{background:var(--err);color:var(--surface);border-color:var(--err)}
@@ -2209,13 +2219,13 @@ import_cleanup:"Імпорт не збережено. Не вдалося при
   today_rating_hint:'Оціни день від 1 до 10',
   today_ai_btn:'Резюме дня від АІ',voice_rec_hint:'Запис голосового...',today_ai_update:'Оновити резюме',
   today_add_photo:'Додати',today_custom_status_ph:'Назва статусу...',today_travel_ph:'Куди / уточнення...',
-  media_name_ph:'Назва...',rec_name_ph:'Назва...',plus_custom:'+ Свій',edit_item:'Редагувати',edit_save:'Зберегти',edit_cancel:'Скасувати',edit_idea:'Редагувати ідею',edit_event:'Редагувати подію',edit_media:'Редагувати назву медіа',edit_rec:'Редагувати рекомендацію',edit_emotion:'Редагувати власну емоцію',edit_emotion_hint:'Подвійний тап — редагувати',edit_duplicate_emotion:'Така власна емоція вже існує.',edit_status:'Редагувати назву статусу',edit_status_hint:'Подвійний тап — редагувати',entry_emotion_title:'Емоція повідомлення',
+  media_name_ph:'Назва...',rec_name_ph:'Назва...',plus_custom:'+ Свій',edit_item:'Редагувати',edit_save:'Зберегти',edit_cancel:'Скасувати',edit_idea:'Редагувати ідею',edit_event:'Редагувати подію',edit_media:'Редагувати назву медіа',edit_rec:'Редагувати рекомендацію',edit_emotion:'Редагувати власну емоцію',edit_emotion_hint:'Подвійний тап — редагувати',edit_duplicate_emotion:'Така власна емоція вже існує.',edit_status:'Редагувати назву статусу',edit_status_hint:'Подвійний тап — редагувати',entry_emotion_title:'Емоція повідомлення',summary_show_full:'Показати повністю',summary_collapse:'Згорнути',
   rec_cat_watch:'Подивитись',rec_cat_play:'Пограти',rec_cat_listen:'Послухати',
   rec_cat_read:'Почитати',rec_cat_todo:'Зробити',rec_cat_archive:'📦 Архів',
   editing_label:'✏️ Редагуєш:',back_today:'← Сьогодні',
   streak_current:'Поточний',streak_record:'Рекорд',streak_start:'Початок стріку',streak_total:'Всього днів',
   btn_save_cs:'✓ Зберегти',btn_cancel_cs:'✗ Скасувати',
-  habit_daily:'Щодня',habit_goal_weekly:'З ціллю на тиждень',habit_times_week:'Скільки разів на тиждень?',habit_edit_title:'Редагувати звичку',habit_new_title:'Нова звичка',habit_save:'Зберегти',settings_cover_btn:'🖼️ Обрати обкладинку',settings_cover_remove:'🗑️ Видалити обкладинку',settings_group_export:'📤 Експорт',settings_group_import:'📥 Імпорт записів',settings_group_danger:'Видалення даних',settings_export:'📤 Експорт всього щоденника',settings_export_period_lbl:'📆 Період',settings_export_period_btn:'📤 Експортувати цей період',settings_import:'📥 Імпорт записів',settings_export_voice:'🎙️ Експорт голосових',settings_import_voice:'📥 Імпорт голосових',settings_clear:'🗑️ Очистити всі дані',settings_gemini_sub:'AI працює через Google Gemini: текст надсилається лише після підтвердження. Потрібен інтернет.',settings_gemini_link:'Отримати ключ',settings_gemini_save:'Зберегти ключ',settings_footer:'Записи зберігаються локально · AI використовує зовнішній сервіс · Версія 75.11',habit_daily:'Щодня',habit_times:'× на тиждень',
+  habit_daily:'Щодня',habit_goal_weekly:'З ціллю на тиждень',habit_times_week:'Скільки разів на тиждень?',habit_edit_title:'Редагувати звичку',habit_new_title:'Нова звичка',habit_save:'Зберегти',settings_cover_btn:'🖼️ Обрати обкладинку',settings_cover_remove:'🗑️ Видалити обкладинку',settings_group_export:'📤 Експорт',settings_group_import:'📥 Імпорт записів',settings_group_danger:'Видалення даних',settings_export:'📤 Експорт всього щоденника',settings_export_period_lbl:'📆 Період',settings_export_period_btn:'📤 Експортувати цей період',settings_import:'📥 Імпорт записів',settings_export_voice:'🎙️ Експорт голосових',settings_import_voice:'📥 Імпорт голосових',settings_clear:'🗑️ Очистити всі дані',settings_gemini_sub:'AI працює через Google Gemini: текст надсилається лише після підтвердження. Потрібен інтернет.',settings_gemini_link:'Отримати ключ',settings_gemini_save:'Зберегти ключ',settings_footer:'Записи зберігаються локально · AI використовує зовнішній сервіс · Версія 76.1',habit_daily:'Щодня',habit_times:'× на тиждень',
   em_modal_title:'Додати свою емоцію',em_example_ph:'Наприклад: натхненний 🚀',
   em_type_lbl:'Тип емоції (для графіку настрою):',
   em_pos:'😊 Позитивна',em_neu:'😐 Нейтральна',em_neg:'😔 Негативна',
@@ -2309,13 +2319,13 @@ import_cleanup:"Import was not saved. New unlinked media could not be removed an
   today_rating_hint:'Rate your day from 1 to 10',
   today_ai_btn:'Day summary from AI',voice_rec_hint:'Recording voice message...',today_ai_update:'Refresh summary',
   today_add_photo:'Add',today_custom_status_ph:'Status name...',today_travel_ph:'Destination / details...',
-  media_name_ph:'Title...',rec_name_ph:'Name...',plus_custom:'+ Custom',edit_item:'Edit',edit_save:'Save',edit_cancel:'Cancel',edit_idea:'Edit idea',edit_event:'Edit event',edit_media:'Edit media title',edit_rec:'Edit recommendation',edit_emotion:'Edit custom emotion',edit_emotion_hint:'Double tap to edit',edit_duplicate_emotion:'This custom emotion already exists.',edit_status:'Edit status name',edit_status_hint:'Double tap to edit',entry_emotion_title:'Message emotion',
+  media_name_ph:'Title...',rec_name_ph:'Name...',plus_custom:'+ Custom',edit_item:'Edit',edit_save:'Save',edit_cancel:'Cancel',edit_idea:'Edit idea',edit_event:'Edit event',edit_media:'Edit media title',edit_rec:'Edit recommendation',edit_emotion:'Edit custom emotion',edit_emotion_hint:'Double tap to edit',edit_duplicate_emotion:'This custom emotion already exists.',edit_status:'Edit status name',edit_status_hint:'Double tap to edit',entry_emotion_title:'Message emotion',summary_show_full:'Show full text',summary_collapse:'Collapse',
   rec_cat_watch:'Watch',rec_cat_play:'Play',rec_cat_listen:'Listen',
   rec_cat_read:'Read',rec_cat_todo:'To-do',rec_cat_archive:'📦 Archive',
   editing_label:'✏️ Editing:',back_today:'← Today',
   streak_current:'Current',streak_record:'Record',streak_start:'Streak start',streak_total:'Total days',
   btn_save_cs:'✓ Save',btn_cancel_cs:'✗ Cancel',
-  habit_daily:'Daily',habit_goal_weekly:'Weekly goal',habit_times_week:'How many times per week?',habit_edit_title:'Edit habit',habit_new_title:'New habit',habit_save:'Save',settings_cover_btn:'🖼️ Choose cover',settings_cover_remove:'🗑️ Remove cover',settings_group_export:'📤 Export',settings_group_import:'📥 Import',settings_group_danger:'Delete data',settings_export:'📤 Export entire journal',settings_export_period_lbl:'📆 Period',settings_export_period_btn:'📤 Export this period',settings_import:'📥 Import entries',settings_export_voice:'🎙️ Export voice notes',settings_import_voice:'📥 Import voice notes',settings_clear:'🗑️ Clear all data',settings_gemini_sub:'AI uses Google Gemini: text is sent only after confirmation. Internet required.',settings_gemini_link:'Get API key',settings_gemini_save:'Save key',settings_footer:'Entries stored locally · AI uses an external service · Version 75.11',habit_daily:'Daily',habit_times:'× per week',
+  habit_daily:'Daily',habit_goal_weekly:'Weekly goal',habit_times_week:'How many times per week?',habit_edit_title:'Edit habit',habit_new_title:'New habit',habit_save:'Save',settings_cover_btn:'🖼️ Choose cover',settings_cover_remove:'🗑️ Remove cover',settings_group_export:'📤 Export',settings_group_import:'📥 Import',settings_group_danger:'Delete data',settings_export:'📤 Export entire journal',settings_export_period_lbl:'📆 Period',settings_export_period_btn:'📤 Export this period',settings_import:'📥 Import entries',settings_export_voice:'🎙️ Export voice notes',settings_import_voice:'📥 Import voice notes',settings_clear:'🗑️ Clear all data',settings_gemini_sub:'AI uses Google Gemini: text is sent only after confirmation. Internet required.',settings_gemini_link:'Get API key',settings_gemini_save:'Save key',settings_footer:'Entries stored locally · AI uses an external service · Version 76.1',habit_daily:'Daily',habit_times:'× per week',
   em_modal_title:'Add custom emotion',em_example_ph:'E.g.: inspired 🚀',
   em_type_lbl:'Emotion type (for mood chart):',
   em_pos:'😊 Positive',em_neu:'😐 Neutral',em_neg:'😔 Negative',
@@ -2826,7 +2836,9 @@ function getEntryEmotions(entryId,dateKey=activeDay){
 
 let summaryEditingId=null;
 const SUMMARY_PAGE_SIZE=4;
+const SUMMARY_TEXT_MAX_LINES=8;
 let summaryPage=0;
+let expandedSummaryEntryId=null;
 let openEmoDropdownEntryId=null;
 let pendingEmoSelectEntryId=null;
 let pendingEmoSelectEmotionId=null;
@@ -2853,7 +2865,11 @@ function renderEntryEmotionUI(entry,en){
       <div class="voice-msg-time" data-voice-time="${esc(entry.id)}">${fmtVoiceTime(entry.duration||0)}</div>
     </div>`;
   } else {
-    html+=`<div class="summary-entry-text">${escWithTags(entry.text)}</div>`;
+    const expanded=expandedSummaryEntryId===entry.id;
+    html+=`<div class="summary-entry-text-shell${expanded?' is-expanded':''}" data-se-text-shell="${esc(entry.id)}">
+      <div class="summary-entry-text${expanded?'':' is-collapsed'}" data-se-text="${esc(entry.id)}">${escWithTags(entry.text)}</div>
+      <button type="button" class="summary-entry-expand" data-se-text-toggle="${esc(entry.id)}" aria-expanded="${expanded?'true':'false'}">${esc(t(expanded?'summary_collapse':'summary_show_full'))}</button>
+    </div>`;
   }
   if(emos.length){
     html+=`<div class="se-emo-chips-row">`+emos.map(link=>{
@@ -2987,6 +3003,52 @@ if(!window.seEmoRepositionBound){
   window.addEventListener('resize',repositionOpenSeEmoDropdown);
 }
 
+function autoGrowSummaryTextarea(textarea){
+  if(!textarea)return;
+  const style=getComputedStyle(textarea);
+  const fontSize=parseFloat(style.fontSize)||16;
+  const lineHeight=parseFloat(style.lineHeight)||fontSize*1.55;
+  const padding=(parseFloat(style.paddingTop)||0)+(parseFloat(style.paddingBottom)||0);
+  const borders=(parseFloat(style.borderTopWidth)||0)+(parseFloat(style.borderBottomWidth)||0);
+  const minHeight=parseFloat(style.minHeight)||44;
+  const maxHeight=lineHeight*SUMMARY_TEXT_MAX_LINES+padding+borders;
+  textarea.style.height='auto';
+  const naturalHeight=textarea.scrollHeight+borders;
+  textarea.style.height=Math.max(minHeight,Math.min(naturalHeight,maxHeight))+'px';
+  textarea.style.overflowY=naturalHeight>maxHeight+1?'auto':'hidden';
+}
+
+function bindSummaryTextareas(root=document){
+  root.querySelectorAll('.summary-entry-edit').forEach(textarea=>{
+    if(textarea.dataset.autoGrowBound!=='1'){
+      textarea.dataset.autoGrowBound='1';
+      textarea.addEventListener('input',()=>autoGrowSummaryTextarea(textarea));
+    }
+    autoGrowSummaryTextarea(textarea);
+  });
+}
+
+function syncSummaryTextOverflow(root){
+  requestAnimationFrame(()=>{
+    root.querySelectorAll('[data-se-text-shell]').forEach(shell=>{
+      const text= shell.querySelector('[data-se-text]');
+      const button=shell.querySelector('[data-se-text-toggle]');
+      if(!text||!button)return;
+      const id=shell.dataset.seTextShell;
+      const expanded=expandedSummaryEntryId===id;
+      text.classList.remove('is-collapsed');
+      const lineHeight=parseFloat(getComputedStyle(text).lineHeight)||22;
+      const isLong=text.scrollHeight>lineHeight*10+2;
+      shell.classList.toggle('is-overflowing',isLong);
+      shell.classList.toggle('is-expanded',isLong&&expanded);
+      text.classList.toggle('is-collapsed',isLong&&!expanded);
+      button.setAttribute('aria-expanded',String(isLong&&expanded));
+      button.textContent=t(isLong&&expanded?'summary_collapse':'summary_show_full');
+      if(!isLong&&expandedSummaryEntryId===id)expandedSummaryEntryId=null;
+    });
+  });
+}
+
 function renderSummaryEntries(){
   const wrap=document.getElementById('summary-entries');
   if(!wrap)return;
@@ -3023,11 +3085,21 @@ function renderSummaryEntries(){
     </div>`;
   }).join('');
   wrap.innerHTML=html;
+  bindSummaryTextareas(wrap);
+  syncSummaryTextOverflow(wrap);
   wrap.querySelectorAll('.summary-entry').forEach(entry=>entry.addEventListener('click',(e)=>{
     if(e.target.closest('button,textarea,input,audio,.se-emo-tag,.se-emo-wrap'))return;
     const willOpen=!entry.classList.contains('actions-open');
     wrap.querySelectorAll('.summary-entry.actions-open').forEach(x=>x.classList.remove('actions-open'));
     if(willOpen)entry.classList.add('actions-open');
+  }));
+  wrap.querySelectorAll('[data-se-text],[data-se-text-toggle]').forEach(el=>el.addEventListener('click',(e)=>{
+    const shell=el.closest('[data-se-text-shell]');
+    if(!shell||!shell.classList.contains('is-overflowing'))return;
+    e.preventDefault();e.stopPropagation();
+    const id=shell.dataset.seTextShell;
+    expandedSummaryEntryId=expandedSummaryEntryId===id?null:id;
+    renderSummaryEntries();
   }));
   const prev=document.getElementById('summary-prev-btn');
   const next=document.getElementById('summary-next-btn');
@@ -3064,6 +3136,7 @@ function renderSummaryEntries(){
     clearTimeout(btn._armTimer);
     if(deleteSummaryEntry(id)){
       if(summaryEditingId===id)summaryEditingId=null;
+      if(expandedSummaryEntryId===id)expandedSummaryEntryId=null;
       summaryPage=Math.max(0,Math.min(summaryPage,Math.ceil(ensureSummaryEntries(day()).length/SUMMARY_PAGE_SIZE)-1));
       renderSummary();if(typeof renderToday==='function')renderToday();if(typeof renderNotesList==='function')renderNotesList();if(typeof renderDash==='function')renderDash();
     }
@@ -3582,9 +3655,11 @@ document.getElementById('streak-vis-tog').addEventListener('click',function(){
 function applyVoiceVisibility(){
   const micBtn=document.getElementById('voice-mic-btn');
   const compose=document.getElementById('summary-compose');
+  const summaryField=document.getElementById('day-summary');
   const show=S.settings.showVoice!==false;
   if(micBtn) micBtn.style.display=show?'':'none';
   if(compose) compose.classList.toggle('voice-visible',show);
+  if(summaryField)autoGrowSummaryTextarea(summaryField);
   const tog=document.getElementById('voice-vis-tog');
   if(tog){ tog.classList.toggle('on',show); tog.setAttribute('aria-checked',show); }
 }
@@ -4295,6 +4370,7 @@ function insertTag(tag,isNew=false){
   day().draftText=summaryEl.value;
   const newCur=newBefore.length;
   summaryEl.setSelectionRange(newCur,newCur);
+  autoGrowSummaryTextarea(summaryEl);
   // Зберігаємо новий тег в customTags
   if(isNew){
     if(!S.customTags)S.customTags=[];
@@ -4307,6 +4383,7 @@ function insertTag(tag,isNew=false){
 
 summaryEl.addEventListener('input',e=>{
   day().draftText=summaryEl.value;
+  autoGrowSummaryTextarea(summaryEl);
   markNow();renderTagBadges();
   const q=getHashQuery();
   if(q!==null){showDropdown(q);}else{hideDropdown();}
@@ -4337,6 +4414,7 @@ function submitSummaryEntry(){
   d._summaryCleared=false;d.draftText='';rebuildDaySummary(d);
   if(!markNow()){S.days[activeDay]=previous;dirty=true;return;}
   summaryEl.value='';
+  autoGrowSummaryTextarea(summaryEl);
   summaryPage=Math.max(0,Math.ceil(ensureSummaryEntries(day()).length/SUMMARY_PAGE_SIZE)-1);
   markNow();
   renderSummaryEntries();
@@ -4354,6 +4432,7 @@ if(summarySendBtn)summarySendBtn.addEventListener('click',submitSummaryEntry);
 
 function renderSummary(){
   summaryEl.value=day().draftText||'';
+  autoGrowSummaryTextarea(summaryEl);
   summaryPage=Math.max(0,Math.ceil(ensureSummaryEntries(day()).length/SUMMARY_PAGE_SIZE)-1);
   renderSummaryEntries();
   renderTagBadges();
@@ -4845,7 +4924,7 @@ let _voiceStarting=false;
 // ═══ UNIFIED DIALOGS & ERRORS ═══
 // One window (same look as the info slider, no picture) for errors, warnings, summaries and confirmations.
 // All text goes in via textContent, never as HTML.
-const APP_VERSION='75.11';
+const APP_VERSION='76.1';
 const _errLog=[];
 function _redact(s){
   return String(s==null?'':s).replace(/([?&]key=)[^&\s"']+/gi,'$1***').replace(/AIza[0-9A-Za-z_\-]{20,}/g,'AIza***');
@@ -5262,6 +5341,7 @@ function resetVoiceCompose(){
   if(micBtn)micBtn.style.display='flex';
   if(stopBtn)stopBtn.style.display='none';
   const ta=document.getElementById('day-summary');
+  if(ta)autoGrowSummaryTextarea(ta);
   if(sendBtn)sendBtn.disabled=!(ta&&ta.value.trim());
 }
 

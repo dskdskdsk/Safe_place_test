@@ -1,7 +1,10 @@
 <!DOCTYPE html>
 <!--
-  ЩОДЕННИК · ВЕРСІЯ 76.9.1
-  Файл: 76.9.1_day-description.html
+  ЩОДЕННИК · ВЕРСІЯ 76.10
+  Файл: 76.10_day-description.html
+  Зміни 76.10 — Опис дня, етап H:
+  Голосове прив’язане до вихідної дати. Повторне надсилання заблоковане до завершення запису.
+  Помилка збереження залишає прослуховування для повтору. Перерваний запис відновлює цілісний стан сховищ.
   Зміни 76.9.1 — Фокус редактора:
   Натискання олівця відкриває клавіатуру й повертає до поля редагування довгого поста.
   Зміни 76.9 — Опис дня, етап G:
@@ -401,7 +404,7 @@ if(remBtn)remBtn.addEventListener('click',()=>{requirePinVerification(()=>{const
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Щоденник">
-<title>Safe Place · 76.9.1 Day description</title>
+<title>Safe Place · 76.10 Day description</title>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="rgb(250 249 245)">
 <link rel="apple-touch-icon" href="/icon-192.png">
@@ -2215,7 +2218,7 @@ tab_conflict_text:"Інша вкладка змінила журнал. Запи
 tab_export:"Завантажити локальні записи (JSON)",
 tab_reload:"Перезавантажити",
 tab_unsupported:"Браузер не підтримує безпечне блокування вкладок. Відкрий щоденник в актуальному Safari або Chrome через HTTPS.",
-import_recovery_title:"Відновлення імпорту не завершено",
+voice_recovery_title:'Не вдалося перевірити голосове',voice_recovery_text:'Збережені записи залишаються на пристрої. Перезапусти застосунок, щоб повторити перевірку. Поки вона не завершиться, нові зміни недоступні.',import_recovery_title:"Відновлення імпорту не завершено",
 import_recovery_text:"Не вдалося перевірити медіа після перерваного імпорту. Дані не очищено навмання. Перезавантаж сторінку для повторної спроби.",
 import_missing_title:"В архіві є не всі медіа",
 import_missing_text:"Не знайдено фото: {photos}. Голосових: {voices}. Файлів немає ні серед розпізнаних медіа архіву, ні в локальному сховищі. Це не означає, що весь архів пошкоджений.\n\nМожна відновити записи й доступні медіа. Посилання на відсутні файли залишаться для подальшого відновлення. Дні, які вже є в щоденнику, буде оновлено даними з архіву.",
@@ -2287,7 +2290,7 @@ import_cleanup:"Імпорт не збережено. Не вдалося при
   editing_label:'✏️ Редагуєш:',back_today:'← Сьогодні',
   streak_current:'Поточний',streak_record:'Рекорд',streak_start:'Початок стріку',streak_total:'Всього днів',
   btn_save_cs:'✓ Зберегти',btn_cancel_cs:'✗ Скасувати',
-  habit_daily:'Щодня',habit_goal_weekly:'З ціллю на тиждень',habit_times_week:'Скільки разів на тиждень?',habit_edit_title:'Редагувати звичку',habit_new_title:'Нова звичка',habit_save:'Зберегти',settings_cover_btn:'🖼️ Обрати обкладинку',settings_cover_remove:'🗑️ Видалити обкладинку',settings_group_export:'📤 Експорт',settings_group_import:'📥 Імпорт записів',settings_group_danger:'Видалення даних',ai_history:'Історичні AI-підсумки',settings_export:'📤 Експорт всього щоденника',settings_export_period_lbl:'📆 Період',settings_export_period_btn:'📤 Експортувати цей період',settings_import:'📥 Імпорт записів',settings_export_voice:'🎙️ Експорт голосових',settings_import_voice:'📥 Імпорт голосових',settings_clear:'🗑️ Очистити всі дані',settings_gemini_sub:'AI працює через Google Gemini: текст надсилається лише після підтвердження. Потрібен інтернет.',settings_gemini_link:'Отримати ключ',settings_gemini_save:'Зберегти ключ',settings_footer:'Записи зберігаються локально · AI використовує зовнішній сервіс · Версія 76.9.1',habit_daily:'Щодня',habit_times:'× на тиждень',
+  habit_daily:'Щодня',habit_goal_weekly:'З ціллю на тиждень',habit_times_week:'Скільки разів на тиждень?',habit_edit_title:'Редагувати звичку',habit_new_title:'Нова звичка',habit_save:'Зберегти',settings_cover_btn:'🖼️ Обрати обкладинку',settings_cover_remove:'🗑️ Видалити обкладинку',settings_group_export:'📤 Експорт',settings_group_import:'📥 Імпорт записів',settings_group_danger:'Видалення даних',ai_history:'Історичні AI-підсумки',settings_export:'📤 Експорт всього щоденника',settings_export_period_lbl:'📆 Період',settings_export_period_btn:'📤 Експортувати цей період',settings_import:'📥 Імпорт записів',settings_export_voice:'🎙️ Експорт голосових',settings_import_voice:'📥 Імпорт голосових',settings_clear:'🗑️ Очистити всі дані',settings_gemini_sub:'AI працює через Google Gemini: текст надсилається лише після підтвердження. Потрібен інтернет.',settings_gemini_link:'Отримати ключ',settings_gemini_save:'Зберегти ключ',settings_footer:'Записи зберігаються локально · AI використовує зовнішній сервіс · Версія 76.10',habit_daily:'Щодня',habit_times:'× на тиждень',
   em_modal_title:'Додати свою емоцію',em_example_ph:'Наприклад: натхненний 🚀',
   em_type_lbl:'Тип емоції (для графіку настрою):',
   em_pos:'😊 Позитивна',em_neu:'😐 Нейтральна',em_neg:'😔 Негативна',
@@ -2320,7 +2323,7 @@ tab_conflict_text:"Another tab changed the journal. Saving from this tab has sto
 tab_export:"Download local entries (JSON)",
 tab_reload:"Reload",
 tab_unsupported:"This browser does not support safe tab locking. Open the journal in a current Safari or Chrome over HTTPS.",
-import_recovery_title:"Import recovery incomplete",
+voice_recovery_title:'Voice recovery could not finish',voice_recovery_text:'Your saved entries remain on this device. Reload the app to retry. New changes are paused until the check finishes.',import_recovery_title:"Import recovery incomplete",
 import_recovery_text:"Media from an interrupted import could not be checked. No speculative cleanup was performed. Reload to retry.",
 import_missing_title:"Some media are missing",
 import_missing_text:"Photos not found: {photos}. Voice files: {voices}. These files were found neither among recognized archive media nor in local storage. This does not mean the entire archive is damaged.\n\nYou can restore entries and available media. References to missing files will be retained for later recovery. Existing days will be updated with the archive data.",
@@ -2392,7 +2395,7 @@ import_cleanup:"Import was not saved. New unlinked media could not be removed an
   editing_label:'✏️ Editing:',back_today:'← Today',
   streak_current:'Current',streak_record:'Record',streak_start:'Streak start',streak_total:'Total days',
   btn_save_cs:'✓ Save',btn_cancel_cs:'✗ Cancel',
-  habit_daily:'Daily',habit_goal_weekly:'Weekly goal',habit_times_week:'How many times per week?',habit_edit_title:'Edit habit',habit_new_title:'New habit',habit_save:'Save',settings_cover_btn:'🖼️ Choose cover',settings_cover_remove:'🗑️ Remove cover',settings_group_export:'📤 Export',settings_group_import:'📥 Import',settings_group_danger:'Delete data',ai_history:'Historical AI summaries',settings_export:'📤 Export entire journal',settings_export_period_lbl:'📆 Period',settings_export_period_btn:'📤 Export this period',settings_import:'📥 Import entries',settings_export_voice:'🎙️ Export voice notes',settings_import_voice:'📥 Import voice notes',settings_clear:'🗑️ Clear all data',settings_gemini_sub:'AI uses Google Gemini: text is sent only after confirmation. Internet required.',settings_gemini_link:'Get API key',settings_gemini_save:'Save key',settings_footer:'Entries stored locally · AI uses an external service · Version 76.9.1',habit_daily:'Daily',habit_times:'× per week',
+  habit_daily:'Daily',habit_goal_weekly:'Weekly goal',habit_times_week:'How many times per week?',habit_edit_title:'Edit habit',habit_new_title:'New habit',habit_save:'Save',settings_cover_btn:'🖼️ Choose cover',settings_cover_remove:'🗑️ Remove cover',settings_group_export:'📤 Export',settings_group_import:'📥 Import',settings_group_danger:'Delete data',ai_history:'Historical AI summaries',settings_export:'📤 Export entire journal',settings_export_period_lbl:'📆 Period',settings_export_period_btn:'📤 Export this period',settings_import:'📥 Import entries',settings_export_voice:'🎙️ Export voice notes',settings_import_voice:'📥 Import voice notes',settings_clear:'🗑️ Clear all data',settings_gemini_sub:'AI uses Google Gemini: text is sent only after confirmation. Internet required.',settings_gemini_link:'Get API key',settings_gemini_save:'Save key',settings_footer:'Entries stored locally · AI uses an external service · Version 76.10',habit_daily:'Daily',habit_times:'× per week',
   em_modal_title:'Add custom emotion',em_example_ph:'E.g.: inspired 🚀',
   em_type_lbl:'Emotion type (for mood chart):',
   em_pos:'😊 Positive',em_neu:'😐 Neutral',em_neg:'😔 Negative',
@@ -2520,6 +2523,7 @@ function showStorageRecovery(){
 
 // 70.5: one writer per origin; recovery runs while the exclusive Web Lock is held.
 const PENDING_IMPORT_KEY='journal_pending_import_v1';
+const PENDING_VOICE_KEY='journal_pending_voice_v1';
 function setJournalInert(value){
   const app=document.getElementById('app');
   if(window.safePlaceUI)window.safePlaceUI.setBaseInert(app,value);else app.inert=value;
@@ -2534,7 +2538,7 @@ function blockJournalWriter(conflict=false,reason=''){
       const a=document.createElement('a');a.href=url;a.download='journal-local-unsaved.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
     }});
     actions.push({label:t('tab_reload'),primary:true,keepOpen:true,onClick:()=>location.reload()});
-    showDialog({locked:true,kind:'warning',title:t(conflict?'tab_conflict_title':reason==='recovery'?'import_recovery_title':'tab_title'),text:t(conflict?'tab_conflict_text':reason==='unsupported'?'tab_unsupported':reason==='recovery'?'import_recovery_text':'tab_text'),actions});
+    showDialog({locked:true,kind:'warning',title:t(conflict?'tab_conflict_title':reason==='recovery'?'import_recovery_title':reason==='voiceRecovery'?'voice_recovery_title':'tab_title'),text:t(conflict?'tab_conflict_text':reason==='unsupported'?'tab_unsupported':reason==='recovery'?'import_recovery_text':reason==='voiceRecovery'?'voice_recovery_text':'tab_text'),actions});
   },0);
 }
 async function recoverPendingImport(){
@@ -2551,6 +2555,15 @@ async function recoverPendingImport(){
   await _mediaDeleteIds({photos:marker.photos.filter(id=>!photos.has(id)),voices:marker.voices.filter(id=>!voices.has(id))});
   localStorage.removeItem(PENDING_IMPORT_KEY);
 }
+async function recoverPendingVoice(){
+  const raw=localStorage.getItem(PENDING_VOICE_KEY);if(raw===null)return;
+  const marker=JSON.parse(raw);
+  if(marker?.version!==1||typeof marker.audioId!=='string'||!/^v_[a-f0-9-]{36}$/.test(marker.audioId))throw new Error('Invalid pending voice marker');
+  const stored=localStorage.getItem(SK),saved=stored?validateJournal(JSON.parse(stored)):{days:{}};
+  const referenced=Object.values(saved.days).some(d=>(d.summaryEntries||[]).some(e=>e.audioId===marker.audioId));
+  if(!referenced)await _voiceDel(marker.audioId);
+  localStorage.removeItem(PENDING_VOICE_KEY);
+}
 function initializeJournalWriter(){
   setJournalInert(true);
   if(!navigator.locks){blockJournalWriter(false,'unsupported');return;}
@@ -2558,6 +2571,7 @@ function initializeJournalWriter(){
     if(!lock){blockJournalWriter();return;}
     if(localStorage.getItem(SK)!==_lastPersisted){blockJournalWriter(true);return;}
     try{await recoverPendingImport();}catch(e){console.error('Import recovery failed',e);blockJournalWriter(false,'recovery');return;}
+    try{await recoverPendingVoice();}catch(e){console.error('Voice recovery failed',e);blockJournalWriter(false,'voiceRecovery');return;}
     _writeReady=true;_writeBlocked=false;
     setJournalInert(false);
     if(dirty)persist();
@@ -2569,6 +2583,10 @@ function initializeJournalWriter(){
 
 const SK='journal_v3';
 let _writeReady=false,_writeBlocked=false,_lastPersisted=null;
+let _voiceMediaRecorder=null, _voiceStream=null, _voiceChunks=[];
+let _voiceRecStart=0, _voiceRecTimer=null;
+let _voicePreviewBlob=null, _voicePreviewDuration=0, _voicePreviewUrl=null;
+let _voiceStarting=false,_voiceSending=false,_voiceSession=null,_voicePreviewAudio=null;
 let S=load();
 _lastPersisted=_storageOriginal;
 if(!readPrefs().t)writePrefs({lang:S.settings.lang||'uk',dark:!!S.settings.dark});
@@ -3927,6 +3945,7 @@ function applyStreakVisibility(){
   if(wrap) wrap.style.display=show?'':'none';
   const tog=document.getElementById('streak-vis-tog');
   if(tog){ tog.classList.toggle('on',show); tog.setAttribute('aria-checked',show); }
+  syncVoiceCompose();
 }
 if(S.settings.showStreak===undefined) S.settings.showStreak=true;
 applyStreakVisibility();
@@ -3947,6 +3966,7 @@ function applyVoiceVisibility(){
   if(summaryField)autoGrowSummaryTextarea(summaryField);
   const tog=document.getElementById('voice-vis-tog');
   if(tog){ tog.classList.toggle('on',show); tog.setAttribute('aria-checked',show); }
+  syncVoiceCompose();
 }
 if(S.settings.showVoice===undefined) S.settings.showVoice=true;
 applyVoiceVisibility();
@@ -4776,7 +4796,7 @@ function renderSummary(){
 }
 function updateSummarySendBtn(){
   const sb=document.getElementById('summary-send-btn');
-  if(sb){sb.disabled=!summaryEl.value.trim();sb.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>'; }
+  if(sb){sb.disabled=_voiceSending||_voiceStarting||(_voiceSession?.state==='stopping')||!!(_voiceMediaRecorder&&_voiceMediaRecorder.state!=='inactive')||(!_voicePreviewBlob&&!summaryEl.value.trim());sb.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>'; }
 }
 
 function calcHabitsDoneForDay(dateKey){
@@ -5271,9 +5291,6 @@ function fmtVoiceTime(sec){
 }
 
 // ═══ VOICE RECORDING ═══
-let _voiceMediaRecorder=null, _voiceStream=null, _voiceChunks=[];
-let _voiceRecStart=0, _voiceRecTimer=null;
-let _voicePreviewBlob=null, _voicePreviewDuration=0, _voicePreviewUrl=null;
 let _voicePlayerAudio=null, _voicePlayerEntryId=null;
 
 function _voiceMime(){
@@ -5282,11 +5299,11 @@ function _voiceMime(){
   return '';
 }
 
-let _voiceStarting=false;
+
 // ═══ UNIFIED DIALOGS & ERRORS ═══
 // One window (same look as the info slider, no picture) for errors, warnings, summaries and confirmations.
 // All text goes in via textContent, never as HTML.
-const APP_VERSION='76.9.1';
+const APP_VERSION='76.10';
 const _errLog=[];
 function _redact(s){
   return String(s==null?'':s).replace(/([?&]key=)[^&\s"']+/gi,'$1***').replace(/AIza[0-9A-Za-z_\-]{20,}/g,'AIza***');
@@ -5580,29 +5597,65 @@ function _voiceStopStream(){
   if(_voiceStream){ try{_voiceStream.getTracks().forEach(t=>t.stop());}catch(e){} _voiceStream=null; }
 }
 
+function voiceBusy(){
+  return !!(_voiceStarting||_voiceSending||_voiceStream||_voicePreviewBlob||
+    (_voiceMediaRecorder&&_voiceMediaRecorder.state!=='inactive')||_voiceSession?.state==='stopping');
+}
+function voiceCanChangeDay(target){
+  if(target===activeDay||!voiceBusy())return true;
+  showToast(getLang()==='en'?'Send or cancel the voice message before changing the day.':'Спершу надішли або скасуй голосове повідомлення, щоб змінити день.');
+  return false;
+}
+function newVoiceSession(){
+  const token=crypto.randomUUID();
+  return {token,dayKey:activeDay,audioId:'v_'+token,entryId:'se_voice_'+token,
+    createdAt:Date.now(),time:nowTime(),state:'starting'};
+}
+function syncVoiceCompose(){
+  const busy=_voiceSending||_voiceStarting||_voiceSession?.state==='stopping';
+  const preview=!!_voicePreviewBlob;
+  const recording=!!(_voiceMediaRecorder&&_voiceMediaRecorder.state!=='inactive');
+  const el=id=>document.getElementById(id);
+  if(el('summary-text-wrap'))el('summary-text-wrap').style.display=preview||recording?'none':'block';
+  if(el('voice-rec-wrap'))el('voice-rec-wrap').style.display=recording?'flex':'none';
+  if(el('voice-preview-wrap'))el('voice-preview-wrap').style.display=preview?'flex':'none';
+  if(el('voice-mic-btn')){el('voice-mic-btn').style.display=S.settings.showVoice!==false&&!preview&&!recording?'':'none';el('voice-mic-btn').disabled=busy;}
+  if(el('voice-stop-btn')){el('voice-stop-btn').style.display=recording?'flex':'none';el('voice-stop-btn').disabled=_voiceSession?.state==='stopping';}
+  if(el('voice-preview-del'))el('voice-preview-del').disabled=_voiceSending;
+  const send=el('summary-send-btn');
+  if(send)send.disabled=busy||recording||(!preview&&!el('day-summary')?.value.trim());
+}
 async function startVoiceRecording(){
-if(_voiceStarting)return;                       // ignore repeated taps while waiting for the permission prompt
+if(voiceBusy()||!_writeReady||_writeBlocked)return;
+const session=newVoiceSession();_voiceSession=session;
 const en=getLang()==='en';
 if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+_voiceSession=null;
 _voiceError(en?'Recording unavailable':'Запис недоступний',en?'Voice recording is not supported on this device.':'Запис голосу не підтримується на цьому пристрої.');
 return;
 }
 if(typeof MediaRecorder==='undefined'){
+_voiceSession=null;
 _voiceError(en?'Recording unavailable':'Запис недоступний',en?'This version of iOS cannot record audio in web apps. Please update iOS (14.5 or newer).':'Ця версія iOS не вміє записувати звук у веб-застосунках. Оновіть iOS (потрібна 14.5 або новіша).');
 return;
 }
 _voiceStarting=true;_voiceMicBusy(true);        // instant feedback: the button dims while we wait
 const watchdog=setTimeout(()=>{
-if(_voiceStarting&&typeof showToast==='function')showToast(en?'Waiting for microphone permission…':'Чекаю на дозвіл мікрофона…',6000);
+if(_voiceStarting&&_voiceSession===session&&typeof showToast==='function')showToast(en?'Waiting for microphone permission…':'Чекаю на дозвіл мікрофона…',6000);
 },5000);
 try{
+let stream;
 try{
-_voiceStream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:true}});
+stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:true}});
 }catch(err){
-if(err&&(err.name==='OverconstrainedError'||err.name==='TypeError'))_voiceStream=await navigator.mediaDevices.getUserMedia({audio:true});
+if(_voiceSession!==session)return;
+if(err&&(err.name==='OverconstrainedError'||err.name==='TypeError'))stream=await navigator.mediaDevices.getUserMedia({audio:true});
 else throw err;
 }
+if(_voiceSession!==session){stream.getTracks().forEach(t=>t.stop());return;}
+_voiceStream=stream;
 _voiceChunks=[];
+const chunks=_voiceChunks;
 const mime=_voiceMime();
 const recOpts={audioBitsPerSecond:32000};
 if(mime)recOpts.mimeType=mime;
@@ -5615,30 +5668,39 @@ _voiceMediaRecorder=mime?new MediaRecorder(_voiceStream,{mimeType:mime}):new Med
 _voiceMediaRecorder=new MediaRecorder(_voiceStream);
 }
 }
-_voiceMediaRecorder.ondataavailable=e=>{ if(e.data && e.data.size>0) _voiceChunks.push(e.data); };
+const recorder=_voiceMediaRecorder;
+recorder.ondataavailable=e=>{if(e.data&&e.data.size>0)chunks.push(e.data);};
 _voiceMediaRecorder.onstop=()=>{
-const type=_voiceMediaRecorder.mimeType||'audio/webm';
-_voicePreviewBlob=new Blob(_voiceChunks,{type});
-_voicePreviewDuration=Math.round((Date.now()-_voiceRecStart)/1000);
+if(_voiceSession!==session)return;
+const type=recorder.mimeType||'audio/webm';
+_voicePreviewBlob=new Blob(chunks,{type});
+_voicePreviewDuration=session.duration??Math.round((Date.now()-_voiceRecStart)/1000);
+session.state='preview';
+if(!_voicePreviewBlob.size){resetVoiceCompose();_voiceStopStream();_voiceError(en?'Recording is empty':'Запис порожній',en?'Please record the message again.':'Спробуй записати повідомлення ще раз.');return;}
 _voiceStopStream();
 showVoicePreview();
 };
 // if the system takes the microphone away (call, Siri), finish the recording instead of hanging
+recorder.onerror=()=>{if(_voiceSession===session){stopVoiceRecording();_voiceError(en?'Recording interrupted':'Запис перервано',en?'Listen to the recording before sending it.':'Прослухай запис перед надсиланням.');}};
 const tr=_voiceStream.getAudioTracks&&_voiceStream.getAudioTracks()[0];
 if(tr)tr.onended=()=>{ if(_voiceMediaRecorder&&_voiceMediaRecorder.state!=='inactive')stopVoiceRecording(); };
 _voiceMediaRecorder.start();
+session.state='recording';
 _voiceRecStart=Date.now();
 showVoiceRecordingUI();
 }catch(err){
 console.error('Voice recording failed to start:',err);
-_voiceMediaRecorder=null;_voiceStopStream();
+if(_voiceSession!==session)return;
+_voiceMediaRecorder=null;_voiceStopStream();_voiceSession=null;
 {const _i=_voiceErrInfo(err,en);_voiceError(_i.title,_i.text);}
 }finally{
-clearTimeout(watchdog);_voiceStarting=false;_voiceMicBusy(false);
+clearTimeout(watchdog);if(_voiceSession===session||!_voiceSession){_voiceStarting=false;_voiceMicBusy(false);syncVoiceCompose();}
 }
 }
 
 function stopVoiceRecording(){
+if(!_voiceMediaRecorder||_voiceMediaRecorder.state==='inactive')return;
+if(_voiceSession){_voiceSession.duration=Math.round((Date.now()-_voiceRecStart)/1000);_voiceSession.state='stopping';}
 if(_voiceMediaRecorder && _voiceMediaRecorder.state!=='inactive'){
 _voiceMediaRecorder.stop();
 }
@@ -5646,6 +5708,9 @@ clearInterval(_voiceRecTimer);_voiceRecTimer=null;
 }
 
 function cancelVoiceRecording(){
+if(_voiceSending)return;
+_voiceStarting=false;_voiceMicBusy(false);
+_voiceSession=null;
 if(_voiceMediaRecorder && _voiceMediaRecorder.state!=='inactive'){
 _voiceMediaRecorder.onstop=null;
 _voiceMediaRecorder.stop();
@@ -5683,12 +5748,15 @@ function showVoicePreview(){
   if(recWrap)recWrap.style.display='none';
   if(stopBtn)stopBtn.style.display='none';
   if(prevWrap)prevWrap.style.display='flex';
-  if(sendBtn)sendBtn.disabled=false;
+  if(sendBtn)sendBtn.disabled=_voiceSending;
   const timeEl=document.getElementById('voice-preview-time');
   if(timeEl)timeEl.textContent=fmtVoiceTime(_voicePreviewDuration);
+  syncVoiceCompose();
 }
 
 function resetVoiceCompose(){
+  if(_voicePreviewAudio){_voicePreviewAudio.pause();_voicePreviewAudio=null;}
+  _voiceSession=null;
   _voicePreviewBlob=null;_voicePreviewDuration=0;
   if(_voicePreviewUrl){ URL.revokeObjectURL(_voicePreviewUrl); _voicePreviewUrl=null; }
   const textWrap=document.getElementById('summary-text-wrap');
@@ -5705,36 +5773,53 @@ function resetVoiceCompose(){
   const ta=document.getElementById('day-summary');
   if(ta)autoGrowSummaryTextarea(ta);
   if(sendBtn)sendBtn.disabled=!(ta&&ta.value.trim());
+  syncVoiceCompose();
 }
 
 function playVoicePreview(){
   if(!_voicePreviewBlob)return;
   if(!_voicePreviewUrl)_voicePreviewUrl=URL.createObjectURL(_voicePreviewBlob);
-  const a=new Audio(_voicePreviewUrl);
-  a.play().catch(_playFail);
+  if(!_voicePreviewAudio)_voicePreviewAudio=new Audio(_voicePreviewUrl);
+  if(_voicePreviewAudio.paused)_voicePreviewAudio.play().catch(_playFail);else _voicePreviewAudio.pause();
 }
 
 async function sendVoiceMessage(){
-  if(!_voicePreviewBlob)return;
-  const id='v_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,7);
+  if(!_voicePreviewBlob||_voiceSending||!_writeReady||_writeBlocked||_importBusy)return;
+  _voiceSending=true;
+  const session=_voiceSession||newVoiceSession();_voiceSession=session;session.state='saving';
+  const blob=_voicePreviewBlob,duration=_voicePreviewDuration;
+  let committed=false,previous=null,wasDirty=dirty;
+  syncVoiceCompose();
   try{
-    await _voicePut(id,_voicePreviewBlob);
+    await recoverPendingVoice();
+    if(!_writeReady||_writeBlocked)throw new Error('Journal is not writable');
+    localStorage.setItem(PENDING_VOICE_KEY,JSON.stringify({version:1,audioId:session.audioId}));
+    await _voicePut(session.audioId,blob);
+    if(!_writeReady||_writeBlocked)throw new Error('Journal is not writable');
+    previous=JSON.parse(JSON.stringify(day(session.dayKey)));wasDirty=dirty;
+    const d=day(session.dayKey),entries=ensureSummaryEntries(d);
+    if(!entries.some(e=>e.id===session.entryId))entries.push({id:session.entryId,type:'voice',text:'',
+      audioId:session.audioId,duration,time:session.time,createdAt:session.createdAt,includeInDigest:true,emotions:[]});
+    d._summaryCleared=false;rebuildDaySummary(d);
+    if(!markNow())throw new Error('Journal commit failed');
+    committed=true;
+    // Cleanup failure after commit must never turn a saved voice into a retry.
+    try{localStorage.removeItem(PENDING_VOICE_KEY);}catch(e){logError('voice marker cleanup',e);}
+    resetVoiceCompose();
   }catch(err){
+    if(previous&&!committed){S.days[session.dayKey]=previous;dirty=wasDirty;}
+    try{await recoverPendingVoice();}catch(e){logError('voice recovery pending',e);}
+    session.state='preview';
     const en=getLang()==='en';
-    _voiceError(en?'Voice message not saved':'Голосове не збережено',en?'Failed to save the voice message. Please try again.':'Не вдалося зберегти голосове повідомлення. Спробуйте ще раз.');
-    return;
+    _voiceError(en?'Voice message not saved':'Голосове не збережено',en?'The recording is still here. Try sending it again.':'Запис залишається тут. Спробуй надіслати його ще раз.');
+  }finally{
+    _voiceSending=false;
+    syncVoiceCompose();
   }
-  addVoiceSummaryEntry(id,_voicePreviewDuration);
-  resetVoiceCompose();
-  if(typeof markNow==='function')markNow();
-  summaryPage=Math.max(0,Math.ceil(ensureSummaryEntries(day()).length/SUMMARY_PAGE_SIZE)-1);
-  renderSummaryEntries();
-  if(typeof renderTagBadges==='function')renderTagBadges();
-  if(typeof renderDigestBadge==='function')renderDigestBadge();
-  if(typeof updateSummarySendBtn==='function')updateSummarySendBtn();
-  if(typeof renderToday==='function')renderToday();
-  if(typeof renderNotesList==='function')renderNotesList();
-  if(typeof renderDash==='function')renderDash();
+  if(committed){
+    if(activeDay===session.dayKey){renderSummary();renderToday();}
+    renderNotesList();renderDash();renderStats();renderCal();
+  }
 }
 
 async function playVoiceMsg(entryId){
@@ -8489,7 +8574,7 @@ async function safeImportJournal(input,zip=null,voiceOnly=false,confirmReplaceme
     if(pending){try{localStorage.removeItem(PENDING_IMPORT_KEY);}catch(e){console.error('Import marker cleanup deferred',e);}}
     return {...result,voiceReferences:voices.size,photos:records.filter(r=>r.store===_PST).length,voices:records.filter(r=>r.store===_VST).length,photoFailed:missingPhotos,voiceFailed:missingVoices};
   }catch(e){
-    if(pending&&!committed){try{await recoverPendingImport();}catch(cleanup){throw new Error(t('import_cleanup'));}}
+    if(pending&&!committed){try{await recoverPendingImport();await recoverPendingVoice();}catch(cleanup){throw new Error(t('import_cleanup'));}}
     throw e;
   }finally{_importBusy=false;}
 }
@@ -8838,6 +8923,7 @@ function _referencedMediaIds(){
 // undoable=true: photos/voice are removed after the undo window (a small marker survives an app close).
 // undoable=false: everything is removed right now and we wait for it to finish.
 async function wipeAllData(opts){
+if(voiceBusy()){showToast(getLang()==='en'?'Send or cancel the voice message before deleting data.':'Перед видаленням даних надішли або скасуй голосове повідомлення.');throw new AppError('aborted','Voice message in progress');}
 if(!_writeReady||_writeBlocked)throw new Error(t('tab_text'));
 const previousState=S;
 _wipeFailures=[];
@@ -10281,7 +10367,7 @@ async function loadMemoryMedia(p,token){
   await voiceLoads;
 }
 function canOpenDayJourney(){
-  if(_voiceStarting||_voiceStream||(_voiceMediaRecorder&&_voiceMediaRecorder.state!=='inactive')||_voicePreviewBlob){showToast(t('memory_voice_busy'));return false;}
+  if(voiceBusy()){showToast(t('memory_voice_busy'));return false;}
   if(!_writeReady||_writeBlocked||_storageBlocked)return false;
   return flushAutosave();
 }
@@ -10897,7 +10983,7 @@ window.addEventListener('keydown',e=>{if(e.key==='Escape')closeIdeaDetail();});
     overlayEl.addEventListener('click', closeDrawer);
 
     function goEditDay(k){
-      if(k > TODAY) return;
+      if(k > TODAY||!voiceCanChangeDay(k)) return;
       closeDrawer();
       activeDay = k;
       document.querySelectorAll('.ni').forEach(b=>b.classList.remove('active'));
@@ -10923,6 +11009,7 @@ window.addEventListener('keydown',e=>{if(e.key==='Escape')closeIdeaDetail();});
     const backBtn = document.getElementById('back-to-today-btn');
     if(backBtn){
       backBtn.addEventListener('click', ()=>{
+        if(!voiceCanChangeDay(TODAY))return;
         activeDay = TODAY;
         renderToday();
         updateDayNavBtns();
@@ -10948,13 +11035,14 @@ function updateDayNavBtns() {
 }
 
 document.getElementById('day-prev-btn').addEventListener('click', () => {
+  if(!voiceCanChangeDay(addDays(activeDay,-1)))return;
   activeDay = addDays(activeDay, -1);
   renderToday();
   updateDayNavBtns();
 });
 
 document.getElementById('day-next-btn').addEventListener('click', () => {
-  if(activeDay >= TODAY) return;
+  if(activeDay >= TODAY||!voiceCanChangeDay(addDays(activeDay,1))) return;
   activeDay = addDays(activeDay, 1);
   renderToday();
   updateDayNavBtns();
@@ -11989,6 +12077,7 @@ document.addEventListener('freeze',function(){flushAutosave();});
 
 // Keep "today" correct when the app stays open past midnight.
 function _userIsComposing(){
+  if(voiceBusy())return true;
   if(typeof _voiceStarting!=='undefined'&&_voiceStarting)return true;       // waiting for the microphone
   if(typeof _voiceMediaRecorder!=='undefined'&&_voiceMediaRecorder&&_voiceMediaRecorder.state&&_voiceMediaRecorder.state!=='inactive')return true; // recording a voice note
   if(typeof _voicePreviewBlob!=='undefined'&&_voicePreviewBlob)return true; // recorded, not sent yet

@@ -33,6 +33,64 @@ def textarea_state(locator):
     )
 
 
+def check_stage_a(page):
+    seed = page.evaluate("""() => {
+        const allowed = addSummaryEntry('ALLOWED_POST '.repeat(12));
+        const hidden = addSummaryEntry('HIDDEN_POST\\n'.repeat(12));
+        const emotion = allEmotions()[0].id;
+        addEntryEmotion(allowed.id, emotion, 'ALLOWED_COMMENT');
+        addEntryEmotion(hidden.id, emotion, 'HIDDEN_COMMENT');
+        addManualEmotionComment(emotion, 'MANUAL_COMMENT');
+        toggleSummaryEntryDigest(hidden.id);
+        renderSummary();
+        return {allowed: allowed.id, hidden: hidden.id};
+    }""")
+    page.locator('#summary-entries [data-se-text-shell]').last.wait_for()
+    page.locator('[data-se-edit]').first.evaluate('el => el.click()')
+    editor = page.locator('.summary-entry-edit')
+    editor.fill('Edited text waiting to be saved')
+    editor.evaluate('el => el.setSelectionRange(3, 8)')
+    neighbour = page.locator('#summary-entries .is-overflowing')
+    for expanded in ('true', 'false'):
+        neighbour.click()
+        assert neighbour.get_attribute('aria-expanded') == expanded
+        assert editor.input_value() == 'Edited text waiting to be saved'
+    page.locator('[data-se-digest]').first.evaluate('el => el.click()')
+    assert editor.input_value() == 'Edited text waiting to be saved'
+    assert editor.evaluate('el => [el.selectionStart, el.selectionEnd]') == [3, 8]
+    page.locator('[data-se-cancel]').click()
+    assert 'ALLOWED_POST' in page.locator('[data-se-text]').first.inner_text()
+    page.locator('[data-se-edit]').first.evaluate('el => el.click()')
+    editor.fill('ALLOWED_POST ' + 'saved text ' * 12)
+    page.locator('[data-se-save]').click()
+    page.reload()
+    assert 'saved text' in page.locator('[data-se-text]').first.inner_text()
+
+    page.evaluate("""allowedId => {
+        toggleSummaryEntryDigest(allowedId);
+        window.capturedPrompts = [];
+        callGemini = async prompt => {
+            capturedPrompts.push(prompt);
+            return 'Synthetic result';
+        };
+    }""", seed['allowed'])
+    for hidden in (True, False):
+        page.evaluate('capturedPrompts.length = 0')
+        for button in ('#digest-btn', '#ai-day-btn'):
+            page.locator(button).evaluate('el => el.click()')
+            page.wait_for_function('(id) => !document.querySelector(id).disabled', arg=button)
+        prompts = page.evaluate('capturedPrompts')
+        assert len(prompts) == 2, prompts
+        for prompt in prompts:
+            for marker in ('ALLOWED_POST', 'ALLOWED_COMMENT', 'MANUAL_COMMENT'):
+                assert marker in prompt, marker
+            for marker in ('HIDDEN_POST', 'HIDDEN_COMMENT'):
+                assert (marker in prompt) == (not hidden), marker
+        if hidden:
+            assert page.evaluate("day().emotions.some(e => e.comments.some(c => c.text === 'HIDDEN_COMMENT'))")
+            page.evaluate('id => toggleSummaryEntryDigest(id)', seed['hidden'])
+
+
 try:
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(
@@ -107,9 +165,14 @@ try:
             assert not errors, errors
             context.close()
 
+        context = browser.new_context(viewport={"width": 390, "height": 844})
+        page = context.new_page()
+        page.goto(url)
+        check_stage_a(page)
+        context.close()
         browser.close()
 finally:
     server.shutdown()
     server.server_close()
 
-print("PASS: 76.2 growing editors and quiet ten-line message collapse at 320/390/428 px")
+print("PASS: adaptive summary editing, preserved drafts and AI comment privacy")

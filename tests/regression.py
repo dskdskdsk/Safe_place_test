@@ -212,10 +212,74 @@ def summary_stage_b(p,c):
   qctx.close()
  return 'Voice-only day in list, calendar, streak and ZIP; missing audio; archived emotion history, undo and restoration; legacy manual mark'
 
+def summary_stage_c(p,c):
+ open_summary(p)
+ composer=p.locator('#day-summary')
+ composer.fill('#роб')
+ p.locator('#tag-dropdown [data-tag="#робота"]').click()
+ check(composer.input_value()=='#робота ')
+ composer.fill('#НоваМітка')
+ composer.press('ArrowDown')
+ composer.press('Enter')
+ check(composer.input_value()=='#НоваМітка ')
+ composer.fill('')
+ data=ev(p,"""async()=>{
+  const date=todayKey(), yesterday=addDaysKey(date,-1);
+  const text="Робочий день #робота #work #сім’я #сімʼя #сім'я #УПеріоді,";
+  addSummaryEntry(text,date);
+  addSummaryEntry('#work #ПозаПеріодом',yesterday);
+  day(date).dayRating=8; day(yesterday).dayRating=6;
+  S.customTags=mergeCustomTags(S.customTags,['#УПеріоді','#ПозаПеріодом']);
+  markNow();renderSummary();
+  renderNotesList();
+  const filters=[...document.querySelectorAll('#tags-row button')].map(e=>e.textContent);
+  insPeriod='custom';insCustomAll=true;
+  const insight=document.createElement('div');renderInsTags(insight);
+  const work=[...insight.querySelectorAll('.ins-row')].find(row=>row.querySelector('.ins-label').textContent==='#робота');
+  searchQuery='#work';renderNotesContent();
+  const matched=document.querySelectorAll('.nday-compact').length;
+  searchQuery='';renderNotesContent();
+  const period=await buildPeriodExportObj(date,date);
+  const backup=await buildCombinedZip(await buildFullExportObj(),'journal.json');
+  return {date,text,filters,matched,work:work?.textContent,
+    known:extractTags(text),period:period.customTags,
+    zip:Array.from(new Uint8Array(await backup.zipBlob.arrayBuffer()))};
+ }""")
+ check(data['known']==['#work','#family','#уперіоді'],data['known'])
+ check(data['filters'].count('#робота')==1 and '#work' not in data['filters'])
+ check(data['matched']==2 and '7.0' in data['work'] and '2 д' in data['work'])
+ check(data['period']==['#УПеріоді'],data['period'])
+ p.locator('.ni[data-page="notes"]').click()
+ p.locator('.notes-sw-btn[data-nview="list"]').click()
+ p.locator('#tags-row').get_by_role('button',name='#робота',exact=True).click()
+ check(p.locator('.nday-compact').count()==2)
+ p.reload()
+ check(p.locator('#summary-entries [data-se-text]').inner_text()==data['text'])
+ check(p.locator('#summary-entries .entry-tag-inline').all_text_contents()[2:5]==["#сім’я","#сімʼя","#сім'я"])
+ check(ev(p,"""()=>{S.settings.lang='en';renderNotesList();return [...document.querySelectorAll('#tags-row button')].map(e=>e.textContent).includes('#work');}"""))
+ qctx=browser.new_context()
+ try:
+  q=qctx.new_page()
+  q.goto(URL)
+  for _ in range(2):
+   q.locator('#import-file').set_input_files({'name':'stage-c.zip','mimeType':'application/zip','buffer':bytes(data['zip'])})
+   q.wait_for_function("!document.getElementById('import-file').disabled && getAllTagsSorted().includes('#НоваМітка')")
+  q.reload()
+  check(ev(q,"S.customTags.filter(tag=>toCanonicalTag(tag)==='#новамітка').length===1"))
+  check(ev(q,"mergeCustomTags(['#НоваМітка'],['#новамітка']).length===1"))
+  check(ev(q,"day().summaryEntries[0].text")==data['text'])
+  open_summary(q)
+  q.locator('#day-summary').fill('#новам')
+  check(q.locator('#tag-dropdown [data-tag="#НоваМітка"]').is_visible())
+ finally:
+  qctx.close()
+ return 'Author spelling across reload and ZIP; bilingual filters/search; apostrophes; day counts; period and full dictionaries'
+
 with sync_playwright() as pw:
  browser=pw.chromium.launch(executable_path='/usr/bin/chromium',headless=True,args=['--no-sandbox','--autoplay-policy=no-user-gesture-required'])
  cases=[('submitted',[1,2],submitted),('edit_flush',[3],edit),('structured_data',[4,6],structured),('preferences',[5],preferences),('unsent_draft',['draft'],draft),('photos_limit_reload',[7,8],photos),('photo_day_switch',[9],photo_switch),('photo_decode_failure',[11],photo_bad),('voice_storage_playback',[12],voice),('full_roundtrip',[13,14,15,16,17],roundtrip),('legacy_format',[18],oldformat),('invalid_files',[19],invalid),('separate_voice',[20],separate_voice),('quota_retry',['quota'],quota),('corrupt_recovery',['corrupt'],corrupt),('import_rollback',['rollback'],import_rollback),('idb_atomic_abort',['idb'],idb_abort),('ai_consent',[22,23,24,25,26,27],ai),('ai_network',[28],ai_offline),('pin_auth',[45,46],pin),('selection',[49,50,51,52,53],select_controls),('pwa_offline',[21],pwa)]
  cases.append(('summary_stage_b',['76.4'],summary_stage_b))
+ cases.append(('summary_stage_c',['76.5'],summary_stage_c))
  for name,ids,fn in cases:
   import sys
   if len(sys.argv)==1 or name in sys.argv[1:]:run(name,ids,fn)

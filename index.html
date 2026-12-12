@@ -1,7 +1,9 @@
 <!DOCTYPE html>
 <!--
-  ЩОДЕННИК · ВЕРСІЯ 76.4
-  Файл: 76.4_day-description.html
+  ЩОДЕННИК · ВЕРСІЯ 76.5
+  Файл: 76.5_day-description.html
+  Зміни 76.5 — Опис дня, етап C:
+  Узгоджено двомовні теги й апострофи. Резервна копія відновлює словник підказок.
   Зміни 76.4 — Опис дня, етап B:
   Голосове заповнює день. Архів власних емоцій зберігає історичні зв’язки.
   Зміни 76.3 — Опис дня, етап A:
@@ -386,7 +388,7 @@ if(remBtn)remBtn.addEventListener('click',()=>{requirePinVerification(()=>{const
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Щоденник">
-<title>Safe Place · 76.4 Day description</title>
+<title>Safe Place · 76.5 Day description</title>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="rgb(250 249 245)">
 <link rel="apple-touch-icon" href="/icon-192.png">
@@ -2146,12 +2148,42 @@ function getGeminiKey() {
 }
 // ══ BILINGUAL TAG MAP ══
 const TAG_MAP={work:{uk:'#робота',en:'#work'},health:{uk:"#здоров'я",en:'#health'},travel:{uk:'#подорожі',en:'#travel'},learning:{uk:'#навчання',en:'#learning'},family:{uk:"#сім'я",en:'#family'},sport:{uk:'#спорт',en:'#sport'},finance:{uk:'#фінанси',en:'#finance'},creativity:{uk:'#творчість',en:'#creativity'},sea:{uk:'#море',en:'#sea'},rest:{uk:'#відпочинок',en:'#rest'},inspiration:{uk:'#натхнення',en:'#inspiration'},productivity:{uk:'#продуктивність',en:'#productivity'}};
-const TAG_REVERSE={};Object.entries(TAG_MAP).forEach(([id,v])=>{TAG_REVERSE[v.uk.toLowerCase()]=id;TAG_REVERSE[v.en.toLowerCase()]=id;TAG_REVERSE['#'+id]=id;});
-function toCanonicalTag(tag){const lo=tag.toLowerCase();return TAG_REVERSE[lo]?'#'+TAG_REVERSE[lo]:tag;}
-function toDisplayTag(tag){const lo=tag.toLowerCase();const id=TAG_REVERSE[lo]||lo.replace('#','');const lang=(typeof S!=='undefined'&&S&&S.settings&&S.settings.lang)||'uk';return TAG_MAP[id]?TAG_MAP[id][lang]:tag;}
-function toCanonicalText(t){if(!t)return t;return t.replace(/#[\wа-яёіїєґА-ЯЁІЇЄҐ'-]+/gu,m=>toCanonicalTag(m));}
-function migrateTagsToCanonical(state){
-  Object.values(state.days).forEach(d=>{if(typeof d.summary==='string')d.summary=toCanonicalText(d.summary);});
+const TAG_WORD="(?:(?!ʼ)[\\p{L}\\p{M}\\p{N}_-])";
+const TAG_APOSTROPHE="['’ʼ]";
+const TAG_TOKEN="#"+TAG_WORD+"+(?:"+TAG_APOSTROPHE+TAG_WORD+"+)*";
+const TAG_SCAN=new RegExp(TAG_TOKEN,'gu');
+const TAG_INPUT=new RegExp(TAG_TOKEN+TAG_APOSTROPHE+"?$|#$",'u');
+const TAG_SUFFIX=new RegExp("^(?:"+TAG_WORD+"|"+TAG_APOSTROPHE+")*",'u');
+function normalizeTagSpelling(tag){
+  return tag.normalize('NFC').replace(/[’ʼ]/g,"'").toLowerCase();
+}
+const TAG_REVERSE=new Map();
+for(const [id,labels] of Object.entries(TAG_MAP)){
+  for(const name of [labels.uk,labels.en,'#'+id])TAG_REVERSE.set(normalizeTagSpelling(name),id);
+}
+function toCanonicalTag(tag){
+  const spelling=normalizeTagSpelling(tag);
+  const id=TAG_REVERSE.get(spelling);
+  return id?'#'+id:spelling;
+}
+function toDisplayTag(tag){
+  const id=TAG_REVERSE.get(normalizeTagSpelling(tag));
+  return id?TAG_MAP[id][getLang()]:tag;
+}
+function isCompleteTag(value){
+  return typeof value==='string'&&value.match(TAG_SCAN)?.[0]===value;
+}
+function mergeCustomTags(...lists){
+  const dictionary=new Map();
+  for(const list of lists){
+    if(!Array.isArray(list))continue;
+    for(const tag of list){
+      if(!isCompleteTag(tag))continue;
+      const key=toCanonicalTag(tag);
+      if(!TAG_REVERSE.has(key)&&!dictionary.has(key))dictionary.set(key,tag);
+    }
+  }
+  return [...dictionary.values()];
 }
 
 // ═══ i18n ═══
@@ -2234,7 +2266,7 @@ import_cleanup:"Імпорт не збережено. Не вдалося при
   editing_label:'✏️ Редагуєш:',back_today:'← Сьогодні',
   streak_current:'Поточний',streak_record:'Рекорд',streak_start:'Початок стріку',streak_total:'Всього днів',
   btn_save_cs:'✓ Зберегти',btn_cancel_cs:'✗ Скасувати',
-  habit_daily:'Щодня',habit_goal_weekly:'З ціллю на тиждень',habit_times_week:'Скільки разів на тиждень?',habit_edit_title:'Редагувати звичку',habit_new_title:'Нова звичка',habit_save:'Зберегти',settings_cover_btn:'🖼️ Обрати обкладинку',settings_cover_remove:'🗑️ Видалити обкладинку',settings_group_export:'📤 Експорт',settings_group_import:'📥 Імпорт записів',settings_group_danger:'Видалення даних',settings_export:'📤 Експорт всього щоденника',settings_export_period_lbl:'📆 Період',settings_export_period_btn:'📤 Експортувати цей період',settings_import:'📥 Імпорт записів',settings_export_voice:'🎙️ Експорт голосових',settings_import_voice:'📥 Імпорт голосових',settings_clear:'🗑️ Очистити всі дані',settings_gemini_sub:'AI працює через Google Gemini: текст надсилається лише після підтвердження. Потрібен інтернет.',settings_gemini_link:'Отримати ключ',settings_gemini_save:'Зберегти ключ',settings_footer:'Записи зберігаються локально · AI використовує зовнішній сервіс · Версія 76.4',habit_daily:'Щодня',habit_times:'× на тиждень',
+  habit_daily:'Щодня',habit_goal_weekly:'З ціллю на тиждень',habit_times_week:'Скільки разів на тиждень?',habit_edit_title:'Редагувати звичку',habit_new_title:'Нова звичка',habit_save:'Зберегти',settings_cover_btn:'🖼️ Обрати обкладинку',settings_cover_remove:'🗑️ Видалити обкладинку',settings_group_export:'📤 Експорт',settings_group_import:'📥 Імпорт записів',settings_group_danger:'Видалення даних',settings_export:'📤 Експорт всього щоденника',settings_export_period_lbl:'📆 Період',settings_export_period_btn:'📤 Експортувати цей період',settings_import:'📥 Імпорт записів',settings_export_voice:'🎙️ Експорт голосових',settings_import_voice:'📥 Імпорт голосових',settings_clear:'🗑️ Очистити всі дані',settings_gemini_sub:'AI працює через Google Gemini: текст надсилається лише після підтвердження. Потрібен інтернет.',settings_gemini_link:'Отримати ключ',settings_gemini_save:'Зберегти ключ',settings_footer:'Записи зберігаються локально · AI використовує зовнішній сервіс · Версія 76.5',habit_daily:'Щодня',habit_times:'× на тиждень',
   em_modal_title:'Додати свою емоцію',em_example_ph:'Наприклад: натхненний 🚀',
   em_type_lbl:'Тип емоції (для графіку настрою):',
   em_pos:'😊 Позитивна',em_neu:'😐 Нейтральна',em_neg:'😔 Негативна',
@@ -2335,7 +2367,7 @@ import_cleanup:"Import was not saved. New unlinked media could not be removed an
   editing_label:'✏️ Editing:',back_today:'← Today',
   streak_current:'Current',streak_record:'Record',streak_start:'Streak start',streak_total:'Total days',
   btn_save_cs:'✓ Save',btn_cancel_cs:'✗ Cancel',
-  habit_daily:'Daily',habit_goal_weekly:'Weekly goal',habit_times_week:'How many times per week?',habit_edit_title:'Edit habit',habit_new_title:'New habit',habit_save:'Save',settings_cover_btn:'🖼️ Choose cover',settings_cover_remove:'🗑️ Remove cover',settings_group_export:'📤 Export',settings_group_import:'📥 Import',settings_group_danger:'Delete data',settings_export:'📤 Export entire journal',settings_export_period_lbl:'📆 Period',settings_export_period_btn:'📤 Export this period',settings_import:'📥 Import entries',settings_export_voice:'🎙️ Export voice notes',settings_import_voice:'📥 Import voice notes',settings_clear:'🗑️ Clear all data',settings_gemini_sub:'AI uses Google Gemini: text is sent only after confirmation. Internet required.',settings_gemini_link:'Get API key',settings_gemini_save:'Save key',settings_footer:'Entries stored locally · AI uses an external service · Version 76.4',habit_daily:'Daily',habit_times:'× per week',
+  habit_daily:'Daily',habit_goal_weekly:'Weekly goal',habit_times_week:'How many times per week?',habit_edit_title:'Edit habit',habit_new_title:'New habit',habit_save:'Save',settings_cover_btn:'🖼️ Choose cover',settings_cover_remove:'🗑️ Remove cover',settings_group_export:'📤 Export',settings_group_import:'📥 Import',settings_group_danger:'Delete data',settings_export:'📤 Export entire journal',settings_export_period_lbl:'📆 Period',settings_export_period_btn:'📤 Export this period',settings_import:'📥 Import entries',settings_export_voice:'🎙️ Export voice notes',settings_import_voice:'📥 Import voice notes',settings_clear:'🗑️ Clear all data',settings_gemini_sub:'AI uses Google Gemini: text is sent only after confirmation. Internet required.',settings_gemini_link:'Get API key',settings_gemini_save:'Save key',settings_footer:'Entries stored locally · AI uses an external service · Version 76.5',habit_daily:'Daily',habit_times:'× per week',
   em_modal_title:'Add custom emotion',em_example_ph:'E.g.: inspired 🚀',
   em_type_lbl:'Emotion type (for mood chart):',
   em_pos:'😊 Positive',em_neu:'😐 Neutral',em_neg:'😔 Negative',
@@ -2517,7 +2549,6 @@ function load(){
   try{
     _storageOriginal=localStorage.getItem(SK);
     s=_storageOriginal===null?validateJournal({days:{}}):validateJournal(JSON.parse(_storageOriginal));
-    migrateTagsToCanonical(s);
   }catch(e){
     _storageBlocked=true;
     s={days:{},settings:{},customEmotions:[],rollups:{}};
@@ -4367,29 +4398,30 @@ function renderGratitude(){
 function getBuiltinTags(){const lang=(typeof S!=='undefined'&&S&&S.settings&&S.settings.lang)||'uk';return Object.entries(TAG_MAP).map(([,v])=>v[lang]);}
 
 function extractTags(text){
-  return [...new Set((text.match(/#[\wа-яёіїєґА-ЯЁІЇЄҐ'-]+/gu)||[]).map(t=>t.toLowerCase()))];
+  return [...new Set((text.match(TAG_SCAN)||[]).map(toCanonicalTag))];
+}
+
+function readDayTagText(dayData){
+  const entries=(dayData.summaryEntries||[])
+    .filter(entry=>entry?.type!=='voice'&&typeof entry?.text==='string'&&entry.text.trim())
+    .map(entry=>entry.text);
+  if(entries.length)return entries.join('\n');
+  return dayData._summaryCleared?'':(dayData.summary||'');
 }
 
 // Escapes text and wraps #tags in a styled inline span for display (used in summary entry rendering)
 function escWithTags(text){
   const src=String(text);
-  const re=/#[\wа-яёіїєґА-ЯЁІЇЄҐ'-]+/gu;
-  let out='',last=0,m;
-  while((m=re.exec(src))){
+  let out='',last=0;
+  for(const m of src.matchAll(TAG_SCAN)){
     out+=esc(src.slice(last,m.index))+`<span class="entry-tag-inline">${esc(m[0])}</span>`;
     last=m.index+m[0].length;
   }
   return out+esc(src.slice(last));
 }
 
-function allSystemTags(){
-  const custom=S.customTags||[];
-  return [...new Set([...BUILTIN_TAGS,...custom])];
-}
-
 function renderTagBadges(){
-  rebuildDaySummary(day());
-  const tags=extractTags(day().summary||'').map(t=>toDisplayTag(t));
+  const tags=extractTags(readDayTagText(day())).map(toDisplayTag);
   const wrap=document.getElementById('tag-badges');
   if(!wrap) return;
   wrap.innerHTML='';
@@ -4405,56 +4437,59 @@ const summaryEl=document.getElementById('day-summary');
 const dropdown=document.getElementById('tag-dropdown');
 
 function getHashQuery(){
-  const val=summaryEl.value;
-  const cur=summaryEl.selectionStart;
-  const before=val.slice(0,cur);
-  const m=before.match(/#([\wа-яёіїєґА-ЯЁІЇЄҐ'-]*)$/u);
-  return m?m[1]:null;
+  const match=summaryEl.value.slice(0,summaryEl.selectionStart).match(TAG_INPUT);
+  return match?match[0].slice(1):null;
 }
 
 // Рахуємо частоту тегів з усієї історії
 function getTagFrequency(){
   const freq={};
   Object.values(S.days).forEach(d=>{
-    if(d.summary){
-      extractTags(d.summary).forEach(t=>{freq[t]=(freq[t]||0)+1;});
-    }
+    extractTags(readDayTagText(d)).forEach(tag=>{freq[tag]=(freq[tag]||0)+1;});
   });
   return freq;
 }
 
 // Топ-10 + custom + builtin, відсортовані за частотою
-function getAllTagsSorted(){
-  const freq=getTagFrequency();
-  const builtinDisp=getBuiltinTags();const storedDisp=Object.keys(freq).map(t=>toDisplayTag(t));const all=new Set([...builtinDisp,...storedDisp,...(S.customTags||[])]);
-  return Array.from(all).sort((a,b)=>(freq[b]||0)-(freq[a]||0));
+function getAllTagsSorted(freq=getTagFrequency()){
+  const suggestions=new Map();
+  for(const tag of [...getBuiltinTags(),...mergeCustomTags(S.customTags),...Object.keys(freq)]){
+    const key=toCanonicalTag(tag);
+    if(!suggestions.has(key))suggestions.set(key,toDisplayTag(tag));
+  }
+  return [...suggestions.values()].sort((a,b)=>(freq[toCanonicalTag(b)]||0)-(freq[toCanonicalTag(a)]||0));
 }
 
 function showDropdown(query){
-  const q=query.toLowerCase().trim();
-  const allTags=getAllTagsSorted();
-  // якщо порожній запит — топ 10, якщо є — фільтруємо як пошук
-  const matches = q.length===0
-    ? allTags.slice(0,10)
-    : allTags.filter(t=>t.slice(1).toLowerCase().includes(q));
-  const exactExists=allTags.some(t=>t.slice(1).toLowerCase()===q);
+  const q=normalizeTagSpelling(query);
+  const freq=getTagFrequency();
+  const allTags=getAllTagsSorted(freq);
+  const matches=allTags.filter(tag=>{
+    const id=TAG_REVERSE.get(normalizeTagSpelling(tag));
+    const aliases=id?[tag,...Object.values(TAG_MAP[id])]:[tag];
+    return aliases.some(label=>normalizeTagSpelling(label.slice(1)).includes(q));
+  });
+  const newTag='#'+query;
+  const exactExists=allTags.some(tag=>toCanonicalTag(tag)===toCanonicalTag(newTag));
   ddFocusIdx=-1;
   dropdown.innerHTML='';
-  const freq=getTagFrequency();
   matches.slice(0,10).forEach(t=>{
     const item=document.createElement('div');
     item.className='tag-dd-item';item.dataset.tag=t;
-    const can=toCanonicalTag(t);const count=(freq[can]||freq[t])?`<span class="tag-dd-count">${freq[can]||freq[t]}</span>`:'';
+    const uses=freq[toCanonicalTag(t)];
+    const count=uses?`<span class="tag-dd-count">${uses}</span>`:'';
     item.innerHTML=`<span class="tag-dd-icon">#</span><span>${esc(t.slice(1))}</span>${count}`;
-    item.addEventListener('mousedown',e=>{e.preventDefault();insertTag(t);});
+    item.addEventListener('mousedown',e=>e.preventDefault());
+    item.addEventListener('click',()=>insertTag(t));
     dropdown.appendChild(item);
   });
   // Кнопка "Додати #новийтег" якщо такого немає
-  if(q.length>0&&!exactExists){
+  if(isCompleteTag(newTag)&&!exactExists){
     const item=document.createElement('div');
-    item.className='tag-dd-item tag-dd-new-item';item.dataset.tag='#'+q;
-    item.innerHTML=`<span class="tag-dd-icon">#</span><span>${q}</span><span class="tag-dd-new">+ додати</span>`;
-    item.addEventListener('mousedown',e=>{e.preventDefault();insertTag('#'+q,true);});
+    item.className='tag-dd-item tag-dd-new-item';item.dataset.tag=newTag;
+    item.innerHTML=`<span class="tag-dd-icon">#</span><span>${esc(query)}</span><span class="tag-dd-new">${getLang()==='en'?'+ add':'+ додати'}</span>`;
+    item.addEventListener('mousedown',e=>e.preventDefault());
+    item.addEventListener('click',()=>insertTag(newTag,true));
     dropdown.appendChild(item);
   }
   dropdown.style.display=dropdown.children.length?'block':'none';
@@ -4463,13 +4498,16 @@ function showDropdown(query){
 function hideDropdown(){dropdown.style.display='none';ddFocusIdx=-1;}
 
 function insertTag(tag,isNew=false){
-  if(!isNew)tag=toCanonicalTag(tag);
   const val=summaryEl.value;
   const cur=summaryEl.selectionStart;
   const before=val.slice(0,cur);
-  const after=val.slice(cur);
-  // Видаляємо поточний недописаний #тег і вставляємо обраний
-  const newBefore=before.replace(/#[\wа-яёіїєґА-ЯЁІЇЄҐ'-]*$/u,'')+tag+' ';
+  const current=before.match(TAG_INPUT);
+  if(!current)return;
+  const suffix=val.slice(cur);
+  const after=suffix.replace(TAG_SUFFIX,'');
+  const typed=current[0]+suffix.slice(0,suffix.length-after.length);
+  const spelling=toCanonicalTag(typed)===toCanonicalTag(tag)?typed:tag;
+  const newBefore=before.slice(0,current.index)+spelling+' ';
   summaryEl.value=newBefore+after;
   day().draftText=summaryEl.value;
   const newCur=newBefore.length;
@@ -4477,9 +4515,7 @@ function insertTag(tag,isNew=false){
   autoGrowSummaryTextarea(summaryEl);
   // Зберігаємо новий тег в customTags
   if(isNew){
-    if(!S.customTags)S.customTags=[];
-    if(!S.customTags.includes(tag))S.customTags.push(tag);
-    save();
+    S.customTags=mergeCustomTags(S.customTags,[spelling]);
   }
   hideDropdown();
   markNow();renderTagBadges();
@@ -4498,7 +4534,7 @@ summaryEl.addEventListener('keydown',e=>{
   const items=dropdown.querySelectorAll('.tag-dd-item');
   if(e.key==='ArrowDown'){e.preventDefault();ddFocusIdx=Math.min(ddFocusIdx+1,items.length-1);items.forEach((el,i)=>el.classList.toggle('focused',i===ddFocusIdx));}
   else if(e.key==='ArrowUp'){e.preventDefault();ddFocusIdx=Math.max(ddFocusIdx-1,0);items.forEach((el,i)=>el.classList.toggle('focused',i===ddFocusIdx));}
-  else if(e.key==='Enter'&&ddFocusIdx>=0){e.preventDefault();const t=items[ddFocusIdx].dataset.tag;const isNew=!getAllTagsSorted().includes(t);insertTag(t,isNew);}
+  else if(e.key==='Enter'&&items[ddFocusIdx]){e.preventDefault();const item=items[ddFocusIdx];insertTag(item.dataset.tag,item.classList.contains('tag-dd-new-item'));}
   else if(e.key==='Escape'){hideDropdown();}
 });
 
@@ -4779,7 +4815,7 @@ function parseDigestItems(raw, expectedCount){
 }
 
 function stripDigestTags(text){
-  return String(text||'').replace(/(^|\s)#[^\s#]+/g, ' ').replace(/\s{2,}/g, ' ').trim();
+  return String(text||'').replace(TAG_SCAN,'').replace(/\s{2,}/g, ' ').trim();
 }
 
 function assembleDigest(fieldsBlock, msgItems){
@@ -5040,7 +5076,7 @@ let _voiceStarting=false;
 // ═══ UNIFIED DIALOGS & ERRORS ═══
 // One window (same look as the info slider, no picture) for errors, warnings, summaries and confirmations.
 // All text goes in via textContent, never as HTML.
-const APP_VERSION='76.4';
+const APP_VERSION='76.5';
 const _errLog=[];
 function _redact(s){
   return String(s==null?'':s).replace(/([?&]key=)[^&\s"']+/gi,'$1***').replace(/AIza[0-9A-Za-z_\-]{20,}/g,'AIza***');
@@ -5736,7 +5772,7 @@ function renderNotes(){
     if(d.summary&&d.summary.trim()){
       h+=`<div class="nsm"><div class="nsml">Підсумок дня</div><div class="day-summary-preview">${esc(d.summary)}</div></div>`;
     }
-    const dayTags=extractTags(d.summary||'');
+    const dayTags=extractTags(readDayTagText(d)).map(toDisplayTag);
     if(dayTags.length){
       h+=`<div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:var(--s2)">${dayTags.map(t=>`<span class="tag-badge">${esc(t)}</span>`).join('')}</div>`;
     }
@@ -6992,7 +7028,7 @@ function renderTagsRow(){
   const row = document.getElementById('tags-row');
   if(!row) return;
   const tags = new Set();
-  Object.values(S.days).forEach(d => extractTags(d.summary||'').forEach(t => tags.add(t.toLowerCase())));
+  Object.values(S.days).forEach(d=>extractTags(readDayTagText(d)).forEach(tag=>tags.add(tag)));
   row.innerHTML = '';
   const mkBtn = (label, isActive, onClick) => {
     const b = document.createElement('button');
@@ -7003,7 +7039,7 @@ function renderTagsRow(){
   };
   row.appendChild(mkBtn(getLang()==='en'?'All':'Всі', !activeTag, () => { activeTag = null; renderTagsRow(); renderNotesContent(); }));
   Array.from(tags).sort().forEach(tag => {
-    row.appendChild(mkBtn(tag, activeTag===tag, () => { activeTag = tag; renderTagsRow(); renderNotesContent(); }));
+    row.appendChild(mkBtn(toDisplayTag(tag), activeTag===tag, () => { activeTag = tag; renderTagsRow(); renderNotesContent(); }));
   });
 }
 
@@ -7011,15 +7047,24 @@ function renderNotesList(){ renderTagsRow(); renderNotesContent(); }
 
 function renderNotesContent(){
   const PER=10,cont=document.getElementById('notes-content');
+  const searchTag=isCompleteTag(searchQuery)?toCanonicalTag(searchQuery):null;
   const allDays=Object.keys(S.days).sort((a,b)=>b.localeCompare(a)).filter(k=>{
     if(!hasRealContent(k))return false;
     const d=S.days[k];
     const text=[d.summary||'',getStatusDefinition(d.status)?.label||'',readStatusNote(d),(d.events||[]).map(e=>e.text||e).join(' '),dayIdeasForDisplay(k).join(' '),(d.emotions||[]).map(e=>emotionLabel(e.id)+' '+((e.comments||[]).map(c=>c.text).filter(Boolean).join(' '))).join(' '),(d.media||[]).map(m=>m.name+' '+(m.note||'')).join(' '),(d.gratitude||[]).filter(x=>x&&x.trim()).join(' '),(d.photoIds||[]).length?('photos '+(d.photoIds||[]).length):''].join(' ').toLowerCase();
-    if(searchQuery&&!text.includes(searchQuery))return false;
-    if(!activeTag)return true;
-    return extractTags(d.summary||'').map(t=>t.toLowerCase()).includes(activeTag);
+    if(searchQuery&&!searchTag&&!text.includes(searchQuery))return false;
+    if(!activeTag&&!searchTag)return true;
+    const tags=extractTags(readDayTagText(d));
+    return (!activeTag||tags.includes(activeTag))&&(!searchTag||tags.includes(searchTag));
   });
-  if(!allDays.length){cont.innerHTML='<div class="nempty"><p>'+(activeTag?'Записів з тегом #'+activeTag+' немає':'Ще немає записів')+'</p></div>';return;}
+  if(!allDays.length){
+    const en=getLang()==='en';
+    const tag=activeTag||searchTag;
+    const label=tag?toDisplayTag(tag):'';
+    const message=tag?(en?'No entries with '+label:'Записів з тегом '+label+' немає'):(en?'No entries yet':'Ще немає записів');
+    cont.innerHTML='<div class="nempty"><p>'+esc(message)+'</p></div>';
+    return;
+  }
   const _pk=(searchQuery||'')+'|'+(activeTag||'');
   if(window._npk!==_pk){window._np=0;window._npk=_pk;}
   if(!window._np)window._np=0;
@@ -7801,7 +7846,7 @@ async function buildFullExportObj(){
     }catch(e){logError('export photos',e);}
   }
   _exportGaps.photos=new Set(allIds).size-Object.keys(photoData).length;
-return Object.assign({},S,{photoData});
+return Object.assign({},S,{photoData,customTags:mergeCustomTags(S.customTags)});
 }
 async function buildPeriodExportObj(fromKey,toKey){
   const daysFiltered={};
@@ -7825,8 +7870,10 @@ const treeFull=ensureIdeaTree();
     return (nodes||[]).filter(n=>!n.date||(n.date>=fromKey&&n.date<=toKey)).map(n=>Object.assign({},n,{children:filterIdeaNodes(n.children)}));
   }
   const ideaTreeFiltered={roots:filterIdeaNodes(treeFull.roots),_migrated:true};
+  const usedTags=new Set(Object.values(daysFiltered).flatMap(d=>extractTags(readDayTagText(d))));
   return {
     days:daysFiltered,
+    customTags:mergeCustomTags(S.customTags).filter(tag=>usedTags.has(toCanonicalTag(tag))),
     ideaTree:ideaTreeFiltered,
     ideaStatus:S.ideaStatus||{},
     ideaMeta:S.ideaMeta||{},
@@ -8215,6 +8262,7 @@ function mergeJournalJson(imp,_il){
   if(imp.ideaStatus)Object.assign(S.ideaStatus=S.ideaStatus||{},imp.ideaStatus);
   if(imp.ideaMeta)Object.assign(S.ideaMeta=S.ideaMeta||{},imp.ideaMeta);
   if(imp.rollups)Object.assign(S.rollups=S.rollups||{},imp.rollups);
+  S.customTags=mergeCustomTags(S.customTags,imp.customTags);
 
   if(Array.isArray(imp.customEmotions)&&Array.isArray(S.customEmotions)){
     const curLabels=new Set(S.customEmotions.map(x=>typeof x==='string'?x:x.label));
@@ -9502,8 +9550,8 @@ function renderInsTags(body){
   const tagMap={};
   days.forEach(k=>{
     const d=S.days[k];
-    if(!d||!dayScore(d)||!d.summary)return;
-    const tags=extractTags(d.summary);
+    if(!d||!dayScore(d))return;
+    const tags=extractTags(readDayTagText(d));
     tags.forEach(tg=>{
       if(!tagMap[tg])tagMap[tg]=[];
       tagMap[tg].push(dayScore(d));
@@ -9517,8 +9565,9 @@ function renderInsTags(body){
   let html='';
   tagArr.slice(0,8).forEach(({tag,avg,cnt})=>{
     const color=avg>=7?'var(--suc)':avg>=5?'var(--gold)':'var(--err)';
+    const label=toDisplayTag(tag);
     html+=`<div class="ins-row">
-      <div class="ins-label" title="${esc(tag)}">${esc(tag)}</div>
+      <div class="ins-label" title="${esc(label)}">${esc(label)}</div>
       <div class="ins-bar-wrap">
         <div class="ins-bar-row">
           ${insBar(avg,10,color)}
@@ -9595,12 +9644,12 @@ function renderInsAnalysis(body){
     if(best.avg-worst.avg>0.7) insights.push({icon:'📅',text:`${t.day} <b>${DOW[best.d]}</b> (${best.avg.toFixed(1)}★) — ${t.best}, <b>${DOW[worst.d]}</b> (${worst.avg.toFixed(1)}★) — ${t.worst}`,cls:'yellow'});
   }
   const tagMap={};
-  rated.forEach(k=>{const d=S.days[k];if(!d.summary)return;extractTags(d.summary).forEach(tg=>{if(!tagMap[tg])tagMap[tg]=[];tagMap[tg].push(dayScore(d));});});
+  rated.forEach(k=>{const d=S.days[k];extractTags(readDayTagText(d)).forEach(tg=>{if(!tagMap[tg])tagMap[tg]=[];tagMap[tg].push(dayScore(d));});});
   const tagArr=Object.entries(tagMap).filter(([,v])=>v.length>=2).map(([tag,vals])=>({tag,avg:vals.reduce((s,v)=>s+v,0)/vals.length}));
   if(tagArr.length){
     tagArr.sort((a,b)=>b.avg-a.avg);
     const best=tagArr[0];
-    if(best.avg>=4) insights.push({icon:'🏷️',text:`${t.tag} <b>${esc(best.tag)}</b> ${t.linked} (${best.avg.toFixed(1)}★)`,cls:'green'});
+    if(best.avg>=4) insights.push({icon:'🏷️',text:`${t.tag} <b>${esc(toDisplayTag(best.tag))}</b> ${t.linked} (${best.avg.toFixed(1)}★)`,cls:'green'});
   }
   if(!insights.length){body.innerHTML=`<div class="ins-empty">${t.noPatterns}<br><span style="font-size:var(--xs)">${t.improve}</span></div>`;return;}
   body.innerHTML=insights.slice(0,4).map(i=>`<div class="ins-insight ${esc(i.cls)}"><div class="ins-insight-icon">${i.icon}</div><div class="ins-insight-txt">${i.text}</div></div>`).join('');

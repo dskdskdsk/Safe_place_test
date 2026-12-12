@@ -31,7 +31,7 @@ def old(p,c):
  ev(p,"()=>{day().digest='UNVERIFIED';S.rollups={'2026-01':'OLD'};delete S.aiRulesVersion;markNow()}")
  p.reload();p.wait_for_function('_writeReady')
  check(ev(p,"()=>!day().digest&&!Object.keys(S.rollups).length&&S.aiLegacyHistory.days[TODAY]==='UNVERIFIED'"))
- check(ev(p,"async()=>!JSON.stringify(await buildFullExportObj()).includes('UNVERIFIED')"));return 'Legacy text kept locally, absent from active derivatives and export'
+ check(ev(p,"async()=>(await buildFullExportObj()).aiLegacyHistory.days[TODAY]==='UNVERIFIED'"));return 'Legacy text retained as historical backup data, absent from active derivatives'
 def consent_change(p,c):
  p.wait_for_function('_writeReady');ev(p,"localStorage.setItem(GEMINI_KEY_SK,'mock');window.calls=0;fetch=async()=>{calls++;return {ok:true,json:async()=>({candidates:[{content:{parts:[{text:'OK'}]}}]})}};window.outcome='';void callGemini('SOURCE').catch(e=>outcome=e.code)")
  p.wait_for_selector('#err-dlg');ev(p,"addSummaryEntry('Changed while consent pending')");p.locator('#err-dlg .ob-next').click();p.wait_for_function("outcome==='aborted'");check(ev(p,'calls===0'));return 'No request after source changed during consent'

@@ -316,7 +316,7 @@ def summary_stage_d(p,c):
   if(json.includes('OUTSIDE_')||Object.keys(period.days).join()!==[first,last].join()||
      Object.keys(period.habitLog).join()!=='habit_with_underscore_'+last||
      Object.keys(period.ideaStatus).join()!=='child'||period.ideaTree.roots[0].id!=='child'||
-     files.join()!=='journal.json,photos/in.png,voice/in.webm,voice/manifest.json'||
+     files.join()!=='journal.json,photos/in.png,voice/in.wav,voice/manifest.json'||
      entries.length!==1||entries[0].dayKey!==first||
      full.rollups['2026-10']||!full.habitLog['old_'+before]){
     throw new Error('Period or full backup content is incorrect: '+files.join());

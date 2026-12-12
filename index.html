@@ -1,7 +1,10 @@
 <!DOCTYPE html>
 <!--
-  ЩОДЕННИК · ВЕРСІЯ 76.8.1
-  Файл: 76.8.1_day-description.html
+  ЩОДЕННИК · ВЕРСІЯ 76.9
+  Файл: 76.9_day-description.html
+  Зміни 76.9 — Опис дня, етап G:
+  Імпорт зберігає старий текст і коментарі. Повторне відновлення використовує однакові медіа.
+  Дозволи AI захищено, формати аудіо збережено, скасований експорт не підтверджується.
   Зміни 76.8.1 — Опис дня, етап F, друга ітерація:
   Вибіркові залежності панорам, перегляд і перенесення історичних підсумків, відкат при помилках.
   Зміни 76.8 — Опис дня, етап F:
@@ -396,7 +399,7 @@ if(remBtn)remBtn.addEventListener('click',()=>{requirePinVerification(()=>{const
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Щоденник">
-<title>Safe Place · 76.8.1 Day description</title>
+<title>Safe Place · 76.9 Day description</title>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="rgb(250 249 245)">
 <link rel="apple-touch-icon" href="/icon-192.png">
@@ -2216,7 +2219,7 @@ import_missing_title:"В архіві є не всі медіа",
 import_missing_text:"Не знайдено фото: {photos}. Голосових: {voices}. Файлів немає ні серед розпізнаних медіа архіву, ні в локальному сховищі. Це не означає, що весь архів пошкоджений.\n\nМожна відновити записи й доступні медіа. Посилання на відсутні файли залишаться для подальшого відновлення. Дні, які вже є в щоденнику, буде оновлено даними з архіву.",
 import_available:"Відновити доступне",
 import_replace_title:"Імпорт замінить наявні дні",
-import_replace_text:"Дні, які буде повністю замінено: {days}.\n\nЛокальні повідомлення без відповідника в архіві: {missing}. Повідомлення з іншим текстом або посиланням на аудіо: {changed}. Дні з чернетками, які буде замінено або втрачено: {drafts}.",
+import_replace_text:"Дні, які буде повністю замінено: {days}.\n\nЛокальні повідомлення без відповідника в архіві: {missing}. Повідомлення з іншим текстом або посиланням на аудіо: {changed}. Дні з чернетками, які буде замінено або втрачено: {drafts}.\nЗміни дозволів AI: {privacy}. Дні зі змінами емоцій або коментарів: {comments}. Чинні заборони AI буде збережено.",
 import_replace_confirm:"Імпортувати й замінити",
 export_period_rollups:"Місячні й річні AI-підсумки входять у повну резервну копію.",
 import_cancel:"Скасувати",
@@ -2282,7 +2285,7 @@ import_cleanup:"Імпорт не збережено. Не вдалося при
   editing_label:'✏️ Редагуєш:',back_today:'← Сьогодні',
   streak_current:'Поточний',streak_record:'Рекорд',streak_start:'Початок стріку',streak_total:'Всього днів',
   btn_save_cs:'✓ Зберегти',btn_cancel_cs:'✗ Скасувати',
-  habit_daily:'Щодня',habit_goal_weekly:'З ціллю на тиждень',habit_times_week:'Скільки разів на тиждень?',habit_edit_title:'Редагувати звичку',habit_new_title:'Нова звичка',habit_save:'Зберегти',settings_cover_btn:'🖼️ Обрати обкладинку',settings_cover_remove:'🗑️ Видалити обкладинку',settings_group_export:'📤 Експорт',settings_group_import:'📥 Імпорт записів',settings_group_danger:'Видалення даних',ai_history:'Історичні AI-підсумки',settings_export:'📤 Експорт всього щоденника',settings_export_period_lbl:'📆 Період',settings_export_period_btn:'📤 Експортувати цей період',settings_import:'📥 Імпорт записів',settings_export_voice:'🎙️ Експорт голосових',settings_import_voice:'📥 Імпорт голосових',settings_clear:'🗑️ Очистити всі дані',settings_gemini_sub:'AI працює через Google Gemini: текст надсилається лише після підтвердження. Потрібен інтернет.',settings_gemini_link:'Отримати ключ',settings_gemini_save:'Зберегти ключ',settings_footer:'Записи зберігаються локально · AI використовує зовнішній сервіс · Версія 76.8.1',habit_daily:'Щодня',habit_times:'× на тиждень',
+  habit_daily:'Щодня',habit_goal_weekly:'З ціллю на тиждень',habit_times_week:'Скільки разів на тиждень?',habit_edit_title:'Редагувати звичку',habit_new_title:'Нова звичка',habit_save:'Зберегти',settings_cover_btn:'🖼️ Обрати обкладинку',settings_cover_remove:'🗑️ Видалити обкладинку',settings_group_export:'📤 Експорт',settings_group_import:'📥 Імпорт записів',settings_group_danger:'Видалення даних',ai_history:'Історичні AI-підсумки',settings_export:'📤 Експорт всього щоденника',settings_export_period_lbl:'📆 Період',settings_export_period_btn:'📤 Експортувати цей період',settings_import:'📥 Імпорт записів',settings_export_voice:'🎙️ Експорт голосових',settings_import_voice:'📥 Імпорт голосових',settings_clear:'🗑️ Очистити всі дані',settings_gemini_sub:'AI працює через Google Gemini: текст надсилається лише після підтвердження. Потрібен інтернет.',settings_gemini_link:'Отримати ключ',settings_gemini_save:'Зберегти ключ',settings_footer:'Записи зберігаються локально · AI використовує зовнішній сервіс · Версія 76.9',habit_daily:'Щодня',habit_times:'× на тиждень',
   em_modal_title:'Додати свою емоцію',em_example_ph:'Наприклад: натхненний 🚀',
   em_type_lbl:'Тип емоції (для графіку настрою):',
   em_pos:'😊 Позитивна',em_neu:'😐 Нейтральна',em_neg:'😔 Негативна',
@@ -2321,7 +2324,7 @@ import_missing_title:"Some media are missing",
 import_missing_text:"Photos not found: {photos}. Voice files: {voices}. These files were found neither among recognized archive media nor in local storage. This does not mean the entire archive is damaged.\n\nYou can restore entries and available media. References to missing files will be retained for later recovery. Existing days will be updated with the archive data.",
 import_available:"Restore available data",
 import_replace_title:"Import will replace existing days",
-import_replace_text:"Days that will be fully replaced: {days}.\n\nLocal messages with no match in the archive: {missing}. Messages with different text or audio references: {changed}. Days with drafts that will change or be lost: {drafts}.",
+import_replace_text:"Days that will be fully replaced: {days}.\n\nLocal messages with no match in the archive: {missing}. Messages with different text or audio references: {changed}. Days with drafts that will change or be lost: {drafts}.\nAI permission changes: {privacy}. Days with emotion or comment changes: {comments}. Existing AI exclusions will be preserved.",
 import_replace_confirm:"Import and replace",
 export_period_rollups:"Monthly and yearly AI summaries are included in the full backup.",
 import_cancel:"Cancel",
@@ -2387,7 +2390,7 @@ import_cleanup:"Import was not saved. New unlinked media could not be removed an
   editing_label:'✏️ Editing:',back_today:'← Today',
   streak_current:'Current',streak_record:'Record',streak_start:'Streak start',streak_total:'Total days',
   btn_save_cs:'✓ Save',btn_cancel_cs:'✗ Cancel',
-  habit_daily:'Daily',habit_goal_weekly:'Weekly goal',habit_times_week:'How many times per week?',habit_edit_title:'Edit habit',habit_new_title:'New habit',habit_save:'Save',settings_cover_btn:'🖼️ Choose cover',settings_cover_remove:'🗑️ Remove cover',settings_group_export:'📤 Export',settings_group_import:'📥 Import',settings_group_danger:'Delete data',ai_history:'Historical AI summaries',settings_export:'📤 Export entire journal',settings_export_period_lbl:'📆 Period',settings_export_period_btn:'📤 Export this period',settings_import:'📥 Import entries',settings_export_voice:'🎙️ Export voice notes',settings_import_voice:'📥 Import voice notes',settings_clear:'🗑️ Clear all data',settings_gemini_sub:'AI uses Google Gemini: text is sent only after confirmation. Internet required.',settings_gemini_link:'Get API key',settings_gemini_save:'Save key',settings_footer:'Entries stored locally · AI uses an external service · Version 76.8.1',habit_daily:'Daily',habit_times:'× per week',
+  habit_daily:'Daily',habit_goal_weekly:'Weekly goal',habit_times_week:'How many times per week?',habit_edit_title:'Edit habit',habit_new_title:'New habit',habit_save:'Save',settings_cover_btn:'🖼️ Choose cover',settings_cover_remove:'🗑️ Remove cover',settings_group_export:'📤 Export',settings_group_import:'📥 Import',settings_group_danger:'Delete data',ai_history:'Historical AI summaries',settings_export:'📤 Export entire journal',settings_export_period_lbl:'📆 Period',settings_export_period_btn:'📤 Export this period',settings_import:'📥 Import entries',settings_export_voice:'🎙️ Export voice notes',settings_import_voice:'📥 Import voice notes',settings_clear:'🗑️ Clear all data',settings_gemini_sub:'AI uses Google Gemini: text is sent only after confirmation. Internet required.',settings_gemini_link:'Get API key',settings_gemini_save:'Save key',settings_footer:'Entries stored locally · AI uses an external service · Version 76.9',habit_daily:'Daily',habit_times:'× per week',
   em_modal_title:'Add custom emotion',em_example_ph:'E.g.: inspired 🚀',
   em_type_lbl:'Emotion type (for mood chart):',
   em_pos:'😊 Positive',em_neu:'😐 Neutral',em_neg:'😔 Negative',
@@ -2479,6 +2482,16 @@ function validateJournal(input){
     if(d.draftText===undefined)d.draftText='';
     for(const k of ['summary','status','statusNote','statusNoteStatus','draftText'])if(d[k]!==undefined&&typeof d[k]!=='string')fail();
     if(d.summaryEntries&&d.summaryEntries.some(e=>!obj(e)))fail();
+    const entryIds=new Set();
+    for(const entry of d.summaryEntries||[]){
+      if(entry.id!==undefined&&(typeof entry.id!=='string'||!entry.id.trim()||entryIds.has(entry.id)))fail();
+      if(entry.id)entryIds.add(entry.id);
+    }
+    // Only the import/load migration may promote legacy text beside existing voice entries.
+    if((d.summaryEntries||[]).length&&!d.summaryEntries.some(e=>e.type!=='voice'&&String(e.text||'').trim())&&d.summary?.trim()&&!d._summaryCleared){
+      d.summaryEntries.unshift({id:'se_'+crypto.randomUUID(),text:d.summary,time:'00:00',includeInDigest:true});
+    }
+    ensureSummaryEntries(d);
     if(d.photoIds&&d.photoIds.some(id=>typeof id!=='string'))fail();
   }
   if(s.ideaTree!==undefined){
@@ -2794,17 +2807,43 @@ function day(k=activeDay){
   return d;
 }
 function ensureSummaryEntries(d=day()){
+  if(d.emotion!==undefined){
+    d.emotions=d.emotions||[];
+    if(d.emotion){
+      let mark=d.emotions.find(e=>e.id===d.emotion);
+      if(!mark){mark={id:d.emotion,isManual:true,comments:[]};d.emotions.push(mark);}
+      mark.isManual=true;
+      if(d.emotionNote){
+        mark.comments=mark.comments||[];
+        if(!mark.comments.some(c=>!c.entryId&&c.text===d.emotionNote))mark.comments.push({cid:'mc_'+crypto.randomUUID(),entryId:null,text:d.emotionNote,time:'00:00'});
+      }
+    }
+    delete d.emotion;delete d.emotionNote;
+  }
+
   if(!d.summaryEntries)d.summaryEntries=[];
   if(!Array.isArray(d.summaryEntries))d.summaryEntries=[];
   if(d.summaryEntries.length===0 && d.summary && d.summary.trim() && !d._summaryCleared){
-    d.summaryEntries=[{id:'se_'+Date.now().toString(36),text:d.summary.trim(),time:'00:00',createdAt:Date.now(),includeInDigest:true}];
+    d.summaryEntries.unshift({id:'se_'+crypto.randomUUID(),text:d.summary.trim(),time:'00:00',createdAt:Date.now(),includeInDigest:true});
   }
   d.summaryEntries=d.summaryEntries.filter(x=>x&&(String(x.text||'').trim()||(x.type==='voice'&&x.audioId))).map(x=>{
-    let emos=Array.isArray(x.emotions)?x.emotions.slice():[];
+    let emos=Array.isArray(x.emotions)?x.emotions.map(e=>typeof e==='string'?{id:e}:{...e}):[];
     if(!emos.length&&x.emotionId){emos=[{id:x.emotionId,note:x.emotionNote||''}];}
     const isVoice=x.type==='voice';
+    const id=x.id||('se_'+crypto.randomUUID());
+    for(const link of emos){
+      if(!link.id)continue;
+      d.emotions=d.emotions||[];
+      let emotion=d.emotions.find(e=>e.id===link.id);
+      if(!emotion){emotion={id:link.id,isManual:false,comments:[]};d.emotions.push(emotion);}
+      if(link.note){
+        emotion.comments=emotion.comments||[];
+        if(!emotion.comments.some(c=>c.entryId===id&&c.text===link.note))emotion.comments.push({entryId:id,text:String(link.note),time:x.time||'00:00'});
+        delete link.note;
+      }
+    }
     return{
-      id:x.id||('se_'+Math.random().toString(36).slice(2,9)),
+      id,
       type:isVoice?'voice':'text',
       text:isVoice?'':String(x.text||'').trim(),
       audioId:isVoice?(x.audioId||null):undefined,
@@ -4088,6 +4127,7 @@ function renameCustomEmotion(oldLabel,newLabel){
       return typeof e==='string'?value:{...e,label:value};
     });
     Object.values(S.days||{}).forEach(d=>{
+      ensureSummaryEntries(d);
       (d.emotions||[]).forEach(em=>{if(em.id===oldId)em.id=newId;});
       (d.summaryEntries||[]).forEach(entry=>{
         if(!Array.isArray(entry.emotions))return;
@@ -5238,7 +5278,7 @@ let _voiceStarting=false;
 // ═══ UNIFIED DIALOGS & ERRORS ═══
 // One window (same look as the info slider, no picture) for errors, warnings, summaries and confirmations.
 // All text goes in via textContent, never as HTML.
-const APP_VERSION='76.8.1';
+const APP_VERSION='76.9';
 const _errLog=[];
 function _redact(s){
   return String(s==null?'':s).replace(/([?&]key=)[^&\s"']+/gi,'$1***').replace(/AIza[0-9A-Za-z_\-]{20,}/g,'AIza***');
@@ -8109,6 +8149,7 @@ function blobToDataURL(blob){
     r.readAsDataURL(blob);
   });
 }
+function voiceFileExtension(blob){return ({'audio/mp4':'mp4','audio/x-m4a':'m4a','audio/wav':'wav','audio/ogg':'ogg'})[(blob.type||'').split(';')[0]]||'webm';}
 async function buildCombinedZip(exportObj,jsonFilename,dayKeysFilter){
   if(typeof JSZip==='undefined')return null;
   const zip=new JSZip();
@@ -8137,7 +8178,7 @@ async function buildCombinedZip(exportObj,jsonFilename,dayKeysFilter){
     for(const id of ids){
       try{
         const blob=await _voiceGet(id);
-        if(blob){zip.file('voice/'+id+'.webm',blob);voiceCount++;}
+        if(blob){const ext=voiceFileExtension(blob);zip.file('voice/'+id+'.'+ext,blob);manifestEntries.filter(e=>e.audioId===id).forEach(e=>{e.mimeType=blob.type;e.fileName=id+'.'+ext;});voiceCount++;}
 }catch(e){logError('export voice',e);}
     }
     if(voiceCount)zip.file('voice/manifest.json',JSON.stringify({version:1,entries:manifestEntries},null,0));
@@ -8226,7 +8267,8 @@ document.getElementById('export-period-btn').addEventListener('click',async()=>{
     const combined=await buildCombinedZip(exportObj,jsonFilename,dayKeysInPeriod);
     if(combined){
       const zipFilename='journal-backup-'+fromKey+'_'+toKey+'.zip';
-      await shareOrDownloadZip(combined.zipBlob,zipFilename);
+      const shared=await shareOrDownloadZip(combined.zipBlob,zipFilename);
+      if(!shared){btn.disabled=false;btn.innerHTML=orig;return;}
       const extras=[];
       if(combined.photoCount)extras.push(_il==='en'?`${combined.photoCount} photo(s)`:`${combined.photoCount} фото`);
       if(combined.voiceCount)extras.push(_il==='en'?`${combined.voiceCount} voice note(s)`:`${combined.voiceCount} голосове(их)`);
@@ -8248,7 +8290,7 @@ document.getElementById('import-btn').addEventListener('click',()=>document.getE
 async function restoreVoiceEntriesFromZip(zip){
   const wrapped={files:Object.fromEntries(Object.entries(zip.files).map(([name,z])=>['voice/'+name,z]))};
   const res=await safeImportJournal({days:{}},wrapped,true);
-  return {restoredFiles:res.voices,restoredEntries:res.voices,failedFiles:res.voiceFailed,manifestFound:true,manifestError:false};
+  return {restoredFiles:res.voices,restoredEntries:res.voiceReferences,failedFiles:res.voiceFailed,manifestFound:true,manifestError:false};
 }
 let _importBusy=false;
 function importMediaTransaction(db,records,remove=false){
@@ -8263,7 +8305,7 @@ function importMediaTransaction(db,records,remove=false){
   });
 }
 function summarizeImportReplacement(localDays,incomingDays){
-  const impact={days:0,missing:0,changed:0,drafts:0};
+  const impact={days:0,missing:0,changed:0,drafts:0,privacy:0,comments:0};
   function hasSavedContent(value){
     if(typeof value==='string')return !!value.trim();
     if(value&&typeof value==='object')return Object.values(value).some(hasSavedContent);
@@ -8284,6 +8326,11 @@ function summarizeImportReplacement(localDays,incomingDays){
     const local=localDays[date];
     if(!local||!Object.entries(local).some(([key,value])=>!key.startsWith('_')&&hasSavedContent(value)))continue;
     impact.days++;
+    if(JSON.stringify(local.emotions||[])!==JSON.stringify(incoming.emotions||[]))impact.comments++;
+    for(const next of incoming.summaryEntries||[]){
+      const previous=(local.summaryEntries||[]).find(e=>e.id===next.id);
+      if(previous&&(previous.includeInDigest!==false)!==(next.includeInDigest!==false))impact.privacy++;
+    }
     if(local.draftText?.trim()&&local.draftText!==incoming.draftText)impact.drafts++;
     const incomingMessages=messages(incoming);
     for(const entry of messages(local)){
@@ -8318,17 +8365,24 @@ async function safeImportJournal(input,zip=null,voiceOnly=false,confirmReplaceme
       tx.onabort=()=>reject(tx.error||new Error('Media read aborted'));
     });
     const files=zip?zip.files:{};
+    const manifestTypes=new Map();
     const manifests=Object.keys(files).filter(n=>/^voice\/manifest\.json$/i.test(n)&&!files[n].dir);
     if(manifests.length){
       const manifest=JSON.parse(await files[manifests[0]].async('string'));
       if(!manifest||!Array.isArray(manifest.entries))throw mediaError('VOICE_MANIFEST_INVALID');
+      const manifestIds=new Set();
       for(const en of manifest.entries){
+        if(typeof en?.mimeType==='string'&&/^audio\/(webm|mp4|wav|ogg)(?:;[^\r\n]*)?$/.test(en.mimeType))manifestTypes.set(en.audioId,en.mimeType);
         if(!en||typeof en.audioId!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(en.dayKey))throw mediaError('VOICE_MANIFEST_ENTRY_INVALID');
+        if(en.entryId===undefined)en.entryId='voice_'+en.dayKey+'_'+en.audioId;
+        if(typeof en.entryId!=='string'||!en.entryId.trim()||manifestIds.has(en.dayKey+'|'+en.entryId))throw mediaError('VOICE_MANIFEST_ENTRY_INVALID');
+        manifestIds.add(en.dayKey+'|'+en.entryId);
         if(!imp.days[en.dayKey])imp.days[en.dayKey]=voiceOnly?JSON.parse(JSON.stringify(S.days[en.dayKey]||{})):{};
         const d=imp.days[en.dayKey];
-        if(!d.summaryEntries)d.summaryEntries=[];
+        ensureSummaryEntries(d);
         if(!d.summaryEntries.some(e=>e.type==='voice'&&e.audioId===en.audioId)){
-          if(d.summaryEntries.some(e=>e.id===en.entryId))throw mediaError('VOICE_ENTRY_ID_CONFLICT');
+          const existing=d.summaryEntries.find(e=>e.id===en.entryId);
+          if(existing){if(existing.type!=='voice')throw mediaError('VOICE_ENTRY_ID_CONFLICT');existing.audioId=en.audioId;continue;}
           d.summaryEntries.push({id:en.entryId||crypto.randomUUID(),type:'voice',text:'',audioId:en.audioId,duration:en.duration||0,time:en.time||'00:00',createdAt:en.createdAt||Date.now(),includeInDigest:en.includeInDigest!==false,emotions:[]});
         }
       }
@@ -8337,7 +8391,7 @@ async function safeImportJournal(input,zip=null,voiceOnly=false,confirmReplaceme
     for(const [name,f] of Object.entries(files)){
       if(f.dir)continue;
       let m=name.match(/^photos\/([^/]+)\.(?:jpg|jpeg|png|webp)$/i),map=photoFiles;
-      if(!m){m=name.match(/^voice\/([^/]+)\.webm$/i);map=voiceFiles;}
+      if(!m){m=name.match(/^voice\/([^/]+)\.(?:webm|mp4|m4a|wav|ogg)$/i);map=voiceFiles;}
       if(m){if(map.has(m[1]))throw mediaError('DUPLICATE_MEDIA_ID');map.set(m[1],f);}
     }
     const photos=new Map(),voices=new Map();let missingPhotos=0,missingVoices=0;
@@ -8358,13 +8412,34 @@ async function safeImportJournal(input,zip=null,voiceOnly=false,confirmReplaceme
       }
       if(dataUrl!==undefined){
         if(typeof dataUrl!=='string'||!/^data:[^,]*;base64,[A-Za-z0-9+/=\s]+$/.test(dataUrl))throw mediaError('PHOTO_DATA_URL_INVALID');
-        const fresh='imp_'+crypto.randomUUID();photos.set(id,fresh);records.push({store:_PST,value:{id:fresh,dataUrl}});
+        let reused=null;
+        for(const [key,d] of Object.entries(imp.days))if((d.photoIds||[]).includes(id)){
+          for(const candidate of S.days[key]?.photoIds||[]){const saved=await get(_PST,candidate);if(saved?.dataUrl===dataUrl){reused=candidate;break;}}
+          if(reused)break;
+        }
+        if(reused)photos.set(id,reused);else{const fresh='imp_'+crypto.randomUUID();photos.set(id,fresh);records.push({store:_PST,value:{id:fresh,dataUrl}});}
       }else if(!await get(_PST,id)){missingPhotos++;}
     }
     for(const [id] of voices){
       if(voiceFiles.has(id)){
-        const blob=await voiceFiles.get(id).async('blob');if(!blob.size)throw mediaError('VOICE_FILE_EMPTY');
-        const fresh='imp_'+crypto.randomUUID();voices.set(id,fresh);records.push({store:_VST,value:{id:fresh,blob}});
+        const raw=await voiceFiles.get(id).async('uint8array');if(!raw.length)throw mediaError('VOICE_FILE_EMPTY');
+        const name=voiceFiles.get(id).name||'';
+        const format=(name.match(/\.(mp4|m4a|wav|ogg)$/i)||[])[1];
+        const head=String.fromCharCode(...raw.slice(0,4));
+        const sniff=String.fromCharCode(...raw.slice(4,8))==='ftyp'?'audio/mp4':head==='RIFF'?'audio/wav':head==='OggS'?'audio/ogg':null;
+        const mime=sniff||manifestTypes.get(id)||({mp4:'audio/mp4',m4a:'audio/mp4',wav:'audio/wav',ogg:'audio/ogg'})[format?.toLowerCase()]||'audio/webm';
+        const blob=new Blob([raw],{type:mime});let reused=null;
+        for(const [key,d] of Object.entries(imp.days))for(const entry of d.summaryEntries||[]){
+          if(entry.audioId!==id)continue;
+          const local=(S.days[key]?.summaryEntries||[]).find(e=>e.id===entry.id&&e.type==='voice');
+          if(!local)continue;
+          const record=await get(_VST,local.audioId);
+          if(!record?.blob)continue;
+          const bytes=new Uint8Array(await record.blob.arrayBuffer());
+          if(bytes.length===raw.length&&bytes.every((v,i)=>v===raw[i])){reused=local.audioId;break;}
+          if(voiceOnly)throw mediaError('VOICE_ENTRY_ID_CONFLICT');
+        }
+        if(reused)voices.set(id,reused);else{const fresh='imp_'+crypto.randomUUID();voices.set(id,fresh);records.push({store:_VST,value:{id:fresh,blob}});}
       }else if(!await get(_VST,id)){missingVoices++;}
     }
     if(!unchanged())throw new Error(t('import_changed'));
@@ -8375,7 +8450,7 @@ async function safeImportJournal(input,zip=null,voiceOnly=false,confirmReplaceme
       if(impact?.days){
         sections.push(t('import_replace_text')
           .replace('{days}',impact.days).replace('{missing}',impact.missing)
-          .replace('{changed}',impact.changed).replace('{drafts}',impact.drafts));
+          .replace('{changed}',impact.changed).replace('{drafts}',impact.drafts).replace('{privacy}',impact.privacy).replace('{comments}',impact.comments));
       }
       if(hasMissingMedia){
         sections.push(t('import_missing_text').replace('{photos}',String(missingPhotos)).replace('{voices}',String(missingVoices)));
@@ -8404,7 +8479,7 @@ async function safeImportJournal(input,zip=null,voiceOnly=false,confirmReplaceme
     if(result.error)throw new Error(result.error);
     committed=true;
     if(pending){try{localStorage.removeItem(PENDING_IMPORT_KEY);}catch(e){console.error('Import marker cleanup deferred',e);}}
-    return {...result,photos:records.filter(r=>r.store===_PST).length,voices:records.filter(r=>r.store===_VST).length,photoFailed:missingPhotos,voiceFailed:missingVoices};
+    return {...result,voiceReferences:voices.size,photos:records.filter(r=>r.store===_PST).length,voices:records.filter(r=>r.store===_VST).length,photoFailed:missingPhotos,voiceFailed:missingVoices};
   }catch(e){
     if(pending&&!committed){try{await recoverPendingImport();}catch(cleanup){throw new Error(t('import_cleanup'));}}
     throw e;
@@ -8469,6 +8544,11 @@ function mergeJournalJson(imp,_il){
   Object.keys(imp.days).forEach(k=>{
     if(!/^\d{4}-\d{2}-\d{2}$/.test(k)||!imp.days[k]||typeof imp.days[k]!=='object'||Array.isArray(imp.days[k])){skippedDays++;return;}
     if(S.days[k])updatedDays++;else addedDays++;
+    // An imported older copy must not silently re-enable a locally private post.
+    for(const entry of imp.days[k].summaryEntries||[]){
+      const local=(S.days[k]?.summaryEntries||[]).find(e=>e.id===entry.id);
+      if(local?.includeInDigest===false)entry.includeInDigest=false;
+    }
     S.days[k]=imp.days[k];
   });
 
@@ -8609,7 +8689,7 @@ async function runVoiceZipExport(dayKeysFilter){
   for(const id of ids){
     try{
       const blob=await _voiceGet(id);
-      if(blob){zip.file(id+'.webm',blob);ok++;}
+      if(blob){const ext=voiceFileExtension(blob);zip.file(id+'.'+ext,blob);manifestEntries.filter(e=>e.audioId===id).forEach(e=>{e.mimeType=blob.type;e.fileName=id+'.'+ext;});ok++;}
     }catch(e){}
   }
   if(!ok)return{count:0,missing:ids.length};

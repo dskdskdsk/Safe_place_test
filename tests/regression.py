@@ -139,9 +139,83 @@ def select_controls(p,c):
 def pwa(p,c):
  ev(p,'async()=>{await navigator.serviceWorker.ready}');p.reload();p.wait_for_function('navigator.serviceWorker.controller!==null');ev(p,"addSummaryEntry('offline stored')");c.set_offline(True);p.reload();check(ev(p,"day().summary.includes('offline stored')"))
  ev(p,"addSummaryEntry('offline new')");p.reload();check(ev(p,"day().summary.includes('offline new')"));return 'Actual service worker reload offline and new entry persisted'
+
+def summary_stage_b(p,c):
+ archive=ev(p,"""async bytes=>{
+  const voiceDay=todayKey(), legacy=addDaysKey(voiceDay,-1);
+  await safeImportJournal({days:{[legacy]:{emotion:'good',summary:'Legacy text'}}});
+  const oldEntry=day(legacy).summaryEntries[0];
+  addEntryEmotion(oldEntry.id,'bad','',legacy);
+  deleteSummaryEntry(oldEntry.id,legacy);
+  if(day(legacy).summaryEntries.length||day(legacy).emotions.map(e=>e.id).join()!=='good'){
+    throw new Error('Deleting the final linked post did not preserve the old manual mark');
+  }
+  await _voicePut('stage_b_voice',new Blob([new Uint8Array(bytes)],{type:'audio/wav'}));
+  addVoiceSummaryEntry('stage_b_voice',0.5,voiceDay);
+  const missing=addDaysKey(voiceDay,-3);
+  addVoiceSummaryEntry('stage_b_missing',0.5,missing);
+  S.customEmotions.push({label:'QA Archive',level:'pos',color:'#227788'});
+  const historical=addDaysKey(voiceDay,-2);
+  const archiveDay=addDaysKey(voiceDay,-4);
+  for(const key of [historical,archiveDay]){
+    const note=addSummaryEntry('Archive example',key);
+    addEntryEmotion(note.id,'c_QA Archive','Saved emotion comment',key);
+  }
+  renderEmotions();renderSummaryEntries();
+  return {historical,archiveDay,missing};
+ }""",WAV)
+ chip=p.locator('#egrid [data-id="c_QA Archive"]')
+ chip.locator('span').evaluate('el => el.click()')
+ check(chip.count()==0 and p.locator('#emotion-archive').count()==1)
+ p.locator('#undo-btn').evaluate('el => el.click()')
+ check(chip.count()==1)
+ chip.locator('span').evaluate('el => el.click()')
+ p.reload()
+ check(p.locator('#emotion-archive').count()==1)
+ check(ev(p,"isArchivedEmotion('c_QA Archive')"))
+ payload=ev(p,"""async ({historical,archiveDay,missing})=>{
+  const voiceDay=todayKey();
+  renderNotesContent(); renderCal(); openDrawer(voiceDay);
+  if(!document.querySelector(`.nday-compact[data-k="${voiceDay}"]`)?.textContent.includes(t('day_voice_entries')))throw new Error('Voice-only list row missing');
+  if(!document.querySelector('#drawer-content').textContent.includes(t('day_voice_entries')))throw new Error('Voice-only drawer row missing');
+  const calendarDot=document.querySelector(`.cal-day[data-k="${voiceDay}"] .cal-dot`);
+  if(!calendarDot||calendarDot.style.opacity==='0')throw new Error('Voice-only calendar marker missing');
+  if(calcStreakStats().current!==5||hasRealContent(addDaysKey(voiceDay,-5))||!hasRealContent(missing))throw new Error('Voice-only day streak or empty-date detection failed');
+  const snapshot=await buildFullExportObj();
+  const result=await buildCombinedZip(snapshot,'journal.json');
+  return Array.from(new Uint8Array(await result.zipBlob.arrayBuffer()));
+ }""",archive)
+ qctx=browser.new_context()
+ try:
+  q=qctx.new_page()
+  q.goto(URL)
+  q.locator('#import-file').set_input_files({'name':'stage-b.zip','mimeType':'application/zip','buffer':bytes(payload)})
+  q.locator('#err-dlg .ob-next').click()
+  q.wait_for_function("isArchivedEmotion('c_QA Archive') && !_importBusy")
+  q.reload()
+  res=ev(q,"""async ({historical,archiveDay,missing})=>{
+   const voiceDay=todayKey();
+   const hasHistory=[historical,archiveDay].every(key=>{
+     const journalDay=day(key);
+     const entry=journalDay.summaryEntries[0];
+     return entry.emotions[0].id==='c_QA Archive'&&getEntryEmotionNote(journalDay,entry.id,'c_QA Archive')==='Saved emotion comment';
+   });
+   return {hasHistory, archived:isArchivedEmotion('c_QA Archive'),color:emotionColor('c_QA Archive'),
+     filled:hasRealContent(voiceDay),streak:calcStreakStats().current,missing:!await _voiceGet('stage_b_missing'),
+     audio:Array.from(new Uint8Array(await (await _voiceGet(day(voiceDay).summaryEntries[0].audioId)).arrayBuffer()))};
+  }""",archive)
+  check(res=={'hasHistory':True,'archived':True,'color':'#227788','filled':True,'streak':5,'missing':True,'audio':WAV},res.keys())
+  q.locator('#emotion-archive summary').evaluate('el => el.click()')
+  q.locator('#emotion-archive button').evaluate('el => el.click()')
+  check(ev(q,"!isArchivedEmotion('c_QA Archive')"))
+ finally:
+  qctx.close()
+ return 'Voice-only day in list, calendar, streak and ZIP; missing audio; archived emotion history, undo and restoration; legacy manual mark'
+
 with sync_playwright() as pw:
  browser=pw.chromium.launch(executable_path='/usr/bin/chromium',headless=True,args=['--no-sandbox','--autoplay-policy=no-user-gesture-required'])
  cases=[('submitted',[1,2],submitted),('edit_flush',[3],edit),('structured_data',[4,6],structured),('preferences',[5],preferences),('unsent_draft',['draft'],draft),('photos_limit_reload',[7,8],photos),('photo_day_switch',[9],photo_switch),('photo_decode_failure',[11],photo_bad),('voice_storage_playback',[12],voice),('full_roundtrip',[13,14,15,16,17],roundtrip),('legacy_format',[18],oldformat),('invalid_files',[19],invalid),('separate_voice',[20],separate_voice),('quota_retry',['quota'],quota),('corrupt_recovery',['corrupt'],corrupt),('import_rollback',['rollback'],import_rollback),('idb_atomic_abort',['idb'],idb_abort),('ai_consent',[22,23,24,25,26,27],ai),('ai_network',[28],ai_offline),('pin_auth',[45,46],pin),('selection',[49,50,51,52,53],select_controls),('pwa_offline',[21],pwa)]
+ cases.append(('summary_stage_b',['76.4'],summary_stage_b))
  for name,ids,fn in cases:
   import sys
   if len(sys.argv)==1 or name in sys.argv[1:]:run(name,ids,fn)

@@ -1,7 +1,9 @@
 <!DOCTYPE html>
 <!--
-  ЩОДЕННИК · ВЕРСІЯ 76.3
-  Файл: 76.3_day-description.html
+  ЩОДЕННИК · ВЕРСІЯ 76.4
+  Файл: 76.4_day-description.html
+  Зміни 76.4 — Опис дня, етап B:
+  Голосове заповнює день. Архів власних емоцій зберігає історичні зв’язки.
   Зміни 76.3 — Опис дня, етап A:
   Набрані правки й позиція курсора зберігаються під час взаємодії з іншими повідомленнями.
   Digest і AI-резюме дня виключають коментарі до емоцій прихованих повідомлень.
@@ -384,7 +386,7 @@ if(remBtn)remBtn.addEventListener('click',()=>{requirePinVerification(()=>{const
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Щоденник">
-<title>Safe Place · 76.3 Day description</title>
+<title>Safe Place · 76.4 Day description</title>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="rgb(250 249 245)">
 <link rel="apple-touch-icon" href="/icon-192.png">
@@ -479,6 +481,9 @@ a,button,[role=button]{transition:color var(--tr),background var(--tr),border-co
 
 /* EMOTIONS */
 .egrid{display:flex;flex-wrap:wrap;gap:var(--s2)}
+#emotion-archive{flex-basis:100%;margin-top:var(--s2);font-size:var(--xs);color:var(--txm)}
+#emotion-archive summary{cursor:pointer;padding:var(--s2) 0}
+.emotion-archive-row{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);padding:var(--s1) 0;overflow-wrap:anywhere}
 .emotion-group-sep{
   width:100%;height:1px;background:var(--bdr);
   margin:4px 0;flex-basis:100%;opacity:.5;
@@ -2152,6 +2157,7 @@ function migrateTagsToCanonical(state){
 // ═══ i18n ═══
 const LANG={
 uk:{
+emotion_archive:'Архів емоцій',emotion_archive_action:'Архівувати емоцію',emotion_archived:'Емоцію перенесено в архів',emotion_restore:'Відновити',emotion_restore_hint:'Ця емоція в архіві. Віднови її зі списку архіву.',day_voice_entries:'Голосові повідомлення',
 memory_title:'Цей день у минулому',memory_past:'Минуле',memory_month:'Місяць тому',memory_year:'Рік тому',memory_return:'Повернутися',memory_next:'Далі в минуле',memory_back:'Попередній спогад',memory_empty:'За ці дати ще немає записів',memory_voice_busy:'Спочатку збережи або скасуй голосовий запис.',memory_readonly:'Лише перегляд',memory_missing_audio:'Аудіозапис недоступний у цьому архіві.',memory_missing_photo:'Фото недоступне у цьому архіві.',memory_notes:'Опис дня',memory_ratings:'Оцінки дня',memory_emotions:'Емоції',memory_status:'Статус',memory_gratitude:'Вдячності',memory_events:'Події',memory_ideas:'Ідеї',memory_habits:'Відмітки звичок',memory_photos:'Фото',memory_media:'Медіа',memory_audio_unplayable:'Не вдалося відтворити цей запис на цьому пристрої.',memory_loading:'Завантаження…',memory_photo:'Відкрити або згорнути фото',
 tab_title:"Щоденник відкритий в іншій вкладці",
 tab_text:"Редагування доступне лише в одній вкладці. Закрий іншу вкладку або вікно цього щоденника, потім перезавантаж цю сторінку.",
@@ -2228,7 +2234,7 @@ import_cleanup:"Імпорт не збережено. Не вдалося при
   editing_label:'✏️ Редагуєш:',back_today:'← Сьогодні',
   streak_current:'Поточний',streak_record:'Рекорд',streak_start:'Початок стріку',streak_total:'Всього днів',
   btn_save_cs:'✓ Зберегти',btn_cancel_cs:'✗ Скасувати',
-  habit_daily:'Щодня',habit_goal_weekly:'З ціллю на тиждень',habit_times_week:'Скільки разів на тиждень?',habit_edit_title:'Редагувати звичку',habit_new_title:'Нова звичка',habit_save:'Зберегти',settings_cover_btn:'🖼️ Обрати обкладинку',settings_cover_remove:'🗑️ Видалити обкладинку',settings_group_export:'📤 Експорт',settings_group_import:'📥 Імпорт записів',settings_group_danger:'Видалення даних',settings_export:'📤 Експорт всього щоденника',settings_export_period_lbl:'📆 Період',settings_export_period_btn:'📤 Експортувати цей період',settings_import:'📥 Імпорт записів',settings_export_voice:'🎙️ Експорт голосових',settings_import_voice:'📥 Імпорт голосових',settings_clear:'🗑️ Очистити всі дані',settings_gemini_sub:'AI працює через Google Gemini: текст надсилається лише після підтвердження. Потрібен інтернет.',settings_gemini_link:'Отримати ключ',settings_gemini_save:'Зберегти ключ',settings_footer:'Записи зберігаються локально · AI використовує зовнішній сервіс · Версія 76.3',habit_daily:'Щодня',habit_times:'× на тиждень',
+  habit_daily:'Щодня',habit_goal_weekly:'З ціллю на тиждень',habit_times_week:'Скільки разів на тиждень?',habit_edit_title:'Редагувати звичку',habit_new_title:'Нова звичка',habit_save:'Зберегти',settings_cover_btn:'🖼️ Обрати обкладинку',settings_cover_remove:'🗑️ Видалити обкладинку',settings_group_export:'📤 Експорт',settings_group_import:'📥 Імпорт записів',settings_group_danger:'Видалення даних',settings_export:'📤 Експорт всього щоденника',settings_export_period_lbl:'📆 Період',settings_export_period_btn:'📤 Експортувати цей період',settings_import:'📥 Імпорт записів',settings_export_voice:'🎙️ Експорт голосових',settings_import_voice:'📥 Імпорт голосових',settings_clear:'🗑️ Очистити всі дані',settings_gemini_sub:'AI працює через Google Gemini: текст надсилається лише після підтвердження. Потрібен інтернет.',settings_gemini_link:'Отримати ключ',settings_gemini_save:'Зберегти ключ',settings_footer:'Записи зберігаються локально · AI використовує зовнішній сервіс · Версія 76.4',habit_daily:'Щодня',habit_times:'× на тиждень',
   em_modal_title:'Додати свою емоцію',em_example_ph:'Наприклад: натхненний 🚀',
   em_type_lbl:'Тип емоції (для графіку настрою):',
   em_pos:'😊 Позитивна',em_neu:'😐 Нейтральна',em_neg:'😔 Негативна',
@@ -2252,6 +2258,7 @@ import_cleanup:"Імпорт не збережено. Не вдалося при
   months_gen:['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'],
 },
 en:{
+emotion_archive:'Emotion archive',emotion_archive_action:'Archive emotion',emotion_archived:'Emotion archived',emotion_restore:'Restore',emotion_restore_hint:'This emotion is archived. Restore it from the archive.',day_voice_entries:'Voice notes',
 memory_title:'Day in the past',memory_past:'Past',memory_month:'A month ago',memory_year:'A year ago',memory_return:'Return',memory_next:'Further back',memory_back:'Previous memory',memory_empty:'No entries for these dates yet',memory_voice_busy:'Save or discard your voice recording first.',memory_readonly:'Read only',memory_missing_audio:'This audio recording is unavailable in this archive.',memory_missing_photo:'This photo is unavailable in this archive.',memory_notes:'Day description',memory_ratings:'Day ratings',memory_emotions:'Emotions',memory_status:'Status',memory_gratitude:'Gratitude',memory_events:'Events',memory_ideas:'Ideas',memory_habits:'Habit marks',memory_photos:'Photos',memory_media:'Media',memory_audio_unplayable:'This recording could not be played on this device.',memory_loading:'Loading…',memory_photo:'Expand or collapse photo',
 tab_title:"Journal open in another tab",
 tab_text:"Only one tab can edit the journal. Close the other journal tab or window, then reload this page.",
@@ -2328,7 +2335,7 @@ import_cleanup:"Import was not saved. New unlinked media could not be removed an
   editing_label:'✏️ Editing:',back_today:'← Today',
   streak_current:'Current',streak_record:'Record',streak_start:'Streak start',streak_total:'Total days',
   btn_save_cs:'✓ Save',btn_cancel_cs:'✗ Cancel',
-  habit_daily:'Daily',habit_goal_weekly:'Weekly goal',habit_times_week:'How many times per week?',habit_edit_title:'Edit habit',habit_new_title:'New habit',habit_save:'Save',settings_cover_btn:'🖼️ Choose cover',settings_cover_remove:'🗑️ Remove cover',settings_group_export:'📤 Export',settings_group_import:'📥 Import',settings_group_danger:'Delete data',settings_export:'📤 Export entire journal',settings_export_period_lbl:'📆 Period',settings_export_period_btn:'📤 Export this period',settings_import:'📥 Import entries',settings_export_voice:'🎙️ Export voice notes',settings_import_voice:'📥 Import voice notes',settings_clear:'🗑️ Clear all data',settings_gemini_sub:'AI uses Google Gemini: text is sent only after confirmation. Internet required.',settings_gemini_link:'Get API key',settings_gemini_save:'Save key',settings_footer:'Entries stored locally · AI uses an external service · Version 76.3',habit_daily:'Daily',habit_times:'× per week',
+  habit_daily:'Daily',habit_goal_weekly:'Weekly goal',habit_times_week:'How many times per week?',habit_edit_title:'Edit habit',habit_new_title:'New habit',habit_save:'Save',settings_cover_btn:'🖼️ Choose cover',settings_cover_remove:'🗑️ Remove cover',settings_group_export:'📤 Export',settings_group_import:'📥 Import',settings_group_danger:'Delete data',settings_export:'📤 Export entire journal',settings_export_period_lbl:'📆 Period',settings_export_period_btn:'📤 Export this period',settings_import:'📥 Import entries',settings_export_voice:'🎙️ Export voice notes',settings_import_voice:'📥 Import voice notes',settings_clear:'🗑️ Clear all data',settings_gemini_sub:'AI uses Google Gemini: text is sent only after confirmation. Internet required.',settings_gemini_link:'Get API key',settings_gemini_save:'Save key',settings_footer:'Entries stored locally · AI uses an external service · Version 76.4',habit_daily:'Daily',habit_times:'× per week',
   em_modal_title:'Add custom emotion',em_example_ph:'E.g.: inspired 🚀',
   em_type_lbl:'Emotion type (for mood chart):',
   em_pos:'😊 Positive',em_neu:'😐 Neutral',em_neg:'😔 Negative',
@@ -2390,7 +2397,8 @@ function validateJournal(input){
   for(const k of ['customEmotions','habits']){
     if(s[k]===undefined)s[k]=[];else if(!Array.isArray(s[k]))fail();
   }
-  if(s.customEmotions.some(x=>typeof x!=='string'&&(!obj(x)||typeof x.label!=='string')))fail();
+  if(s.customEmotions.some(x=>typeof x!=='string'&&(!obj(x)||typeof x.label!=='string'||
+    (x.archived!==undefined&&typeof x.archived!=='boolean'))))fail();
   if(s.habits.some(x=>!obj(x)||typeof x.id!=='string'))fail();
   if(s.settings.customStatuses!==undefined){
     if(!Array.isArray(s.settings.customStatuses))fail();
@@ -2704,9 +2712,9 @@ function deleteSummaryEntry(entryId,dateKey=activeDay){
   if(i<0)return false;
   const removed=arr[i];
   arr.splice(i,1);
+  if(arr.length===0){d._summaryCleared=true; d.summary='';}
   removeEmotionCommentByEntry(d,entryId);
   const _delVoice=(removed&&removed.type==='voice'&&removed.audioId)?removed.audioId:null;
-  if(arr.length===0){d._summaryCleared=true; d.summary='';}
   rebuildDaySummary(d);
   dirty=true;save();   // dirty stays true if the write fails
   if(_delVoice&&!dirty)_voiceDel(_delVoice).catch(()=>{});   // delete the file only after the reference removal is saved
@@ -2725,7 +2733,8 @@ function removeEmotionCommentByEntry(d,entryId,emotionId){
   ensureSummaryEntries(d).forEach(en=>{
     ensureEntryEmotions(en).forEach(link=>stillLinked.add(link.id));
   });
-  d.emotions=d.emotions.filter(em=>em.isManual===true||stillLinked.has(em.id)||(em.comments&&em.comments.length>0));
+  // Old records without provenance may be independent manual marks.
+  d.emotions=d.emotions.filter(em=>em.isManual!==false||stillLinked.has(em.id)||(em.comments&&em.comments.length>0));
 }
 function ensureEntryEmotions(entry){
   if(!Array.isArray(entry.emotions))entry.emotions=[];
@@ -2746,10 +2755,13 @@ function addEntryEmotion(entryId,emotionId,commentText,dateKey=activeDay){
   const list=ensureEntryEmotions(entry);
   const note=String(commentText||'').trim();
   const existing=list.find(x=>x.id===emotionId);
-  if(!existing){list.push({id:emotionId});}
+  if(!existing){
+    if(isArchivedEmotion(emotionId))return false;
+    list.push({id:emotionId});
+  }
   if(!d.emotions)d.emotions=[];
   let em=d.emotions.find(x=>x.id===emotionId);
-  if(!em){em={id:emotionId,comments:[]};d.emotions.push(em);}
+  if(!em){em={id:emotionId,isManual:false,comments:[]};d.emotions.push(em);}
   if(!em.comments)em.comments=[];
   em.comments=em.comments.filter(cm=>cm.entryId!==entryId);
   if(note)em.comments.push({entryId:entry.id,text:note,time:entry.time||nowTime()});
@@ -2883,13 +2895,13 @@ function renderEntryEmotionUI(entry,en){
   }
   if(emos.length){
     html+=`<div class="se-emo-chips-row">`+emos.map(link=>{
-      const emDef=allEmotions().find(x=>x.id===link.id)||{label:link.id};
+      const label=emotionLabel(link.id);
       const cl=emotionColor(link.id);
       const noteText=getEntryEmotionNote(d,entry.id,link.id);
       const hasNote=!!(noteText&&noteText.trim());
       const isViewing=viewingCommentEntryId===entry.id&&viewingCommentEmotionId===link.id;
       let block=`<div class="se-emo-tag-wrap">
-        <div class="se-emo-tag${hasNote?' has-note':''}${isViewing?' viewing':''}" style="background:${esc(cl)};border-color:${esc(cl)};color:#fff" data-se-emo-tag="${esc(entry.id)}" data-tag-emo-id="${esc(link.id)}">${esc(emDef.label)}<span class="se-emo-tag-x" data-se-emo-clear="${esc(entry.id)}" data-clear-emo-id="${esc(link.id)}">×</span></div>`;
+        <div class="se-emo-tag${hasNote?' has-note':''}${isViewing?' viewing':''}" style="background:${esc(cl)};border-color:${esc(cl)};color:#fff" data-se-emo-tag="${esc(entry.id)}" data-tag-emo-id="${esc(link.id)}">${esc(label)}<span class="se-emo-tag-x" data-se-emo-clear="${esc(entry.id)}" data-clear-emo-id="${esc(link.id)}">×</span></div>`;
       if(isViewing){
         block+=`<div class="se-emo-tag-note-popover">
           ${hasNote?`<div class="se-emo-tag-note-text">${esc(noteText)}</div>`:`<div class="se-emo-tag-note-empty">${en?'No comment yet':'Коментаря ще немає'}</div>`}
@@ -2901,7 +2913,7 @@ function renderEntryEmotionUI(entry,en){
   }
   html+=`<div class="se-emo-dropdown${isOpen?' open':''}" data-se-emo-dropdown="${esc(entry.id)}"><div class="se-emo-dropdown-head"><span class="se-emo-dropdown-title">${esc(t('entry_emotion_title'))}</span><button type="button" class="se-emo-dropdown-close" data-se-emo-close="${esc(entry.id)}" aria-label="${esc(t('edit_cancel'))}">×</button></div>`;
   const groups=[{level:'pos',cls:'pos',label:en?'Positive':'Позитивні'},{level:'neu',cls:'neu',label:en?'Neutral':'Нейтральні'},{level:'neg',cls:'neg',label:en?'Negative':'Негативні'}];
-  const all=allEmotions();
+  const all=allEmotions().filter(emotion=>!emotion.archived);
   groups.forEach(grp=>{
     const ems=all.filter(x=>x.level===grp.level);
     if(!ems.length)return;
@@ -3825,8 +3837,51 @@ function allEmotions(){
     const label=typeof e==='string'?e:e.label;
     const level=typeof e==='string'?'neu':(e.level||'neu');
     const color=typeof e==='string'?null:(e.color||null);
-    return{id:'c_'+label,label,level,color,cls:'sel-custom'};
+    return{id:'c_'+label,label,level,color,cls:'sel-custom',archived:e.archived===true};
   })];
+}
+function isArchivedEmotion(id){
+  return (S.customEmotions||[]).some(e=>e.archived===true&&'c_'+e.label===id);
+}
+function setCustomEmotionArchived(label, archived){
+  const definitions=S.customEmotions||[];
+  const index=definitions.findIndex(e=>(typeof e==='string'?e:e.label)===label);
+  if(index<0)return false;
+  const previous=definitions[index];
+  if((previous.archived===true)===archived)return false;
+  const definition=typeof previous==='string'?{label,level:'neu'}:previous;
+  definitions[index]={...definition,archived};
+  if(!markNow()){
+    definitions[index]=previous;
+    return false;
+  }
+  renderEmotions();
+  renderSummaryEntries();
+  return true;
+}
+
+function renderArchivedEmotions(archived, open){
+  const details=document.createElement('details');
+  details.id='emotion-archive';
+  details.open=open;
+  const heading=document.createElement('summary');
+  heading.textContent=t('emotion_archive')+' ('+archived.length+')';
+  details.append(heading);
+  for(const emotion of archived){
+    const row=document.createElement('div');
+    row.className='emotion-archive-row';
+    const label=document.createElement('span');
+    label.textContent=emotion.label;
+    label.style.color=emotionColor(emotion.id);
+    const restore=document.createElement('button');
+    restore.type='button';
+    restore.className='echip';
+    restore.textContent=t('emotion_restore');
+    restore.addEventListener('click',()=>setCustomEmotionArchived(emotion.label,false));
+    row.append(label,restore);
+    details.append(row);
+  }
+  return details;
 }
 function emotionLabel(id){
   if(!id)return'';
@@ -3873,6 +3928,7 @@ function renderEmotions(){
   const grid=document.getElementById('egrid');
   const noteArea=document.getElementById('emotion-notes-area');
   const d=day();
+  const archiveOpen=grid.querySelector('#emotion-archive')?.open||false;
   grid.innerHTML='';
   const all=allEmotions();
   const groups=[
@@ -3881,7 +3937,7 @@ function renderEmotions(){
     {level:'neg',label:'Негативні'},
   ];
   groups.forEach((grp,gi)=>{
-    const ems=all.filter(em=>em.level===grp.level);
+    const ems=all.filter(em=>em.level===grp.level&&!em.archived);
     if(!ems.length)return;
     // Розділювач між групами
     if(gi>0){
@@ -3908,26 +3964,20 @@ function renderEmotions(){
         btn.title=t('edit_emotion_hint');
         const del=document.createElement('span');
         del.textContent=' ×';
+        del.title=t('emotion_archive_action');
         del.style.cssText='opacity:.6;font-weight:700;margin-left:2px';
         del.addEventListener('click',e=>{
           e.stopPropagation();
           e.preventDefault();
-          const lbl=em.label;
-          const savedCustom=JSON.parse(JSON.stringify(S.customEmotions||[]));
-          const savedDays={};
-          Object.entries(S.days).forEach(([k,dd])=>{if(dd.emotions&&dd.emotions.find(x=>x.id===em.id))savedDays[k]=JSON.parse(JSON.stringify(dd.emotions));});
-          S.customEmotions=(S.customEmotions||[]).filter(ce=>(typeof ce==='string'?ce:ce.label)!==lbl);
-          Object.values(S.days).forEach(dd=>{if(dd.emotions)dd.emotions=dd.emotions.filter(x=>x.id!==em.id);});
-          save();renderEmotions();
-          showUndoToast(t('toast_emo_deleted_pre')+' "'+lbl+'" '+t('toast_deleted'),()=>{
-            S.customEmotions=savedCustom;
-            Object.entries(savedDays).forEach(([k,ems])=>{S.days[k].emotions=ems;});
-            save();renderEmotions();
-          });
+          clearTimeout(customTapTimer);
+          if(setCustomEmotionArchived(em.label,true)){
+            showUndoToast(t('emotion_archived')+' · '+em.label,()=>setCustomEmotionArchived(em.label,false));
+          }
         });
         btn.appendChild(del);
       }
       const toggleEmotion=()=>{
+        if(!btn.isConnected)return;
         const idx=d.emotions.findIndex(x=>x.id===em.id);
         if(idx>=0){
           const stillLinked=ensureSummaryEntries(d).some(en=>ensureEntryEmotions(en).some(link=>link.id===em.id));
@@ -3957,6 +4007,8 @@ function renderEmotions(){
   add.className='add-emotion-btn';add.textContent=t('em_add_own');
   add.addEventListener('click',openEmotionSheet);
   grid.appendChild(add);
+  const archived=all.filter(emotion=>emotion.archived);
+  if(archived.length)grid.append(renderArchivedEmotions(archived,archiveOpen));
   // Note fields для вибраних емоцій
   noteArea.innerHTML='';
   d.emotions.forEach((em,i)=>{
@@ -4133,6 +4185,10 @@ document.getElementById('custom-emotion-save').addEventListener('click',()=>{
   if(!val)return;
   if(!S.customEmotions)S.customEmotions=[];
   const exists=S.customEmotions.find(e=>(typeof e==='string'?e:e.label)===val);
+  if(exists?.archived){
+    showToast(t('emotion_restore_hint'));
+    return;
+  }
   const emColor=document.getElementById('custom-emotion-color').value;
   if(!exists)S.customEmotions.push({label:val,level:_selectedLevel,color:emColor});
   document.getElementById('custom-emotion-input').value='';
@@ -4984,7 +5040,7 @@ let _voiceStarting=false;
 // ═══ UNIFIED DIALOGS & ERRORS ═══
 // One window (same look as the info slider, no picture) for errors, warnings, summaries and confirmations.
 // All text goes in via textContent, never as HTML.
-const APP_VERSION='76.3';
+const APP_VERSION='76.4';
 const _errLog=[];
 function _redact(s){
   return String(s==null?'':s).replace(/([?&]key=)[^&\s"']+/gi,'$1***').replace(/AIza[0-9A-Za-z_\-]{20,}/g,'AIza***');
@@ -5447,7 +5503,7 @@ async function playVoiceMsg(entryId){
   }
   if(_voicePlayerAudio){ _voicePlayerAudio.pause(); _voicePlayerAudio=null; }
   const blob=await _voiceGet(entry.audioId);
-  if(!blob)return;
+  if(!blob){showToast(t('memory_missing_audio'));return;}
   const url=URL.createObjectURL(blob);
   const audio=new Audio(url);
   _voicePlayerAudio=audio; _voicePlayerEntryId=entryId;
@@ -5563,11 +5619,16 @@ function openPhoto(src){document.getElementById('fpimg').src=src;document.getEle
 document.getElementById('fpov').addEventListener('click',()=>document.getElementById('fpov').classList.remove('open'));
 
 // ═══ STATS ═══
+function countDayVoiceEntries(d){
+  return (d?.summaryEntries||[]).filter(entry=>entry?.type==='voice'&&entry.audioId).length;
+}
+
 function hasRealContent(k){
   const d=S.days[k];
   if(!d) return false;
   return !!(
     (d.summary&&d.summary.trim()) ||
+    countDayVoiceEntries(d) ||
     (d.emotions&&d.emotions.length) ||
     d.dayRating ||
     (dayIdeasForDisplay(k).length) ||
@@ -6966,9 +7027,11 @@ function renderNotesContent(){
   const days=allDays.slice(pg*PER,(pg+1)*PER),lang=getLang();
   cont.innerHTML=days.map(k=>{
     const d=S.days[k];
-    const icons=[d.dayRating?'⭐':'',(d.emotions&&d.emotions.length)?'😘':'',(d.summary&&d.summary.trim())?'📝':'',(d.media&&d.media.length)?'🎬':'',(dayIdeasForDisplay(k).length)?'💡':'',(d.events&&d.events.length)?'📅':'',(d.photoIds&&d.photoIds.length)?'📷':''].filter(Boolean).join(' ');
+    const voiceCount=countDayVoiceEntries(d);
+    const icons=[d.dayRating?'⭐':'',(d.emotions&&d.emotions.length)?'😘':'',(d.summary&&d.summary.trim())?'📝':'',voiceCount?'🎙️':'',(d.media&&d.media.length)?'🎬':'',(dayIdeasForDisplay(k).length)?'💡':'',(d.events&&d.events.length)?'📅':'',(d.photoIds&&d.photoIds.length)?'📷':''].filter(Boolean).join(' ');
     const sd=getStatusDefinition(d.status);const si=sd?esc(sd.icon+' '+sd.label):'';
     let b='';
+    if(voiceCount)b+=`<div class="nsm">🎙️ ${esc(t('day_voice_entries'))} · ${voiceCount}</div>`;
     if(readStatusNote(d))b+='<div class="nsm">'+esc(readStatusNote(d))+'</div>';
     if(d.dayRating){const _ca=calcDayRating(d);const _cntA=(d.dayRatings||[]).length;const _da=_cntA>1?_ca.toFixed(1):d.dayRating;b+='<div class="nsm"><span>⭐ '+_da+'/10'+(_cntA>1?' ('+_cntA+')':'')+' </span></div>';}
     if(d.emotions&&d.emotions.length)b+='<div class="nsm"><div class="nsml">'+(getLang()==='en'?'Mood':'Стан')+'</div><div>'+d.emotions.map(e=>'<span class="nebadge">'+esc(emotionLabel(e.id))+'</span>').join('')+'</div></div>';
@@ -8157,7 +8220,10 @@ function mergeJournalJson(imp,_il){
     const curLabels=new Set(S.customEmotions.map(x=>typeof x==='string'?x:x.label));
     imp.customEmotions.forEach(ce=>{
       const lbl=typeof ce==='string'?ce:ce.label;
-      if(!curLabels.has(lbl))S.customEmotions.push(ce);
+      if(!curLabels.has(lbl)){
+        S.customEmotions.push(ce);
+        curLabels.add(lbl);
+      }
     });
   } else if(Array.isArray(imp.customEmotions)&&!S.customEmotions){
     S.customEmotions=imp.customEmotions;
@@ -10294,6 +10360,7 @@ window.addEventListener('keydown',e=>{if(e.key==='Escape')closeIdeaDetail();});
         const dayData = S.days[k];
         const hasData = dayData && (
           (dayData.summary&&dayData.summary.trim()) ||
+          countDayVoiceEntries(dayData) ||
           (dayData.emotions&&dayData.emotions.length) ||
           dayData.dayRating ||
           (dayData.ideas&&dayData.ideas.length) ||
@@ -10376,6 +10443,8 @@ window.addEventListener('keydown',e=>{if(e.key==='Escape')closeIdeaDetail();});
         if(d.summary&&d.summary.trim()){
           h+=`<div class="drawer-row"><div class="drawer-row-label">${getLang()==='en'?'Note':'Запис'}</div><div class="drawer-row-text" style="white-space:pre-wrap">${esc(d.summary)}</div></div>`;
         }
+        const voiceCount=countDayVoiceEntries(d);
+        if(voiceCount)h+=`<div class="drawer-row"><div class="drawer-row-label">🎙️ ${esc(t('day_voice_entries'))}</div><div class="drawer-row-text">${voiceCount}</div></div>`;
         if(d.gratitude&&d.gratitude.some(x=>x&&x.trim())){
           h+=`<div class="drawer-row"><div class="drawer-row-label">🙏 ${getLang()==='en'?'Gratitude':'Вдячність'}</div><div class="drawer-row-text">${d.gratitude.filter(x=>x&&x.trim()).map((x,i)=>`${i+1}. ${esc(x)}`).join('<br>')}</div></div>`;
         }

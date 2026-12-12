@@ -1,7 +1,9 @@
 <!DOCTYPE html>
 <!--
-  ЩОДЕННИК · ВЕРСІЯ 76.10
-  Файл: 76.10_day-description.html
+  ЩОДЕННИК · ВЕРСІЯ 76.11
+  Файл: 76.11_day-description.html
+  Зміни 76.11 — Опис дня, етап I:
+  Незавершені правки та коментарі відновлюються за датою. Дії повідомлення доступні з клавіатури.
   Зміни 76.10 — Опис дня, етап H:
   Голосове прив’язане до вихідної дати. Повторне надсилання заблоковане до завершення запису.
   Помилка збереження залишає прослуховування для повтору. Перерваний запис відновлює цілісний стан сховищ.
@@ -404,7 +406,7 @@ if(remBtn)remBtn.addEventListener('click',()=>{requirePinVerification(()=>{const
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Щоденник">
-<title>Safe Place · 76.10 Day description</title>
+<title>Safe Place · 76.11 Day description</title>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="rgb(250 249 245)">
 <link rel="apple-touch-icon" href="/icon-192.png">
@@ -1422,7 +1424,9 @@ body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none
 .row-input>.txt-input{height:44px;min-height:44px;padding:var(--s2) var(--s3);resize:none;overflow-y:auto}
 .row-input>.add-btn{width:44px;height:44px;min-width:44px;min-height:44px}
 .summary-entry-actions{opacity:0!important;visibility:hidden;pointer-events:none}
-.summary-entry:hover .summary-entry-actions,.summary-entry:focus-within .summary-entry-actions,.summary-entry.actions-open .summary-entry-actions{opacity:1!important;visibility:visible;pointer-events:auto}
+.summary-entry:hover .summary-entry-actions,.summary-entry.actions-open .summary-entry-actions{opacity:1!important;visibility:visible;pointer-events:auto}
+.summary-actions-toggle{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;padding:0;border:0}
+.summary-actions-toggle:focus{top:4px;right:4px;width:auto;height:auto;min-height:44px;clip-path:none;z-index:2;padding:0 var(--s2);border-radius:var(--r1);color:var(--tx);background:var(--surface);outline:2px solid var(--pri)}
 .summary-entry-btn{width:30px!important;height:30px!important;min-width:30px!important;min-height:30px!important;font-size:10px}
 #ibank-dash-card>.ibank-dash-head{display:flex;align-items:center;flex-wrap:nowrap;gap:6px}
 .ibank-dash-title{min-width:0;white-space:nowrap;flex-shrink:1}
@@ -2290,7 +2294,7 @@ import_cleanup:"Імпорт не збережено. Не вдалося при
   editing_label:'✏️ Редагуєш:',back_today:'← Сьогодні',
   streak_current:'Поточний',streak_record:'Рекорд',streak_start:'Початок стріку',streak_total:'Всього днів',
   btn_save_cs:'✓ Зберегти',btn_cancel_cs:'✗ Скасувати',
-  habit_daily:'Щодня',habit_goal_weekly:'З ціллю на тиждень',habit_times_week:'Скільки разів на тиждень?',habit_edit_title:'Редагувати звичку',habit_new_title:'Нова звичка',habit_save:'Зберегти',settings_cover_btn:'🖼️ Обрати обкладинку',settings_cover_remove:'🗑️ Видалити обкладинку',settings_group_export:'📤 Експорт',settings_group_import:'📥 Імпорт записів',settings_group_danger:'Видалення даних',ai_history:'Історичні AI-підсумки',settings_export:'📤 Експорт всього щоденника',settings_export_period_lbl:'📆 Період',settings_export_period_btn:'📤 Експортувати цей період',settings_import:'📥 Імпорт записів',settings_export_voice:'🎙️ Експорт голосових',settings_import_voice:'📥 Імпорт голосових',settings_clear:'🗑️ Очистити всі дані',settings_gemini_sub:'AI працює через Google Gemini: текст надсилається лише після підтвердження. Потрібен інтернет.',settings_gemini_link:'Отримати ключ',settings_gemini_save:'Зберегти ключ',settings_footer:'Записи зберігаються локально · AI використовує зовнішній сервіс · Версія 76.10',habit_daily:'Щодня',habit_times:'× на тиждень',
+  habit_daily:'Щодня',habit_goal_weekly:'З ціллю на тиждень',habit_times_week:'Скільки разів на тиждень?',habit_edit_title:'Редагувати звичку',habit_new_title:'Нова звичка',habit_save:'Зберегти',settings_cover_btn:'🖼️ Обрати обкладинку',settings_cover_remove:'🗑️ Видалити обкладинку',settings_group_export:'📤 Експорт',settings_group_import:'📥 Імпорт записів',settings_group_danger:'Видалення даних',ai_history:'Історичні AI-підсумки',settings_export:'📤 Експорт всього щоденника',settings_export_period_lbl:'📆 Період',settings_export_period_btn:'📤 Експортувати цей період',settings_import:'📥 Імпорт записів',settings_export_voice:'🎙️ Експорт голосових',settings_import_voice:'📥 Імпорт голосових',settings_clear:'🗑️ Очистити всі дані',settings_gemini_sub:'AI працює через Google Gemini: текст надсилається лише після підтвердження. Потрібен інтернет.',settings_gemini_link:'Отримати ключ',settings_gemini_save:'Зберегти ключ',settings_footer:'Записи зберігаються локально · AI використовує зовнішній сервіс · Версія 76.11',habit_daily:'Щодня',habit_times:'× на тиждень',
   em_modal_title:'Додати свою емоцію',em_example_ph:'Наприклад: натхненний 🚀',
   em_type_lbl:'Тип емоції (для графіку настрою):',
   em_pos:'😊 Позитивна',em_neu:'😐 Нейтральна',em_neg:'😔 Негативна',
@@ -2395,7 +2399,7 @@ import_cleanup:"Import was not saved. New unlinked media could not be removed an
   editing_label:'✏️ Editing:',back_today:'← Today',
   streak_current:'Current',streak_record:'Record',streak_start:'Streak start',streak_total:'Total days',
   btn_save_cs:'✓ Save',btn_cancel_cs:'✗ Cancel',
-  habit_daily:'Daily',habit_goal_weekly:'Weekly goal',habit_times_week:'How many times per week?',habit_edit_title:'Edit habit',habit_new_title:'New habit',habit_save:'Save',settings_cover_btn:'🖼️ Choose cover',settings_cover_remove:'🗑️ Remove cover',settings_group_export:'📤 Export',settings_group_import:'📥 Import',settings_group_danger:'Delete data',ai_history:'Historical AI summaries',settings_export:'📤 Export entire journal',settings_export_period_lbl:'📆 Period',settings_export_period_btn:'📤 Export this period',settings_import:'📥 Import entries',settings_export_voice:'🎙️ Export voice notes',settings_import_voice:'📥 Import voice notes',settings_clear:'🗑️ Clear all data',settings_gemini_sub:'AI uses Google Gemini: text is sent only after confirmation. Internet required.',settings_gemini_link:'Get API key',settings_gemini_save:'Save key',settings_footer:'Entries stored locally · AI uses an external service · Version 76.10',habit_daily:'Daily',habit_times:'× per week',
+  habit_daily:'Daily',habit_goal_weekly:'Weekly goal',habit_times_week:'How many times per week?',habit_edit_title:'Edit habit',habit_new_title:'New habit',habit_save:'Save',settings_cover_btn:'🖼️ Choose cover',settings_cover_remove:'🗑️ Remove cover',settings_group_export:'📤 Export',settings_group_import:'📥 Import',settings_group_danger:'Delete data',ai_history:'Historical AI summaries',settings_export:'📤 Export entire journal',settings_export_period_lbl:'📆 Period',settings_export_period_btn:'📤 Export this period',settings_import:'📥 Import entries',settings_export_voice:'🎙️ Export voice notes',settings_import_voice:'📥 Import voice notes',settings_clear:'🗑️ Clear all data',settings_gemini_sub:'AI uses Google Gemini: text is sent only after confirmation. Internet required.',settings_gemini_link:'Get API key',settings_gemini_save:'Save key',settings_footer:'Entries stored locally · AI uses an external service · Version 76.11',habit_daily:'Daily',habit_times:'× per week',
   em_modal_title:'Add custom emotion',em_example_ph:'E.g.: inspired 🚀',
   em_type_lbl:'Emotion type (for mood chart):',
   em_pos:'😊 Positive',em_neu:'😐 Neutral',em_neg:'😔 Negative',
@@ -2942,6 +2946,7 @@ function deleteSummaryEntry(entryId,dateKey=activeDay){
   const i=arr.findIndex(x=>x.id===entryId);
   if(i<0)return false;
   const removed=arr[i];
+  clearSummaryDrafts(dateKey,entryId);
   delete S.aiLegacyHistory;aiPrivacyPurge=true;
   arr.splice(i,1);
   if(arr.length===0){d._summaryCleared=true; d.summary='';}
@@ -2980,26 +2985,26 @@ function getEntryEmotionNote(d,entryId,emotionId){
   return cm?cm.text||'':'';
 }
 function addEntryEmotion(entryId,emotionId,commentText,dateKey=activeDay){
-  const d=day(dateKey);
-  const arr=ensureSummaryEntries(d);
-  const entry=arr.find(x=>x.id===entryId);
-  if(!entry||!emotionId)return false;
-  const list=ensureEntryEmotions(entry);
-  const note=String(commentText||'').trim();
-  const existing=list.find(x=>x.id===emotionId);
-  if(!existing){
-    if(isArchivedEmotion(emotionId))return false;
-    list.push({id:emotionId});
-  }
-  if(!d.emotions)d.emotions=[];
-  let em=d.emotions.find(x=>x.id===emotionId);
-  if(!em){em={id:emotionId,isManual:false,comments:[]};d.emotions.push(em);}
-  if(!em.comments)em.comments=[];
-  em.comments=em.comments.filter(cm=>cm.entryId!==entryId);
-  if(note)em.comments.push({entryId:entry.id,text:note,time:entry.time||nowTime()});
-  rebuildDaySummary(d);
-  save();
-  return true;
+  return edit73Commit(()=>{
+    const d=day(dateKey);
+    const arr=ensureSummaryEntries(d);
+    const entry=arr.find(x=>x.id===entryId);
+    if(!entry||!emotionId)throw new Error('Emotion or message is unavailable');
+    const list=ensureEntryEmotions(entry);
+    const note=String(commentText||'').trim();
+    const existing=list.find(x=>x.id===emotionId);
+    if(!existing){
+      if(isArchivedEmotion(emotionId))throw new Error('Emotion or message is unavailable');
+      list.push({id:emotionId});
+    }
+    if(!d.emotions)d.emotions=[];
+    let em=d.emotions.find(x=>x.id===emotionId);
+    if(!em){em={id:emotionId,isManual:false,comments:[]};d.emotions.push(em);}
+    if(!em.comments)em.comments=[];
+    em.comments=em.comments.filter(cm=>cm.entryId!==entryId);
+    if(note)em.comments.push({entryId:entry.id,text:note,time:entry.time||nowTime()});
+    rebuildDaySummary(d);
+  });
 }
 function removeEntryEmotion(entryId,emotionId,dateKey=activeDay){
   const d=day(dateKey);
@@ -3008,7 +3013,7 @@ function removeEntryEmotion(entryId,emotionId,dateKey=activeDay){
   if(!entry)return false;
   const list=ensureEntryEmotions(entry);
   const i=list.findIndex(x=>x.id===emotionId);
-  if(i>=0)list.splice(i,1);
+  if(i>=0){list.splice(i,1);clearSummaryDrafts(dateKey,entryId,emotionId);}
   removeEmotionCommentByEntry(d,entryId,emotionId);
   rebuildDaySummary(d);
   save();
@@ -3027,22 +3032,23 @@ function removeEntryEmotionComment(entryId,emotionId,dateKey=activeDay){
   return true;
 }
 function updateEntryEmotionComment(entryId,emotionId,newText,dateKey=activeDay){
-  const d=day(dateKey);
-  const arr=ensureSummaryEntries(d);
-  const entry=arr.find(x=>x.id===entryId);
-  const note=String(newText||'').trim();
-  if(d.emotions){
-    const em=d.emotions.find(x=>x.id===emotionId);
-    if(em){
-      if(!em.comments)em.comments=[];
-      const cm=em.comments.find(c=>c.entryId===entryId);
-      if(cm){cm.text=note;}
-      else if(note){em.comments.push({entryId,text:note,time:entry?entry.time||nowTime():nowTime()});}
+  return edit73Commit(()=>{
+    const d=day(dateKey);
+    const arr=ensureSummaryEntries(d);
+    const entry=arr.find(x=>x.id===entryId);
+    if(!entry||!ensureEntryEmotions(entry).some(link=>link.id===emotionId))throw new Error('Emotion or message is unavailable');
+    const note=String(newText||'').trim();
+    if(d.emotions){
+      const em=d.emotions.find(x=>x.id===emotionId);
+      if(em){
+        if(!em.comments)em.comments=[];
+        const cm=em.comments.find(c=>c.entryId===entryId);
+        if(cm){cm.text=note;}
+        else if(note){em.comments.push({entryId,text:note,time:entry?entry.time||nowTime():nowTime()});}
+      }
     }
-  }
-  rebuildDaySummary(d);
-  save();
-  return true;
+    rebuildDaySummary(d);
+  });
 }
 function removeManualEmotionComment(emotionId,cid,dateKey=activeDay){
   const d=day(dateKey);
@@ -3055,29 +3061,29 @@ function removeManualEmotionComment(emotionId,cid,dateKey=activeDay){
   return true;
 }
 function updateManualEmotionComment(emotionId,cid,newText,dateKey=activeDay){
-  const d=day(dateKey);
-  const note=String(newText||'').trim();
-  if(!d.emotions)return false;
-  const em=d.emotions.find(x=>x.id===emotionId);
-  if(em&&em.comments){
-    const cm=em.comments.find(c=>c.cid===cid);
-    if(cm)cm.text=note;
-  }
-  save();
-  return true;
+  return edit73Commit(()=>{
+    const d=day(dateKey);
+    const note=String(newText||'').trim();
+    if(!d.emotions)throw new Error('Emotion or message is unavailable');
+    const em=d.emotions.find(x=>x.id===emotionId);
+    if(em&&em.comments){
+      const cm=em.comments.find(c=>c.cid===cid);
+      if(cm)cm.text=note;
+    }
+  });
 }
 
 function addManualEmotionComment(emotionId,text,dateKey=activeDay){
-  const d=day(dateKey);
-  const note=String(text||'').trim();
-  if(!note||!emotionId)return false;
-  if(!d.emotions)d.emotions=[];
-  let em=d.emotions.find(x=>x.id===emotionId);
-  if(!em){em={id:emotionId,note:'',comments:[],isManual:true};d.emotions.push(em);}
-  if(!em.comments)em.comments=[];
-  em.comments.push({entryId:null,cid:'mc_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,7),text:note,time:nowTime()});
-  save();
-  return true;
+  return edit73Commit(()=>{
+    const d=day(dateKey);
+    const note=String(text||'').trim();
+    if(!note||!emotionId)throw new Error('Emotion or message is unavailable');
+    if(!d.emotions)d.emotions=[];
+    let em=d.emotions.find(x=>x.id===emotionId);
+    if(!em){em={id:emotionId,note:'',comments:[],isManual:true};d.emotions.push(em);}
+    if(!em.comments)em.comments=[];
+    em.comments.push({entryId:null,cid:'mc_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,7),text:note,time:nowTime()});
+  });
 }
 
 
@@ -3089,7 +3095,57 @@ function getEntryEmotions(entryId,dateKey=activeDay){
 }
 
 let summaryEditingId=null;
-let summaryEditDraft=null;
+const summaryDrafts=new Map();
+const summaryEditors=new Map();
+const pendingCommentByDay=new Map();
+
+function summaryDraftKey(date,kind,id,emotion=''){
+  return JSON.stringify([date,kind,id,emotion]);
+}
+function rememberSummaryDraft(field){
+  if(!field?.dataset.draftKey)return;
+  summaryDrafts.set(field.dataset.draftKey,{
+    text:field.value,start:field.selectionStart,end:field.selectionEnd,
+    direction:field.selectionDirection,scroll:field.scrollTop
+  });
+}
+function restoreSummaryDraft(field){
+  const draft=summaryDrafts.get(field.dataset.draftKey);
+  if(!draft)return;
+  field.value=draft.text;
+  field.setSelectionRange(draft.start,draft.end,draft.direction);
+  field.scrollTop=draft.scroll;
+}
+function discardSummaryDraft(field){
+  if(!field?.dataset.draftKey)return;
+  summaryDrafts.delete(field.dataset.draftKey);
+  delete field.dataset.draftKey;
+}
+function clearSummaryDrafts(date=null,entryId=null,emotionId=null){
+  const matches=key=>{
+    const [dayKey,,id,emotion]=JSON.parse(key);
+    return (!date||date===dayKey)&&(!entryId||entryId===id)&&(!emotionId||emotionId===emotion);
+  };
+  if(editingEntryCommentKey&&matches(editingEntryCommentKey))editingEntryCommentKey=null;
+  document.querySelectorAll('textarea[data-draft-key]').forEach(field=>{
+    if(matches(field.dataset.draftKey))discardSummaryDraft(field);
+  });
+  for(const key of summaryDrafts.keys())if(matches(key))summaryDrafts.delete(key);
+  for(const [dayKey,id] of summaryEditors)if((!date||dayKey===date)&&(!entryId||id===entryId)&&!emotionId)summaryEditors.delete(dayKey);
+  for(const [dayKey,comment] of pendingCommentByDay){
+    if((!date||dayKey===date)&&(!entryId||comment.entry===entryId)&&(!emotionId||comment.emotion===emotionId))pendingCommentByDay.delete(dayKey);
+  }
+  if(!date||date===activeDay){
+    if(!emotionId&&(!entryId||summaryEditingId===entryId))summaryEditingId=null;
+    if((!entryId||pendingEmoSelectEntryId===entryId)&&(!emotionId||pendingEmoSelectEmotionId===emotionId)){
+      pendingEmoSelectEntryId=null;pendingEmoSelectEmotionId=null;
+    }
+  }
+}
+function setSummaryActions(entry,open){
+  entry.classList.toggle('actions-open',open);
+  entry.querySelector('[data-se-actions]').setAttribute('aria-expanded',String(open));
+}
 const SUMMARY_PAGE_SIZE=4;
 const SUMMARY_TEXT_MAX_LINES=8;
 let summaryPage=0;
@@ -3169,11 +3225,14 @@ function renderEntryEmotionUI(entry,en,index){
 function renderEntryEmotionCommentSlot(en){
   const slot=document.getElementById('se-emo-comment-slot');
   if(!slot)return;
+  const oldField=slot.querySelector('textarea');
+  rememberSummaryDraft(oldField);
+  const wasFocused=oldField&&document.activeElement===oldField;
   if(!pendingEmoSelectEntryId||!pendingEmoSelectEmotionId){slot.innerHTML='';return;}
   const d=day();
   const arr=ensureSummaryEntries(d);
   const entry=arr.find(x=>x.id===pendingEmoSelectEntryId);
-  if(!entry){slot.innerHTML='';return;}
+  if(!entry||!ensureEntryEmotions(entry).some(link=>link.id===pendingEmoSelectEmotionId)){slot.innerHTML='';return;}
   const curVal=getEntryEmotionNote(d,entry.id,pendingEmoSelectEmotionId);
   const emDef=allEmotions().find(x=>x.id===pendingEmoSelectEmotionId)||{label:pendingEmoSelectEmotionId};
   const cl=emotionColor(pendingEmoSelectEmotionId);
@@ -3186,6 +3245,10 @@ function renderEntryEmotionCommentSlot(en){
       <div class="se-emo-comment-footer-row"><span class="emotion-comment-counter" data-se-emo-counter="${esc(entry.id)}">${curVal.length}/300</span><span class="se-emo-clear-btn" data-se-emo-clear-2="${esc(entry.id)}">${en?'Skip':'Пропустити'}</span></div>
     </div>`;
   const ta=slot.querySelector('[data-se-emo-comment]');
+  const date=activeDay,emotion=pendingEmoSelectEmotionId;
+  const key=summaryDraftKey(date,'post-comment',entry.id,emotion);
+  ta.dataset.draftKey=key;
+  restoreSummaryDraft(ta);
   const sendBtn=slot.querySelector('[data-se-emo-save]');
   const counter=slot.querySelector('[data-se-emo-counter]');
   const updateSendState=()=>{
@@ -3196,15 +3259,13 @@ function renderEntryEmotionCommentSlot(en){
     ta.addEventListener('click',e=>e.stopPropagation());
     ta.addEventListener('input',updateSendState);
     updateSendState();
-    setTimeout(()=>ta.focus(),50);
+    if(wasFocused&&oldField.dataset.draftKey===key)ta.focus({preventScroll:true});
   }
   if(sendBtn)sendBtn.addEventListener('click',(e)=>{
     e.preventDefault();e.stopPropagation();
-    if(sendBtn.disabled)return;
-    const id=sendBtn.dataset.seEmoSave;
-    if(pendingEmoSelectEmotionId){
-      addEntryEmotion(id,pendingEmoSelectEmotionId,ta?ta.value:'');
-    }
+    if(sendBtn.disabled||date!==activeDay||!getEntryEmotions(entry.id,date).some(link=>link.id===emotion))return;
+    if(!addEntryEmotion(entry.id,emotion,ta.value,date))return;
+    discardSummaryDraft(ta);pendingCommentByDay.delete(date);
     pendingEmoSelectEntryId=null;pendingEmoSelectEmotionId=null;
     if(typeof renderEmotions==='function')renderEmotions();
     renderSummaryEntries();
@@ -3212,6 +3273,7 @@ function renderEntryEmotionCommentSlot(en){
   const skipBtn=slot.querySelector('[data-se-emo-clear-2]');
   if(skipBtn)skipBtn.addEventListener('click',(e)=>{
     e.preventDefault();e.stopPropagation();
+    discardSummaryDraft(ta);pendingCommentByDay.delete(date);
     pendingEmoSelectEntryId=null;pendingEmoSelectEmotionId=null;
     renderSummaryEntries();
   });
@@ -3314,15 +3376,18 @@ function renderSummaryEntries(){
   const wrap=document.getElementById('summary-entries');
   if(!wrap)return;
   const oldEditor=wrap.querySelector('[data-se-ta]');
-  const sameDay=wrap.dataset.summaryDate===activeDay;
-  if(wrap.dataset.summaryDate&&!sameDay)summaryEditingId=null;
-  if(!sameDay||summaryEditDraft?.id!==summaryEditingId)summaryEditDraft=null;
+  const oldDate=wrap.dataset.summaryDate;
+  const sameDay=oldDate===activeDay;
   const keepFocus=sameDay&&oldEditor&&document.activeElement===oldEditor;
-  if(sameDay&&oldEditor&&oldEditor.dataset.seTa===summaryEditingId){
-    summaryEditDraft={
-      id:summaryEditingId, text:oldEditor.value, start:oldEditor.selectionStart,
-      end:oldEditor.selectionEnd, direction:oldEditor.selectionDirection, scroll:oldEditor.scrollTop
-    };
+  rememberSummaryDraft(oldEditor);
+  if(oldDate&&!sameDay){
+    summaryEditingId=summaryEditors.get(activeDay)||null;
+    const comment=pendingCommentByDay.get(activeDay);
+    pendingEmoSelectEntryId=comment?.entry||null;
+    pendingEmoSelectEmotionId=comment?.emotion||null;
+    openEmoDropdownEntryId=null;
+    viewingCommentEntryId=null;viewingCommentEmotionId=null;
+    expandedSummaryEntryId=null;
   }
   wrap.dataset.summaryDate=activeDay;
   const entries=ensureSummaryEntries(day());
@@ -3330,7 +3395,7 @@ function renderSummaryEntries(){
   const total=entries.length;
   const totalPages=Math.max(1,Math.ceil(total/SUMMARY_PAGE_SIZE));
   if(summaryPage>totalPages-1) summaryPage=totalPages-1;
-  if(!total){wrap.innerHTML='';summaryPage=0;return;}
+  if(!total){wrap.innerHTML='';summaryPage=0;renderEntryEmotionCommentSlot(en);return;}
   const startIdx=summaryPage*SUMMARY_PAGE_SIZE;
   const visible=entries.slice(startIdx,startIdx+SUMMARY_PAGE_SIZE);
   const hasPrev=summaryPage>0;
@@ -3345,7 +3410,8 @@ function renderSummaryEntries(){
     return `<div class="summary-entry${excluded?' summary-entry-excluded':''}${e.type==='voice'?' summary-entry-voice':''}" data-seid="${esc(e.id)}">
       <div class="summary-entry-head">
         <div class="summary-entry-time">${excluded?(en?'🚫 excluded from Digest · ':'🚫 не в Digest · '):''}${esc(e.time||'00:00')}</div>
-        <div class="summary-entry-actions">
+        <button type="button" class="summary-actions-toggle" data-se-actions aria-expanded="false" aria-controls="summary-actions-${index}">${en?'Message actions':'Дії повідомлення'}</button>
+        <div class="summary-entry-actions" id="summary-actions-${index}">
           ${editing?'':renderEntryEmotionTrigger(e,en)}
           <button type="button" class="summary-entry-btn" data-se-digest="${esc(e.id)}" aria-label="${en?'Toggle digest inclusion':'Врахувати в Digest'}" title="${excluded?(en?'Excluded from Digest — click to include':'Виключено з Digest — натисни щоб включити'):(en?'Included in Digest — click to exclude':'Враховується в Digest — натисни щоб виключити')}">${excluded?'🚫':'✨'}</button>
           ${e.type==='voice'?'':`<button type="button" class="summary-entry-btn" data-se-edit="${esc(e.id)}" aria-label="${en?'Edit':'Редагувати'}">✏️</button>`}
@@ -3359,19 +3425,41 @@ function renderSummaryEntries(){
   }).join('');
   wrap.innerHTML=html;
   const editor=wrap.querySelector('[data-se-ta]');
-  if(editor&&summaryEditDraft?.id===editor.dataset.seTa){
-    editor.value=summaryEditDraft.text;
-    if(keepFocus)editor.focus({preventScroll:true});
-    editor.setSelectionRange(summaryEditDraft.start,summaryEditDraft.end,summaryEditDraft.direction);
-  }
   bindSummaryTextareas(wrap);
-  if(editor&&summaryEditDraft?.id===editor.dataset.seTa)editor.scrollTop=summaryEditDraft.scroll;
+  if(editor){
+    editor.dataset.draftKey=summaryDraftKey(activeDay,'post',editor.dataset.seTa);
+    restoreSummaryDraft(editor);
+    autoGrowSummaryTextarea(editor);
+    const draft=summaryDrafts.get(editor.dataset.draftKey);
+    if(draft)editor.scrollTop=draft.scroll;
+    if(keepFocus&&oldEditor.dataset.seTa===editor.dataset.seTa)editor.focus({preventScroll:true});
+  }
+  wrap.querySelectorAll('[data-se-actions]').forEach(toggle=>{
+    const entry=toggle.closest('.summary-entry');
+    toggle.addEventListener('click',()=>{
+      const open=toggle.getAttribute('aria-expanded')!=='true';
+      wrap.querySelectorAll('.actions-open').forEach(item=>setSummaryActions(item,false));
+      setSummaryActions(entry,open);
+    });
+    entry.addEventListener('keydown',ev=>{
+      if(ev.key!=='Escape'||!ev.target.closest('.summary-entry-actions,[data-se-actions],.se-emo-dropdown'))return;
+      ev.preventDefault();ev.stopPropagation();
+      if(openEmoDropdownEntryId===entry.dataset.seid){
+        openEmoDropdownEntryId=null;
+        renderSummaryEntries();
+        wrap.querySelector(`[data-seid="${CSS.escape(entry.dataset.seid)}"] [data-se-actions]`)?.focus({preventScroll:true});
+      }else{
+        setSummaryActions(entry,false);
+        toggle.focus({preventScroll:true});
+      }
+    });
+  });
   syncSummaryTextOverflow(wrap);
   wrap.querySelectorAll('.summary-entry').forEach(entry=>entry.addEventListener('click',(e)=>{
     if(e.target.closest('button,textarea,input,audio,.se-emo-tag,.se-emo-wrap'))return;
     const willOpen=!entry.classList.contains('actions-open');
-    wrap.querySelectorAll('.summary-entry.actions-open').forEach(x=>x.classList.remove('actions-open'));
-    if(willOpen)entry.classList.add('actions-open');
+    wrap.querySelectorAll('.summary-entry.actions-open').forEach(x=>setSummaryActions(x,false));
+    if(willOpen)setSummaryActions(entry,true);
   }));
   wrap.querySelectorAll('[data-se-text-shell]').forEach(shell=>{
     const text=shell.querySelector('[data-se-text]');
@@ -3408,22 +3496,30 @@ function renderSummaryEntries(){
   }));
   wrap.querySelectorAll('[data-se-edit]').forEach(btn=>btn.addEventListener('click',()=>{
     summaryEditingId=btn.dataset.seEdit;
+    summaryEditors.set(activeDay,summaryEditingId);
     renderSummaryEntries();
     // Focus synchronously inside the user's tap so iOS can open its keyboard.
     // The existing viewport controller reveals the field after the keyboard resizes.
     wrap.querySelector('[data-se-ta]')?.focus();
   }));
-  wrap.querySelectorAll('[data-se-cancel]').forEach(btn=>btn.addEventListener('click',()=>{summaryEditingId=null;renderSummaryEntries();renderSummary();}));
+  wrap.querySelectorAll('[data-se-cancel]').forEach(btn=>btn.addEventListener('click',()=>{discardSummaryDraft(wrap.querySelector('[data-se-ta]'));summaryEditors.delete(activeDay);summaryEditingId=null;renderSummary();}));
   wrap.querySelectorAll('[data-se-save]').forEach(btn=>btn.addEventListener('click',()=>{
     const ta=wrap.querySelector(`[data-se-ta="${CSS.escape(btn.dataset.seSave)}"]`); const v=ta?ta.value:'';
     if(updateSummaryEntry(btn.dataset.seSave,v)){
-      summaryEditingId=null;renderSummary();if(typeof renderToday==='function')renderToday();if(typeof renderNotesList==='function')renderNotesList();if(typeof renderDash==='function')renderDash();
+      discardSummaryDraft(ta);summaryEditors.delete(activeDay);summaryEditingId=null;renderSummary();if(typeof renderToday==='function')renderToday();if(typeof renderNotesList==='function')renderNotesList();if(typeof renderDash==='function')renderDash();
     }
   }));
   wrap.querySelectorAll('[data-se-digest]').forEach(btn=>btn.addEventListener('click',(e)=>{
     e.preventDefault();e.stopPropagation();
     const id=btn.dataset.seDigest;
-    if(toggleSummaryEntryDigest(id)){renderSummaryEntries();}
+    if(toggleSummaryEntryDigest(id)){
+      const keyboard=e.detail===0&&document.activeElement===btn;
+      renderSummaryEntries();
+      if(keyboard){
+        const replacement=wrap.querySelector(`[data-se-digest="${CSS.escape(id)}"]`);
+        if(replacement){setSummaryActions(replacement.closest('.summary-entry'),true);replacement.focus();}
+      }
+    }
   }));
   wrap.querySelectorAll('[data-se-del]').forEach(btn=>btn.addEventListener('click',(e)=>{
     e.preventDefault();
@@ -3446,6 +3542,7 @@ function renderSummaryEntries(){
   }));
   wrap.querySelectorAll('[data-se-emo-trigger]').forEach(el=>el.addEventListener('click',(e)=>{
     e.preventDefault();e.stopPropagation();
+    const keyboard=e.detail===0&&document.activeElement===el;
     const id=el.dataset.seEmoTrigger;
     openEmoDropdownEntryId=(openEmoDropdownEntryId===id)?null:id;
     pendingEmoSelectEntryId=null;pendingEmoSelectEmotionId=null;
@@ -3456,19 +3553,32 @@ function renderSummaryEntries(){
         const trg=document.querySelector(`[data-se-emo-trigger="${CSS.escape(id)}"]`);
         const dd=document.querySelector(`[data-se-emo-dropdown="${CSS.escape(id)}"]`);
         positionSeEmoDropdown(trg,dd);
+        if(keyboard)dd?.querySelector('[data-se-emo-close]')?.focus({preventScroll:true});
       });
     }
   }));
   wrap.querySelectorAll('[data-se-emo-close]').forEach(btn=>btn.addEventListener('click',(e)=>{
     e.preventDefault();e.stopPropagation();
+    const keyboard=e.detail===0&&document.activeElement===btn;
+    const id=btn.dataset.seEmoClose;
     openEmoDropdownEntryId=null;
     renderSummaryEntries();
+    if(keyboard)wrap.querySelector(`[data-seid="${CSS.escape(id)}"] [data-se-actions]`)?.focus();
   }));
   wrap.querySelectorAll('[data-se-emo-tag]').forEach(el=>el.addEventListener('click',(e)=>{
     if(e.target.classList.contains('se-emo-tag-x'))return;
     e.preventDefault();e.stopPropagation();
     const id=el.dataset.seEmoTag;
     const emoId=el.dataset.tagEmoId;
+    if(summaryDrafts.has(summaryDraftKey(activeDay,'post-comment',id,emoId))){
+      pendingEmoSelectEntryId=id;pendingEmoSelectEmotionId=emoId;
+      pendingCommentByDay.set(activeDay,{entry:id,emotion:emoId});
+      openEmoDropdownEntryId=null;
+      viewingCommentEntryId=null;viewingCommentEmotionId=null;
+      renderSummaryEntries();
+      document.querySelector('[data-se-emo-comment]')?.focus();
+      return;
+    }
     if(viewingCommentEntryId===id&&viewingCommentEmotionId===emoId){
       viewingCommentEntryId=null;viewingCommentEmotionId=null;
     }else{
@@ -3483,19 +3593,24 @@ function renderSummaryEntries(){
     const emoId=el.dataset.emoId;
     const cur=getEntryEmotions(id);
     const already=cur.some(x=>x.id===emoId);
-    if(already){
+    if(already&&summaryDrafts.has(summaryDraftKey(activeDay,'post-comment',id,emoId))){
+      openEmoDropdownEntryId=null;
+      pendingEmoSelectEntryId=id;pendingEmoSelectEmotionId=emoId;
+      pendingCommentByDay.set(activeDay,{entry:id,emotion:emoId});
+    }else if(already){
       removeEntryEmotion(id,emoId);
       openEmoDropdownEntryId=null;pendingEmoSelectEntryId=null;pendingEmoSelectEmotionId=null;
     }else{
-      addEntryEmotion(id,emoId,'');
+      if(!addEntryEmotion(id,emoId,''))return;
       openEmoDropdownEntryId=null;
       pendingEmoSelectEntryId=id;
       pendingEmoSelectEmotionId=emoId;
+      pendingCommentByDay.set(activeDay,{entry:id,emotion:emoId});
     }
     if(typeof renderEmotions==='function')renderEmotions();
     renderSummaryEntries();
-    const ta=wrap.querySelector(`[data-se-emo-comment="${CSS.escape(id)}"]`);
-    if(ta)setTimeout(()=>ta.focus(),50);
+    const ta=document.querySelector(`[data-se-emo-comment="${CSS.escape(id)}"]`);
+    if(ta)ta.focus();
   }));
 
   wrap.querySelectorAll('[data-se-emo-clear]').forEach(btn=>btn.addEventListener('click',(e)=>{
@@ -3513,15 +3628,15 @@ if(!window._summaryActionsOutsideBound){
   window._summaryActionsOutsideBound=true;
   document.addEventListener('pointerdown',e=>{
     if(e.target.closest('.summary-entry'))return;
-    document.querySelectorAll('.summary-entry.actions-open').forEach(x=>x.classList.remove('actions-open'));
+    document.querySelectorAll('.summary-entry.actions-open').forEach(x=>setSummaryActions(x,false));
   });
 }
 if(!window._seEmoOutsideBound){
   window._seEmoOutsideBound=true;
   document.addEventListener('click',(e)=>{
-    if(openEmoDropdownEntryId===null&&pendingEmoSelectEntryId===null&&viewingCommentEntryId===null)return;
+    if(openEmoDropdownEntryId===null&&viewingCommentEntryId===null)return;
     if(e.target.closest('.se-emo-wrap')||e.target.closest('.se-emo-mini-trigger')||e.target.closest('#se-emo-comment-slot'))return;
-    openEmoDropdownEntryId=null;pendingEmoSelectEntryId=null;pendingEmoSelectEmotionId=null;
+    openEmoDropdownEntryId=null;
     viewingCommentEntryId=null;viewingCommentEmotionId=null;
     if(typeof renderSummaryEntries==='function')renderSummaryEntries();
   });
@@ -4173,6 +4288,9 @@ function renameCustomEmotion(oldLabel,newLabel){
 function renderEmotions(){
   const grid=document.getElementById('egrid');
   const noteArea=document.getElementById('emotion-notes-area');
+  const date=activeDay;
+  const focusedKey=noteArea.contains(document.activeElement)?document.activeElement.dataset.draftKey:null;
+  noteArea.querySelectorAll('textarea[data-draft-key]').forEach(rememberSummaryDraft);
   const d=day();
   const archiveOpen=grid.querySelector('#emotion-archive')?.open||false;
   grid.innerHTML='';
@@ -4267,7 +4385,7 @@ function renderEmotions(){
       const cwrap=document.createElement('div');
       cwrap.className='emotion-from-entries';
       em.comments.forEach(cm=>{
-        const key=(cm.entryId||cm.cid||'')+'|'+em.id;
+        const key=summaryDraftKey(date,'emotion-edit',cm.entryId||cm.cid||'',em.id);
         const item=document.createElement('div');
         if(editingEntryCommentKey===key){
           item.className='emotion-from-entry-item editing';
@@ -4278,6 +4396,8 @@ function renderEmotions(){
           ta.rows=1;
           ta.maxLength=300;
           ta.value=cm.text||'';
+          ta.dataset.draftKey=key;
+          restoreSummaryDraft(ta);
           const sendBtn=document.createElement('button');
           sendBtn.type='button';sendBtn.className='emotion-from-entry-send-btn';
           sendBtn.setAttribute('aria-label',getLang()==='en'?'Send':'Відправити');
@@ -4290,12 +4410,12 @@ function renderEmotions(){
           updateState();
           sendBtn.addEventListener('click',(ev)=>{
             ev.stopPropagation();ev.preventDefault();
-            if(sendBtn.disabled)return;
-            if(cm.entryId){
-              updateEntryEmotionComment(cm.entryId,em.id,ta.value);
-            }else if(cm.cid){
-              updateManualEmotionComment(em.id,cm.cid,ta.value);
-            }
+            if(sendBtn.disabled||date!==activeDay)return;
+            const saved=cm.entryId
+              ?updateEntryEmotionComment(cm.entryId,em.id,ta.value,date)
+              :cm.cid&&updateManualEmotionComment(em.id,cm.cid,ta.value,date);
+            if(!saved)return;
+            discardSummaryDraft(ta);
             editingEntryCommentKey=null;
             renderEmotions();
             if(typeof renderSummaryEntries==='function')renderSummaryEntries();
@@ -4310,6 +4430,7 @@ function renderEmotions(){
           cancelBtn.textContent=(getLang()==='en'?'Cancel':'Скасувати');
           cancelBtn.addEventListener('click',(ev)=>{
             ev.stopPropagation();ev.preventDefault();
+            discardSummaryDraft(ta);
             editingEntryCommentKey=null;
             renderEmotions();
           });
@@ -4336,6 +4457,7 @@ function renderEmotions(){
           delBtn.textContent='×';
           delBtn.addEventListener('click',(ev)=>{
             ev.stopPropagation();ev.preventDefault();
+            summaryDrafts.delete(key);
             if(cm.entryId){
               removeEntryEmotionComment(cm.entryId,em.id);
             }else if(cm.cid){
@@ -4357,6 +4479,8 @@ function renderEmotions(){
     newTa.className='emotion-new-comment-ta';
     newTa.rows=1;
     newTa.maxLength=300;
+    newTa.dataset.draftKey=summaryDraftKey(date,'manual-comment','',em.id);
+    restoreSummaryDraft(newTa);
     newTa.placeholder=`${t('emo_why')} ${emDef.label.replace(/^[^ ]+ /,'')}...`;
     const newSendBtn=document.createElement('button');
     newSendBtn.type='button';newSendBtn.className='emotion-from-entry-send-btn';
@@ -4366,14 +4490,17 @@ function renderEmotions(){
     const newCount=document.createElement('div');
     newCount.className='emotion-comment-counter';
     newCount.textContent='0/300';
-    newTa.addEventListener('input',()=>{
+    const updateManualField=()=>{
       newSendBtn.disabled=!newTa.value.trim().length;
       newCount.textContent=newTa.value.length+'/300';
-    });
+    };
+    newTa.addEventListener('input',updateManualField);
+    updateManualField();
     newSendBtn.addEventListener('click',(ev)=>{
       ev.stopPropagation();ev.preventDefault();
-      if(newSendBtn.disabled)return;
-      addManualEmotionComment(em.id,newTa.value);
+      if(newSendBtn.disabled||date!==activeDay)return;
+      if(!addManualEmotionComment(em.id,newTa.value,date))return;
+      discardSummaryDraft(newTa);
       renderEmotions();
     });
     newTa.addEventListener('keydown',(ev)=>{
@@ -4387,6 +4514,7 @@ function renderEmotions(){
     wrap.appendChild(newWrap);
     noteArea.appendChild(wrap);
   });
+  if(focusedKey)Array.from(noteArea.querySelectorAll('textarea')).find(field=>field.dataset.draftKey===focusedKey)?.focus({preventScroll:true});
 }
 
 
@@ -4788,7 +4916,10 @@ if(summarySendBtn)summarySendBtn.addEventListener('click',submitSummaryEntry);
 function renderSummary(){
   summaryEl.value=day().draftText||'';
   autoGrowSummaryTextarea(summaryEl);
-  summaryPage=Math.max(0,Math.ceil(ensureSummaryEntries(day()).length/SUMMARY_PAGE_SIZE)-1);
+  const entries=ensureSummaryEntries(day());
+  const editorId=summaryEditors.get(activeDay);
+  const editIndex=entries.findIndex(entry=>entry.id===editorId);
+  summaryPage=editIndex>=0?Math.floor(editIndex/SUMMARY_PAGE_SIZE):Math.max(0,Math.ceil(entries.length/SUMMARY_PAGE_SIZE)-1);
   renderSummaryEntries();
   renderTagBadges();
   renderDigestBadge();
@@ -5303,7 +5434,7 @@ function _voiceMime(){
 // ═══ UNIFIED DIALOGS & ERRORS ═══
 // One window (same look as the info slider, no picture) for errors, warnings, summaries and confirmations.
 // All text goes in via textContent, never as HTML.
-const APP_VERSION='76.10';
+const APP_VERSION='76.11';
 const _errLog=[];
 function _redact(s){
   return String(s==null?'':s).replace(/([?&]key=)[^&\s"']+/gi,'$1***').replace(/AIza[0-9A-Za-z_\-]{20,}/g,'AIza***');
@@ -8595,6 +8726,7 @@ function importJournalJson(imp,_il){
     const result=mergeJournalJson(validated,_il);
     if(result.error)throw new Error(result.error);
     if(!persist())throw new Error('Import commit failed');
+    Object.keys(validated.days).forEach(date=>clearSummaryDrafts(date));
     return result;
   }catch(e){
     S=previous;dirty=wasDirty;aiSourceSnapshot=previousAiSnapshot;
@@ -8934,6 +9066,7 @@ const undoable=!!(opts&&opts.undoable);
   clearTimeout(_autosaveT);_autosaveT=null;_autosaveFirst=0;
   S=freshState(S);
   dirty=true;if(!persist()){S=previousState;_wipeFailures.push('journal');throw new Error(t('import_unsaved'));}
+  clearSummaryDrafts();
   try{localStorage.removeItem(GEMINI_KEY_SK);}catch(e){}
   aiInsightCache=null;aiInsightPeriod=null;
 try{localStorage.removeItem(PENDING_WIPE_KEY);}catch(e){}

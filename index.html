@@ -1,7 +1,9 @@
 <!DOCTYPE html>
 <!--
-  ЩОДЕННИК · ВЕРСІЯ 76.6
-  Файл: 76.6_day-description.html
+  ЩОДЕННИК · ВЕРСІЯ 76.7
+  Файл: 76.7_day-description.html
+  Зміни 76.7 — Опис дня, етап E:
+  Додано виділення тексту та окреме керування розгортанням для клавіатури й екранного читача.
   Зміни 76.6 — Опис дня, етап D:
   Імпорт попереджає про заміну локальних днів. Експорт за період обмежує пов’язані дані.
   Зміни 76.5 — Опис дня, етап C:
@@ -390,7 +392,7 @@ if(remBtn)remBtn.addEventListener('click',()=>{requirePinVerification(()=>{const
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Щоденник">
-<title>Safe Place · 76.6 Day description</title>
+<title>Safe Place · 76.7 Day description</title>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="rgb(250 249 245)">
 <link rel="apple-touch-icon" href="/icon-192.png">
@@ -1218,7 +1220,8 @@ a,button,[role=button]{transition:color var(--tr),background var(--tr),border-co
 .summary-entry-text{font-size:var(--sm);line-height:1.55;white-space:pre-wrap;overflow-wrap:break-word;word-break:normal;hyphens:none;order:1}
 .summary-entry-text-shell{position:relative;order:1}
 .summary-entry-text-shell.is-overflowing{cursor:pointer}
-.summary-entry-text-shell.is-overflowing:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:var(--r1)}
+.summary-entry-disclosure{position:absolute;inset:auto 0 0 auto;width:1px;height:1px;padding:0;overflow:hidden;white-space:nowrap;clip-path:inset(50%);border:0}
+.summary-entry-disclosure:focus-visible{z-index:1;width:auto;height:auto;min-height:44px;padding:var(--s2);clip-path:none;outline:2px solid var(--pri);outline-offset:2px;border-radius:var(--r1);background:var(--surface);color:var(--tx)}
 .summary-entry-text.is-collapsed{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:10;overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 calc(100% - 1.9em),transparent 100%);mask-image:linear-gradient(to bottom,#000 0,#000 calc(100% - 1.9em),transparent 100%)}
 #day-summary,.summary-entry-edit{line-height:1.45}
 .summary-entry-edit{min-height:90px;max-height:none;margin-top:2px;color:var(--tx);width:100%;overflow-y:hidden;overflow-wrap:anywhere;word-break:break-word;white-space:pre-wrap}
@@ -1317,9 +1320,10 @@ html.modal-open .page{overflow-y:hidden}
   -webkit-touch-callout:default;
 }
 
-/* App chrome cannot be selected by a long press. Editing fields remain selectable. */
+/* Keep long-press selection available in editors and saved journal messages. */
 body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 :is(input,textarea,[contenteditable]:not([contenteditable="false"])),[contenteditable]:not([contenteditable="false"]) *{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+#summary-entries [data-se-text],#summary-entries [data-se-text] *{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 /* 71.0: responsive presentation; storage and viewport controllers unchanged. */
 :root{color-scheme:light}
 [data-theme="dark"]{color-scheme:dark}
@@ -2273,7 +2277,7 @@ import_cleanup:"Імпорт не збережено. Не вдалося при
   editing_label:'✏️ Редагуєш:',back_today:'← Сьогодні',
   streak_current:'Поточний',streak_record:'Рекорд',streak_start:'Початок стріку',streak_total:'Всього днів',
   btn_save_cs:'✓ Зберегти',btn_cancel_cs:'✗ Скасувати',
-  habit_daily:'Щодня',habit_goal_weekly:'З ціллю на тиждень',habit_times_week:'Скільки разів на тиждень?',habit_edit_title:'Редагувати звичку',habit_new_title:'Нова звичка',habit_save:'Зберегти',settings_cover_btn:'🖼️ Обрати обкладинку',settings_cover_remove:'🗑️ Видалити обкладинку',settings_group_export:'📤 Експорт',settings_group_import:'📥 Імпорт записів',settings_group_danger:'Видалення даних',settings_export:'📤 Експорт всього щоденника',settings_export_period_lbl:'📆 Період',settings_export_period_btn:'📤 Експортувати цей період',settings_import:'📥 Імпорт записів',settings_export_voice:'🎙️ Експорт голосових',settings_import_voice:'📥 Імпорт голосових',settings_clear:'🗑️ Очистити всі дані',settings_gemini_sub:'AI працює через Google Gemini: текст надсилається лише після підтвердження. Потрібен інтернет.',settings_gemini_link:'Отримати ключ',settings_gemini_save:'Зберегти ключ',settings_footer:'Записи зберігаються локально · AI використовує зовнішній сервіс · Версія 76.6',habit_daily:'Щодня',habit_times:'× на тиждень',
+  habit_daily:'Щодня',habit_goal_weekly:'З ціллю на тиждень',habit_times_week:'Скільки разів на тиждень?',habit_edit_title:'Редагувати звичку',habit_new_title:'Нова звичка',habit_save:'Зберегти',settings_cover_btn:'🖼️ Обрати обкладинку',settings_cover_remove:'🗑️ Видалити обкладинку',settings_group_export:'📤 Експорт',settings_group_import:'📥 Імпорт записів',settings_group_danger:'Видалення даних',settings_export:'📤 Експорт всього щоденника',settings_export_period_lbl:'📆 Період',settings_export_period_btn:'📤 Експортувати цей період',settings_import:'📥 Імпорт записів',settings_export_voice:'🎙️ Експорт голосових',settings_import_voice:'📥 Імпорт голосових',settings_clear:'🗑️ Очистити всі дані',settings_gemini_sub:'AI працює через Google Gemini: текст надсилається лише після підтвердження. Потрібен інтернет.',settings_gemini_link:'Отримати ключ',settings_gemini_save:'Зберегти ключ',settings_footer:'Записи зберігаються локально · AI використовує зовнішній сервіс · Версія 76.7',habit_daily:'Щодня',habit_times:'× на тиждень',
   em_modal_title:'Додати свою емоцію',em_example_ph:'Наприклад: натхненний 🚀',
   em_type_lbl:'Тип емоції (для графіку настрою):',
   em_pos:'😊 Позитивна',em_neu:'😐 Нейтральна',em_neg:'😔 Негативна',
@@ -2378,7 +2382,7 @@ import_cleanup:"Import was not saved. New unlinked media could not be removed an
   editing_label:'✏️ Editing:',back_today:'← Today',
   streak_current:'Current',streak_record:'Record',streak_start:'Streak start',streak_total:'Total days',
   btn_save_cs:'✓ Save',btn_cancel_cs:'✗ Cancel',
-  habit_daily:'Daily',habit_goal_weekly:'Weekly goal',habit_times_week:'How many times per week?',habit_edit_title:'Edit habit',habit_new_title:'New habit',habit_save:'Save',settings_cover_btn:'🖼️ Choose cover',settings_cover_remove:'🗑️ Remove cover',settings_group_export:'📤 Export',settings_group_import:'📥 Import',settings_group_danger:'Delete data',settings_export:'📤 Export entire journal',settings_export_period_lbl:'📆 Period',settings_export_period_btn:'📤 Export this period',settings_import:'📥 Import entries',settings_export_voice:'🎙️ Export voice notes',settings_import_voice:'📥 Import voice notes',settings_clear:'🗑️ Clear all data',settings_gemini_sub:'AI uses Google Gemini: text is sent only after confirmation. Internet required.',settings_gemini_link:'Get API key',settings_gemini_save:'Save key',settings_footer:'Entries stored locally · AI uses an external service · Version 76.6',habit_daily:'Daily',habit_times:'× per week',
+  habit_daily:'Daily',habit_goal_weekly:'Weekly goal',habit_times_week:'How many times per week?',habit_edit_title:'Edit habit',habit_new_title:'New habit',habit_save:'Save',settings_cover_btn:'🖼️ Choose cover',settings_cover_remove:'🗑️ Remove cover',settings_group_export:'📤 Export',settings_group_import:'📥 Import',settings_group_danger:'Delete data',settings_export:'📤 Export entire journal',settings_export_period_lbl:'📆 Period',settings_export_period_btn:'📤 Export this period',settings_import:'📥 Import entries',settings_export_voice:'🎙️ Export voice notes',settings_import_voice:'📥 Import voice notes',settings_clear:'🗑️ Clear all data',settings_gemini_sub:'AI uses Google Gemini: text is sent only after confirmation. Internet required.',settings_gemini_link:'Get API key',settings_gemini_save:'Save key',settings_footer:'Entries stored locally · AI uses an external service · Version 76.7',habit_daily:'Daily',habit_times:'× per week',
   em_modal_title:'Add custom emotion',em_example_ph:'E.g.: inspired 🚀',
   em_type_lbl:'Emotion type (for mood chart):',
   em_pos:'😊 Positive',em_neu:'😐 Neutral',em_neg:'😔 Negative',
@@ -2918,7 +2922,7 @@ function renderEntryEmotionTrigger(entry,en){
   return `<button type="button" class="summary-entry-btn se-emo-mini-trigger${isOpen?' open':''}" data-se-emo-trigger="${esc(entry.id)}" aria-label="${en?'Emotion':'Емоція'}" title="${en?'Emotion':'Емоція'}"${cl?` style="color:${esc(cl)}"`:''}>😶</button>`;
 }
 
-function renderEntryEmotionUI(entry,en){
+function renderEntryEmotionUI(entry,en,index){
   const emos=ensureEntryEmotions(entry);
   const d=day();
   const isOpen=openEmoDropdownEntryId===entry.id;
@@ -2931,8 +2935,10 @@ function renderEntryEmotionUI(entry,en){
     </div>`;
   } else {
     const expanded=expandedSummaryEntryId===entry.id;
+    const textId='summary-post-text-'+index;
     html+=`<div class="summary-entry-text-shell${expanded?' is-expanded':''}" data-se-text-shell="${esc(entry.id)}">
-      <div class="summary-entry-text${expanded?'':' is-collapsed'}" data-se-text="${esc(entry.id)}">${escWithTags(entry.text)}</div>
+      <div id="${textId}" class="summary-entry-text${expanded?'':' is-collapsed'}" data-se-text="${esc(entry.id)}">${escWithTags(entry.text)}</div>
+      <button type="button" class="summary-entry-disclosure" aria-controls="${textId}" hidden></button>
     </div>`;
   }
   if(emos.length){
@@ -3097,17 +3103,10 @@ function applySummaryExpansion(shell, isLong){
   shell.classList.toggle('is-overflowing',isLong);
   shell.classList.toggle('is-expanded',expanded);
   shell.querySelector('[data-se-text]').classList.toggle('is-collapsed',isLong&&!expanded);
-  if(isLong){
-    shell.setAttribute('role','button');
-    shell.tabIndex=0;
-    shell.setAttribute('aria-expanded',String(expanded));
-    shell.setAttribute('aria-label',t(expanded?'summary_collapse_aria':'summary_expand_aria'));
-  }else{
-    shell.removeAttribute('role');
-    shell.removeAttribute('tabindex');
-    shell.removeAttribute('aria-expanded');
-    shell.removeAttribute('aria-label');
-  }
+  const disclosure=shell.querySelector('.summary-entry-disclosure');
+  disclosure.hidden=!isLong;
+  disclosure.setAttribute('aria-expanded',String(expanded));
+  disclosure.textContent=t(expanded?'summary_collapse_aria':'summary_expand_aria');
 }
 
 function syncSummaryTextOverflow(root){
@@ -3154,7 +3153,7 @@ function renderSummaryEntries(){
   if(hasPrev || hasNext){
     html+=`<div class="summary-page-controls"><button type="button" class="summary-page-btn" id="summary-prev-btn" ${hasPrev?'':'disabled'}>${en?'← Back':'← Назад'}</button><div class="summary-page-label">${summaryPage+1}/${totalPages}</div><button type="button" class="summary-page-btn" id="summary-next-btn" ${hasNext?'':'disabled'}>${en?'Next →':'Далі →'}</button></div>`;
   }
-  html+=visible.map(e=>{
+  html+=visible.map((e,index)=>{
     const editing=summaryEditingId===e.id;
     const excluded=e.includeInDigest===false;
     return `<div class="summary-entry${excluded?' summary-entry-excluded':''}${e.type==='voice'?' summary-entry-voice':''}" data-seid="${esc(e.id)}">
@@ -3169,7 +3168,7 @@ function renderSummaryEntries(){
       </div>
       ${editing && e.type!=='voice'
         ? `<div><textarea class="txt-input summary-entry-edit" data-se-ta="${esc(e.id)}" rows="4">${esc(e.text)}</textarea><div style="display:flex;gap:8px;margin-top:8px"><button type="button" class="add-btn" data-se-save="${esc(e.id)}" style="flex:1">${en?'Save':'Зберегти'}</button><button type="button" class="add-btn" data-se-cancel="${esc(e.id)}" style="flex:1;background:var(--off);color:var(--txm);border:1.5px solid var(--bdr)">${en?'Cancel':'Скасувати'}</button></div></div>`
-        : renderEntryEmotionUI(e,en)}
+        : renderEntryEmotionUI(e,en,index)}
     </div>`;
   }).join('');
   wrap.innerHTML=html;
@@ -3189,18 +3188,28 @@ function renderSummaryEntries(){
     if(willOpen)entry.classList.add('actions-open');
   }));
   wrap.querySelectorAll('[data-se-text-shell]').forEach(shell=>{
-    const toggle=(e)=>{
+    const text=shell.querySelector('[data-se-text]');
+    const disclosure=shell.querySelector('.summary-entry-disclosure');
+    let selecting=false;
+    const textIsSelected=()=>{
+      const selection=window.getSelection();
+      return selection?.rangeCount>0&&!selection.isCollapsed&&selection.getRangeAt(0).intersectsNode(text);
+    };
+    const toggle=()=>{
       if(!shell.classList.contains('is-overflowing'))return;
-      e.preventDefault();e.stopPropagation();
       const previous=wrap.querySelector('[data-se-text-shell].is-expanded');
       const id=shell.dataset.seTextShell;
       expandedSummaryEntryId=expandedSummaryEntryId===id?null:id;
       if(previous&&previous!==shell)applySummaryExpansion(previous,true);
       applySummaryExpansion(shell,true);
     };
-    shell.addEventListener('click',toggle);
-    shell.addEventListener('keydown',e=>{
-      if(e.key==='Enter'||e.key===' '){toggle(e);}
+    disclosure.addEventListener('click',toggle);
+    text.addEventListener('pointerdown',()=>{selecting=textIsSelected();});
+    text.addEventListener('contextmenu',()=>{selecting=true;});
+    text.addEventListener('click',()=>{
+      const preserveSelection=selecting||textIsSelected();
+      selecting=false;
+      if(!preserveSelection)toggle();
     });
   });
   const prev=document.getElementById('summary-prev-btn');
@@ -5087,7 +5096,7 @@ let _voiceStarting=false;
 // ═══ UNIFIED DIALOGS & ERRORS ═══
 // One window (same look as the info slider, no picture) for errors, warnings, summaries and confirmations.
 // All text goes in via textContent, never as HTML.
-const APP_VERSION='76.6';
+const APP_VERSION='76.7';
 const _errLog=[];
 function _redact(s){
   return String(s==null?'':s).replace(/([?&]key=)[^&\s"']+/gi,'$1***').replace(/AIza[0-9A-Za-z_\-]{20,}/g,'AIza***');

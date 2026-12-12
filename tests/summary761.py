@@ -52,8 +52,8 @@ def check_stage_a(page):
     editor.evaluate('el => el.setSelectionRange(3, 8)')
     neighbour = page.locator('#summary-entries .is-overflowing')
     for expanded in ('true', 'false'):
-        neighbour.click()
-        assert neighbour.get_attribute('aria-expanded') == expanded
+        neighbour.locator('[data-se-text]').click()
+        assert neighbour.get_by_role('button').get_attribute('aria-expanded') == expanded
         assert editor.input_value() == 'Edited text waiting to be saved'
     page.locator('[data-se-digest]').first.evaluate('el => el.click()')
     assert editor.input_value() == 'Edited text waiting to be saved'
@@ -89,6 +89,62 @@ def check_stage_a(page):
         if hidden:
             assert page.evaluate("day().emotions.some(e => e.comments.some(c => c.text === 'HIDDEN_COMMENT'))")
             page.evaluate('id => toggleSummaryEntryDigest(id)', seed['hidden'])
+
+
+def check_stage_e(page):
+    message = "Копіювати цей текст #робота\n" + "\n".join(f"Додатковий рядок {i}" for i in range(12))
+    page.evaluate("text => {addSummaryEntry(text);addSummaryEntry('Короткий пост');renderSummary();}", message)
+    shell = page.locator('.summary-entry-text-shell.is-overflowing')
+    disclosure = shell.get_by_role('button', name='Розгорнути повідомлення')
+    disclosure.wait_for()
+    text = shell.locator('[data-se-text]')
+    button = shell.locator('button')
+    assert page.get_by_role('button', name='Розгорнути повідомлення').count() == 1
+    cdp = page.context.new_cdp_session(page)
+    cdp.send('Accessibility.enable')
+    nodes = cdp.send('Accessibility.getFullAXTree')['nodes']
+    read_text = ''.join(
+        node.get('name', {}).get('value', '') for node in nodes
+        if not node['ignored'] and node.get('role', {}).get('value') == 'StaticText'
+    )
+    assert 'Копіювати цей текст' in read_text and 'Додатковий рядок 11' in read_text
+    assert button.get_attribute('aria-controls') == text.get_attribute('id')
+
+    for _ in range(90):
+        page.keyboard.press('Tab')
+        if button.evaluate('el => document.activeElement===el'):
+            break
+    else:
+        raise AssertionError('Tab did not reach disclosure')
+    for key, expanded in [('Enter','true'),('Space','false'),('Space','true')]:
+        page.keyboard.press(key)
+        assert button.get_attribute('aria-expanded') == expanded
+        assert button.evaluate('el => document.activeElement===el')
+    button.evaluate('el => el.blur()')
+    text.scroll_into_view_if_needed()
+    points = text.evaluate('''el => {
+        const node=el.firstChild, range=document.createRange();
+        range.setStart(node,0); range.setEnd(node,1);
+        const start=range.getBoundingClientRect();
+        range.setStart(node,17); range.setEnd(node,18);
+        const end=range.getBoundingClientRect();
+        return [start.left+1,start.top+5,end.right-1,end.top+5];
+    }''')
+    page.mouse.move(*points[:2])
+    page.mouse.down()
+    page.mouse.move(*points[2:],steps=15)
+    page.mouse.up()
+    selected = page.evaluate('getSelection().toString()')
+    assert 'Копіювати цей' in selected
+    page.context.grant_permissions(['clipboard-read','clipboard-write'])
+    page.keyboard.press('Control+c')
+    assert page.evaluate('navigator.clipboard.readText()') == selected
+    text.evaluate('el => el.click()')
+    assert button.get_attribute('aria-expanded') == 'true'
+    assert page.locator('.summary-entry.actions-open').count() == 0
+    page.evaluate('getSelection().removeAllRanges()')
+    text.click()
+    assert button.get_attribute('aria-expanded') == 'false'
 
 
 try:
@@ -131,8 +187,7 @@ try:
             assert shells.count() == 2
             assert page.locator(".summary-entry-text-shell.is-overflowing").count() == 2
             assert page.locator(".summary-entry-text.is-collapsed").count() == 2
-            assert page.locator(".summary-entry-expand").count() == 0
-            assert shells.first.get_attribute("aria-label") == "Розгорнути повідомлення"
+            assert shells.first.get_by_role('button',name='Розгорнути повідомлення').get_attribute('aria-expanded') == 'false'
 
             page.locator("[data-se-text]").first.click()
             page.wait_for_timeout(40)
@@ -155,10 +210,8 @@ try:
 
             page.evaluate("S.settings.lang='en'; summaryEditingId=null; expandedSummaryEntryId=null; renderSummaryEntries()")
             page.wait_for_timeout(80)
-            assert shells.first.get_attribute("aria-label") == "Expand message"
-            assert "Show full text" not in page.locator("#summary-entries").inner_text()
-            shells.first.focus()
-            shells.first.press("Enter")
+            disclosure = shells.first.get_by_role('button',name='Expand message')
+            disclosure.press("Enter")
             page.wait_for_timeout(40)
             assert "is-expanded" in (shells.first.get_attribute("class") or "")
             assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth")
@@ -170,9 +223,14 @@ try:
         page.goto(url)
         check_stage_a(page)
         context.close()
+        context = browser.new_context(viewport={"width": 390, "height": 844})
+        page = context.new_page()
+        page.goto(url)
+        check_stage_e(page)
+        context.close()
         browser.close()
 finally:
     server.shutdown()
     server.server_close()
 
-print("PASS: adaptive summary editing, preserved drafts and AI comment privacy")
+print("PASS: adaptive summary editing, preserved drafts, AI comment privacy, keyboard disclosure and text copying")

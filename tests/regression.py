@@ -137,7 +137,10 @@ def pin(p,c):
  p.locator('#pin-input').fill('9999');p.locator('#pin-submit').click();check(ev(p,"document.getElementById('lock-screen').style.display==='flex'&&getPinAttempts()===1"))
  p.locator('#pin-input').fill('1234');p.locator('#pin-submit').click();p.wait_for_timeout(200);check(ev(p,"document.getElementById('lock-screen').style.display==='none'&&!document.getElementById('app').inert"));return 'Real PIN state/hash, wrong attempt, correct unlock and background isolation'
 def select_controls(p,c):
- out=ev(p,"""()=>{const host=document.createElement('div');host.innerHTML='<button><span>Label</span></button><div role="button"><input value="Edit"></div><p>Journal text</p>';document.body.append(host);const get=q=>getComputedStyle(host.querySelector(q)).userSelect;const r={button:get('button'),label:get('span'),input:get('input'),text:get('p')};host.remove();return r}""");check(out['button']==out['label']=='none' and out['input']=='text' and out['text']!='none',out)
+ out=ev(p,"""()=>{const host=document.createElement('div');host.innerHTML='<button><span>Label</span></button><div role="button"><input value="Edit"></div>';document.body.append(host);const get=q=>getComputedStyle(host.querySelector(q)).userSelect;const r={button:get('button'),label:get('span'),input:get('input')};host.remove();return r}""")
+ check(out['button']==out['label']=='none' and out['input']=='text',out)
+ ev(p,"addSummaryEntry('Текст #робота');renderSummaryEntries()")
+ check(p.locator('#summary-entries [data-se-text]').evaluate("el=>getComputedStyle(el).userSelect==='text'&&getComputedStyle(el.firstElementChild).userSelect==='text'"))
  open_summary(p);p.locator('#day-summary').fill('copy and paste');p.locator('#day-summary').press('Control+a');p.locator('#day-summary').press('Backspace');p.locator('#day-summary').fill('edited');check(p.locator('#day-summary').input_value()=='edited');return 'Computed CSS and keyboard editing; native iOS long-press menu not exercised'
 def pwa(p,c):
  ev(p,'async()=>{await navigator.serviceWorker.ready}');p.reload();p.wait_for_function('navigator.serviceWorker.controller!==null');ev(p,"addSummaryEntry('offline stored')");c.set_offline(True);p.reload();check(ev(p,"day().summary.includes('offline stored')"))

@@ -80,7 +80,10 @@ def roundtrip(p,c):
  const d=S.days['2026-09-01'];return {days:Object.keys(S.days).filter(k=>k.startsWith('2026-09')).length,text:d.summary,photo:(await _photoGet(d.photoIds))[0],voice:Array.from(new Uint8Array(await (await _voiceGet(d.summaryEntries.find(e=>e.type==='voice').audioId)).arrayBuffer())),tree:S.ideaTree,habits:S.habits,logs:S.habitLog};
  }""")
  check(got['days']==30 and 'День 1 🧪' in got['text']);check(got['photo']=='data:image/png;base64,'+base64.b64encode(PNG).decode());check(got['voice']==WAV);check(len(got['tree']['roots'][0]['children'])==1 and len(got['habits'])==1 and len(got['logs'])==1)
- q.locator('#import-file').set_input_files({'name':'journal.zip','mimeType':'application/zip','buffer':bytes(archive)});q.wait_for_selector('#app-toast.show');check(ev(q,"S.days['2026-09-01'].summaryEntries.length===2&&S.ideaTree.roots.length===1"));target.close()
+ q.locator('#import-file').set_input_files({'name':'journal.zip','mimeType':'application/zip','buffer':bytes(archive)})
+ q.locator('#err-dlg .ob-next').click()
+ q.wait_for_function("!document.getElementById('import-file').disabled")
+ check(ev(q,"S.days['2026-09-01'].summaryEntries.length===2&&S.ideaTree.roots.length===1"));target.close()
  return 'Real export builder → ZIP → clean context file input import; 30 days/photos + WAV/tree/habit; media bytes exact; repeated import no duplicate entries'
 def oldformat(p,c):
  result=ev(p,"()=>importJournalJson({days:{'2020-01-01':{summary:'legacy text',dayRating:7,ideas:['old idea']}},settings:{dark:false}},'uk')")
@@ -261,8 +264,9 @@ def summary_stage_c(p,c):
  try:
   q=qctx.new_page()
   q.goto(URL)
-  for _ in range(2):
+  for attempt in range(2):
    q.locator('#import-file').set_input_files({'name':'stage-c.zip','mimeType':'application/zip','buffer':bytes(data['zip'])})
+   if attempt:q.locator('#err-dlg .ob-next').click()
    q.wait_for_function("!document.getElementById('import-file').disabled && getAllTagsSorted().includes('#НоваМітка')")
   q.reload()
   check(ev(q,"S.customTags.filter(tag=>toCanonicalTag(tag)==='#новамітка').length===1"))
@@ -275,11 +279,78 @@ def summary_stage_c(p,c):
   qctx.close()
  return 'Author spelling across reload and ZIP; bilingual filters/search; apostrophes; day counts; period and full dictionaries'
 
+def summary_stage_d(p,c):
+ payload=ev(p,"""async ({wav,png})=>{
+  const first='2026-10-10',last='2026-10-11',before='2026-10-09',after='2026-10-12';
+  const morning=addSummaryEntry('MORNING_VERSION',first);
+  addSummaryEntry('LAST_INCLUDED',last);
+  addSummaryEntry('OUTSIDE_BEFORE',before);
+  addSummaryEntry('OUTSIDE_AFTER',after);
+  for(const [key,id] of [[first,'in'],[before,'out']]){
+    await _voicePut(id,new Blob([new Uint8Array(wav)],{type:'audio/wav'}));
+    addVoiceSummaryEntry(id,0.5,key);
+    await _photoPut(id,'data:image/png;base64,'+png);
+    day(key).photoIds=[id];
+  }
+  S.rollups={'2026-10':'OUTSIDE_ROLLUP','Y2026':'OUTSIDE_YEAR'};
+  S.settings.bg='OUTSIDE_COVER';
+  S.habits=[{id:'habit_with_underscore',name:'Included habit'},{id:'old',name:'OUTSIDE_HABIT'}];
+  setHabitDone('habit_with_underscore',last,true);
+  setHabitDone('old',before,true);
+  S.ideaTree={roots:[{id:'parent',date:before,text:'OUTSIDE_PARENT',children:[
+    {id:'child',date:first,text:'INCLUDED_CHILD',children:[]}
+  ]},{id:'undated',text:'OUTSIDE_UNDATED',children:[]}],_migrated:true};
+  S.ideaMeta={parent:{tags:['OUTSIDE_META']},child:{tags:['INCLUDED_META']}};
+  S.ideaStatus={parent:'done',child:'pending'};
+  markNow();
+  const period=await buildPeriodExportObj(first,last);
+  const full=await buildFullExportObj();
+  const archive=await buildCombinedZip(period,'journal.json');
+  const zip=await JSZip.loadAsync(archive.zipBlob);
+  const json=await zip.file('journal.json').async('string');
+  const entries=JSON.parse(await zip.file('voice/manifest.json').async('string')).entries;
+  const files=Object.keys(zip.files).filter(name=>!zip.files[name].dir).sort();
+  if(json.includes('OUTSIDE_')||Object.keys(period.days).join()!==[first,last].join()||
+     Object.keys(period.habitLog).join()!=='habit_with_underscore_'+last||
+     Object.keys(period.ideaStatus).join()!=='child'||period.ideaTree.roots[0].id!=='child'||
+     files.join()!=='journal.json,photos/in.png,voice/in.webm,voice/manifest.json'||
+     entries.length!==1||entries[0].dayKey!==first||
+     !full.rollups['2026-10']||!full.habitLog['old_'+before]){
+    throw new Error('Period or full backup content is incorrect: '+files.join());
+  }
+  updateSummaryEntry(morning.id,'EVENING_EDIT',first);
+  addSummaryEntry('EVENING_EXTRA',first);
+  day(first).draftText='EVENING_DRAFT';
+  markNow();
+  window.beforeImport={journal:localStorage.getItem(SK),media:JSON.stringify(await _mediaKeys())};
+  return Array.from(new Uint8Array(await archive.zipBlob.arrayBuffer()));
+ }""",{'wav':WAV,'png':base64.b64encode(PNG).decode()})
+ file={'name':'stage-d.zip','mimeType':'application/zip','buffer':bytes(payload)}
+ upload=p.locator('#import-file')
+ upload.set_input_files(file)
+ dialog=p.locator('#err-dlg')
+ check(dialog.locator('#err-dlg-title').inner_text()=='Імпорт замінить наявні дні')
+ warning=dialog.locator('#err-dlg-text').inner_text()
+ for clause in ('повністю замінено: 2','без відповідника в архіві: 1','посиланням на аудіо: 1','замінено або втрачено: 1'):
+  check(clause in warning,warning)
+ dialog.get_by_role('button',name='Скасувати',exact=True).click()
+ p.wait_for_function("!document.getElementById('import-file').disabled")
+ check(ev(p,"async()=>beforeImport.journal===localStorage.getItem(SK)&&beforeImport.media===JSON.stringify(await _mediaKeys())"))
+ upload.set_input_files(file)
+ dialog.get_by_role('button',name='Імпортувати й замінити').click()
+ p.wait_for_function("!document.getElementById('import-file').disabled")
+ p.reload()
+ check(ev(p,"""()=>S.days['2026-10-10'].summary==='MORNING_VERSION'&&
+   !S.days['2026-10-10'].draftText&&S.days['2026-10-09'].summary==='OUTSIDE_BEFORE'&&
+   S.ideaTree.roots.filter(node=>node.id==='child').length===0&&findIdeaNode('child').node.text==='INCLUDED_CHILD'"""))
+ return 'Exact replacement counts, cancel preserves journal and media, ZIP bounded by dates, full backup retains history'
+
 with sync_playwright() as pw:
  browser=pw.chromium.launch(executable_path='/usr/bin/chromium',headless=True,args=['--no-sandbox','--autoplay-policy=no-user-gesture-required'])
  cases=[('submitted',[1,2],submitted),('edit_flush',[3],edit),('structured_data',[4,6],structured),('preferences',[5],preferences),('unsent_draft',['draft'],draft),('photos_limit_reload',[7,8],photos),('photo_day_switch',[9],photo_switch),('photo_decode_failure',[11],photo_bad),('voice_storage_playback',[12],voice),('full_roundtrip',[13,14,15,16,17],roundtrip),('legacy_format',[18],oldformat),('invalid_files',[19],invalid),('separate_voice',[20],separate_voice),('quota_retry',['quota'],quota),('corrupt_recovery',['corrupt'],corrupt),('import_rollback',['rollback'],import_rollback),('idb_atomic_abort',['idb'],idb_abort),('ai_consent',[22,23,24,25,26,27],ai),('ai_network',[28],ai_offline),('pin_auth',[45,46],pin),('selection',[49,50,51,52,53],select_controls),('pwa_offline',[21],pwa)]
  cases.append(('summary_stage_b',['76.4'],summary_stage_b))
  cases.append(('summary_stage_c',['76.5'],summary_stage_c))
+ cases.append(('summary_stage_d',['76.6'],summary_stage_d))
  for name,ids,fn in cases:
   import sys
   if len(sys.argv)==1 or name in sys.argv[1:]:run(name,ids,fn)

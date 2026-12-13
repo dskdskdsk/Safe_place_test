@@ -6,7 +6,7 @@ From the repository root:
 
 ```sh
 python tests/test_fixes.py
-python tests/regression.py
+TEST_OPTIONAL_FEATURES=1 python tests/regression.py
 python tests/mobile.py
 ```
 
@@ -51,3 +51,10 @@ Results/screenshots: `tests/artifacts/edit731/`.
 without collapse controls; only pre-existing collapsible Today, Dashboard and Settings
 modules start closed and persist independent state, language and theme across two reloads.
 Results/screenshots: `tests/artifacts/collapse372/`.
+
+
+76.12.2.2 introduces off defaults for AI and voice. Run clean-profile preference checks with
+`python tests/feature_defaults761222.py`. Legacy functional suites that exercise enabled AI
+or voice can use `TEST_OPTIONAL_FEATURES=1 python tests/regression.py` (or another suite
+using the shared regression fixture). This opt-in fixture sets missing optional preferences
+in isolated test contexts and preserves existing values and malformed journals.

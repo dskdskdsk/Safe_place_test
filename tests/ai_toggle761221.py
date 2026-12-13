@@ -5,6 +5,7 @@ exec(src[:src.index('with sync_playwright() as pw:')],globals())
 
 def setup(p):
  p.wait_for_function('_writeReady')
+ ev(p,'setAiEnabled(true)')
  ev(p,"""()=>{
  localStorage.setItem(GEMINI_KEY_SK,'SYNTHETIC_KEY');
  window.entry=addSummaryEntry('Test post');toggleSummaryEntryDigest(entry.id);

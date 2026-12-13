@@ -4,6 +4,26 @@ from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from functools import partial
 from threading import Thread
 from playwright.sync_api import sync_playwright
+# Optional capabilities are enabled explicitly for legacy functional suites.
+# Clean-profile defaults are tested separately without this environment variable.
+import os
+if os.environ.get('TEST_OPTIONAL_FEATURES')=='1':
+ from playwright.sync_api import Browser
+ _new_context=Browser.new_context
+ def enabled_context(self,*args,**kwargs):
+  ctx=_new_context(self,*args,**kwargs)
+  ctx.add_init_script('''(() => {
+    try {
+      const raw=localStorage.getItem('journal_v3');
+      const data=raw?JSON.parse(raw):{days:{},settings:{}};
+      data.settings=data.settings||{};
+      let changed=false;
+      for(const key of ['showAi','showVoice'])if(data.settings[key]===undefined){data.settings[key]=true;changed=true}
+      if(changed)localStorage.setItem('journal_v3',JSON.stringify(data));
+    }catch{}
+  })()''')
+  return ctx
+ Browser.new_context=enabled_context
 OUT=Path(__file__).parent/'artifacts';OUT.mkdir(exist_ok=True)
 class Quiet(SimpleHTTPRequestHandler):
  def log_message(self,*a):pass

@@ -1,7 +1,9 @@
 <!DOCTYPE html>
 <!--
-  ЩОДЕННИК · ВЕРСІЯ 76.11
-  Файл: 76.11_day-description.html
+  ЩОДЕННИК · ВЕРСІЯ 76.11.1
+  Файл: 76.11.1_day-description.html
+  Зміни 76.11.1 — Опис дня:
+  Час повідомлення вирівнюється праворуч без видимих дій. Коментар до емоції закривається при прокручуванні сторінки.
   Зміни 76.11 — Опис дня, етап I:
   Незавершені правки та коментарі відновлюються за датою. Дії повідомлення доступні з клавіатури.
   Зміни 76.10 — Опис дня, етап H:
@@ -406,7 +408,7 @@ if(remBtn)remBtn.addEventListener('click',()=>{requirePinVerification(()=>{const
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Щоденник">
-<title>Safe Place · 76.11 Day description</title>
+<title>Safe Place · 76.11.1 Day description</title>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="rgb(250 249 245)">
 <link rel="apple-touch-icon" href="/icon-192.png">
@@ -1225,7 +1227,7 @@ a,button,[role=button]{transition:color var(--tr),background var(--tr),border-co
 .summary-entries:not(:empty){margin-bottom:var(--s2)}
 .summary-entry{position:relative;width:100%;max-width:100%;align-self:stretch;background:linear-gradient(135deg,var(--fill) 0%,var(--fill-hover) 100%);color:#fff;border-radius:var(--r3);padding:var(--s2) var(--s3);display:flex;flex-direction:column;gap:4px;box-shadow:0 1px 2px oklch(0% 0 0/.08)}
 .summary-entry-voice{background:linear-gradient(135deg,#0c4e54 0%,#1a6b73 100%)}
-.summary-entry-head{display:flex;align-items:center;justify-content:flex-end;gap:6px;order:2}
+.summary-entry-head{display:flex;min-height:30px;align-items:center;justify-content:flex-end;gap:6px;order:2}
 .summary-entry-time{font-size:10px;font-weight:600;color:oklch(100% 0 0/.75);letter-spacing:.02em}
 .summary-entry-actions{display:flex;align-items:center;gap:2px;opacity:0;transition:opacity .15s}
 .summary-entry:hover .summary-entry-actions,.summary-entry:focus-within .summary-entry-actions{opacity:1}
@@ -1423,8 +1425,8 @@ body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none
 /* 73.0 polish: matching composer geometry and compact contextual controls. */
 .row-input>.txt-input{height:44px;min-height:44px;padding:var(--s2) var(--s3);resize:none;overflow-y:auto}
 .row-input>.add-btn{width:44px;height:44px;min-width:44px;min-height:44px}
-.summary-entry-actions{opacity:0!important;visibility:hidden;pointer-events:none}
-.summary-entry:hover .summary-entry-actions,.summary-entry.actions-open .summary-entry-actions{opacity:1!important;visibility:visible;pointer-events:auto}
+.summary-entry-actions{display:none;opacity:0!important;visibility:hidden;pointer-events:none}
+.summary-entry:hover .summary-entry-actions,.summary-entry.actions-open .summary-entry-actions{display:flex;opacity:1!important;visibility:visible;pointer-events:auto}
 .summary-actions-toggle{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;padding:0;border:0}
 .summary-actions-toggle:focus{top:4px;right:4px;width:auto;height:auto;min-height:44px;clip-path:none;z-index:2;padding:0 var(--s2);border-radius:var(--r1);color:var(--tx);background:var(--surface);outline:2px solid var(--pri)}
 .summary-entry-btn{width:30px!important;height:30px!important;min-width:30px!important;min-height:30px!important;font-size:10px}
@@ -2294,7 +2296,7 @@ import_cleanup:"Імпорт не збережено. Не вдалося при
   editing_label:'✏️ Редагуєш:',back_today:'← Сьогодні',
   streak_current:'Поточний',streak_record:'Рекорд',streak_start:'Початок стріку',streak_total:'Всього днів',
   btn_save_cs:'✓ Зберегти',btn_cancel_cs:'✗ Скасувати',
-  habit_daily:'Щодня',habit_goal_weekly:'З ціллю на тиждень',habit_times_week:'Скільки разів на тиждень?',habit_edit_title:'Редагувати звичку',habit_new_title:'Нова звичка',habit_save:'Зберегти',settings_cover_btn:'🖼️ Обрати обкладинку',settings_cover_remove:'🗑️ Видалити обкладинку',settings_group_export:'📤 Експорт',settings_group_import:'📥 Імпорт записів',settings_group_danger:'Видалення даних',ai_history:'Історичні AI-підсумки',settings_export:'📤 Експорт всього щоденника',settings_export_period_lbl:'📆 Період',settings_export_period_btn:'📤 Експортувати цей період',settings_import:'📥 Імпорт записів',settings_export_voice:'🎙️ Експорт голосових',settings_import_voice:'📥 Імпорт голосових',settings_clear:'🗑️ Очистити всі дані',settings_gemini_sub:'AI працює через Google Gemini: текст надсилається лише після підтвердження. Потрібен інтернет.',settings_gemini_link:'Отримати ключ',settings_gemini_save:'Зберегти ключ',settings_footer:'Записи зберігаються локально · AI використовує зовнішній сервіс · Версія 76.11',habit_daily:'Щодня',habit_times:'× на тиждень',
+  habit_daily:'Щодня',habit_goal_weekly:'З ціллю на тиждень',habit_times_week:'Скільки разів на тиждень?',habit_edit_title:'Редагувати звичку',habit_new_title:'Нова звичка',habit_save:'Зберегти',settings_cover_btn:'🖼️ Обрати обкладинку',settings_cover_remove:'🗑️ Видалити обкладинку',settings_group_export:'📤 Експорт',settings_group_import:'📥 Імпорт записів',settings_group_danger:'Видалення даних',ai_history:'Історичні AI-підсумки',settings_export:'📤 Експорт всього щоденника',settings_export_period_lbl:'📆 Період',settings_export_period_btn:'📤 Експортувати цей період',settings_import:'📥 Імпорт записів',settings_export_voice:'🎙️ Експорт голосових',settings_import_voice:'📥 Імпорт голосових',settings_clear:'🗑️ Очистити всі дані',settings_gemini_sub:'AI працює через Google Gemini: текст надсилається лише після підтвердження. Потрібен інтернет.',settings_gemini_link:'Отримати ключ',settings_gemini_save:'Зберегти ключ',settings_footer:'Записи зберігаються локально · AI використовує зовнішній сервіс · Версія 76.11.1',habit_daily:'Щодня',habit_times:'× на тиждень',
   em_modal_title:'Додати свою емоцію',em_example_ph:'Наприклад: натхненний 🚀',
   em_type_lbl:'Тип емоції (для графіку настрою):',
   em_pos:'😊 Позитивна',em_neu:'😐 Нейтральна',em_neg:'😔 Негативна',
@@ -2399,7 +2401,7 @@ import_cleanup:"Import was not saved. New unlinked media could not be removed an
   editing_label:'✏️ Editing:',back_today:'← Today',
   streak_current:'Current',streak_record:'Record',streak_start:'Streak start',streak_total:'Total days',
   btn_save_cs:'✓ Save',btn_cancel_cs:'✗ Cancel',
-  habit_daily:'Daily',habit_goal_weekly:'Weekly goal',habit_times_week:'How many times per week?',habit_edit_title:'Edit habit',habit_new_title:'New habit',habit_save:'Save',settings_cover_btn:'🖼️ Choose cover',settings_cover_remove:'🗑️ Remove cover',settings_group_export:'📤 Export',settings_group_import:'📥 Import',settings_group_danger:'Delete data',ai_history:'Historical AI summaries',settings_export:'📤 Export entire journal',settings_export_period_lbl:'📆 Period',settings_export_period_btn:'📤 Export this period',settings_import:'📥 Import entries',settings_export_voice:'🎙️ Export voice notes',settings_import_voice:'📥 Import voice notes',settings_clear:'🗑️ Clear all data',settings_gemini_sub:'AI uses Google Gemini: text is sent only after confirmation. Internet required.',settings_gemini_link:'Get API key',settings_gemini_save:'Save key',settings_footer:'Entries stored locally · AI uses an external service · Version 76.11',habit_daily:'Daily',habit_times:'× per week',
+  habit_daily:'Daily',habit_goal_weekly:'Weekly goal',habit_times_week:'How many times per week?',habit_edit_title:'Edit habit',habit_new_title:'New habit',habit_save:'Save',settings_cover_btn:'🖼️ Choose cover',settings_cover_remove:'🗑️ Remove cover',settings_group_export:'📤 Export',settings_group_import:'📥 Import',settings_group_danger:'Delete data',ai_history:'Historical AI summaries',settings_export:'📤 Export entire journal',settings_export_period_lbl:'📆 Period',settings_export_period_btn:'📤 Export this period',settings_import:'📥 Import entries',settings_export_voice:'🎙️ Export voice notes',settings_import_voice:'📥 Import voice notes',settings_clear:'🗑️ Clear all data',settings_gemini_sub:'AI uses Google Gemini: text is sent only after confirmation. Internet required.',settings_gemini_link:'Get API key',settings_gemini_save:'Save key',settings_footer:'Entries stored locally · AI uses an external service · Version 76.11.1',habit_daily:'Daily',habit_times:'× per week',
   em_modal_title:'Add custom emotion',em_example_ph:'E.g.: inspired 🚀',
   em_type_lbl:'Emotion type (for mood chart):',
   em_pos:'😊 Positive',em_neu:'😐 Neutral',em_neg:'😔 Negative',
@@ -3311,13 +3313,21 @@ if(!window.seEmoRepositionBound){
     const dd=document.querySelector(`[data-se-emo-dropdown="${CSS.escape(openEmoDropdownEntryId)}"]`);
     if(trg&&dd)positionSeEmoDropdown(trg,dd);
   };
-  const closeOpenSeEmoDropdownOnPageScroll=e=>{
-    if(!openEmoDropdownEntryId)return;
-    if(e.target instanceof Element&&e.target.closest('.se-emo-dropdown'))return;
-    openEmoDropdownEntryId=null;
-    if(typeof renderSummaryEntries==='function')renderSummaryEntries();
+  const closeEmotionOverlaysOnPageScroll=e=>{
+    if(e.target instanceof Element&&e.target.closest('.se-emo-dropdown,.se-emo-tag-note-popover'))return;
+    if(viewingCommentEntryId!==null){
+      viewingCommentEntryId=null;
+      viewingCommentEmotionId=null;
+      const entries=document.getElementById('summary-entries');
+      entries?.querySelector('.se-emo-tag.viewing')?.classList.remove('viewing');
+      entries?.querySelector('.se-emo-tag-note-popover')?.remove();
+    }
+    if(openEmoDropdownEntryId!==null){
+      openEmoDropdownEntryId=null;
+      renderSummaryEntries();
+    }
   };
-  window.addEventListener('scroll',closeOpenSeEmoDropdownOnPageScroll,{passive:true,capture:true});
+  window.addEventListener('scroll',closeEmotionOverlaysOnPageScroll,{passive:true,capture:true});
   window.addEventListener('resize',repositionOpenSeEmoDropdown);
 }
 
@@ -5434,7 +5444,7 @@ function _voiceMime(){
 // ═══ UNIFIED DIALOGS & ERRORS ═══
 // One window (same look as the info slider, no picture) for errors, warnings, summaries and confirmations.
 // All text goes in via textContent, never as HTML.
-const APP_VERSION='76.11';
+const APP_VERSION='76.11.1';
 const _errLog=[];
 function _redact(s){
   return String(s==null?'':s).replace(/([?&]key=)[^&\s"']+/gi,'$1***').replace(/AIza[0-9A-Za-z_\-]{20,}/g,'AIza***');

@@ -38,6 +38,7 @@ def provenance(p,c):
 def rollback(p,c):
  p.wait_for_function('_writeReady');ev(p,"()=>{day().dayRatings=[makeRecordedRating(4,activeDay,new Date())];syncDayRating(day());markNow();renderRating();window.beforeRatings=JSON.stringify(day().dayRatings);window.oldSet=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k===SK)throw new DOMException('quota','QuotaExceededError');return oldSet.call(this,k,v)}}")
  p.locator('#rating-row button').nth(7).click();check(ev(p,'JSON.stringify(day().dayRatings)===beforeRatings'),'add rollback')
+ p.locator('#err-dlg .ob-next').click()
  ev(p,'()=>{ratingChipEditIdx=0;renderRating()}');p.locator('#rating-row button').nth(8).click();check(ev(p,'JSON.stringify(day().dayRatings)===beforeRatings'),'edit rollback');ev(p,'()=>{Storage.prototype.setItem=oldSet}')
  return 'real localStorage failure rolls back value and metadata on add/edit'
 def archives(p,c):

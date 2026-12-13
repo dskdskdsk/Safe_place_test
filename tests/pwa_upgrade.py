@@ -1,0 +1,116 @@
+"""Upgrade an installed 76.2 app on the same origin, then open it offline."""
+import functools
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+import subprocess
+from threading import Thread
+
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+BASE = '82b82660d910e5903c63aba1e887fd7ceb992cfa'
+old_files = {
+    name: subprocess.check_output(['git', 'show', f'{BASE}:{name}'], cwd=ROOT)
+    for name in ('index.html', 'sw.js')
+}
+
+
+class Handler(SimpleHTTPRequestHandler):
+    use_old_release = True
+
+    def log_message(self, *_):
+        pass
+
+    def do_GET(self):
+        path = self.path.partition('?')[0]
+        if path == '/':
+            path = '/index.html'
+        data = old_files.get(path.lstrip('/')) if self.use_old_release else None
+        if data is None:
+            super().do_GET()
+            return
+        self.send_response(200)
+        self.send_header('Content-Type', self.guess_type(path))
+        self.send_header('Cache-Control', 'no-store')
+        self.send_header('Content-Length', str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
+
+server = ThreadingHTTPServer(
+    ('127.0.0.1', 0), functools.partial(Handler, directory=ROOT)
+)
+Thread(target=server.serve_forever, daemon=True).start()
+url = f'http://127.0.0.1:{server.server_port}/'
+
+try:
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(executable_path='/usr/bin/chromium', args=['--no-sandbox'])
+        context = browser.new_context()
+        page = context.new_page()
+        page.goto(url)
+        page.wait_for_function('_writeReady && !!navigator.serviceWorker.controller')
+        assert page.evaluate('APP_VERSION') == '76.2'
+        page.evaluate("""async () => {
+          const message=addSummaryEntry('UPGRADE_MARKER #робота');
+          addEntryEmotion(message.id,'good','KEEP_COMMENT');
+          toggleSummaryEntryDigest(message.id);
+          day().draftText='KEEP_DRAFT';
+          await _voicePut('upgrade_voice',new Blob(['AUDIO_BYTES'],{type:'audio/webm'}));
+          addVoiceSummaryEntry('upgrade_voice',3);
+          markNow();
+        }""")
+        archive = bytes(page.evaluate("""async () => {
+          const {zipBlob}=await buildCombinedZip(await buildFullExportObj(),'journal.json');
+          return Array.from(new Uint8Array(await zipBlob.arrayBuffer()));
+        }"""))
+        Handler.use_old_release = False
+        page.evaluate("""async () => {
+          const previous=navigator.serviceWorker.controller;
+          const registration=await navigator.serviceWorker.ready;
+          await registration.update();
+          if(navigator.serviceWorker.controller===previous){
+            await new Promise(resolve=>navigator.serviceWorker.addEventListener('controllerchange',resolve,{once:true}));
+          }
+        }""")
+        expected_cache = (ROOT / 'sw.js').read_text().split("'")[1]
+        page.wait_for_function("""async expected => {
+          const names=(await caches.keys()).filter(key=>key.startsWith('journal-pwa-'));
+          const shell=await (await caches.open(expected)).match('/index.html');
+          return names.length===1 && names[0]===expected && !!shell;
+        }""", arg=expected_cache)
+        context.set_offline(True)
+        page.reload()
+        page.wait_for_function('_writeReady')
+        assert page.evaluate('APP_VERSION') != '76.2'
+        assert page.evaluate("""async () => {
+          const d=day(), text=d.summaryEntries[0],voice=d.summaryEntries[1];
+          return text.text==='UPGRADE_MARKER #робота' &&
+            text.includeInDigest===false && getEntryEmotionNote(d,text.id,'good')==='KEEP_COMMENT' &&
+            d.draftText==='KEEP_DRAFT' && voice.duration===3 &&
+            await (await _voiceGet(voice.audioId)).text()==='AUDIO_BYTES';
+        }""")
+        page.evaluate("addSummaryEntry('OFFLINE_AFTER_UPGRADE')")
+        page.reload()
+        page.wait_for_function('_writeReady')
+        assert page.evaluate("day().summary.includes('OFFLINE_AFTER_UPGRADE')")
+        restored_context = browser.new_context()
+        restored = restored_context.new_page()
+        restored.goto(url)
+        restored.wait_for_function('_writeReady')
+        restored.locator('#import-file').set_input_files({
+            'name': 'journal-76.2.zip', 'mimeType': 'application/zip', 'buffer': archive
+        })
+        restored.wait_for_function('!document.querySelector("#import-file").disabled && day().summaryEntries.length===2')
+        assert restored.evaluate("""async () => {
+          const d=day(),text=d.summaryEntries[0],voice=d.summaryEntries[1];
+          return text.text.includes('UPGRADE_MARKER') && text.includeInDigest===false &&
+            getEntryEmotionNote(d,text.id,'good')==='KEEP_COMMENT' && d.draftText==='KEEP_DRAFT' &&
+            await (await _voiceGet(voice.audioId)).text()==='AUDIO_BYTES';
+        }""")
+        browser.close()
+finally:
+    server.shutdown()
+    server.server_close()
+
+print('PASS: 76.2 cache upgraded on the same origin, journal and IndexedDB preserved, offline edits persist, 76.2 ZIP imports into a clean profile')

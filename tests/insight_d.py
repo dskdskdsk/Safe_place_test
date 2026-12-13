@@ -2,6 +2,13 @@ from pathlib import Path
 import json
 src=Path(__file__).with_name('regression.py').read_text();exec(src[:src.index('with sync_playwright() as pw:')],globals())
 OUT=Path(__file__).parent/'artifacts'/'insight-d';OUT.mkdir(parents=True,exist_ok=True)
+def open_mood(p):
+ p.locator('[data-page=dash]').click()
+ card=p.locator('.card').filter(has=p.locator('#mood-chart-inner'))
+ if 'mood-collapsed' in (card.get_attribute('class') or '').split():
+  card.locator('.mood-ch').click()
+  p.wait_for_function("""()=>{const body=document.querySelector('#mood-chart-inner').closest('.mood-body');return body.clientHeight>=Math.min(body.scrollHeight,parseFloat(body.style.maxHeight))-2}""")
+
 def ui(p,c):
  p.wait_for_function('_writeReady')
  ev(p,"""()=>{const s={days:{},habitLog:{}};for(let i=1;i<=30;i++){const n=String(i).padStart(2,'0');s.days['2026-09-'+n]={dayRatings:[i%2?2:8]};s.days['2026-10-'+n]={dayRatings:[6]};}let m=readInsightOverview(s,'month','2026-10-01','2026-11-02'),e={candidates:[]};if(!selectMoodCards(m,e).some(c=>c.type==='swings'&&c.current===0))throw Error('missing swings');m.comparison.current.ratings.adjacentPairCount=4;if(selectMoodCards(m,e).some(c=>c.type==='swings'))throw Error('sparse pairs');}""")
@@ -13,7 +20,7 @@ def ui(p,c):
  for lang in ['uk','en']:
   for dark in [False,True]:
    ev(p,"""({lang,dark})=>{S.settings.lang=lang;applyI18n();applyTheme(dark);S.days={};S.habitLog={};S.habits=[{id:'h',name:'<img src=x onerror=alert(1)>'}];for(let i=0;i<84;i++){const k=insightShiftDays(todayKey(),-i);S.days[k]={dayRatings:[i%2?8:5],status:'work',emotions:[{id:'good'}]};if(i%2)S.habitLog['h_'+k]=true;}renderDash()}""",{'lang':lang,'dark':dark})
-   p.locator('[data-page=dash]').click()
+   open_mood(p)
    for period in ['week','month','year','all']:
     p.locator('.mood-tab[data-period='+period+']').click()
     story=p.locator('.mood-story');cards=story.locator('article.mood-insight-slide');check(story.count()==1 and 1<=cards.count()<=4,'one compact window, card limit');check(cards.locator('img').count()==0,'escape')

@@ -34,13 +34,14 @@ def textarea_state(locator):
 
 
 def check_stage_a(page):
+    page.wait_for_function('_writeReady')
     seed = page.evaluate("""() => {
         const allowed = addSummaryEntry('ALLOWED_POST '.repeat(12));
         const hidden = addSummaryEntry('HIDDEN_POST\\n'.repeat(12));
         const emotion = allEmotions()[0].id;
-        addEntryEmotion(allowed.id, emotion, 'ALLOWED_COMMENT');
-        addEntryEmotion(hidden.id, emotion, 'HIDDEN_COMMENT');
-        addManualEmotionComment(emotion, 'MANUAL_COMMENT');
+        if(!addEntryEmotion(allowed.id, emotion, 'ALLOWED_COMMENT') ||
+           !addEntryEmotion(hidden.id, emotion, 'HIDDEN_COMMENT') ||
+           !addManualEmotionComment(emotion, 'MANUAL_COMMENT'))throw Error('Could not write test comments');
         toggleSummaryEntryDigest(hidden.id);
         renderSummary();
         return {allowed: allowed.id, hidden: hidden.id};
@@ -92,6 +93,7 @@ def check_stage_a(page):
 
 
 def check_stage_e(page):
+    page.wait_for_function('_writeReady')
     message = "Копіювати цей текст #робота\n" + "\n".join(f"Додатковий рядок {i}" for i in range(12))
     page.evaluate("text => {addSummaryEntry(text);addSummaryEntry('Короткий пост');renderSummary();}", message)
     shell = page.locator('.summary-entry-text-shell.is-overflowing')
@@ -161,6 +163,7 @@ try:
             errors = []
             page.on("pageerror", lambda error: errors.append(str(error)))
             page.goto(url)
+            page.wait_for_function('_writeReady')
 
             composer = page.locator("#day-summary")
             composer.fill("Один рядок")

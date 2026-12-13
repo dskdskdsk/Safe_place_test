@@ -1,7 +1,13 @@
 <!DOCTYPE html>
 <!--
-  ЩОДЕННИК · ВЕРСІЯ 76.12.1
-  Файл: 76.12.1_day-description.html
+  ЩОДЕННИК · ВЕРСІЯ 76.12.2
+  Файл: 76.12.2_day-description.html
+  Зміни 76.12.2 — Резервні копії та чернетки:
+  - Скасування експорту не показує успішного збереження.
+  - Окремий імпорт голосових зберігає незавершені правки.
+  - Повна заміна дня попереджає про незбережені правки.
+  - Перейменування емоцій переносить їхні чернетки між датами.
+
   Зміни 76.12.1 — Голосові повідомлення:
   - Єдиний плеєр із захистом від запізнілих читань і старих подій.
   - Зупинка звуку при переходах, блокуванні та видаленні.
@@ -414,7 +420,7 @@ if(remBtn)remBtn.addEventListener('click',()=>{requirePinVerification(()=>{const
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Щоденник">
-<title>Safe Place · 76.12.1 Day description</title>
+<title>Safe Place · 76.12.2 Day description</title>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="rgb(250 249 245)">
 <link rel="apple-touch-icon" href="/icon-192.png">
@@ -2236,6 +2242,8 @@ import_missing_title:"В архіві є не всі медіа",
 import_missing_text:"Не знайдено фото: {photos}. Голосових: {voices}. Файлів немає ні серед розпізнаних медіа архіву, ні в локальному сховищі. Це не означає, що весь архів пошкоджений.\n\nМожна відновити записи й доступні медіа. Посилання на відсутні файли залишаться для подальшого відновлення. Дні, які вже є в щоденнику, буде оновлено даними з архіву.",
 import_available:"Відновити доступне",
 import_replace_title:"Імпорт замінить наявні дні",
+import_session_edits:'Після заміни буде втрачено незбережених правок — {count}.',
+edit_emotion_draft_conflict:'Не вдалося перейменувати емоцію, бо для нової назви вже є інша незбережена правка.',
 import_replace_text:"Дні, які буде повністю замінено: {days}.\n\nЛокальні повідомлення без відповідника в архіві: {missing}. Повідомлення з іншим текстом або посиланням на аудіо: {changed}. Дні з чернетками, які буде замінено або втрачено: {drafts}.\nЗміни дозволів AI: {privacy}. Дні зі змінами емоцій або коментарів: {comments}. Чинні заборони AI буде збережено.",
 import_replace_confirm:"Імпортувати й замінити",
 export_period_rollups:"Місячні й річні AI-підсумки входять у повну резервну копію.",
@@ -2302,7 +2310,7 @@ import_cleanup:"Імпорт не збережено. Не вдалося при
   editing_label:'✏️ Редагуєш:',back_today:'← Сьогодні',
   streak_current:'Поточний',streak_record:'Рекорд',streak_start:'Початок стріку',streak_total:'Всього днів',
   btn_save_cs:'✓ Зберегти',btn_cancel_cs:'✗ Скасувати',
-  habit_daily:'Щодня',habit_goal_weekly:'З ціллю на тиждень',habit_times_week:'Скільки разів на тиждень?',habit_edit_title:'Редагувати звичку',habit_new_title:'Нова звичка',habit_save:'Зберегти',settings_cover_btn:'🖼️ Обрати обкладинку',settings_cover_remove:'🗑️ Видалити обкладинку',settings_group_export:'📤 Експорт',settings_group_import:'📥 Імпорт записів',settings_group_danger:'Видалення даних',ai_history:'Історичні AI-підсумки',settings_export:'📤 Експорт всього щоденника',settings_export_period_lbl:'📆 Період',settings_export_period_btn:'📤 Експортувати цей період',settings_import:'📥 Імпорт записів',settings_export_voice:'🎙️ Експорт голосових',settings_import_voice:'📥 Імпорт голосових',settings_clear:'🗑️ Очистити всі дані',settings_gemini_sub:'AI працює через Google Gemini: текст надсилається лише після підтвердження. Потрібен інтернет.',settings_gemini_link:'Отримати ключ',settings_gemini_save:'Зберегти ключ',settings_footer:'Записи зберігаються локально · AI використовує зовнішній сервіс · Версія 76.12.1',habit_daily:'Щодня',habit_times:'× на тиждень',
+  habit_daily:'Щодня',habit_goal_weekly:'З ціллю на тиждень',habit_times_week:'Скільки разів на тиждень?',habit_edit_title:'Редагувати звичку',habit_new_title:'Нова звичка',habit_save:'Зберегти',settings_cover_btn:'🖼️ Обрати обкладинку',settings_cover_remove:'🗑️ Видалити обкладинку',settings_group_export:'📤 Експорт',settings_group_import:'📥 Імпорт записів',settings_group_danger:'Видалення даних',ai_history:'Історичні AI-підсумки',settings_export:'📤 Експорт всього щоденника',settings_export_period_lbl:'📆 Період',settings_export_period_btn:'📤 Експортувати цей період',settings_import:'📥 Імпорт записів',settings_export_voice:'🎙️ Експорт голосових',settings_import_voice:'📥 Імпорт голосових',settings_clear:'🗑️ Очистити всі дані',settings_gemini_sub:'AI працює через Google Gemini: текст надсилається лише після підтвердження. Потрібен інтернет.',settings_gemini_link:'Отримати ключ',settings_gemini_save:'Зберегти ключ',settings_footer:'Записи зберігаються локально · AI використовує зовнішній сервіс · Версія 76.12.2',habit_daily:'Щодня',habit_times:'× на тиждень',
   em_modal_title:'Додати свою емоцію',em_example_ph:'Наприклад: натхненний 🚀',
   em_type_lbl:'Тип емоції (для графіку настрою):',
   em_pos:'😊 Позитивна',em_neu:'😐 Нейтральна',em_neg:'😔 Негативна',
@@ -2341,6 +2349,8 @@ import_missing_title:"Some media are missing",
 import_missing_text:"Photos not found: {photos}. Voice files: {voices}. These files were found neither among recognized archive media nor in local storage. This does not mean the entire archive is damaged.\n\nYou can restore entries and available media. References to missing files will be retained for later recovery. Existing days will be updated with the archive data.",
 import_available:"Restore available data",
 import_replace_title:"Import will replace existing days",
+import_session_edits:'Unsaved edits that will be lost after replacement — {count}.',
+edit_emotion_draft_conflict:'This emotion cannot be renamed because the new name already has a different unsaved edit.',
 import_replace_text:"Days that will be fully replaced: {days}.\n\nLocal messages with no match in the archive: {missing}. Messages with different text or audio references: {changed}. Days with drafts that will change or be lost: {drafts}.\nAI permission changes: {privacy}. Days with emotion or comment changes: {comments}. Existing AI exclusions will be preserved.",
 import_replace_confirm:"Import and replace",
 export_period_rollups:"Monthly and yearly AI summaries are included in the full backup.",
@@ -2407,7 +2417,7 @@ import_cleanup:"Import was not saved. New unlinked media could not be removed an
   editing_label:'✏️ Editing:',back_today:'← Today',
   streak_current:'Current',streak_record:'Record',streak_start:'Streak start',streak_total:'Total days',
   btn_save_cs:'✓ Save',btn_cancel_cs:'✗ Cancel',
-  habit_daily:'Daily',habit_goal_weekly:'Weekly goal',habit_times_week:'How many times per week?',habit_edit_title:'Edit habit',habit_new_title:'New habit',habit_save:'Save',settings_cover_btn:'🖼️ Choose cover',settings_cover_remove:'🗑️ Remove cover',settings_group_export:'📤 Export',settings_group_import:'📥 Import',settings_group_danger:'Delete data',ai_history:'Historical AI summaries',settings_export:'📤 Export entire journal',settings_export_period_lbl:'📆 Period',settings_export_period_btn:'📤 Export this period',settings_import:'📥 Import entries',settings_export_voice:'🎙️ Export voice notes',settings_import_voice:'📥 Import voice notes',settings_clear:'🗑️ Clear all data',settings_gemini_sub:'AI uses Google Gemini: text is sent only after confirmation. Internet required.',settings_gemini_link:'Get API key',settings_gemini_save:'Save key',settings_footer:'Entries stored locally · AI uses an external service · Version 76.12.1',habit_daily:'Daily',habit_times:'× per week',
+  habit_daily:'Daily',habit_goal_weekly:'Weekly goal',habit_times_week:'How many times per week?',habit_edit_title:'Edit habit',habit_new_title:'New habit',habit_save:'Save',settings_cover_btn:'🖼️ Choose cover',settings_cover_remove:'🗑️ Remove cover',settings_group_export:'📤 Export',settings_group_import:'📥 Import',settings_group_danger:'Delete data',ai_history:'Historical AI summaries',settings_export:'📤 Export entire journal',settings_export_period_lbl:'📆 Period',settings_export_period_btn:'📤 Export this period',settings_import:'📥 Import entries',settings_export_voice:'🎙️ Export voice notes',settings_import_voice:'📥 Import voice notes',settings_clear:'🗑️ Clear all data',settings_gemini_sub:'AI uses Google Gemini: text is sent only after confirmation. Internet required.',settings_gemini_link:'Get API key',settings_gemini_save:'Save key',settings_footer:'Entries stored locally · AI uses an external service · Version 76.12.2',habit_daily:'Daily',habit_times:'× per week',
   em_modal_title:'Add custom emotion',em_example_ph:'E.g.: inspired 🚀',
   em_type_lbl:'Emotion type (for mood chart):',
   em_pos:'😊 Positive',em_neu:'😐 Neutral',em_neg:'😔 Negative',
@@ -3111,6 +3121,34 @@ const pendingCommentByDay=new Map();
 
 function summaryDraftKey(date,kind,id,emotion=''){
   return JSON.stringify([date,kind,id,emotion]);
+}
+// Detached view of session drafts. Visible fields are the latest source.
+function readSummaryDrafts(){
+  const drafts=new Map(summaryDrafts);
+  document.querySelectorAll('textarea[data-draft-key]').forEach(field=>{
+    drafts.set(field.dataset.draftKey,{text:field.value,start:field.selectionStart,
+      end:field.selectionEnd,direction:field.selectionDirection,scroll:field.scrollTop});
+  });
+  return drafts;
+}
+function countSessionEdits(dates,days=S.days){
+  let count=0;
+  for(const [key,draft] of readSummaryDrafts()){
+    const [date,kind,id,emotion]=JSON.parse(key);
+    if(!Object.hasOwn(dates,date))continue;
+    const d=days[date];if(!d)continue;
+    let original=null;
+    if(kind==='post')original=(d.summaryEntries||[]).find(e=>e.id===id&&e.type!=='voice')?.text??null;
+    else if(kind==='manual-comment')original='';
+    else if(kind==='post-comment'){
+      if((d.summaryEntries||[]).some(e=>e.id===id&&(e.emotions||[]).some(link=>link.id===emotion)))
+        original=getEntryEmotionNote(d,id,emotion);
+    }else if(kind==='emotion-edit'){
+      original=(d.emotions||[]).find(e=>e.id===emotion)?.comments?.find(c=>c.entryId===id||c.cid===id)?.text??null;
+    }
+    if(original!==null&&draft.text!==original&&(draft.text.trim()||original.trim()))count++;
+  }
+  return count;
 }
 function rememberSummaryDraft(field){
   if(!field?.dataset.draftKey)return;
@@ -4283,6 +4321,19 @@ function renameCustomEmotion(oldLabel,newLabel){
   const duplicate=(S.customEmotions||[]).some(e=>(typeof e==='string'?e:e.label)===value);
   if(duplicate){showToast(t('edit_duplicate_emotion'));return false;}
   const oldId='c_'+oldLabel,newId='c_'+value;
+  const remapKey=key=>{
+    const [date,kind,id,emotion]=JSON.parse(key);
+    return summaryDraftKey(date,kind,id,emotion===oldId?newId:emotion);
+  };
+  const captured=readSummaryDrafts(),renamed=new Map();
+  // Retain an existing target draft in preference to an unchanged/empty source.
+  for(const [key,draft] of [...captured].sort(([a],[b])=>Number(JSON.parse(a)[3]===oldId)-Number(JSON.parse(b)[3]===oldId))){
+    const target=remapKey(key),previous=renamed.get(target);
+    if(previous&&previous.text.trim()&&draft.text.trim()&&previous.text!==draft.text){
+      showToast(t('edit_emotion_draft_conflict'));return false;
+    }
+    if(!previous||draft.text.trim())renamed.set(target,draft);
+  }
   const ok=edit73Commit(()=>{
     S.customEmotions=(S.customEmotions||[]).map(e=>{
       const label=typeof e==='string'?e:e.label;if(label!==oldLabel)return e;
@@ -4300,7 +4351,21 @@ function renameCustomEmotion(oldLabel,newLabel){
       });
     });
   });
-  if(ok){renderEmotions();if(typeof renderSummaryEntries==='function')renderSummaryEntries();renderStats();}
+  if(ok){
+    summaryDrafts.clear();renamed.forEach((v,k)=>summaryDrafts.set(k,v));
+    document.querySelectorAll('textarea[data-draft-key]').forEach(field=>{
+      const key=remapKey(field.dataset.draftKey);
+      field.dataset.draftKey=key;
+      // Do not let the next render overwrite a retained conflicting target.
+      const draft=renamed.get(key);
+      if(draft){field.value=draft.text;field.setSelectionRange(draft.start??0,draft.end??0,draft.direction||'none');field.scrollTop=draft.scroll||0;}
+    });
+    for(const comment of pendingCommentByDay.values())if(comment.emotion===oldId)comment.emotion=newId;
+    if(pendingEmoSelectEmotionId===oldId)pendingEmoSelectEmotionId=newId;
+    if(viewingCommentEmotionId===oldId)viewingCommentEmotionId=newId;
+    if(editingEntryCommentKey)editingEntryCommentKey=remapKey(editingEntryCommentKey);
+    renderEmotions();renderSummaryEntries();renderStats();
+  }
   return ok;
 }
 
@@ -5453,7 +5518,7 @@ function _voiceMime(){
 // ═══ UNIFIED DIALOGS & ERRORS ═══
 // One window (same look as the info slider, no picture) for errors, warnings, summaries and confirmations.
 // All text goes in via textContent, never as HTML.
-const APP_VERSION='76.12.1';
+const APP_VERSION='76.12.2';
 const _errLog=[];
 function _redact(s){
   return String(s==null?'':s).replace(/([?&]key=)[^&\s"']+/gi,'$1***').replace(/AIza[0-9A-Za-z_\-]{20,}/g,'AIza***');
@@ -8581,7 +8646,7 @@ function importMediaTransaction(db,records,remove=false){
   });
 }
 function summarizeImportReplacement(localDays,incomingDays){
-  const impact={days:0,missing:0,changed:0,drafts:0,privacy:0,comments:0};
+  const impact={days:0,missing:0,changed:0,drafts:0,privacy:0,comments:0,sessionEdits:countSessionEdits(incomingDays,localDays)};
   function hasSavedContent(value){
     if(typeof value==='string')return !!value.trim();
     if(value&&typeof value==='object')return Object.values(value).some(hasSavedContent);
@@ -8632,8 +8697,11 @@ async function safeImportJournal(input,zip=null,voiceOnly=false,confirmReplaceme
   const mediaError=reason=>new AppError('import_media',reason);
   try{
     const before=JSON.stringify(S),diskBefore=localStorage.getItem(SK);
-    const unchanged=()=>JSON.stringify(S)===before&&localStorage.getItem(SK)===diskBefore;
+    const draftTexts=()=>JSON.stringify([...readSummaryDrafts()].map(([key,v])=>[key,v.text]).sort(([a],[b])=>a.localeCompare(b)));
+    const draftsBefore=draftTexts();
+    const unchanged=()=>JSON.stringify(S)===before&&localStorage.getItem(SK)===diskBefore&&draftTexts()===draftsBefore;
     const imp=validateJournal(input);
+    if(voiceOnly&&Object.keys(imp.days).length)throw mediaError('VOICE_IMPORT_DAYS_UNEXPECTED');
     db=await _openPDB();
     const get=(store,id)=>new Promise((resolve,reject)=>{
       const tx=db.transaction(store,'readonly'),r=tx.objectStore(store).get(id);
@@ -8721,20 +8789,21 @@ async function safeImportJournal(input,zip=null,voiceOnly=false,confirmReplaceme
     if(!unchanged())throw new Error(t('import_changed'));
     const impact=confirmReplacement?summarizeImportReplacement(S.days,imp.days):null;
     const hasMissingMedia=zip&&(missingPhotos||missingVoices);
-    if(impact?.days||hasMissingMedia){
+    if(impact?.days||impact?.sessionEdits||hasMissingMedia){
       const sections=[];
       if(impact?.days){
         sections.push(t('import_replace_text')
           .replace('{days}',impact.days).replace('{missing}',impact.missing)
           .replace('{changed}',impact.changed).replace('{drafts}',impact.drafts).replace('{privacy}',impact.privacy).replace('{comments}',impact.comments));
       }
+      if(impact?.sessionEdits)sections.push(t('import_session_edits').replace('{count}',impact.sessionEdits));
       if(hasMissingMedia){
         sections.push(t('import_missing_text').replace('{photos}',String(missingPhotos)).replace('{voices}',String(missingVoices)));
       }
-      const accepted=await showDialog({kind:'warning',title:t(impact?.days?'import_replace_title':'import_missing_title'),
+      const accepted=await showDialog({kind:'warning',title:t((impact?.days||impact?.sessionEdits)?'import_replace_title':'import_missing_title'),
         text:sections.join('\n\n'),dismissValue:false,
         actions:[{label:t('import_cancel'),value:false},
-          {label:t(impact?.days?'import_replace_confirm':'import_available'),primary:true,value:true}]});
+          {label:t((impact?.days||impact?.sessionEdits)?'import_replace_confirm':'import_available'),primary:true,value:true}]});
       if(accepted!==true)throw new AppError('aborted','Import cancelled before media write');
     }
     for(const d of Object.values(imp.days)){
@@ -8751,7 +8820,7 @@ async function safeImportJournal(input,zip=null,voiceOnly=false,confirmReplaceme
     await importMediaTransaction(db,records);staged=true;
     if(!unchanged())throw new Error(t('import_changed'));
     // No await between final conflict check and the synchronous journal commit.
-    const result=importJournalJson(imp,getLang());
+    const result=importJournalJson(imp,getLang(),{voiceOnly});
     if(result.error)throw new Error(result.error);
     committed=true;
     if(pending){try{localStorage.removeItem(PENDING_IMPORT_KEY);}catch(e){console.error('Import marker cleanup deferred',e);}}
@@ -8761,7 +8830,7 @@ async function safeImportJournal(input,zip=null,voiceOnly=false,confirmReplaceme
     throw e;
   }finally{_importBusy=false;}
 }
-function importJournalJson(imp,_il){
+function importJournalJson(imp,_il,options={}){
   if(_storageBlocked)return {error:t('storage_blocked')};
   let validated;
   try{validated=validateJournal(imp);}catch(e){return {error:t('import_invalid')};}
@@ -8779,7 +8848,9 @@ function importJournalJson(imp,_il){
     if(result.error)throw new Error(result.error);
     if(!persist())throw new Error('Import commit failed');
     if(savedVoicePlayback&&Object.hasOwn(validated.days,savedVoicePlayback.date))stopVoicePlayback();
-    Object.keys(validated.days).forEach(date=>clearSummaryDrafts(date));
+    if(options.voiceOnly){
+      document.querySelectorAll('textarea[data-draft-key]').forEach(rememberSummaryDraft);
+    }else Object.keys(validated.days).forEach(date=>clearSummaryDrafts(date));
     return result;
   }catch(e){
     S=previous;dirty=wasDirty;aiSourceSnapshot=previousAiSnapshot;
@@ -9011,6 +9082,7 @@ document.getElementById('export-voice-btn').addEventListener('click',async()=>{
   btn.innerHTML='<span>'+(_il==='en'?'Packing...':'Пакуємо...')+'</span>';
   try{
     const res=await runVoiceZipExport();
+    if(res.cancelled||res.failed)return;
     if(!res.count){
       if(res.missing)_voiceExportWarn(_il==='en',0,res.missing);else showToast(_il==='en'?'No voice notes found.':'Голосових повідомлень не знайдено.');
     } else {
@@ -9018,8 +9090,7 @@ document.getElementById('export-voice-btn').addEventListener('click',async()=>{
     }
   }catch(e){
     reportError(e,{ctx:'export'});
-  }
-  btn.disabled=false;btn.innerHTML=orig;
+  }finally{btn.disabled=false;btn.innerHTML=orig;}
 });
 document.getElementById('import-voice-btn').addEventListener('click',()=>document.getElementById('import-voice-file').click());
 document.getElementById('import-voice-file').addEventListener('change',async e=>{

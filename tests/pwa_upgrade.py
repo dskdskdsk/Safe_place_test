@@ -3,16 +3,20 @@ import functools
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import subprocess
+import os,re
 from threading import Thread
 
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = '82b82660d910e5903c63aba1e887fd7ceb992cfa'
+BASE = os.environ.get('PWA_UPGRADE_BASE','82b82660d910e5903c63aba1e887fd7ceb992cfa')
 old_files = {
     name: subprocess.check_output(['git', 'show', f'{BASE}:{name}'], cwd=ROOT)
     for name in ('index.html', 'sw.js')
 }
+
+BASE_VERSION=re.search(r"const APP_VERSION='([^']+)'",old_files['index.html'].decode()).group(1)
+CURRENT_VERSION=re.search(r"const APP_VERSION='([^']+)'",(ROOT/'index.html').read_text()).group(1)
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -50,7 +54,7 @@ try:
         page = context.new_page()
         page.goto(url)
         page.wait_for_function('_writeReady && !!navigator.serviceWorker.controller')
-        assert page.evaluate('APP_VERSION') == '76.2'
+        assert page.evaluate('APP_VERSION') == BASE_VERSION
         page.evaluate("""async () => {
           const message=addSummaryEntry('UPGRADE_MARKER #робота');
           addEntryEmotion(message.id,'good','KEEP_COMMENT');
@@ -82,7 +86,7 @@ try:
         context.set_offline(True)
         page.reload()
         page.wait_for_function('_writeReady')
-        assert page.evaluate('APP_VERSION') != '76.2'
+        assert page.evaluate('APP_VERSION') == CURRENT_VERSION
         assert page.evaluate("""async () => {
           const d=day(), text=d.summaryEntries[0],voice=d.summaryEntries[1];
           return text.text==='UPGRADE_MARKER #робота' &&
@@ -93,6 +97,10 @@ try:
         page.evaluate("addSummaryEntry('OFFLINE_AFTER_UPGRADE')")
         page.reload()
         page.wait_for_function('_writeReady')
+        assert page.evaluate("day().summary.includes('OFFLINE_AFTER_UPGRADE')")
+        page.close()
+        page=context.new_page();page.goto(url);page.wait_for_function('_writeReady')
+        assert page.evaluate('APP_VERSION') == CURRENT_VERSION
         assert page.evaluate("day().summary.includes('OFFLINE_AFTER_UPGRADE')")
         restored_context = browser.new_context()
         restored = restored_context.new_page()
@@ -113,4 +121,4 @@ finally:
     server.shutdown()
     server.server_close()
 
-print('PASS: 76.2 cache upgraded on the same origin, journal and IndexedDB preserved, offline edits persist, 76.2 ZIP imports into a clean profile')
+print(f'PASS: {BASE_VERSION} → {CURRENT_VERSION} on one origin; one current cache, journal/IndexedDB preserved; offline edits survive new tab; old ZIP restores into clean profile')

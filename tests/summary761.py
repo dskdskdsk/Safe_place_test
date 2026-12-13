@@ -35,6 +35,7 @@ def textarea_state(locator):
 
 def check_stage_a(page):
     page.wait_for_function('_writeReady')
+    page.evaluate('() => {setAiEnabled(true);setVoiceEnabled(true)}')
     seed = page.evaluate("""() => {
         const allowed = addSummaryEntry('ALLOWED_POST '.repeat(12));
         const hidden = addSummaryEntry('HIDDEN_POST\\n'.repeat(12));

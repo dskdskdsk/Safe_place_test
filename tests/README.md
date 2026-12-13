@@ -58,3 +58,21 @@ Results/screenshots: `tests/artifacts/collapse372/`.
 or voice can use `TEST_OPTIONAL_FEATURES=1 python tests/regression.py` (or another suite
 using the shared regression fixture). This opt-in fixture sets missing optional preferences
 in isolated test contexts and preserves existing values and malformed journals.
+
+76.12.3: `python tests/summary_ui76123.py` runs ten focused scenarios for anchored
+comment placement/scrolling, natural emotion-card height, Digest controls and storage
+rollback, accessible sibling buttons, drafts/help, canonical tag filters and viewport offsets.
+It explicitly enables optional features in its synthetic profile; no live Gemini calls.
+Use `SUMMARY_UI_WEBKIT=1` for persistent isolated WebKit profiles. Linux WPE builds
+without animation frames should be checked with `SUMMARY_UI_HEADED=1` on a private
+Xvfb display, which uses WebKitGTK and keeps native frames/CSS transitions enabled.
+Do not replace requestAnimationFrame or disable transitions to make these checks pass.
+
+`python tests/offline76123.py` checks a full ZIP restored twice into a clean profile,
+media bytes/keys and linked comments/flags, then stops the HTTP server and checks
+cached reload, offline edits, a new tab and real WAV playback. The same WebKit flags
+are supported. WebKit uses real server shutdown rather than Playwright's offline override.
+
+`python tests/pwa_upgrade.py` verifies 76.2 → the exact current APP_VERSION on one
+origin. Set `PWA_UPGRADE_BASE=c712e621302e467c0ae56c7457784168455a5e26` to repeat
+from 76.11.1. Requires the source commit in local Git history.

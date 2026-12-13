@@ -6,6 +6,7 @@ From the repository root:
 
 ```sh
 python tests/test_fixes.py
+python tests/summary_recovery761231.py
 TEST_OPTIONAL_FEATURES=1 python tests/regression.py
 python tests/mobile.py
 ```

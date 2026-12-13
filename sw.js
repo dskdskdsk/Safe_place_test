@@ -1,4 +1,4 @@
-const CACHE_NAME = 'journal-pwa-v76.12.3';
+const CACHE_NAME = 'journal-pwa-v76.12.3.1';
 const APP_SHELL = [
   '/index.html',
   '/manifest.json',

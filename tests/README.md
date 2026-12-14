@@ -84,3 +84,11 @@ and objects, missing event arrays, deterministic day-scoped IDs, malformed
 imports, quota failure and retry through the UI, editing after index shifts,
 import write blocking, repeated full/period ZIP restoration, search, content
 presence, streak and memories. No optional features need to be enabled.
+
+
+77.1 event drafts use `python tests/event_drafts771.py`. Eight synthetic
+scenarios cover date/tab navigation, text/selection/focus restoration, adding
+another event mid-edit, save/cancel/quota failure, exclusion from exports,
+search and AI, import warnings/cancellation/failure, voice-only import,
+replacement scoping, concurrent typing during import, deletion and wiping.
+These drafts intentionally live only in the open app session.

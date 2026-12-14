@@ -101,3 +101,12 @@ delete and timeout, UK/EN with both themes at 320/375/390/430 px, four-line
 growth, long URLs and 44px touch targets. Synthetic screenshots are saved to
 `tests/artifacts/event-editor-*.png`. Native iPhone time picker behaviour
 still needs on-device verification.
+
+
+77.3 event pagination uses `python tests/event_pagination773.py`. Seven
+scenarios cover 0/1/5/6/10/11/20 events, five-item boundaries, default latest
+page, stable full IDs on later pages, remembered page by date, hidden editor
+drafts, composer text, add/delete/quota retry, full consumers and archives,
+voice/full imports, wiping, reload, keyboard focus, UK/EN and four widths.
+Paging must leave journal memory and localStorage unchanged. Native iPhone
+scroll/keyboard behaviour still needs on-device verification.

@@ -77,3 +77,10 @@ are supported. WebKit uses real server shutdown rather than Playwright's offline
 `python tests/pwa_upgrade.py` verifies 76.2 → the exact current APP_VERSION on one
 origin. Set `PWA_UPGRADE_BASE=c712e621302e467c0ae56c7457784168455a5e26` to repeat
 from 76.11.1. Requires the source commit in local Git history.
+
+
+77.0 day events stage A uses `python tests/events770.py`. It checks old strings
+and objects, missing event arrays, deterministic day-scoped IDs, malformed
+imports, quota failure and retry through the UI, editing after index shifts,
+import write blocking, repeated full/period ZIP restoration, search, content
+presence, streak and memories. No optional features need to be enabled.

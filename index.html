@@ -1,7 +1,12 @@
 <!DOCTYPE html>
 <!--
-  ЩОДЕННИК · ВЕРСІЯ 76.12.3.2
-  Файл: 76.12.3.2_summary-recovery.html
+  ЩОДЕННИК · ВЕРСІЯ 77.0
+  Файл: 77.0_day-events.html
+  Зміни 77.0 — Події дня, етап A
+  - Стабільні ID подій і підтримка старих форматів.
+  - Перевірка структури подій під час імпорту.
+  - Безпечне додавання, редагування й видалення за ID.
+
   Зміни 76.12.3.2 — Повернено висоту поля Опису дня щонайменше на два рядки.
 
   Зміни 76.12.3.1 — Відновлення й видалення повідомлень
@@ -444,7 +449,7 @@ if(remBtn)remBtn.addEventListener('click',()=>{requirePinVerification(()=>{const
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Щоденник">
-<title>Safe Place · 76.12.3.2</title>
+<title>Safe Place · 77.0</title>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="rgb(250 249 245)">
 <link rel="apple-touch-icon" href="/icon-192.png">
@@ -2345,7 +2350,7 @@ import_cleanup:"Імпорт не збережено. Не вдалося при
   btn_back:'\u2190 Назад',btn_next:'Далі \u2192',btn_close:'\u2715 Закрити',
   no_data:'н/д',lbl_today:'Сьогодні',lbl_yesterday:'Вчора',
   today_note_ph:'Як пройшов день...',today_rec_ph:'Назва...',
-  settings_lang:'Мова',settings_show_ai:'✨ AI-функції',voice_finish_before_hiding:'Спершу надішли або скасуй незавершений запис.',import_missing_text_general:'Не знайдено медіафайлів: {count}. Можна відновити записи та доступні медіа. Наявні дні буде замінено даними з архіву.',settings_footer_local:'Записи зберігаються локально · Версія 76.12.3.2',import_replace_text_local:'Дні, які буде повністю замінено: {days}.\n\nЛокальні повідомлення без відповідника в архіві: {missing}. Повідомлення з іншим текстом або посиланням на аудіо: {changed}. Дні з чернетками, які буде замінено або втрачено: {drafts}.\nДні зі змінами емоцій або коментарів: {comments}.',settings_theme:'🌙 Темна тема',settings_show_streak:'🔥 Показувати стрік',settings_show_voice:'🎙️ Голосові повідомлення',
+  settings_lang:'Мова',settings_show_ai:'✨ AI-функції',voice_finish_before_hiding:'Спершу надішли або скасуй незавершений запис.',import_missing_text_general:'Не знайдено медіафайлів: {count}. Можна відновити записи та доступні медіа. Наявні дні буде замінено даними з архіву.',settings_footer_local:'Записи зберігаються локально · Версія 77.0',import_replace_text_local:'Дні, які буде повністю замінено: {days}.\n\nЛокальні повідомлення без відповідника в архіві: {missing}. Повідомлення з іншим текстом або посиланням на аудіо: {changed}. Дні з чернетками, які буде замінено або втрачено: {drafts}.\nДні зі змінами емоцій або коментарів: {comments}.',settings_theme:'🌙 Темна тема',settings_show_streak:'🔥 Показувати стрік',settings_show_voice:'🎙️ Голосові повідомлення',
       notes_empty:'Поки немає ідей',notesViewCal:'📅 Календар',notesViewList:'📋 Список',
   lbl_status_day:'📍 Статус дня',lbl_events:'📅 Події дня',lbl_note:'📝 Опис дня',
   lbl_ideas:'💡 Ідеї',lbl_emotions:'😘 Емоційний стан',lbl_habits:'✅ Звички & Хобі',
@@ -2364,7 +2369,7 @@ import_cleanup:"Імпорт не збережено. Не вдалося при
   editing_label:'✏️ Редагуєш:',back_today:'← Сьогодні',
   streak_current:'Поточний',streak_record:'Рекорд',streak_start:'Початок стріку',streak_total:'Всього днів',
   btn_save_cs:'✓ Зберегти',btn_cancel_cs:'✗ Скасувати',
-  habit_daily:'Щодня',habit_goal_weekly:'З ціллю на тиждень',habit_times_week:'Скільки разів на тиждень?',habit_edit_title:'Редагувати звичку',habit_new_title:'Нова звичка',habit_save:'Зберегти',settings_cover_btn:'🖼️ Обрати обкладинку',settings_cover_remove:'🗑️ Видалити обкладинку',settings_group_export:'📤 Експорт',settings_group_import:'📥 Імпорт записів',settings_group_danger:'Видалення даних',ai_history:'Історичні AI-підсумки',settings_export:'📤 Експорт всього щоденника',settings_export_period_lbl:'📆 Період',settings_export_period_btn:'📤 Експортувати цей період',settings_import:'📥 Імпорт записів',settings_export_voice:'🎙️ Експорт голосових',settings_import_voice:'📥 Імпорт голосових',settings_clear:'🗑️ Очистити всі дані',settings_gemini_sub:'AI працює через Google Gemini: текст надсилається лише після підтвердження. Потрібен інтернет.',settings_gemini_link:'Отримати ключ',settings_gemini_save:'Зберегти ключ',settings_footer:'Записи зберігаються локально · AI використовує зовнішній сервіс · Версія 76.12.3.2',habit_daily:'Щодня',habit_times:'× на тиждень',
+  habit_daily:'Щодня',habit_goal_weekly:'З ціллю на тиждень',habit_times_week:'Скільки разів на тиждень?',habit_edit_title:'Редагувати звичку',habit_new_title:'Нова звичка',habit_save:'Зберегти',settings_cover_btn:'🖼️ Обрати обкладинку',settings_cover_remove:'🗑️ Видалити обкладинку',settings_group_export:'📤 Експорт',settings_group_import:'📥 Імпорт записів',settings_group_danger:'Видалення даних',ai_history:'Історичні AI-підсумки',settings_export:'📤 Експорт всього щоденника',settings_export_period_lbl:'📆 Період',settings_export_period_btn:'📤 Експортувати цей період',settings_import:'📥 Імпорт записів',settings_export_voice:'🎙️ Експорт голосових',settings_import_voice:'📥 Імпорт голосових',settings_clear:'🗑️ Очистити всі дані',settings_gemini_sub:'AI працює через Google Gemini: текст надсилається лише після підтвердження. Потрібен інтернет.',settings_gemini_link:'Отримати ключ',settings_gemini_save:'Зберегти ключ',settings_footer:'Записи зберігаються локально · AI використовує зовнішній сервіс · Версія 77.0',habit_daily:'Щодня',habit_times:'× на тиждень',
   em_modal_title:'Додати свою емоцію',em_example_ph:'Наприклад: натхненний 🚀',
   em_type_lbl:'Тип емоції (для графіку настрою):',
   em_pos:'😊 Позитивна',em_neu:'😐 Нейтральна',em_neg:'😔 Негативна',
@@ -2452,7 +2457,7 @@ import_cleanup:"Import was not saved. New unlinked media could not be removed an
   btn_back:'\u2190 Back',btn_next:'Next \u2192',btn_close:'\u2715 Close',
   no_data:'n/a',lbl_today:'Today',lbl_yesterday:'Yesterday',
   today_note_ph:'How was your day...',today_rec_ph:'Name...',
-  settings_lang:'Language',settings_show_ai:'✨ AI features',voice_finish_before_hiding:'Send or cancel the unfinished recording first.',import_missing_text_general:'Media files not found: {count}. Entries and available media can be restored. Existing days will be replaced with archive data.',settings_footer_local:'Entries stored locally · Version 76.12.3.2',import_replace_text_local:'Days that will be fully replaced: {days}.\n\nLocal messages with no match in the archive: {missing}. Messages with different text or audio references: {changed}. Days with drafts that will change or be lost: {drafts}.\nDays with emotion or comment changes: {comments}.',settings_theme:'🌙 Dark theme',settings_show_streak:'🔥 Show streak',settings_show_voice:'🎙️ Voice messages',
+  settings_lang:'Language',settings_show_ai:'✨ AI features',voice_finish_before_hiding:'Send or cancel the unfinished recording first.',import_missing_text_general:'Media files not found: {count}. Entries and available media can be restored. Existing days will be replaced with archive data.',settings_footer_local:'Entries stored locally · Version 77.0',import_replace_text_local:'Days that will be fully replaced: {days}.\n\nLocal messages with no match in the archive: {missing}. Messages with different text or audio references: {changed}. Days with drafts that will change or be lost: {drafts}.\nDays with emotion or comment changes: {comments}.',settings_theme:'🌙 Dark theme',settings_show_streak:'🔥 Show streak',settings_show_voice:'🎙️ Voice messages',
       notes_empty:'No ideas yet',notesViewCal:'📅 Calendar',notesViewList:'📋 List',
   lbl_status_day:'📍 Day status',lbl_events:'📅 Day events',lbl_note:'📝 Day note',
   lbl_ideas:'💡 Ideas',lbl_emotions:'😘 Emotional state',lbl_habits:'✅ Habits & Hobbies',
@@ -2471,7 +2476,7 @@ import_cleanup:"Import was not saved. New unlinked media could not be removed an
   editing_label:'✏️ Editing:',back_today:'← Today',
   streak_current:'Current',streak_record:'Record',streak_start:'Streak start',streak_total:'Total days',
   btn_save_cs:'✓ Save',btn_cancel_cs:'✗ Cancel',
-  habit_daily:'Daily',habit_goal_weekly:'Weekly goal',habit_times_week:'How many times per week?',habit_edit_title:'Edit habit',habit_new_title:'New habit',habit_save:'Save',settings_cover_btn:'🖼️ Choose cover',settings_cover_remove:'🗑️ Remove cover',settings_group_export:'📤 Export',settings_group_import:'📥 Import',settings_group_danger:'Delete data',ai_history:'Historical AI summaries',settings_export:'📤 Export entire journal',settings_export_period_lbl:'📆 Period',settings_export_period_btn:'📤 Export this period',settings_import:'📥 Import entries',settings_export_voice:'🎙️ Export voice notes',settings_import_voice:'📥 Import voice notes',settings_clear:'🗑️ Clear all data',settings_gemini_sub:'AI uses Google Gemini: text is sent only after confirmation. Internet required.',settings_gemini_link:'Get API key',settings_gemini_save:'Save key',settings_footer:'Entries stored locally · AI uses an external service · Version 76.12.3.2',habit_daily:'Daily',habit_times:'× per week',
+  habit_daily:'Daily',habit_goal_weekly:'Weekly goal',habit_times_week:'How many times per week?',habit_edit_title:'Edit habit',habit_new_title:'New habit',habit_save:'Save',settings_cover_btn:'🖼️ Choose cover',settings_cover_remove:'🗑️ Remove cover',settings_group_export:'📤 Export',settings_group_import:'📥 Import',settings_group_danger:'Delete data',ai_history:'Historical AI summaries',settings_export:'📤 Export entire journal',settings_export_period_lbl:'📆 Period',settings_export_period_btn:'📤 Export this period',settings_import:'📥 Import entries',settings_export_voice:'🎙️ Export voice notes',settings_import_voice:'📥 Import voice notes',settings_clear:'🗑️ Clear all data',settings_gemini_sub:'AI uses Google Gemini: text is sent only after confirmation. Internet required.',settings_gemini_link:'Get API key',settings_gemini_save:'Save key',settings_footer:'Entries stored locally · AI uses an external service · Version 77.0',habit_daily:'Daily',habit_times:'× per week',
   em_modal_title:'Add custom emotion',em_example_ph:'E.g.: inspired 🚀',
   em_type_lbl:'Emotion type (for mood chart):',
   em_pos:'😊 Positive',em_neu:'😐 Neutral',em_neg:'😔 Negative',
@@ -2526,6 +2531,32 @@ function getAiInsPrompt(periodLabel,daysLen,avg,bestDay,worstDay,topEmotions,top
 
 // ═══ STATE ═══
 let _storageBlocked=false,_storageOriginal=null;
+// Event IDs are scoped to a day. Legacy IDs are deterministic across repeated imports.
+function normalizeDayEvents(d,dateKey){
+  const events=d.events===undefined?[]:d.events;
+  if(!Array.isArray(events))throw new Error('Invalid day events');
+  const ids=new Set();
+  for(const entry of events){
+    if(typeof entry==='string')continue;
+    if(!entry||typeof entry!=='object'||Array.isArray(entry)||typeof entry.text!=='string')throw new Error('Invalid day event');
+    if(entry.time!==undefined&&entry.time!==null&&entry.time!==''&&
+      (typeof entry.time!=='string'||!/^([01]\d|2[0-3]):[0-5]\d$/.test(entry.time)))throw new Error('Invalid event time');
+    if(entry.id!==undefined){
+      if(typeof entry.id!=='string'||!entry.id.trim()||ids.has(entry.id))throw new Error('Invalid event ID');
+      ids.add(entry.id);
+    }
+  }
+  d.events=events.map((entry,i)=>{
+    const event=typeof entry==='string'?{text:entry}:entry;
+    if(event.id===undefined){
+      let id='ev_legacy_'+dateKey+'_'+i;
+      while(ids.has(id))id+='_';
+      event.id=id;ids.add(id);
+    }
+    return event;
+  });
+  return d.events;
+}
 function validateJournal(input){
   const obj=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
   const fail=()=>{throw new Error('Invalid journal structure');};
@@ -2569,6 +2600,7 @@ function validateJournal(input){
   for(const [date,d] of Object.entries(s.days)){
     if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!obj(d))fail();
     for(const k of ['emotions','dayRatings','ideas','events','photos','gratitude','summaryEntries','photoIds'])if(d[k]!==undefined&&!Array.isArray(d[k]))fail();
+    normalizeDayEvents(d,date);
     if(d.draftText===undefined)d.draftText='';
     for(const k of ['summary','status','statusNote','statusNoteStatus','draftText'])if(d[k]!==undefined&&typeof d[k]!=='string')fail();
     if(d.summaryEntries&&d.summaryEntries.some(e=>!obj(e)))fail();
@@ -2898,6 +2930,7 @@ function _resumeToasts(reason){
 function day(k=activeDay){
   if(!S.days[k])S.days[k]={emotions:[],dayRating:0,dayRatings:[],ideas:[],events:[],photos:[],gratitude:['','',''],summary:'',summaryEntries:[],status:'',statusNote:''};
   const d=S.days[k];
+  normalizeDayEvents(d,k);
   if(d.draftText===undefined)d.draftText='';
   if(!d.gratitude)d.gratitude=['','',''];
   if(d.summary===undefined)d.summary='';
@@ -4164,7 +4197,7 @@ function edit73Commit(mutator){
   try{mutator();if(markNow())return true;}catch(e){console.error('Edit failed:',e);}
   S=JSON.parse(before);dirty=false;hideFab();return false;
 }
-function beginInlineTextEdit(row,current,commit,refresh,multiline=true){
+function beginInlineTextEdit(row,current,commit,refresh,multiline=true,commitValue=null){
   if(!row||row.classList.contains('is-editing'))return;
   row.classList.add('is-editing');row.innerHTML='';
   const wrap=document.createElement('div');wrap.className='entry-inline-edit';
@@ -4172,7 +4205,7 @@ function beginInlineTextEdit(row,current,commit,refresh,multiline=true){
   const actions=document.createElement('div');actions.className='entry-inline-actions';
   const saveBtn=document.createElement('button');saveBtn.type='button';saveBtn.className='entry-inline-action save';saveBtn.textContent='✓';saveBtn.setAttribute('aria-label',t('edit_save'));
   const cancelBtn=document.createElement('button');cancelBtn.type='button';cancelBtn.className='entry-inline-action';cancelBtn.textContent='×';cancelBtn.setAttribute('aria-label',t('edit_cancel'));
-  const save=()=>{const value=input.value.trim();if(!value)return;if(edit73Commit(()=>commit(value)))refresh();};
+  const save=()=>{const value=input.value.trim();if(!value)return;if(commitValue?commitValue(value):edit73Commit(()=>commit(value)))refresh();};
   saveBtn.addEventListener('click',save);cancelBtn.addEventListener('click',refresh);
   input.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();refresh();}else if(e.key==='Enter'&&(!multiline||!e.shiftKey)){e.preventDefault();save();}});
   actions.append(saveBtn,cancelBtn);wrap.append(input,actions);row.append(wrap);input.focus();input.setSelectionRange(input.value.length,input.value.length);
@@ -5539,16 +5572,46 @@ setTimeout(()=>{ try { renderToday(); renderStats(); } catch(e) {} }, 50);
 });
 
 // ═══ IDEAS / EVENTS ═══
+// Events commit as one journal write. Input is cleared by the caller only after success.
+function addDayEvent(text,dateKey=activeDay){
+  const value=String(text||'').trim();
+  if(!value||_importBusy)return false;
+  return edit73Commit(()=>{
+    day(dateKey).events.push({id:'ev_'+crypto.randomUUID(),text:value,time:nowTime()});
+  });
+}
+function updateDayEvent(id,text,dateKey=activeDay){
+  const value=String(text||'').trim();
+  if(!value||_importBusy)return false;
+  return edit73Commit(()=>{
+    const event=day(dateKey).events.find(e=>e.id===id);
+    if(!event)throw new Error('Event is unavailable');
+    event.text=value;
+  });
+}
+function deleteDayEvent(id,dateKey=activeDay){
+  if(_importBusy)return false;
+  return edit73Commit(()=>{
+    const events=day(dateKey).events,index=events.findIndex(e=>e.id===id);
+    if(index<0)throw new Error('Event is unavailable');
+    events.splice(index,1);
+  });
+}
+
 function setupList(inId,btnId,listId,field,dot,withTime=false){
   const inp=document.getElementById(inId),btn=document.getElementById(btnId),list=document.getElementById(listId);
   function add(){
     const v=inp.value.trim();if(!v)return;
     if(field==='ideas'){
       addRootIdea(v,activeDay);
+    } else if(field==='events'){
+      if(!addDayEvent(v,activeDay))return;
     } else {
       day()[field].push(withTime?{text:v,time:nowTime()}:v);
     }
-    inp.value='';inp.style.height='';markNow();renderList(list,field,dot,withTime);renderStats();
+    inp.value='';inp.style.height='';
+    if(field!=='events')markNow();
+    renderList(list,field,dot,withTime);renderStats();
   }
   btn.addEventListener('click',add);
   inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();add();}});
@@ -5556,33 +5619,37 @@ function setupList(inId,btnId,listId,field,dot,withTime=false){
 }
 
 function renderList(list,field,dot,withTime=false){
-  const items=field==='ideas' ? dayIdeaNodes(activeDay) : (day()[field]||[]);
+  const dateKey=activeDay;
+  const items=field==='ideas' ? dayIdeaNodes(dateKey) : (day(dateKey)[field]||[]);
   list.innerHTML='';
   items.forEach((item,i)=>{
-    const txt=field==='ideas'?item.text:(withTime?(item.text||item):item);
+    const txt=field==='ideas'?item.text:(withTime?(item.text??item):item);
     const time=withTime&&item.time?item.time:null;
     const li=document.createElement('li');li.className='eitem';
+    if(field==='events')li.dataset.eventId=item.id;
     li.innerHTML=`<div class="edot" style="background:${esc(dot)}"></div><span class="etxt">${esc(txt)}</span>${time?`<span class="etime">${esc(time)}</span>`:''}<button type="button" class="entry-edit-btn" data-edit="${esc(i)}" aria-label="${esc(field==='ideas'?t('edit_idea'):t('edit_event'))}">✏️</button><button class="edel" data-i="${esc(i)}" aria-label="${getLang()==='en'?'Delete':'Видалити'}">✕</button>`;
     list.appendChild(li);
   });
   list.querySelectorAll('[data-edit]').forEach(b=>{
     b.addEventListener('click',()=>{
       const i=+b.dataset.edit,item=items[i];if(!item)return;
-      const current=field==='ideas'?item.text:(withTime?(item.text||item):item);
+      const current=field==='ideas'?item.text:(withTime?(item.text??item):item);
       beginInlineTextEdit(b.closest('.eitem'),current,value=>{
         if(field==='ideas'){
           const found=findIdeaNode(item.id);if(!found)throw new Error('Idea no longer exists');found.node.text=value;
         }else{
-          const target=day()[field][i];day()[field][i]=withTime&&target&&typeof target==='object'?{...target,text:value}:value;
+          const target=day(dateKey)[field][i];day(dateKey)[field][i]=withTime&&target&&typeof target==='object'?{...target,text:value}:value;
         }
-      },()=>{renderList(list,field,dot,withTime);renderStats();},false);
+      },()=>{renderList(list,field,dot,withTime);renderStats();},false,
+        field==='events'?value=>updateDayEvent(item.id,value,dateKey):null);
     });
   });
   list.querySelectorAll('.edel').forEach(b=>{
     b.addEventListener('click',()=>{
       const i=+b.dataset.i;
       if(field==='ideas'){const item=items[i];if(item)deleteIdeaById(item.id);}
-      else edit73Commit(()=>day()[field].splice(i,1));
+      else if(field==='events'){const item=items[i];if(item)deleteDayEvent(item.id,dateKey);}
+      else edit73Commit(()=>day(dateKey)[field].splice(i,1));
       renderList(list,field,dot,withTime);renderStats();
     });
   });
@@ -5671,7 +5738,7 @@ function _voiceMime(){
 // ═══ UNIFIED DIALOGS & ERRORS ═══
 // One window (same look as the info slider, no picture) for errors, warnings, summaries and confirmations.
 // All text goes in via textContent, never as HTML.
-const APP_VERSION='76.12.3.2';
+const APP_VERSION='77.0';
 const _errLog=[];
 function _redact(s){
   return String(s==null?'':s).replace(/([?&]key=)[^&\s"']+/gi,'$1***').replace(/AIza[0-9A-Za-z_\-]{20,}/g,'AIza***');
@@ -6518,7 +6585,7 @@ function renderNotes(){
     if(dayIdeasForDisplay(k).length)h+=`<div class="nsm"><div class="nsml">Ідеї (${dayIdeasForDisplay(k).length})</div><div class="nsmb">${dayIdeasForDisplay(k).map(x=>'• '+esc(x)).join('<br>')}</div></div>`;
     if(d.events&&d.events.length){
       h+=`<div class="nsm"><div class="nsml">Події (${d.events.length})</div><div class="nsmb">`;
-      d.events.forEach(ev=>{const txt=ev.text||ev,time=ev.time||null;h+=`• ${esc(txt)}${time?` <span style="color:var(--txf);font-size:10px">${esc(time)}</span>`:''}<br>`;});
+      d.events.forEach(ev=>{const txt=ev.text??ev,time=ev.time||null;h+=`• ${esc(txt)}${time?` <span style="color:var(--txf);font-size:10px">${esc(time)}</span>`:''}<br>`;});
       h+='</div></div>';
     }
     if(d.photos&&d.photos.length){
@@ -7753,7 +7820,7 @@ function renderNotesContent(){
   const allDays=Object.keys(S.days).sort((a,b)=>b.localeCompare(a)).filter(k=>{
     if(!hasRealContent(k))return false;
     const d=S.days[k];
-    const text=[d.summary||'',getStatusDefinition(d.status)?.label||'',readStatusNote(d),(d.events||[]).map(e=>e.text||e).join(' '),dayIdeasForDisplay(k).join(' '),(d.emotions||[]).map(e=>emotionLabel(e.id)+' '+((e.comments||[]).map(c=>c.text).filter(Boolean).join(' '))).join(' '),(d.media||[]).map(m=>m.name+' '+(m.note||'')).join(' '),(d.gratitude||[]).filter(x=>x&&x.trim()).join(' '),(d.photoIds||[]).length?('photos '+(d.photoIds||[]).length):''].join(' ').toLowerCase();
+    const text=[d.summary||'',getStatusDefinition(d.status)?.label||'',readStatusNote(d),(d.events||[]).map(e=>e.text??e).join(' '),dayIdeasForDisplay(k).join(' '),(d.emotions||[]).map(e=>emotionLabel(e.id)+' '+((e.comments||[]).map(c=>c.text).filter(Boolean).join(' '))).join(' '),(d.media||[]).map(m=>m.name+' '+(m.note||'')).join(' '),(d.gratitude||[]).filter(x=>x&&x.trim()).join(' '),(d.photoIds||[]).length?('photos '+(d.photoIds||[]).length):''].join(' ').toLowerCase();
     if(searchQuery&&!searchTag&&!text.includes(searchQuery))return false;
     if(!activeTag&&!searchTag)return true;
     const tags=extractTags(readDayTagText(d));
@@ -7784,7 +7851,7 @@ function renderNotesContent(){
     if(d.emotions&&d.emotions.length)b+='<div class="nsm"><div class="nsml">'+(getLang()==='en'?'Mood':'Стан')+'</div><div>'+d.emotions.map(e=>'<span class="nebadge">'+esc(emotionLabel(e.id))+'</span>').join('')+'</div></div>';
     if(d.summary&&d.summary.trim()){const _entries=ensureSummaryEntries(d).filter(e=>e.text&&e.text.trim());b+='<div class="nsm"><div class="day-summary-list">'+_entries.map(e=>'<div class="day-summary-preview">'+esc(e.text)+'</div>').join('')+'</div></div>';}
     if(dayIdeasForDisplay(k).length)b+='<div class="nsm"><div class="nsml">'+(getLang()==='en'?'Ideas':'Ідеї')+'</div><div class="nsmb">'+dayIdeasForDisplay(k).map(x=>'• '+esc(x)).join('<br>')+'</div></div>';
-    if(d.events&&d.events.length)b+='<div class="nsm"><div class="nsml">'+(getLang()==='en'?'Events':'події')+'</div><div class="nsmb">'+d.events.map(ev=>'• '+esc(ev.text||ev)).join('<br>')+'</div></div>';
+    if(d.events&&d.events.length)b+='<div class="nsm"><div class="nsml">'+(getLang()==='en'?'Events':'події')+'</div><div class="nsmb">'+d.events.map(ev=>'• '+esc(ev.text??ev)).join('<br>')+'</div></div>';
     return '<div class="nday-compact" data-k="'+esc(k)+'"><div class="nday-compact-head"><div class="nday-compact-left"><div class="nday-compact-date">'+fmtLabel(k)+' '+si+'</div><div class="nday-compact-icons">'+icons+'</div></div><div class="nday-compact-right"><span class="nday-compact-arrow">›</span></div></div><div class="nday-compact-body">'+b+'<button class="nday-compact-edit" data-k="'+esc(k)+'">'+(getLang()==='en'?'✏️ Edit':'✏️ Редагувати')+'</button></div></div>';
   }).join('');
   if(total>1){
@@ -11379,7 +11446,7 @@ window.addEventListener('keydown',e=>{if(e.key==='Escape')closeIdeaDetail();});
           h+=`<div class="drawer-row"><div class="drawer-row-label">💡 ${getLang()==='en'?'Ideas':'Ідеї'}</div><div class="drawer-row-text">${dayIdeasForDisplay(k).map(x=>'• '+esc(x)).join('<br>')}</div></div>`;
         }
         if(d.events&&d.events.length){
-          h+=`<div class="drawer-row"><div class="drawer-row-label">📅 ${getLang()==='en'?'Events':'Події'}</div><div class="drawer-row-text">${d.events.map(ev=>'• '+esc(ev.text||ev)).join('<br>')}</div></div>`;
+          h+=`<div class="drawer-row"><div class="drawer-row-label">📅 ${getLang()==='en'?'Events':'Події'}</div><div class="drawer-row-text">${d.events.map(ev=>'• '+esc(ev.text??ev)).join('<br>')}</div></div>`;
         }
         if(d.photoIds&&d.photoIds.length){
           h+=`<div class="drawer-row"><div class="drawer-row-label">📷 ${getLang()==='en'?'Photos':'Фото'}</div><div id="drawer-photo-wrap" style="display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:4px"><span style="color:var(--txf);font-size:var(--xs)">${getLang()==='en'?'Loading...':'Завантаження...'}</span></div></div>`;
@@ -11861,7 +11928,7 @@ document.getElementById('ai-day-btn').addEventListener('click', async () => {
     if(d.dayRating){const _aiCnt=(d.dayRatings||[]).length;const _aiAvg=calcDayRating(d);const _aiDisp=_aiCnt>1?_aiAvg.toFixed(1):d.dayRating;parts.push(`Оцінка дня: ${_aiDisp}/10${_aiCnt>1?' (середнє з '+_aiCnt+' оцінок)':''}`);}        
     const _digestText=getDigestSourceText(d);
     if(_digestText.trim()) parts.push(`Опис дня:\n${_digestText}`);
-    if(d.events?.length) parts.push(`Події: ${d.events.map(e=>e.text||e).join('; ')}`);
+    if(d.events?.length) parts.push(`Події: ${d.events.map(e=>e.text??e).join('; ')}`);
     if(dayIdeasForDisplay(activeDay).length) parts.push(`Ідеї: ${dayIdeasForDisplay(activeDay).join('; ')}`);
     if(d.gratitude?.some(x=>x?.trim())) parts.push(`Вдячний за: ${d.gratitude.filter(x=>x?.trim()).join('; ')}`);
     if(d.media?.length) parts.push(`Медіа: ${d.media.map(m=>m.name).join(', ')}`);

@@ -8,7 +8,7 @@ def setup(p):
  p.wait_for_function('_writeReady')
  ev(p,"""()=>{
   const idea=addRootIdea('Стара ідея',activeDay);
-  day().events=[{text:'Стара подія',time:'12:34'}];
+  day().events=[{id:'event-edit',text:'Стара подія',time:'12:34'}];
   day().media=[{name:'Старе медіа',cat:'watch',status:'active'}];
   day().recs=[{id:'rec1',name:'Стара рекомендація',cat:'watch',done:false,addedDate:activeDay}];
   S.customEmotions=[{label:'Натхнення 🚀',level:'pos',color:'#34a853'}];
@@ -30,7 +30,7 @@ def edit_inline(p,c):
  for button,field,value in cases:
   p.locator(button).click();p.locator(field).fill(value);p.locator(field).press('Enter')
  values=ev(p,"""()=>({idea:findIdeaNode(editIdeaId).node.text,event:day().events[0],media:day().media[0].name,rec:day().recs[0].name})""")
- check(values=={'idea':'Нова ідея','event':{'text':'Нова подія','time':'12:34'},'media':'Нове медіа','rec':'Нова рекомендація'},values)
+ check(values=={'idea':'Нова ідея','event':{'id':'event-edit','text':'Нова подія','time':'12:34'},'media':'Нове медіа','rec':'Нова рекомендація'},values)
  p.reload();p.wait_for_function('_writeReady');p.wait_for_selector('#idea-list')
  check(ev(p,"""()=>dayIdeasForDisplay(activeDay)[0]==='Нова ідея'&&day().events[0].text==='Нова подія'&&day().media[0].name==='Нове медіа'&&day().recs[0].name==='Нова рекомендація'"""),'reload')
  return 'Pencil → inline editor; Enter saves; event time preserved; values persist after reload'

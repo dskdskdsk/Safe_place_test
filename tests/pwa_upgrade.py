@@ -56,12 +56,15 @@ try:
         page.wait_for_function('_writeReady && !!navigator.serviceWorker.controller')
         assert page.evaluate('APP_VERSION') == BASE_VERSION
         page.evaluate("""async () => {
+          if(typeof setAiEnabled==='function')setAiEnabled(true);
+          if(typeof setVoiceEnabled==='function')setVoiceEnabled(true);
           const message=addSummaryEntry('UPGRADE_MARKER #робота');
           addEntryEmotion(message.id,'good','KEEP_COMMENT');
           toggleSummaryEntryDigest(message.id);
           day().draftText='KEEP_DRAFT';
           await _voicePut('upgrade_voice',new Blob(['AUDIO_BYTES'],{type:'audio/webm'}));
           addVoiceSummaryEntry('upgrade_voice',3);
+          day().events=['UPGRADE_EVENT_LEGACY',{text:'UPGRADE_EVENT_TIME',time:'09:15',metadata:'keep'}];
           markNow();
         }""")
         archive = bytes(page.evaluate("""async () => {
@@ -92,7 +95,10 @@ try:
           return text.text==='UPGRADE_MARKER #робота' &&
             text.includeInDigest===false && getEntryEmotionNote(d,text.id,'good')==='KEEP_COMMENT' &&
             d.draftText==='KEEP_DRAFT' && voice.duration===3 &&
-            await (await _voiceGet(voice.audioId)).text()==='AUDIO_BYTES';
+            await (await _voiceGet(voice.audioId)).text()==='AUDIO_BYTES' &&
+            d.events.length===2 && d.events[0].text==='UPGRADE_EVENT_LEGACY' &&
+            !d.events[0].time && d.events[1].time==='09:15' && d.events[1].metadata==='keep' &&
+            typeof d.events[0].id==='string' && d.events[0].id!==d.events[1].id;
         }""")
         page.evaluate("addSummaryEntry('OFFLINE_AFTER_UPGRADE')")
         page.reload()
@@ -114,7 +120,10 @@ try:
           const d=day(),text=d.summaryEntries[0],voice=d.summaryEntries[1];
           return text.text.includes('UPGRADE_MARKER') && text.includeInDigest===false &&
             getEntryEmotionNote(d,text.id,'good')==='KEEP_COMMENT' && d.draftText==='KEEP_DRAFT' &&
-            await (await _voiceGet(voice.audioId)).text()==='AUDIO_BYTES';
+            await (await _voiceGet(voice.audioId)).text()==='AUDIO_BYTES' &&
+            d.events.length===2 && d.events[0].text==='UPGRADE_EVENT_LEGACY' &&
+            !d.events[0].time && d.events[1].time==='09:15' && d.events[1].metadata==='keep' &&
+            typeof d.events[0].id==='string' && d.events[0].id!==d.events[1].id;
         }""")
         browser.close()
 finally:

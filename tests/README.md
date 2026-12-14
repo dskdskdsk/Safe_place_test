@@ -119,3 +119,12 @@ consistent time/multiline display, safe HTML rendering, source immutability,
 event-only derivative preservation, new source-day coverage, summary privacy
 purges, quota rollback and stale AI responses. Gemini is replaced locally,
 so no actual requests or private data are sent.
+
+
+77.5 restores a compact text-only event editor and three events per page.
+`tests/event_editor772.py` now tests the current compact UI, with the old
+time-editor cases replaced by preservation of stored time/IDs/metadata.
+`tests/event_pagination773.py` now checks three-item boundaries. The event
+editor uses the same compact button sizes as the other inline editors.
+Time remains in stored entries and read-only views. The existing session
+draft, import, search and AI privacy tests remain applicable.

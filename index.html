@@ -1,7 +1,12 @@
 <!DOCTYPE html>
 <!--
-  ЩОДЕННИК · ВЕРСІЯ 77.4
-  Файл: 77.4_day-events.html
+  ЩОДЕННИК · ВЕРСІЯ 77.5
+  Файл: 77.5_day-events.html
+  Зміни 77.5 — Прості Події дня
+  - Компактний редактор тексту з маленькими кнопками.
+  - Прибрано зміну часу з редактора, збережений час залишається.
+  - Пагінація по три події.
+
   Зміни 77.4 — Зв’язки Подій дня
   - Єдине відображення тексту й часу у Записах, календарі та спогадах.
   - Теги подій доступні в пошуку, статистиці та експорті без подвійного рахування днів.
@@ -469,7 +474,7 @@ if(remBtn)remBtn.addEventListener('click',()=>{requirePinVerification(()=>{const
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Щоденник">
-<title>Safe Place · 77.4</title>
+<title>Safe Place · 77.5</title>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="rgb(250 249 245)">
 <link rel="apple-touch-icon" href="/icon-192.png">
@@ -573,25 +578,18 @@ a,button,[role=button]{transition:color var(--tr),background var(--tr),border-co
 .event-view-row{display:flex;align-items:flex-start;gap:8px;margin-bottom:4px}
 .event-view-text{min-width:0;flex:1;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}
 .event-view-time{font-size:10px;color:var(--txf);flex-shrink:0;white-space:nowrap;line-height:1.5;margin-top:2px}
-/* Day events keep compact icons inside larger touch areas. */
+/* Compact day events. */
 #event-list .etxt{min-width:0;white-space:pre-wrap;overflow-wrap:anywhere}
-#event-list .entry-edit-btn,#event-list .edel{width:44px;min-width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
 #event-list .edel{border-radius:var(--r2)}
 #event-list .edel.event-delete-armed{background:var(--err);color:#fff}
 #event-page-controls[hidden]{display:none}
 .event-page-controls{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:var(--s3)}
-.event-page-controls .summary-page-btn{width:44px;min-height:44px;padding:0}
+.event-page-controls .summary-page-btn{width:30px;min-height:30px;padding:0}
 .event-page-label{min-width:44px;text-align:center;font-size:var(--xs);color:var(--txm)}
-#event-in,.event-editor textarea{line-height:1.5}
+#event-in{line-height:1.5}
 .event-editor{width:100%;min-width:0;display:flex;flex-direction:column;gap:6px}
-.event-editor textarea{min-height:44px;white-space:pre-wrap;overflow-wrap:anywhere}
+.event-editor textarea{white-space:pre-wrap;overflow-wrap:anywhere}
 .event-editor .entry-inline-actions{align-items:flex-start}
-.event-editor .entry-inline-action{width:44px;min-width:44px;height:44px}
-.event-time-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.event-time-row label{display:flex;align-items:center;gap:6px;min-width:0;color:var(--txm);font-size:var(--xs)}
-.event-time-input{width:116px;min-width:0;min-height:44px;max-width:100%;padding:6px 8px;border:1px solid var(--bdr);border-radius:var(--r2);background:var(--surface);color:var(--tx);font:inherit}
-.event-time-clear{min-height:44px;padding:6px 8px;border:1px solid var(--bdr);border-radius:var(--r2);color:var(--txm);background:var(--off);font-size:var(--xs)}
-.event-time-clear:disabled{opacity:.5}
 .edit-text-dialog{width:calc(100% - 32px);max-width:390px;margin:auto;padding:20px;border:1px solid var(--bdr);border-radius:var(--r4);background:var(--surface);color:var(--tx);box-shadow:var(--sh3)}
 .edit-text-dialog::backdrop{background:rgb(0 0 0/.48)}
 .edit-text-dialog h3{font-size:var(--base);margin:0 0 12px}.edit-text-dialog input{width:100%;margin-bottom:12px}.edit-text-dialog-actions{display:flex;gap:8px;justify-content:flex-end}.edit-text-dialog-actions button{min-height:38px;padding:7px 14px;border-radius:var(--rf);border:1px solid var(--bdr);background:var(--off);color:var(--txm);font-size:var(--xs)}.edit-text-dialog-actions .save{background:var(--fill);border-color:var(--fill);color:#fff}
@@ -2393,7 +2391,7 @@ import_cleanup:"Імпорт не збережено. Не вдалося при
   btn_back:'\u2190 Назад',btn_next:'Далі \u2192',btn_close:'\u2715 Закрити',
   no_data:'н/д',lbl_today:'Сьогодні',lbl_yesterday:'Вчора',
   today_note_ph:'Як пройшов день...',today_rec_ph:'Назва...',
-  settings_lang:'Мова',settings_show_ai:'✨ AI-функції',voice_finish_before_hiding:'Спершу надішли або скасуй незавершений запис.',import_missing_text_general:'Не знайдено медіафайлів: {count}. Можна відновити записи та доступні медіа. Наявні дні буде замінено даними з архіву.',settings_footer_local:'Записи зберігаються локально · Версія 77.4',import_replace_text_local:'Дні, які буде повністю замінено: {days}.\n\nЛокальні повідомлення без відповідника в архіві: {missing}. Повідомлення з іншим текстом або посиланням на аудіо: {changed}. Дні з чернетками, які буде замінено або втрачено: {drafts}.\nДні зі змінами емоцій або коментарів: {comments}.',settings_theme:'🌙 Темна тема',settings_show_streak:'🔥 Показувати стрік',settings_show_voice:'🎙️ Голосові повідомлення',
+  settings_lang:'Мова',settings_show_ai:'✨ AI-функції',voice_finish_before_hiding:'Спершу надішли або скасуй незавершений запис.',import_missing_text_general:'Не знайдено медіафайлів: {count}. Можна відновити записи та доступні медіа. Наявні дні буде замінено даними з архіву.',settings_footer_local:'Записи зберігаються локально · Версія 77.5',import_replace_text_local:'Дні, які буде повністю замінено: {days}.\n\nЛокальні повідомлення без відповідника в архіві: {missing}. Повідомлення з іншим текстом або посиланням на аудіо: {changed}. Дні з чернетками, які буде замінено або втрачено: {drafts}.\nДні зі змінами емоцій або коментарів: {comments}.',settings_theme:'🌙 Темна тема',settings_show_streak:'🔥 Показувати стрік',settings_show_voice:'🎙️ Голосові повідомлення',
       notes_empty:'Поки немає ідей',notesViewCal:'📅 Календар',notesViewList:'📋 Список',
   lbl_status_day:'📍 Статус дня',lbl_events:'📅 Події дня',lbl_note:'📝 Опис дня',
   lbl_ideas:'💡 Ідеї',lbl_emotions:'😘 Емоційний стан',lbl_habits:'✅ Звички & Хобі',
@@ -2412,7 +2410,7 @@ import_cleanup:"Імпорт не збережено. Не вдалося при
   editing_label:'✏️ Редагуєш:',back_today:'← Сьогодні',
   streak_current:'Поточний',streak_record:'Рекорд',streak_start:'Початок стріку',streak_total:'Всього днів',
   btn_save_cs:'✓ Зберегти',btn_cancel_cs:'✗ Скасувати',
-  habit_daily:'Щодня',habit_goal_weekly:'З ціллю на тиждень',habit_times_week:'Скільки разів на тиждень?',habit_edit_title:'Редагувати звичку',habit_new_title:'Нова звичка',habit_save:'Зберегти',settings_cover_btn:'🖼️ Обрати обкладинку',settings_cover_remove:'🗑️ Видалити обкладинку',settings_group_export:'📤 Експорт',settings_group_import:'📥 Імпорт записів',settings_group_danger:'Видалення даних',ai_history:'Історичні AI-підсумки',settings_export:'📤 Експорт всього щоденника',settings_export_period_lbl:'📆 Період',settings_export_period_btn:'📤 Експортувати цей період',settings_import:'📥 Імпорт записів',settings_export_voice:'🎙️ Експорт голосових',settings_import_voice:'📥 Імпорт голосових',settings_clear:'🗑️ Очистити всі дані',settings_gemini_sub:'AI працює через Google Gemini: текст надсилається лише після підтвердження. Потрібен інтернет.',settings_gemini_link:'Отримати ключ',settings_gemini_save:'Зберегти ключ',settings_footer:'Записи зберігаються локально · AI використовує зовнішній сервіс · Версія 77.4',habit_daily:'Щодня',habit_times:'× на тиждень',
+  habit_daily:'Щодня',habit_goal_weekly:'З ціллю на тиждень',habit_times_week:'Скільки разів на тиждень?',habit_edit_title:'Редагувати звичку',habit_new_title:'Нова звичка',habit_save:'Зберегти',settings_cover_btn:'🖼️ Обрати обкладинку',settings_cover_remove:'🗑️ Видалити обкладинку',settings_group_export:'📤 Експорт',settings_group_import:'📥 Імпорт записів',settings_group_danger:'Видалення даних',ai_history:'Історичні AI-підсумки',settings_export:'📤 Експорт всього щоденника',settings_export_period_lbl:'📆 Період',settings_export_period_btn:'📤 Експортувати цей період',settings_import:'📥 Імпорт записів',settings_export_voice:'🎙️ Експорт голосових',settings_import_voice:'📥 Імпорт голосових',settings_clear:'🗑️ Очистити всі дані',settings_gemini_sub:'AI працює через Google Gemini: текст надсилається лише після підтвердження. Потрібен інтернет.',settings_gemini_link:'Отримати ключ',settings_gemini_save:'Зберегти ключ',settings_footer:'Записи зберігаються локально · AI використовує зовнішній сервіс · Версія 77.5',habit_daily:'Щодня',habit_times:'× на тиждень',
   em_modal_title:'Додати свою емоцію',em_example_ph:'Наприклад: натхненний 🚀',
   em_type_lbl:'Тип емоції (для графіку настрою):',
   em_pos:'😊 Позитивна',em_neu:'😐 Нейтральна',em_neg:'😔 Негативна',
@@ -2500,7 +2498,7 @@ import_cleanup:"Import was not saved. New unlinked media could not be removed an
   btn_back:'\u2190 Back',btn_next:'Next \u2192',btn_close:'\u2715 Close',
   no_data:'n/a',lbl_today:'Today',lbl_yesterday:'Yesterday',
   today_note_ph:'How was your day...',today_rec_ph:'Name...',
-  settings_lang:'Language',settings_show_ai:'✨ AI features',voice_finish_before_hiding:'Send or cancel the unfinished recording first.',import_missing_text_general:'Media files not found: {count}. Entries and available media can be restored. Existing days will be replaced with archive data.',settings_footer_local:'Entries stored locally · Version 77.4',import_replace_text_local:'Days that will be fully replaced: {days}.\n\nLocal messages with no match in the archive: {missing}. Messages with different text or audio references: {changed}. Days with drafts that will change or be lost: {drafts}.\nDays with emotion or comment changes: {comments}.',settings_theme:'🌙 Dark theme',settings_show_streak:'🔥 Show streak',settings_show_voice:'🎙️ Voice messages',
+  settings_lang:'Language',settings_show_ai:'✨ AI features',voice_finish_before_hiding:'Send or cancel the unfinished recording first.',import_missing_text_general:'Media files not found: {count}. Entries and available media can be restored. Existing days will be replaced with archive data.',settings_footer_local:'Entries stored locally · Version 77.5',import_replace_text_local:'Days that will be fully replaced: {days}.\n\nLocal messages with no match in the archive: {missing}. Messages with different text or audio references: {changed}. Days with drafts that will change or be lost: {drafts}.\nDays with emotion or comment changes: {comments}.',settings_theme:'🌙 Dark theme',settings_show_streak:'🔥 Show streak',settings_show_voice:'🎙️ Voice messages',
       notes_empty:'No ideas yet',notesViewCal:'📅 Calendar',notesViewList:'📋 List',
   lbl_status_day:'📍 Day status',lbl_events:'📅 Day events',lbl_note:'📝 Day note',
   lbl_ideas:'💡 Ideas',lbl_emotions:'😘 Emotional state',lbl_habits:'✅ Habits & Hobbies',
@@ -2519,7 +2517,7 @@ import_cleanup:"Import was not saved. New unlinked media could not be removed an
   editing_label:'✏️ Editing:',back_today:'← Today',
   streak_current:'Current',streak_record:'Record',streak_start:'Streak start',streak_total:'Total days',
   btn_save_cs:'✓ Save',btn_cancel_cs:'✗ Cancel',
-  habit_daily:'Daily',habit_goal_weekly:'Weekly goal',habit_times_week:'How many times per week?',habit_edit_title:'Edit habit',habit_new_title:'New habit',habit_save:'Save',settings_cover_btn:'🖼️ Choose cover',settings_cover_remove:'🗑️ Remove cover',settings_group_export:'📤 Export',settings_group_import:'📥 Import',settings_group_danger:'Delete data',ai_history:'Historical AI summaries',settings_export:'📤 Export entire journal',settings_export_period_lbl:'📆 Period',settings_export_period_btn:'📤 Export this period',settings_import:'📥 Import entries',settings_export_voice:'🎙️ Export voice notes',settings_import_voice:'📥 Import voice notes',settings_clear:'🗑️ Clear all data',settings_gemini_sub:'AI uses Google Gemini: text is sent only after confirmation. Internet required.',settings_gemini_link:'Get API key',settings_gemini_save:'Save key',settings_footer:'Entries stored locally · AI uses an external service · Version 77.4',habit_daily:'Daily',habit_times:'× per week',
+  habit_daily:'Daily',habit_goal_weekly:'Weekly goal',habit_times_week:'How many times per week?',habit_edit_title:'Edit habit',habit_new_title:'New habit',habit_save:'Save',settings_cover_btn:'🖼️ Choose cover',settings_cover_remove:'🗑️ Remove cover',settings_group_export:'📤 Export',settings_group_import:'📥 Import',settings_group_danger:'Delete data',ai_history:'Historical AI summaries',settings_export:'📤 Export entire journal',settings_export_period_lbl:'📆 Period',settings_export_period_btn:'📤 Export this period',settings_import:'📥 Import entries',settings_export_voice:'🎙️ Export voice notes',settings_import_voice:'📥 Import voice notes',settings_clear:'🗑️ Clear all data',settings_gemini_sub:'AI uses Google Gemini: text is sent only after confirmation. Internet required.',settings_gemini_link:'Get API key',settings_gemini_save:'Save key',settings_footer:'Entries stored locally · AI uses an external service · Version 77.5',habit_daily:'Daily',habit_times:'× per week',
   em_modal_title:'Add custom emotion',em_example_ph:'E.g.: inspired 🚀',
   em_type_lbl:'Emotion type (for mood chart):',
   em_pos:'😊 Positive',em_neu:'😐 Neutral',em_neg:'😔 Negative',
@@ -5652,7 +5650,7 @@ setTimeout(()=>{ try { renderToday(); renderStats(); } catch(e) {} }, 50);
 // ═══ IDEAS / EVENTS ═══
 // Navigation drafts live only in this open app session, outside the journal.
 const eventDrafts=new Map();
-const EVENT_PAGE_SIZE=5,eventPages=new Map();
+const EVENT_PAGE_SIZE=3,eventPages=new Map();
 function eventPageFor(date,total){
   const last=Math.max(0,Math.ceil(total/EVENT_PAGE_SIZE)-1);
   const page=Math.max(0,Math.min(last,eventPages.get(date)??last));
@@ -5692,7 +5690,7 @@ function renderEventPageControls(date,total,page){
 function eventDraftKey(date,id=''){return JSON.stringify([date,id]);}
 function eventFieldDraft(field){
   return {text:field.value,start:field.selectionStart,end:field.selectionEnd,
-    direction:field.selectionDirection,scroll:field.scrollTop,left:field.scrollLeft,time:field.closest('.event-editor')?.querySelector('.event-time-input')?.value};
+    direction:field.selectionDirection,scroll:field.scrollTop,left:field.scrollLeft};
 }
 function readEventDrafts(){
   const drafts=new Map(eventDrafts);
@@ -5744,8 +5742,7 @@ function countEventSessionEdits(dates,days=S.days){
     if(!Object.hasOwn(dates,date))continue;
     const event=id?(days[date]?.events||[]).find(e=>e.id===id):null;
     const original=id?event?.text:'';
-    if(typeof original==='string'&&((draft.text!==original&&(draft.text.trim()||original.trim()))||
-      (id&&draft.time!==undefined&&draft.time!==(event.time||''))))count++;
+    if(typeof original==='string'&&draft.text!==original&&(draft.text.trim()||original.trim()))count++;
   }
   return count;
 }
@@ -5779,20 +5776,14 @@ function openEventEditor(row,event,date,focus=true){
   const actions=document.createElement('div');actions.className='entry-inline-actions';
   const save=document.createElement('button');save.type='button';save.className='entry-inline-action save';save.textContent='✓';save.setAttribute('aria-label',t('edit_save'));
   const cancel=document.createElement('button');cancel.type='button';cancel.className='entry-inline-action';cancel.textContent='×';cancel.setAttribute('aria-label',t('edit_cancel'));
-  const timeRow=document.createElement('div');timeRow.className='event-time-row';
-  const label=document.createElement('label');label.textContent=t('event_time');
-  const time=document.createElement('input');time.type='time';time.step='60';time.className='event-time-input';
-  time.setAttribute('aria-label',t('event_time_label'));time.value=draft?.time??event.time??'';
-  const clear=document.createElement('button');clear.type='button';clear.className='event-time-clear';clear.textContent=t('event_no_time');
   const refresh=()=>{
     discardEventDraft(date,event.id);
     renderList(document.getElementById('event-list'),'events','var(--blu)',true);renderStats();
   };
-  const sync=()=>{rememberEventDraft(input);save.disabled=!input.value.trim();clear.disabled=!time.value;};
+  const sync=()=>{rememberEventDraft(input);save.disabled=!input.value.trim();};
   const commit=()=>{
     if(!input.value.trim())return;
-    if(!time.checkValidity()){time.reportValidity();return;}
-    if(updateDayEvent(event.id,input.value,date,time.value))refresh();
+    if(updateDayEvent(event.id,input.value,date))refresh();
   };
   save.addEventListener('click',commit);cancel.addEventListener('click',refresh);
   input.addEventListener('keydown',e=>{
@@ -5800,9 +5791,7 @@ function openEventEditor(row,event,date,focus=true){
     if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();commit();}
   });
   editor.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented){e.preventDefault();refresh();}});
-  clear.addEventListener('click',()=>{time.value='';sync();});
-  time.addEventListener('input',sync);time.addEventListener('change',sync);
-  actions.append(save,cancel);top.append(input,actions);label.append(time);timeRow.append(label,clear);editor.append(top,timeRow);row.append(editor);
+  actions.append(save,cancel);top.append(input,actions);editor.append(top);row.append(editor);
   input.dataset.eventDraftKey=key;
   restoreEventDraft(input,draft);
   autoGrowEventTextarea(input);restoreEventDraft(input,draft);
@@ -5871,9 +5860,7 @@ function setupList(inId,btnId,listId,field,dot,withTime=false){
 
 function renderList(list,field,dot,withTime=false){
   const dateKey=activeDay;
-  const focused=document.activeElement,focusTime=focused?.matches('.event-time-input');
-  const focusKey=field==='events'?(focused?.dataset.eventDraftKey||
-    (focusTime?focused.closest('.event-editor').querySelector('[data-event-draft-key]')?.dataset.eventDraftKey:null)):null;
+  const focusKey=field==='events'?document.activeElement?.dataset.eventDraftKey:null;
   if(field==='events'){captureEventDrafts();restoreEventComposer(dateKey);}
   const items=field==='ideas' ? dayIdeaNodes(dateKey) : (day(dateKey)[field]||[]);
   const page=field==='events'?eventPageFor(dateKey,items.length):0;
@@ -5927,7 +5914,7 @@ function renderList(list,field,dot,withTime=false){
     if(event&&eventDrafts.has(eventDraftKey(dateKey,event.id))){
       const input=openEventEditor(row,event,dateKey,false);
       if(input&&input.dataset.eventDraftKey===focusKey){
-        (focusTime?input.closest('.event-editor').querySelector('.event-time-input'):input).focus({preventScroll:true});
+        input.focus({preventScroll:true});
       }
     }
   });
@@ -6017,7 +6004,7 @@ function _voiceMime(){
 // ═══ UNIFIED DIALOGS & ERRORS ═══
 // One window (same look as the info slider, no picture) for errors, warnings, summaries and confirmations.
 // All text goes in via textContent, never as HTML.
-const APP_VERSION='77.4';
+const APP_VERSION='77.5';
 const _errLog=[];
 function _redact(s){
   return String(s==null?'':s).replace(/([?&]key=)[^&\s"']+/gi,'$1***').replace(/AIza[0-9A-Za-z_\-]{20,}/g,'AIza***');
@@ -9203,7 +9190,7 @@ async function safeImportJournal(input,zip=null,voiceOnly=false,confirmReplaceme
     const before=JSON.stringify(S),diskBefore=localStorage.getItem(SK);
     const draftTexts=()=>JSON.stringify([
       [...readSummaryDrafts()].map(([key,v])=>[key,v.text]).sort(([a],[b])=>a.localeCompare(b)),
-      [...readEventDrafts()].map(([key,v])=>[key,v.text,v.time??null]).sort(([a],[b])=>a.localeCompare(b))
+      [...readEventDrafts()].map(([key,v])=>[key,v.text]).sort(([a],[b])=>a.localeCompare(b))
     ]);
     const draftsBefore=draftTexts();
     const unchanged=()=>JSON.stringify(S)===before&&localStorage.getItem(SK)===diskBefore&&draftTexts()===draftsBefore;

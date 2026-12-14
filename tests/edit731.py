@@ -86,7 +86,7 @@ def visual_polish(p,c):
   ('#rec-today-list [data-rec-edit]','#rec-today-list .entry-inline-edit input'),
  ]:
   p.locator(button).click();heights.append(round(p.locator(field).evaluate('e=>e.getBoundingClientRect().height'),1));p.locator('.entry-inline-action:not(.save)').click()
- check(max([heights[0],*heights[2:]])-min([heights[0],*heights[2:]])<=1 and 44<=heights[1]<=50,heights)
+ check(max(heights)-min(heights)<=1,heights)
  ev(p,"()=>applyTheme(true)");p.locator('#event-list [data-edit]').click();p.locator('[data-block="events"]').scroll_into_view_if_needed();p.locator('[data-block="events"]').screenshot(path=str(OUT/'polish-editor-dark.png'));p.locator('#event-list .entry-inline-action:not(.save)').click()
  voice=ev(p,"""()=>{S.settings.showVoice=true;applyVoiceVisibility();const f=document.querySelector('#day-summary').getBoundingClientRect(),c=document.querySelector('.compose-btn-col').getBoundingClientRect();S.settings.showVoice=false;applyVoiceVisibility();const off=document.querySelector('#day-summary').getBoundingClientRect();return {field:f.height,buttons:c.height,off:off.height}}""")
  check(abs(voice['field']-voice['buttons'])<=1 and voice['off']<voice['field'],voice)

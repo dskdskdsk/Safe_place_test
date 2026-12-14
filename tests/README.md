@@ -110,3 +110,12 @@ drafts, composer text, add/delete/quota retry, full consumers and archives,
 voice/full imports, wiping, reload, keyboard focus, UK/EN and four widths.
 Paging must leave journal memory and localStorage unchanged. Native iPhone
 scroll/keyboard behaviour still needs on-device verification.
+
+
+77.4 event links use `python tests/event_links774.py`. Eight synthetic
+scenarios cover canonical tag search/filters, one tag use per day across event
+and summary sources, rated-day tag averages, in-range ZIP definitions,
+consistent time/multiline display, safe HTML rendering, source immutability,
+event-only derivative preservation, new source-day coverage, summary privacy
+purges, quota rollback and stale AI responses. Gemini is replaced locally,
+so no actual requests or private data are sent.

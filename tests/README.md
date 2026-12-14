@@ -128,3 +128,13 @@ time-editor cases replaced by preservation of stored time/IDs/metadata.
 editor uses the same compact button sizes as the other inline editors.
 Time remains in stored entries and read-only views. The existing session
 draft, import, search and AI privacy tests remain applicable.
+
+
+77.6 long event text uses `python tests/event_text776.py`. Six scenarios
+check the three-line threshold, fade, full-width third-line geometry under
+floated controls at four widths, pointer/keyboard actions, selected text,
+data immutability, paging/import state, resize and localized labels.
+Synthetic collapsed and expanded images are saved as event-fade/event-wrap.
+Set EVENT_WEBKIT=1 and optionally SUMMARY_UI_HEADED=1 to use persistent
+WebKit profiles. The host needs installed Playwright WebKit dependencies
+and a display for headed execution. Do not disable animation frames.

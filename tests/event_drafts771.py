@@ -30,32 +30,32 @@ def navigation(p,c):
 def editing(p,c):
  setup(p)
  p.locator('#event-list [data-edit]').first.click()
- f=p.locator('#event-list input').first;f.fill('UNSAVED EDIT');f.evaluate("e=>e.setSelectionRange(1,6)")
+ f=p.locator('#event-list textarea').first;f.fill('UNSAVED EDIT');f.evaluate("e=>e.setSelectionRange(1,6)")
  ev(p,"()=>renderToday()")
- check(p.locator('#event-list input').evaluate('e=>document.activeElement===e'),'rerender interrupted active editor')
- check(p.locator('#event-list input').evaluate('e=>[e.selectionStart,e.selectionEnd]')==[1,6])
+ check(p.locator('#event-list textarea').evaluate('e=>document.activeElement===e'),'rerender interrupted active editor')
+ check(p.locator('#event-list textarea').evaluate('e=>[e.selectionStart,e.selectionEnd]')==[1,6])
  p.locator('#event-in').fill('THIRD')
  p.locator('#event-add').click()
- f=p.locator('#event-list input').first
+ f=p.locator('#event-list textarea').first
  check(f.input_value()=='UNSAVED EDIT' and f.evaluate('e=>[e.selectionStart,e.selectionEnd]')==[1,6])
  check(not f.evaluate('e=>document.activeElement===e'),'rerender stole focus')
- p.locator('#day-prev-btn').click();check(p.locator('#event-list input').count()==0)
- p.locator('#day-next-btn').click();check(p.locator('#event-list input').input_value()=='UNSAVED EDIT')
+ p.locator('#day-prev-btn').click();check(p.locator('#event-list textarea').count()==0)
+ p.locator('#day-next-btn').click();check(p.locator('#event-list textarea').input_value()=='UNSAVED EDIT')
  p.locator('[data-page="notes"]').click();p.locator('[data-page="today"]').click()
- check(p.locator('#event-list input').input_value()=='UNSAVED EDIT')
+ check(p.locator('#event-list textarea').input_value()=='UNSAVED EDIT')
  p.locator('#event-list .save').click()
  check(ev(p,"day().events[0].text==='UNSAVED EDIT'&&day().events.length===3&&eventDrafts.size===0"))
- ev(p,"()=>renderToday()");check(p.locator('#event-list input').count()==0)
- p.locator('#event-list [data-edit]').first.click();p.locator('#event-list input').fill('CANCEL ME')
- p.locator('#event-list input').press('Escape')
+ ev(p,"()=>renderToday()");check(p.locator('#event-list textarea').count()==0)
+ p.locator('#event-list [data-edit]').first.click();p.locator('#event-list textarea').fill('CANCEL ME')
+ p.locator('#event-list textarea').press('Escape')
  check(ev(p,"day().events[0].text==='UNSAVED EDIT'&&eventDrafts.size===0"))
- ev(p,"()=>renderToday()");check(p.locator('#event-list input').count()==0)
+ ev(p,"()=>renderToday()");check(p.locator('#event-list textarea').count()==0)
  return 'Adding another event, date and tab navigation preserve editor text/selection, save/cancel clear only chosen draft'
 
 def isolation(p,c):
  setup(p)
  p.locator('#event-in').fill('SECRET_NEW_DRAFT')
- p.locator('#event-list [data-edit]').first.click();p.locator('#event-list input').fill('SECRET_EDIT_DRAFT')
+ p.locator('#event-list [data-edit]').first.click();p.locator('#event-list textarea').fill('SECRET_EDIT_DRAFT')
  r=ev(p,"""async()=>{
  const raw=JSON.stringify(await buildFullExportObj()),period=JSON.stringify(await buildPeriodExportObj(TODAY,TODAY));
  searchQuery='secret';renderNotesList();
@@ -68,15 +68,15 @@ def isolation(p,c):
 
 def quota(p,c):
  setup(p)
- p.locator('#event-list [data-edit]').first.click();p.locator('#event-list input').fill('KEEP_ON_FAILURE')
+ p.locator('#event-list [data-edit]').first.click();p.locator('#event-list textarea').fill('KEEP_ON_FAILURE')
  ev(p,"()=>{window.originalEventSet=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k===SK)throw new DOMException('full','QuotaExceededError');return originalEventSet.call(this,k,v)}}")
  p.locator('#event-list .save').click()
  ev(p,"()=>Storage.prototype.setItem=originalEventSet")
- check(p.locator('#event-list input').input_value()=='KEEP_ON_FAILURE')
+ check(p.locator('#event-list textarea').input_value()=='KEEP_ON_FAILURE')
  check(ev(p,"day().events[0].text==='First'&&!dirty"))
  p.locator('#err-dlg .ob-next').click()
  ev(p,"()=>renderToday()")
- check(p.locator('#event-list input').input_value()=='KEEP_ON_FAILURE')
+ check(p.locator('#event-list textarea').input_value()=='KEEP_ON_FAILURE')
  p.locator('#event-list .save').click()
  check(ev(p,"day().events[0].text==='KEEP_ON_FAILURE'&&eventDrafts.size===0"))
  return 'Failed save preserves editor draft through rerender, retry saves once and clears it'
@@ -84,7 +84,7 @@ def quota(p,c):
 def imports(p,c):
  setup(p)
  p.locator('#event-in').fill('COMPOSER')
- p.locator('#event-list [data-edit]').first.click();p.locator('#event-list input').fill('EDITOR')
+ p.locator('#event-list [data-edit]').first.click();p.locator('#event-list textarea').fill('EDITOR')
  # Another date has independent edits and must survive a replacement of today.
  p.locator('#day-prev-btn').click()
  p.locator('#event-in').fill('OTHER_DAY')
@@ -96,9 +96,9 @@ def imports(p,c):
  // Voice-only restore must leave event content/drafts available.
  const zip=new JSZip();zip.file('manifest.json',JSON.stringify({entries:[{dayKey:TODAY,entryId:'voice',audioId:'x'}]}));zip.file('x.webm','WAV');
  setVoiceEnabled(true);await restoreVoiceEntriesFromZip(zip);renderToday();
- if(document.querySelector('#event-in').value!=='COMPOSER'||document.querySelector('#event-list input').value!=='EDITOR')throw Error('voice import lost event draft');
+ if(document.querySelector('#event-in').value!=='COMPOSER'||document.querySelector('#event-list textarea').value!=='EDITOR')throw Error('voice import lost event draft');
  await safeImportJournal({days:{[TODAY]:{events:[{id:firstId,text:'REPLACED'}]}}});
- return [document.querySelector('#event-in').value,document.querySelectorAll('#event-list input').length,day().events[0].text];
+ return [document.querySelector('#event-in').value,document.querySelectorAll('#event-list textarea').length,day().events[0].text];
  }""")
  check(r==['',0,'REPLACED'],r)
  p.locator('#day-prev-btn').click();check(p.locator('#event-in').input_value()=='OTHER_DAY')
@@ -107,20 +107,20 @@ def imports(p,c):
 def import_cancel_failure(p,c):
  setup(p)
  p.locator('#event-in').fill('NEW_DRAFT')
- p.locator('#event-list [data-edit]').first.click();p.locator('#event-list input').fill('EDIT_DRAFT')
+ p.locator('#event-list [data-edit]').first.click();p.locator('#event-list textarea').fill('EDIT_DRAFT')
  ev(p,"""()=>{window.importEnded=null;safeImportJournal({days:{[TODAY]:{events:[]}}},null,false,true).then(()=>importEnded='ok').catch(()=>importEnded='cancelled')}""")
  p.locator('#err-dlg').wait_for()
  check('2' in p.locator('#err-dlg').inner_text(),'warning missed two drafts')
  p.locator('#err-dlg .ob-skip').click()
  p.wait_for_function("importEnded==='cancelled'")
- check(p.locator('#event-in').input_value()=='NEW_DRAFT' and p.locator('#event-list input').input_value()=='EDIT_DRAFT')
+ check(p.locator('#event-in').input_value()=='NEW_DRAFT' and p.locator('#event-list textarea').input_value()=='EDIT_DRAFT')
  r=ev(p,"""async()=>{
  const before=localStorage.getItem(SK),old=Storage.prototype.setItem;
  Storage.prototype.setItem=function(k,v){if(k===SK)throw new DOMException('full','QuotaExceededError');return old.call(this,k,v)};
  let failed=false;try{await safeImportJournal({days:{[TODAY]:{events:[]}}})}catch{failed=true}finally{Storage.prototype.setItem=old}
  renderToday();
  return [failed,localStorage.getItem(SK)===before,document.querySelector('#event-in').value,
- document.querySelector('#event-list input').value,day().events.length];
+ document.querySelector('#event-list textarea').value,day().events.length];
  }""")
  check(r==[True,True,'NEW_DRAFT','EDIT_DRAFT',2],r)
  return 'Replacement warns about two drafts; cancellation and failed import commit preserve both drafts and journal'
@@ -144,11 +144,11 @@ def race(p,c):
 
 def deletion_and_wipe(p,c):
  setup(p)
- p.locator('#event-list [data-edit]').first.click();p.locator('#event-list input').fill('DELETE THIS DRAFT')
+ p.locator('#event-list [data-edit]').first.click();p.locator('#event-list textarea').fill('DELETE THIS DRAFT')
  p.locator('#event-list li').nth(1).locator('[data-edit]').click()
- p.locator('#event-list input').nth(1).fill('KEEP THIS DRAFT')
+ p.locator('#event-list textarea').nth(1).fill('KEEP THIS DRAFT')
  ev(p,"()=>{deleteDayEvent(firstId);renderToday()}")
- check(p.locator('#event-list input').input_value()=='KEEP THIS DRAFT')
+ check(p.locator('#event-list textarea').input_value()=='KEEP THIS DRAFT')
  check(ev(p,"!eventDrafts.has(eventDraftKey(firstDate,firstId))"))
  p.locator('#event-in').fill('COMPOSER')
  ev(p,"async()=>{await wipeAllData({undoable:false});renderToday()}")

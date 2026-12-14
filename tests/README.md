@@ -92,3 +92,12 @@ another event mid-edit, save/cancel/quota failure, exclusion from exports,
 search and AI, import warnings/cancellation/failure, voice-only import,
 replacement scoping, concurrent typing during import, deletion and wiping.
 These drafts intentionally live only in the open app session.
+
+
+77.2 event editor uses `python tests/event_editor772.py`. Six scenarios cover
+long/multiline text, Enter and Shift+Enter, midnight/end-of-day/removed time,
+time-only drafts and import races, text/time rollback on quota errors, two-tap
+delete and timeout, UK/EN with both themes at 320/375/390/430 px, four-line
+growth, long URLs and 44px touch targets. Synthetic screenshots are saved to
+`tests/artifacts/event-editor-*.png`. Native iPhone time picker behaviour
+still needs on-device verification.

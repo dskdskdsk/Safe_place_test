@@ -64,14 +64,14 @@ def identity(p,c):
  p.wait_for_function('_writeReady')
  ev(p,"()=>{addDayEvent('Same');addDayEvent('Same');renderToday();window.targetEventId=day().events[1].id}")
  p.locator('#event-list [data-edit]').nth(1).click()
- p.locator('#event-list input').fill('Edited second')
+ p.locator('#event-list textarea').fill('Edited second')
  # Simulate another local operation changing array positions without replacing the open editor.
  ev(p,"()=>{deleteDayEvent(day().events[0].id)}")
  p.locator('#event-list .save').click()
  check(ev(p,"day().events.length===1&&day().events[0].id===targetEventId&&day().events[0].text==='Edited second'"))
  p.reload();p.wait_for_function('_writeReady')
  ev(p,"()=>renderToday()")
- p.locator('#event-list .edel').click()
+ p.locator('#event-list .edel').click();p.locator('#event-list .edel').click()
  check(ev(p,"day().events.length===0"))
  return 'Duplicate labels get different IDs, inline edit finds ID after positions change, deletion survives reload'
 

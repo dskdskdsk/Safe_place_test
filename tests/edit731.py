@@ -23,7 +23,7 @@ def edit_inline(p,c):
  setup(p)
  cases=[
   ('#idea-list [data-edit]', '#idea-list .entry-inline-edit input','Нова ідея'),
-  ('#event-list [data-edit]', '#event-list .entry-inline-edit input','Нова подія'),
+  ('#event-list [data-edit]', '#event-list .entry-inline-edit textarea','Нова подія'),
   ('#media-list [data-media-edit]', '#media-list .entry-inline-edit input','Нове медіа'),
   ('#rec-today-list [data-rec-edit]', '#rec-today-list .entry-inline-edit input','Нова рекомендація'),
  ]
@@ -37,7 +37,7 @@ def edit_inline(p,c):
 
 def cancel_and_rollback(p,c):
  setup(p)
- p.locator('#event-list [data-edit]').click();p.locator('#event-list .entry-inline-edit input').fill('Не зберігати');p.locator('#event-list .entry-inline-action:not(.save)').click()
+ p.locator('#event-list [data-edit]').click();p.locator('#event-list .entry-inline-edit textarea').fill('Не зберігати');p.locator('#event-list .entry-inline-action:not(.save)').click()
  check(ev(p,"day().events[0].text==='Стара подія'"),'cancel')
  ev(p,"""()=>{window.originalSetItem=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k===SK)throw new DOMException('quota','QuotaExceededError');return originalSetItem.call(this,k,v);};}""")
  p.locator('#media-list [data-media-edit]').click();p.locator('#media-list .entry-inline-edit input').fill('Невдале медіа');p.locator('#media-list .entry-inline-action.save').click()
@@ -81,12 +81,12 @@ def visual_polish(p,c):
  heights=[]
  for button,field in [
   ('#idea-list [data-edit]','#idea-list .entry-inline-edit input'),
-  ('#event-list [data-edit]','#event-list .entry-inline-edit input'),
+  ('#event-list [data-edit]','#event-list .entry-inline-edit textarea'),
   ('#media-list [data-media-edit]','#media-list .entry-inline-edit input'),
   ('#rec-today-list [data-rec-edit]','#rec-today-list .entry-inline-edit input'),
  ]:
   p.locator(button).click();heights.append(round(p.locator(field).evaluate('e=>e.getBoundingClientRect().height'),1));p.locator('.entry-inline-action:not(.save)').click()
- check(max(heights)-min(heights)<=1,heights)
+ check(max([heights[0],*heights[2:]])-min([heights[0],*heights[2:]])<=1 and 44<=heights[1]<=50,heights)
  ev(p,"()=>applyTheme(true)");p.locator('#event-list [data-edit]').click();p.locator('[data-block="events"]').scroll_into_view_if_needed();p.locator('[data-block="events"]').screenshot(path=str(OUT/'polish-editor-dark.png'));p.locator('#event-list .entry-inline-action:not(.save)').click()
  voice=ev(p,"""()=>{S.settings.showVoice=true;applyVoiceVisibility();const f=document.querySelector('#day-summary').getBoundingClientRect(),c=document.querySelector('.compose-btn-col').getBoundingClientRect();S.settings.showVoice=false;applyVoiceVisibility();const off=document.querySelector('#day-summary').getBoundingClientRect();return {field:f.height,buttons:c.height,off:off.height}}""")
  check(abs(voice['field']-voice['buttons'])<=1 and voice['off']<voice['field'],voice)

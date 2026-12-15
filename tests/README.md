@@ -153,3 +153,9 @@ nested counts, cancellation, five-second undo, stale actions, ZIP round trips,
 wipe, counters, streaks and calendar updates. Use the clean-profile defaults.
 Run the offline upgrade from stage A with
 `PWA_UPGRADE_BASE=4eb26b6890bb79f95df1d4dce9a49599df8fdc6b python tests/pwa_upgrade.py`.
+
+78.1.1 idea editor conflicts use `python tests/ideas7811.py` with clean profiles.
+The suite covers both screens, unchanged and conflicting texts, duplicate names,
+metadata changes, stale confirmation, narrow dialogs and a failed write with retry.
+For the offline upgrade use
+`PWA_UPGRADE_BASE=61e67a1828c8d8be1b39867551aba287f3c32622 python tests/pwa_upgrade.py`.

@@ -22,7 +22,7 @@ def setup(p):
 def edit_inline(p,c):
  setup(p)
  cases=[
-  ('#idea-list [data-edit]', '#idea-list .entry-inline-edit input','Нова ідея'),
+  ('#idea-list [data-edit]', '#idea-list .entry-inline-edit textarea','Нова ідея'),
   ('#event-list [data-edit]', '#event-list .entry-inline-edit textarea','Нова подія'),
   ('#media-list [data-media-edit]', '#media-list .entry-inline-edit input','Нове медіа'),
   ('#rec-today-list [data-rec-edit]', '#rec-today-list .entry-inline-edit input','Нова рекомендація'),
@@ -80,7 +80,7 @@ def visual_polish(p,c):
  setup(p)
  heights=[]
  for button,field in [
-  ('#idea-list [data-edit]','#idea-list .entry-inline-edit input'),
+  ('#idea-list [data-edit]','#idea-list .entry-inline-edit textarea'),
   ('#event-list [data-edit]','#event-list .entry-inline-edit textarea'),
   ('#media-list [data-media-edit]','#media-list .entry-inline-edit input'),
   ('#rec-today-list [data-rec-edit]','#rec-today-list .entry-inline-edit input'),

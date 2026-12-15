@@ -159,3 +159,15 @@ The suite covers both screens, unchanged and conflicting texts, duplicate names,
 metadata changes, stale confirmation, narrow dialogs and a failed write with retry.
 For the offline upgrade use
 `PWA_UPGRADE_BASE=61e67a1828c8d8be1b39867551aba287f3c32622 python tests/pwa_upgrade.py`.
+
+
+78.2 Today idea entry uses `python tests/ideas782.py`. Nine scenarios cover
+three-item pages, per-date drafts/selection, hidden editor drafts, multiline
+600+ character input and editing, IME/Enter/Shift+Enter, identity conflicts,
+actual-ID import impact, import cancellation/failure/races, voice-only restore,
+wipe/undo, full saved-text consumers, and three-line fade/keyboard/selection
+with four widths in both themes and UA/EN. Idea editor selectors in the older
+78.0/78.1/78.1.1 and edit731 suites now target textarea. Saved text, archive
+structure and AI scope remain unchanged. Session drafts end on reload.
+For offline upgrade from stage B run
+`PWA_UPGRADE_BASE=ee08af1274e86b87a22675bed926f9b3c95b8456 python tests/pwa_upgrade.py`.

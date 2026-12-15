@@ -1,7 +1,12 @@
 <!DOCTYPE html>
 <!--
-  ЩОДЕННИК · ВЕРСІЯ 78.1.1
-  Файл: 78.1.1_ideas.html
+  ЩОДЕННИК · ВЕРСІЯ 78.2
+  Файл: 78.2_ideas.html
+  Зміни 78.2 — Ідеї, етап C
+  - Багаторядкове введення й редагування з обмеженим автозростанням.
+  - Чернетки за датою та ID у межах відкритого застосунку.
+  - По три ідеї на сторінку, згортання довгого тексту після трьох рядків.
+
   Зміни 78.1.1 — Ідеї, одночасне редагування
   - Після правки в Банку ідей незмінене поле на «Сьогодні» закривається.
   - Якщо тексти різняться, можна вибрати між збереженим варіантом і власною чернеткою.
@@ -494,7 +499,7 @@ if(remBtn)remBtn.addEventListener('click',()=>{requirePinVerification(()=>{const
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Щоденник">
-<title>Safe Place · 78.1.1</title>
+<title>Safe Place · 78.2</title>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="rgb(250 249 245)">
 <link rel="apple-touch-icon" href="/icon-192.png">
@@ -599,9 +604,9 @@ a,button,[role=button]{transition:color var(--tr),background var(--tr),border-co
 .event-view-text{min-width:0;flex:1;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}
 .event-view-time{font-size:10px;color:var(--txf);flex-shrink:0;white-space:nowrap;line-height:1.5;margin-top:2px}
 /* Compact day events. */
-#event-list .etxt{display:block;min-width:0;white-space:pre-wrap;overflow-wrap:anywhere}
-#event-list .event-item{display:block;position:relative;line-height:1.5}
-#event-list .event-item>.edot{position:absolute;left:var(--s3);top:calc(var(--s2) + 6px);margin:0}
+#event-list .etxt,#idea-list .etxt{display:block;min-width:0;white-space:pre-wrap;overflow-wrap:anywhere}
+#event-list .event-item,#idea-list .event-item{display:block;position:relative;line-height:1.5}
+#event-list .event-item>.edot,#idea-list .event-item>.edot{position:absolute;left:var(--s3);top:calc(var(--s2) + 6px);margin:0}
 .event-row-body{margin-left:14px;overflow:hidden}
 .event-row-tools{position:relative;z-index:1;float:right;display:flex;align-items:flex-start;gap:4px;height:3em;margin-left:var(--s2)}
 .event-single-line .event-row-tools{height:auto}
@@ -610,11 +615,14 @@ a,button,[role=button]{transition:color var(--tr),background var(--tr),border-co
 .event-row-body.is-collapsed .etxt{-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 calc(100% - 1.2em),transparent 100%);mask-image:linear-gradient(to bottom,#000 0,#000 calc(100% - 1.2em),transparent 100%);-webkit-mask-size:100% 4.5em;mask-size:100% 4.5em;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
 #event-list .edel{border-radius:var(--r2)}
 #event-list .edel.event-delete-armed,#idea-list .edel.idea-delete-armed,#ibank-inner .ibank-del.idea-delete-armed{background:var(--err);color:#fff}
-#event-page-controls[hidden]{display:none}
+#event-page-controls[hidden],#idea-page-controls[hidden]{display:none}
 .event-page-controls{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:var(--s3)}
 .event-page-controls .summary-page-btn{width:30px;min-height:30px;padding:0}
 .event-page-label{min-width:44px;text-align:center;font-size:var(--xs);color:var(--txm)}
-#event-in{line-height:1.5}
+#event-in,#idea-in{line-height:1.5}
+#idea-list .is-editing textarea{white-space:pre-wrap;overflow-wrap:anywhere}
+#idea-list .is-editing{display:flex}
+#idea-list .edel{border-radius:var(--r2)}
 .event-editor{width:100%;min-width:0;display:flex;flex-direction:column;gap:6px}
 .event-editor textarea{white-space:pre-wrap;overflow-wrap:anywhere}
 .event-editor .entry-inline-actions{align-items:flex-start}
@@ -1866,6 +1874,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
           <button class="add-btn" id="idea-add" aria-label="Додати"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></button>
         </div>
         <ul class="elist" id="idea-list"></ul>
+        <nav class="event-page-controls" id="idea-page-controls" hidden></nav>
       </div>
     </div>
 
@@ -2371,6 +2380,7 @@ import_recovery_text:"Не вдалося перевірити медіа піс
 import_missing_title:"В архіві є не всі медіа",
 import_missing_text:"Не знайдено фото: {photos}. Голосових: {voices}. Файлів немає ні серед розпізнаних медіа архіву, ні в локальному сховищі. Це не означає, що весь архів пошкоджений.\n\nМожна відновити записи й доступні медіа. Посилання на відсутні файли залишаться для подальшого відновлення. Дні, які вже є в щоденнику, буде оновлено даними з архіву.",
 import_available:"Відновити доступне",
+idea_pages:"Сторінки ідей",idea_page_previous:"Попередні ідеї",idea_page_next:"Наступні ідеї",idea_delete:"Видалити ідею",idea_expand_aria:"Розгорнути ідею",idea_collapse_aria:"Згорнути ідею",
 idea_conflict_title:"Який текст залишити?",idea_saved_text:"Збережений текст",idea_draft_text:"Твоя чернетка",
 idea_keep_saved:"Залишити збережений текст",idea_use_draft:"Зберегти чернетку",
 idea_deleted:"Ідею видалено",idea_changed:"Ідея змінилася. Перевір її ще раз.",
@@ -2427,7 +2437,7 @@ import_cleanup:"Імпорт не збережено. Не вдалося при
   btn_back:'\u2190 Назад',btn_next:'Далі \u2192',btn_close:'\u2715 Закрити',
   no_data:'н/д',lbl_today:'Сьогодні',lbl_yesterday:'Вчора',
   today_note_ph:'Як пройшов день...',today_rec_ph:'Назва...',
-  settings_lang:'Мова',settings_show_ai:'✨ AI-функції',voice_finish_before_hiding:'Спершу надішли або скасуй незавершений запис.',import_missing_text_general:'Не знайдено медіафайлів: {count}. Можна відновити записи та доступні медіа. Наявні дні буде замінено даними з архіву.',settings_footer_local:'Записи зберігаються локально · Версія 78.1.1',import_replace_text_local:'Дні, які буде повністю замінено: {days}.\n\nЛокальні повідомлення без відповідника в архіві: {missing}. Повідомлення з іншим текстом або посиланням на аудіо: {changed}. Дні з чернетками, які буде замінено або втрачено: {drafts}.\nДні зі змінами емоцій або коментарів: {comments}.',settings_theme:'🌙 Темна тема',settings_show_streak:'🔥 Показувати стрік',settings_show_voice:'🎙️ Голосові повідомлення',
+  settings_lang:'Мова',settings_show_ai:'✨ AI-функції',voice_finish_before_hiding:'Спершу надішли або скасуй незавершений запис.',import_missing_text_general:'Не знайдено медіафайлів: {count}. Можна відновити записи та доступні медіа. Наявні дні буде замінено даними з архіву.',settings_footer_local:'Записи зберігаються локально · Версія 78.2',import_replace_text_local:'Дні, які буде повністю замінено: {days}.\n\nЛокальні повідомлення без відповідника в архіві: {missing}. Повідомлення з іншим текстом або посиланням на аудіо: {changed}. Дні з чернетками, які буде замінено або втрачено: {drafts}.\nДні зі змінами емоцій або коментарів: {comments}.',settings_theme:'🌙 Темна тема',settings_show_streak:'🔥 Показувати стрік',settings_show_voice:'🎙️ Голосові повідомлення',
       notes_empty:'Поки немає ідей',notesViewCal:'📅 Календар',notesViewList:'📋 Список',
   lbl_status_day:'📍 Статус дня',lbl_events:'📅 Події дня',lbl_note:'📝 Опис дня',
   lbl_ideas:'💡 Ідеї',lbl_emotions:'😘 Емоційний стан',lbl_habits:'✅ Звички & Хобі',
@@ -2446,7 +2456,7 @@ import_cleanup:"Імпорт не збережено. Не вдалося при
   editing_label:'✏️ Редагуєш:',back_today:'← Сьогодні',
   streak_current:'Поточний',streak_record:'Рекорд',streak_start:'Початок стріку',streak_total:'Всього днів',
   btn_save_cs:'✓ Зберегти',btn_cancel_cs:'✗ Скасувати',
-  habit_daily:'Щодня',habit_goal_weekly:'З ціллю на тиждень',habit_times_week:'Скільки разів на тиждень?',habit_edit_title:'Редагувати звичку',habit_new_title:'Нова звичка',habit_save:'Зберегти',settings_cover_btn:'🖼️ Обрати обкладинку',settings_cover_remove:'🗑️ Видалити обкладинку',settings_group_export:'📤 Експорт',settings_group_import:'📥 Імпорт записів',settings_group_danger:'Видалення даних',ai_history:'Історичні AI-підсумки',settings_export:'📤 Експорт всього щоденника',settings_export_period_lbl:'📆 Період',settings_export_period_btn:'📤 Експортувати цей період',settings_import:'📥 Імпорт записів',settings_export_voice:'🎙️ Експорт голосових',settings_import_voice:'📥 Імпорт голосових',settings_clear:'🗑️ Очистити всі дані',settings_gemini_sub:'AI працює через Google Gemini: текст надсилається лише після підтвердження. Потрібен інтернет.',settings_gemini_link:'Отримати ключ',settings_gemini_save:'Зберегти ключ',settings_footer:'Записи зберігаються локально · AI використовує зовнішній сервіс · Версія 78.1.1',habit_daily:'Щодня',habit_times:'× на тиждень',
+  habit_daily:'Щодня',habit_goal_weekly:'З ціллю на тиждень',habit_times_week:'Скільки разів на тиждень?',habit_edit_title:'Редагувати звичку',habit_new_title:'Нова звичка',habit_save:'Зберегти',settings_cover_btn:'🖼️ Обрати обкладинку',settings_cover_remove:'🗑️ Видалити обкладинку',settings_group_export:'📤 Експорт',settings_group_import:'📥 Імпорт записів',settings_group_danger:'Видалення даних',ai_history:'Історичні AI-підсумки',settings_export:'📤 Експорт всього щоденника',settings_export_period_lbl:'📆 Період',settings_export_period_btn:'📤 Експортувати цей період',settings_import:'📥 Імпорт записів',settings_export_voice:'🎙️ Експорт голосових',settings_import_voice:'📥 Імпорт голосових',settings_clear:'🗑️ Очистити всі дані',settings_gemini_sub:'AI працює через Google Gemini: текст надсилається лише після підтвердження. Потрібен інтернет.',settings_gemini_link:'Отримати ключ',settings_gemini_save:'Зберегти ключ',settings_footer:'Записи зберігаються локально · AI використовує зовнішній сервіс · Версія 78.2',habit_daily:'Щодня',habit_times:'× на тиждень',
   em_modal_title:'Додати свою емоцію',em_example_ph:'Наприклад: натхненний 🚀',
   em_type_lbl:'Тип емоції (для графіку настрою):',
   em_pos:'😊 Позитивна',em_neu:'😐 Нейтральна',em_neg:'😔 Негативна',
@@ -2484,6 +2494,7 @@ import_recovery_text:"Media from an interrupted import could not be checked. No 
 import_missing_title:"Some media are missing",
 import_missing_text:"Photos not found: {photos}. Voice files: {voices}. These files were found neither among recognized archive media nor in local storage. This does not mean the entire archive is damaged.\n\nYou can restore entries and available media. References to missing files will be retained for later recovery. Existing days will be updated with the archive data.",
 import_available:"Restore available data",
+idea_pages:"Idea pages",idea_page_previous:"Previous ideas",idea_page_next:"Next ideas",idea_delete:"Delete idea",idea_expand_aria:"Expand idea",idea_collapse_aria:"Collapse idea",
 idea_conflict_title:"Which text do you want to keep?",idea_saved_text:"Saved text",idea_draft_text:"Your draft",
 idea_keep_saved:"Keep saved text",idea_use_draft:"Save draft",
 idea_deleted:"Idea deleted",idea_changed:"The idea has changed. Check it again.",
@@ -2540,7 +2551,7 @@ import_cleanup:"Import was not saved. New unlinked media could not be removed an
   btn_back:'\u2190 Back',btn_next:'Next \u2192',btn_close:'\u2715 Close',
   no_data:'n/a',lbl_today:'Today',lbl_yesterday:'Yesterday',
   today_note_ph:'How was your day...',today_rec_ph:'Name...',
-  settings_lang:'Language',settings_show_ai:'✨ AI features',voice_finish_before_hiding:'Send or cancel the unfinished recording first.',import_missing_text_general:'Media files not found: {count}. Entries and available media can be restored. Existing days will be replaced with archive data.',settings_footer_local:'Entries stored locally · Version 78.1.1',import_replace_text_local:'Days that will be fully replaced: {days}.\n\nLocal messages with no match in the archive: {missing}. Messages with different text or audio references: {changed}. Days with drafts that will change or be lost: {drafts}.\nDays with emotion or comment changes: {comments}.',settings_theme:'🌙 Dark theme',settings_show_streak:'🔥 Show streak',settings_show_voice:'🎙️ Voice messages',
+  settings_lang:'Language',settings_show_ai:'✨ AI features',voice_finish_before_hiding:'Send or cancel the unfinished recording first.',import_missing_text_general:'Media files not found: {count}. Entries and available media can be restored. Existing days will be replaced with archive data.',settings_footer_local:'Entries stored locally · Version 78.2',import_replace_text_local:'Days that will be fully replaced: {days}.\n\nLocal messages with no match in the archive: {missing}. Messages with different text or audio references: {changed}. Days with drafts that will change or be lost: {drafts}.\nDays with emotion or comment changes: {comments}.',settings_theme:'🌙 Dark theme',settings_show_streak:'🔥 Show streak',settings_show_voice:'🎙️ Voice messages',
       notes_empty:'No ideas yet',notesViewCal:'📅 Calendar',notesViewList:'📋 List',
   lbl_status_day:'📍 Day status',lbl_events:'📅 Day events',lbl_note:'📝 Day note',
   lbl_ideas:'💡 Ideas',lbl_emotions:'😘 Emotional state',lbl_habits:'✅ Habits & Hobbies',
@@ -2559,7 +2570,7 @@ import_cleanup:"Import was not saved. New unlinked media could not be removed an
   editing_label:'✏️ Editing:',back_today:'← Today',
   streak_current:'Current',streak_record:'Record',streak_start:'Streak start',streak_total:'Total days',
   btn_save_cs:'✓ Save',btn_cancel_cs:'✗ Cancel',
-  habit_daily:'Daily',habit_goal_weekly:'Weekly goal',habit_times_week:'How many times per week?',habit_edit_title:'Edit habit',habit_new_title:'New habit',habit_save:'Save',settings_cover_btn:'🖼️ Choose cover',settings_cover_remove:'🗑️ Remove cover',settings_group_export:'📤 Export',settings_group_import:'📥 Import',settings_group_danger:'Delete data',ai_history:'Historical AI summaries',settings_export:'📤 Export entire journal',settings_export_period_lbl:'📆 Period',settings_export_period_btn:'📤 Export this period',settings_import:'📥 Import entries',settings_export_voice:'🎙️ Export voice notes',settings_import_voice:'📥 Import voice notes',settings_clear:'🗑️ Clear all data',settings_gemini_sub:'AI uses Google Gemini: text is sent only after confirmation. Internet required.',settings_gemini_link:'Get API key',settings_gemini_save:'Save key',settings_footer:'Entries stored locally · AI uses an external service · Version 78.1.1',habit_daily:'Daily',habit_times:'× per week',
+  habit_daily:'Daily',habit_goal_weekly:'Weekly goal',habit_times_week:'How many times per week?',habit_edit_title:'Edit habit',habit_new_title:'New habit',habit_save:'Save',settings_cover_btn:'🖼️ Choose cover',settings_cover_remove:'🗑️ Remove cover',settings_group_export:'📤 Export',settings_group_import:'📥 Import',settings_group_danger:'Delete data',ai_history:'Historical AI summaries',settings_export:'📤 Export entire journal',settings_export_period_lbl:'📆 Period',settings_export_period_btn:'📤 Export this period',settings_import:'📥 Import entries',settings_export_voice:'🎙️ Export voice notes',settings_import_voice:'📥 Import voice notes',settings_clear:'🗑️ Clear all data',settings_gemini_sub:'AI uses Google Gemini: text is sent only after confirmation. Internet required.',settings_gemini_link:'Get API key',settings_gemini_save:'Save key',settings_footer:'Entries stored locally · AI uses an external service · Version 78.2',habit_daily:'Daily',habit_times:'× per week',
   em_modal_title:'Add custom emotion',em_example_ph:'E.g.: inspired 🚀',
   em_type_lbl:'Emotion type (for mood chart):',
   em_pos:'😊 Positive',em_neu:'😐 Neutral',em_neg:'😔 Negative',
@@ -3528,7 +3539,7 @@ function readSummaryDrafts(){
   });
   return drafts;
 }
-function countSessionEdits(dates,days=S.days){
+function countSessionEdits(dates,days=S.days,ideaPlan=undefined){
   let count=0;
   for(const [key,draft] of readSummaryDrafts()){
     const [date,kind,id,emotion]=JSON.parse(key);
@@ -3545,7 +3556,7 @@ function countSessionEdits(dates,days=S.days){
     }
     if(original!==null&&draft.text!==original&&(draft.text.trim()||original.trim()))count++;
   }
-  return count+countEventSessionEdits(dates,days);
+  return count+countEventSessionEdits(dates,days)+countIdeaSessionEdits(dates,ideaPlan);
 }
 function rememberSummaryDraft(field){
   if(!field?.dataset.draftKey)return;
@@ -4507,7 +4518,7 @@ function beginInlineTextEdit(row,current,commit,refresh,multiline=true,commitVal
   const cancelBtn=document.createElement('button');cancelBtn.type='button';cancelBtn.className='entry-inline-action';cancelBtn.textContent='×';cancelBtn.setAttribute('aria-label',t('edit_cancel'));
   const save=()=>{const value=input.value.trim();if(!value)return;if(commitValue?commitValue(value):edit73Commit(()=>commit(value)))refresh();};
   saveBtn.addEventListener('click',save);cancelBtn.addEventListener('click',refresh);
-  input.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();refresh();}else if(e.key==='Enter'&&(!multiline||!e.shiftKey)){e.preventDefault();save();}});
+  input.addEventListener('keydown',e=>{if(e.isComposing)return;if(e.key==='Escape'){e.preventDefault();refresh();}else if(e.key==='Enter'&&(!multiline||!e.shiftKey)){e.preventDefault();save();}});
   actions.append(saveBtn,cancelBtn);wrap.append(input,actions);row.append(wrap);if(focus)input.focus();input.setSelectionRange(input.value.length,input.value.length);
   return input;
 }
@@ -6091,40 +6102,205 @@ function setupList(inId,btnId,listId,field,dot,withTime=false){
   function add(){
     const v=inp.value.trim();if(!v)return;
     if(field==='ideas'){
-      if(!addRootIdea(v,activeDay))return;
+      const date=JSON.parse(inp.dataset.ideaDraftKey||ideaDraftKey(activeDay))[0];
+      if(!addRootIdea(v,date))return;
+      const ownsInput=inp.dataset.ideaDraftKey===ideaDraftKey(date);
+      discardIdeaDraft(date);
+      if(ownsInput){inp.value='';inp.style.height='';}
+      ideaPages.set(date,Math.max(0,Math.ceil(dayIdeaNodes(date).length/IDEA_PAGE_SIZE)-1));
+      renderTodayIdeas(list);
+      return;
     } else if(field==='events'){
       if(!addDayEvent(v,JSON.parse(inp.dataset.eventDraftKey||eventDraftKey(activeDay))[0]))return;
     } else {
       day()[field].push(withTime?{text:v,time:nowTime()}:v);
     }
     inp.value='';inp.style.height='';
-    if(field==='ideas')return;
     if(field!=='events')markNow();
     renderList(list,field,dot,withTime);renderStats();
   }
   btn.addEventListener('click',add);
   inp.addEventListener('keydown',e=>{if(e.isComposing)return;if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();add();}});
-  inp.addEventListener('input',()=>{if(field==='events'){rememberEventDraft(inp);autoGrowEventTextarea(inp);}else{inp.style.height='auto';inp.style.height=inp.scrollHeight+'px';}});
+  inp.addEventListener('input',()=>{if(field==='events'){rememberEventDraft(inp);autoGrowEventTextarea(inp);}else if(field==='ideas'){rememberIdeaDraft(inp);autoGrowEventTextarea(inp);}else{inp.style.height='auto';inp.style.height=inp.scrollHeight+'px';}});
+  if(field==='ideas')for(const type of ['select','keyup','click','blur','scroll'])inp.addEventListener(type,()=>rememberIdeaDraft(inp));
 }
 
+// Idea drafts and paging are session state, never part of the journal or exports.
+const ideaDrafts=new Map(),ideaPages=new Map(),expandedIdeas=new Map();
+const IDEA_PAGE_SIZE=3;
+function ideaDraftKey(date,id=''){return JSON.stringify([date,id]);}
+function readIdeaDrafts(){
+  const drafts=new Map(ideaDrafts);
+  document.querySelectorAll('[data-idea-draft-key]').forEach(field=>{
+    const key=field.dataset.ideaDraftKey;
+    if(!JSON.parse(key)[1]&&!field.value)drafts.delete(key);
+    else drafts.set(key,{...eventFieldDraft(field),edit:ideaTextEdits.get(field)});
+  });
+  return drafts;
+}
+function captureIdeaDrafts(){
+  const drafts=readIdeaDrafts();ideaDrafts.clear();
+  drafts.forEach((value,key)=>ideaDrafts.set(key,value));
+}
+function rememberIdeaDraft(field){
+  if(!field.isConnected||!field.dataset.ideaDraftKey)return;
+  const key=field.dataset.ideaDraftKey;
+  if(!JSON.parse(key)[1]&&!field.value)ideaDrafts.delete(key);
+  else ideaDrafts.set(key,{...eventFieldDraft(field),edit:ideaTextEdits.get(field)});
+}
+function discardIdeaDraft(date,id=''){
+  const key=ideaDraftKey(date,id);ideaDrafts.delete(key);
+  document.querySelectorAll('[data-idea-draft-key]').forEach(field=>{
+    if(field.dataset.ideaDraftKey===key)delete field.dataset.ideaDraftKey;
+  });
+}
+function clearIdeaDrafts(){
+  ideaDrafts.clear();ideaPages.clear();expandedIdeas.clear();
+  document.querySelectorAll('[data-idea-draft-key]').forEach(field=>{
+    delete field.dataset.ideaDraftKey;
+    if(field.id==='idea-in'){field.value='';field.style.height='';}
+  });
+}
+function ideaDraftIsAffected(key,dates,plan){
+  const [date,id]=JSON.parse(key);
+  if(!id)return Object.hasOwn(dates,date);
+  if(plan===undefined)return Object.hasOwn(dates,date);
+  if(!plan)return false;
+  const before=findIdeaNode(id),after=indexIdeas(plan.data.ideaTree.roots).get(id);
+  return !before||!after||before.node.text!==after.node.text||before.node.date!==after.node.date||before.parentId!==after.parentId;
+}
+function countIdeaSessionEdits(dates,plan=undefined){
+  let count=0;
+  for(const [key,draft]of readIdeaDrafts()){
+    if(!ideaDraftIsAffected(key,dates,plan))continue;
+    const id=JSON.parse(key)[1],base=id?draft.edit?.initial:'';
+    if(typeof base==='string'&&draft.text!==base&&(draft.text.trim()||base.trim()))count++;
+  }
+  return count;
+}
+function prepareIdeaImport(dates,plan){
+  // Evaluate against the old journal before its snapshot is replaced.
+  const drafts=readIdeaDrafts();
+  for(const key of drafts.keys())if(ideaDraftIsAffected(key,dates,plan))drafts.delete(key);
+  const expanded=new Map(expandedIdeas);
+  for(const [date,id]of expanded)if(ideaDraftIsAffected(ideaDraftKey(date,id),dates,plan))expanded.delete(date);
+  return {drafts,pages:new Map(ideaPages),expanded};
+}
+function restoreIdeaImportDrafts({drafts,pages,expanded}){
+  clearIdeaDrafts();
+  pages.forEach((value,key)=>ideaPages.set(key,value));
+  expanded.forEach((value,key)=>expandedIdeas.set(key,value));
+  for(const [key,draft]of drafts){
+    if(draft.edit)draft.edit={...draft.edit,session:ideaSession};
+    ideaDrafts.set(key,draft);
+  }
+}
+function restoreIdeaComposer(date){
+  const field=document.getElementById('idea-in'),draft=ideaDrafts.get(ideaDraftKey(date));
+  field.dataset.ideaDraftKey=ideaDraftKey(date);field.value=draft?.text||'';
+  autoGrowEventTextarea(field);restoreEventDraft(field,draft);
+}
+function ideaPageFor(date,total){
+  const last=Math.max(0,Math.ceil(total/IDEA_PAGE_SIZE)-1);
+  const page=Math.max(0,Math.min(last,ideaPages.get(date)??last));
+  ideaPages.set(date,page);return page;
+}
+function renderIdeaPageControls(date,total,page){
+  const controls=document.getElementById('idea-page-controls');
+  if(!controls.dataset.bound){
+    controls.innerHTML='<button type="button" class="summary-page-btn" id="idea-prev-page">‹</button><span class="event-page-label" role="status" aria-live="polite"></span><button type="button" class="summary-page-btn" id="idea-next-page">›</button>';
+    for(const [id,delta]of [['idea-prev-page',-1],['idea-next-page',1]]){
+      controls.querySelector('#'+id).addEventListener('click',e=>{
+        const dateKey=controls.dataset.date;if(dateKey!==activeDay)return;
+        ideaPages.set(dateKey,ideaPageFor(dateKey,dayIdeaNodes(dateKey).length)+delta);
+        renderTodayIdeas(document.getElementById('idea-list'));
+        if(e.detail===0&&e.currentTarget.disabled)controls.querySelector('button:not(:disabled)')?.focus({preventScroll:true});
+      });
+    }
+    controls.dataset.bound='1';
+  }
+  const pages=Math.max(1,Math.ceil(total/IDEA_PAGE_SIZE));
+  controls.dataset.date=date;controls.hidden=pages<=1;
+  controls.setAttribute('aria-label',t('idea_pages'));
+  const previous=controls.querySelector('#idea-prev-page'),next=controls.querySelector('#idea-next-page');
+  previous.disabled=page<=0;previous.setAttribute('aria-label',t('idea_page_previous'));
+  next.disabled=page>=pages-1;next.setAttribute('aria-label',t('idea_page_next'));
+  const label=controls.querySelector('span');label.textContent=(page+1)+' / '+pages;
+  label.setAttribute('aria-label',t('event_page_label').replace('{page}',page+1).replace('{pages}',pages));
+}
+function openTodayIdeaEditor(row,item,date,focus=true){
+  if(row.classList.contains('is-editing'))return;
+  const key=ideaDraftKey(date,item.id),draft=ideaDrafts.get(key);
+  const finish=()=>{
+    discardIdeaDraft(date,item.id);
+    expandedIdeas.delete(date);
+    renderTodayIdeas(document.getElementById('idea-list'));
+  };
+  const input=beginInlineTextEdit(row,item.text,null,finish,true,()=>saveIdeaEditor(input,finish),false);
+  input.removeAttribute('maxlength');input.rows=1;input.setAttribute('aria-label',t('edit_idea'));
+  rememberIdeaEditor(input,item);
+  if(draft?.edit)ideaTextEdits.set(input,draft.edit);
+  input.dataset.ideaDraftKey=key;
+  restoreEventDraft(input,draft);autoGrowEventTextarea(input);restoreEventDraft(input,draft);
+  const sync=()=>{rememberIdeaDraft(input);row.querySelector('.save').disabled=!input.value.trim();};
+  sync();input.addEventListener('input',()=>{autoGrowEventTextarea(input);sync();});
+  for(const type of ['select','keyup','click','blur','scroll'])input.addEventListener(type,()=>rememberIdeaDraft(input));
+  if(focus){input.focus({preventScroll:true});if(!draft)input.setSelectionRange(input.value.length,input.value.length);input.scrollIntoView({block:'nearest'});}
+  return input;
+}
+function renderTodayIdeas(list){
+  const focusKey=document.activeElement?.dataset.ideaDraftKey;
+  captureIdeaDrafts();
+  const date=activeDay,items=dayIdeaNodes(date);
+  // Remove only drafts whose owner is gone, or whose text has already been saved.
+  for(const [key,draft]of ideaDrafts){
+    const [owner,id]=JSON.parse(key);if(!id)continue;
+    const found=findIdeaNode(id),edit=draft.edit;
+    if(!found||found.parentId!==null||found.node.date!==owner||!edit||
+       (found.node.text!==edit.base&&(draft.text.trim()===edit.initial.trim()||draft.text.trim()===found.node.text)))
+      discardIdeaDraft(owner,id);
+  }
+  restoreIdeaComposer(date);
+  const page=ideaPageFor(date,items.length),offset=page*IDEA_PAGE_SIZE;
+  list.replaceChildren();
+  items.slice(offset,offset+IDEA_PAGE_SIZE).forEach((item,i)=>{
+    const row=document.createElement('li');row.className='eitem event-item';
+    row.dataset.ideaId=item.id;row.dataset.ideaDate=date;
+    const textId='idea-text-'+date+'-'+(offset+i);
+    row.innerHTML='<span class="edot" style="background:var(--gold)"></span><div class="event-row-body" data-idea-body><div class="event-row-tools"><button type="button" class="entry-edit-btn" data-edit="'+(offset+i)+'" aria-label="'+esc(t('edit_idea'))+'">✏️</button><button type="button" class="edel" aria-label="'+esc(t('idea_delete'))+'">✕</button></div><div class="etxt" id="'+textId+'">'+esc(item.text)+'</div></div><button type="button" class="summary-entry-disclosure event-disclosure" aria-controls="'+textId+'" aria-expanded="false" hidden></button>';
+    list.append(row);bindEventDisclosure(row,date,item.id);
+    row.querySelector('[data-edit]').onclick=()=>openTodayIdeaEditor(row,findIdeaNode(item.id)?.node||item,date);
+    row.querySelector('.edel').onclick=e=>requestIdeaDeletion(item.id,e.currentTarget);
+    const key=ideaDraftKey(date,item.id);
+    if(ideaDrafts.has(key)){
+      const input=openTodayIdeaEditor(row,item,date,false);
+      if(input&&key===focusKey)input.focus({preventScroll:true});
+    }
+  });
+  renderIdeaPageControls(date,items.length,page);
+  syncEventTextOverflow(list);bindEventTextOverflow(list);
+}
+
+// Events and ideas share text measurement and disclosure, with separate session state.
 // Float tools beside the first two text lines, then let later lines use the full width.
 function syncEventTextOverflow(list){
-  list.querySelectorAll('[data-event-body]').forEach(body=>{
-    const row=body.closest('[data-event-id]');
+  const kind=list.id==='idea-list'?'idea':'event',expanded=kind==='idea'?expandedIdeas:expandedEvents;
+  list.querySelectorAll('[data-'+kind+'-body]').forEach(body=>{
+    const row=body.closest('[data-'+kind+'-id]');
     if(!row.getClientRects().length||!row.offsetWidth)return;
     const text=body.querySelector('.etxt'),toggle=row.querySelector('.event-disclosure');
     row.classList.remove('event-single-line');
     const line=parseFloat(getComputedStyle(text).lineHeight)||21;
     const height=text.scrollHeight,isLong=height>line*3+1;
     row.classList.toggle('event-single-line',height<=line+1);
-    const date=row.dataset.eventDate,id=row.dataset.eventId;
-    if(!isLong&&expandedEvents.get(date)===id)expandedEvents.delete(date);
-    const expanded=isLong&&expandedEvents.get(date)===id;
+    const date=row.dataset[kind+'Date'],id=row.dataset[kind+'Id'];
+    if(!isLong&&expanded.get(date)===id)expanded.delete(date);
+    const isExpanded=isLong&&expanded.get(date)===id;
     body.classList.toggle('is-overflowing',isLong);
-    body.classList.toggle('is-collapsed',isLong&&!expanded);
+    body.classList.toggle('is-collapsed',isLong&&!isExpanded);
     toggle.hidden=!isLong;
-    toggle.setAttribute('aria-expanded',String(expanded));
-    toggle.textContent=t(expanded?'event_collapse_aria':'event_expand_aria');
+    toggle.setAttribute('aria-expanded',String(isExpanded));
+    toggle.textContent=t(kind+(isExpanded?'_collapse_aria':'_expand_aria'));
     toggle.setAttribute('aria-label',toggle.textContent);
   });
 }
@@ -6144,7 +6320,8 @@ function bindEventTextOverflow(list){
   document.fonts?.addEventListener('loadingdone',schedule);
 }
 function bindEventDisclosure(row,date,id){
-  const body=row.querySelector('[data-event-body]'),text=body.querySelector('.etxt'),button=row.querySelector('.event-disclosure');
+  const kind=row.dataset.ideaId?'idea':'event',expanded=kind==='idea'?expandedIdeas:expandedEvents;
+  const body=row.querySelector('[data-'+kind+'-body]'),text=body.querySelector('.etxt'),button=row.querySelector('.event-disclosure');
   let selecting=false;
   const textSelected=()=>{
     const selection=window.getSelection();
@@ -6152,9 +6329,9 @@ function bindEventDisclosure(row,date,id){
   };
   const toggle=()=>{
     if(!body.classList.contains('is-overflowing'))return;
-    const wasExpanded=expandedEvents.get(date)===id;
-    if(wasExpanded)expandedEvents.delete(date);else expandedEvents.set(date,id);
-    syncEventTextOverflow(row.closest('#event-list'));
+    const wasExpanded=expanded.get(date)===id;
+    if(wasExpanded)expanded.delete(date);else expanded.set(date,id);
+    syncEventTextOverflow(row.closest('.elist'));
     if(wasExpanded){
       const top=row.getBoundingClientRect().top,bar=document.querySelector('.topbar')?.getBoundingClientRect().bottom||0;
       if(top<bar)window.scrollBy({top:top-bar-8,behavior:'auto'});
@@ -6167,8 +6344,7 @@ function bindEventDisclosure(row,date,id){
 }
 
 function renderList(list,field,dot,withTime=false,keepIdeaEditors=false){
-  const editors=new Map();
-  if(keepIdeaEditors)list.querySelectorAll('.is-editing[data-idea-id]').forEach(row=>editors.set(row.dataset.ideaId,row));
+  if(field==='ideas')return renderTodayIdeas(list);
   const dateKey=activeDay;
   const focusKey=field==='events'?document.activeElement?.dataset.eventDraftKey:null;
   if(field==='events'){captureEventDrafts();restoreEventComposer(dateKey);}
@@ -6179,16 +6355,6 @@ function renderList(list,field,dot,withTime=false,keepIdeaEditors=false){
   list.innerHTML='';
   visible.forEach((item,localIndex)=>{
     const i=offset+localIndex;
-    if(field==='ideas'&&editors.has(item.id)){
-      const row=editors.get(item.id);
-      const input=row.querySelector('input,textarea');
-      const edit=ideaTextEdits.get(input);
-      // A newer text replaces an untouched editor. Keep independent drafts in place.
-      if(edit&&(edit.base===item.text||(hasIdeaDraft(input,edit)&&input.value.trim()!==item.text))){
-        list.appendChild(row);
-        return;
-      }
-    }
     const txt=field==='ideas'?item.text:(withTime?(item.text??item):item);
     const time=withTime&&item.time?item.time:null;
     const li=document.createElement('li');li.className='eitem';
@@ -6210,17 +6376,6 @@ function renderList(list,field,dot,withTime=false,keepIdeaEditors=false){
     b.addEventListener('click',()=>{
       const i=+b.dataset.edit,item=items[i];if(!item)return;
       if(field==='events'){openEventEditor(b.closest('.eitem'),item,dateKey);return;}
-      if(field==='ideas'){
-        const row=b.closest('.eitem');
-        const finish=()=>{
-          if(!row.isConnected)return;
-          row.classList.remove('is-editing');
-          renderList(list,field,dot,withTime,true);
-        };
-        const input=beginInlineTextEdit(row,item.text,null,finish,false,()=>saveIdeaEditor(input,finish));
-        rememberIdeaEditor(input,item);
-        return;
-      }
       beginInlineTextEdit(b.closest('.eitem'),withTime?(item.text??item):item,value=>{
         const target=day(dateKey)[field][i];day(dateKey)[field][i]=withTime&&target&&typeof target==='object'?{...target,text:value}:value;
       },()=>{renderList(list,field,dot,withTime);renderStats();},false);
@@ -6343,7 +6498,7 @@ function _voiceMime(){
 // ═══ UNIFIED DIALOGS & ERRORS ═══
 // One window (same look as the info slider, no picture) for errors, warnings, summaries and confirmations.
 // All text goes in via textContent, never as HTML.
-const APP_VERSION='78.1.1';
+const APP_VERSION='78.2';
 const _errLog=[];
 function _redact(s){
   return String(s==null?'':s).replace(/([?&]key=)[^&\s"']+/gi,'$1***').replace(/AIza[0-9A-Za-z_\-]{20,}/g,'AIza***');
@@ -9753,8 +9908,8 @@ function importMediaTransaction(db,records,remove=false){
     catch(e){tx.abort();reject(e);}
   });
 }
-function summarizeImportReplacement(localDays,incomingDays){
-  const impact={days:0,missing:0,changed:0,drafts:0,privacy:0,comments:0,sessionEdits:countSessionEdits(incomingDays,localDays)};
+function summarizeImportReplacement(localDays,incomingDays,ideaPlan=null){
+  const impact={days:0,missing:0,changed:0,drafts:0,privacy:0,comments:0,sessionEdits:countSessionEdits(incomingDays,localDays,ideaPlan)};
   function hasSavedContent(value){
     if(typeof value==='string')return !!value.trim();
     if(value&&typeof value==='object')return Object.values(value).some(hasSavedContent);
@@ -9807,7 +9962,8 @@ async function safeImportJournal(input,zip=null,voiceOnly=false,confirmReplaceme
     const before=JSON.stringify(S),diskBefore=localStorage.getItem(SK);
     const draftTexts=()=>JSON.stringify([
       [...readSummaryDrafts()].map(([key,v])=>[key,v.text]).sort(([a],[b])=>a.localeCompare(b)),
-      [...readEventDrafts()].map(([key,v])=>[key,v.text]).sort(([a],[b])=>a.localeCompare(b))
+      [...readEventDrafts()].map(([key,v])=>[key,v.text]).sort(([a],[b])=>a.localeCompare(b)),
+      [...readIdeaDrafts()].map(([key,v])=>[key,v.text]).sort(([a],[b])=>a.localeCompare(b))
     ]);
     const draftsBefore=draftTexts();
     const unchanged=()=>JSON.stringify(S)===before&&localStorage.getItem(SK)===diskBefore&&draftTexts()===draftsBefore;
@@ -9906,7 +10062,7 @@ async function safeImportJournal(input,zip=null,voiceOnly=false,confirmReplaceme
       }else if(!await get(_VST,id)){missingVoices++;}
     }
     if(!unchanged())throw new Error(t('import_changed'));
-    const impact=confirmReplacement?summarizeImportReplacement(S.days,imp.days):null;
+    const impact=confirmReplacement?summarizeImportReplacement(S.days,imp.days,ideaPlan):null;
     const hasMissingMedia=zip&&(missingPhotos||missingVoices);
     const ideaCounts=impact&&ideaPlan?.counts;
     const changingIdeas=ideaCounts&&(ideaCounts.updated||ideaCounts.deleted);
@@ -9974,6 +10130,7 @@ function importJournalJson(imp,_il,options={}){
       Object.assign(S.aiLegacyHistory.days,history.days);Object.assign(S.aiLegacyHistory.rollups,history.rollups);
     }
     const {ideaPlan=options.voiceOnly?null:planIdeaImport(previous,validated)}=options;
+    const retainedIdeaDrafts=options.voiceOnly?null:prepareIdeaImport(validated.days,ideaPlan);
     const result=mergeJournalJson(validated,_il);
     if(ideaPlan){
       Object.assign(S,ideaPlan.data);
@@ -9987,8 +10144,10 @@ function importJournalJson(imp,_il,options={}){
       document.querySelectorAll('textarea[data-draft-key]').forEach(rememberSummaryDraft);
     }else{
       resetIdeaSession();
+      restoreIdeaImportDrafts(retainedIdeaDrafts);
       Object.keys(validated.days).forEach(date=>{clearSummaryDrafts(date);clearEventDrafts(date);});
       if(Object.hasOwn(validated.days,activeDay))renderList(document.getElementById('event-list'),'events','var(--blu)',true);
+      renderTodayIdeas(document.getElementById('idea-list'));
     }
     return result;
   }catch(e){
@@ -10295,7 +10454,7 @@ const undoable=!!(opts&&opts.undoable);
   dirty=true;if(!persist()){S=previousState;_wipeFailures.push('journal');throw new Error(t('import_unsaved'));}
   stopVoicePlayback();
   resetIdeaSession();
-  clearSummaryDrafts();clearEventDrafts();
+  clearSummaryDrafts();clearEventDrafts();clearIdeaDrafts();
   try{localStorage.removeItem(GEMINI_KEY_SK);}catch(e){}
   aiInsightCache=null;aiInsightPeriod=null;
 try{localStorage.removeItem(PENDING_WIPE_KEY);}catch(e){}
@@ -10311,6 +10470,7 @@ if(undoable){
   return backup;
 }
 async function undoWipe(backup){
+  clearIdeaDrafts();
   try{localStorage.removeItem(PENDING_WIPE_KEY);}catch(e){}
   S=JSON.parse(backup.state);
   if(backup.key)localStorage.setItem(GEMINI_KEY_SK,backup.key);

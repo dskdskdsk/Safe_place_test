@@ -78,7 +78,7 @@ def legacy(page, ctx):
       if(dayIdeaNodes(date).length!==2||ideaStatus(key)!=='done')throw Error('missing legacy');
       activeDay=date;renderToday();
       document.querySelector('#idea-list [data-edit]').click();
-      document.querySelector('#idea-list input').value='Edited';
+      document.querySelector('#idea-list textarea').value='Edited';
       document.querySelector('#idea-list .save').click();
       await safeImportJournal(old);
       if(dayIdeasForDisplay(date).join()!=='Edited,same'||!findIdeaNode(key).node.updatedAt)

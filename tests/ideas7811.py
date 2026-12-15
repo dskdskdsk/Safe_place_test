@@ -20,7 +20,7 @@ def via_bank(p, draft=None):
     p.locator('#idea-add').click()
     p.locator('#idea-list [data-edit]').click()
     if draft:
-        p.locator('#idea-list input').fill(draft)
+        p.locator('#idea-list textarea').fill(draft)
     p.locator('.ni[data-page=dash]').click()
     p.wait_for_selector('#ibank-dash-card')
     if p.locator('#ibank-dash-card.mood-collapsed').count():
@@ -37,7 +37,7 @@ def via_bank(p, draft=None):
 
 def untouched(p, ctx):
     via_bank(p)
-    check(not p.locator('#idea-list input').count())
+    check(not p.locator('#idea-list textarea').count())
     check(p.locator('#idea-list .etxt').inner_text() == 'Нова назва')
     p.reload()
     ready(p)
@@ -47,7 +47,7 @@ def untouched(p, ctx):
 
 def choose_draft(p, ctx):
     via_bank(p, 'Своя <b>чернетка</b>')
-    editor = p.locator('#idea-list input')
+    editor = p.locator('#idea-list textarea')
     editor.press('Enter')
     dialog = p.locator('#err-dlg')
     check('Який текст залишити?' in dialog.inner_text())
@@ -57,7 +57,7 @@ def choose_draft(p, ctx):
     check(editor.input_value() == 'Своя <b>чернетка</b>' and p.evaluate("stored()[0]==='Нова назва'"))
     p.locator('#idea-list .save').click()
     dialog.get_by_role('button', name='Зберегти чернетку', exact=True).click()
-    p.wait_for_function("!q('#idea-list input')")
+    p.wait_for_function("!q('#idea-list textarea')")
     p.reload()
     ready(p)
     check(p.evaluate("stored()[0]==='Своя <b>чернетка</b>'"))
@@ -69,7 +69,7 @@ def seed(p):
     p.evaluate("""() => {
       window.id=addRootIdea('base').id;
       tap('#idea-list [data-edit]');
-      q('#idea-list input').value='draft';
+      q('#idea-list textarea').value='draft';
       editIdeaText(id,'saved');
       tap('#idea-list .save');
     }""")
@@ -84,9 +84,9 @@ def choose_saved(p, ctx):
       const first=addRootIdea('same'),second=addRootIdea('same');
       for(const row of document.querySelectorAll('#idea-list li')){
         row.querySelector('[data-edit]').click();
-        row.querySelector('input').value='draft '+row.dataset.ideaId;
+        row.querySelector('textarea').value='draft '+row.dataset.ideaId;
       }
-      window.otherDraft=q('#idea-list input').value;
+      window.otherDraft=q('#idea-list textarea').value;
       editIdeaText(second.id,'x'.repeat(650));
       q('#idea-list li:last-child .save').click();
     }""")
@@ -98,18 +98,18 @@ def choose_saved(p, ctx):
     })"""))
     dialog.get_by_role('button', name='Keep saved text').click()
     check(p.evaluate("""stored()[0]==='same'&&stored()[1]==='x'.repeat(650)&&
-        q('#idea-list input').value===otherDraft&&!q('#idea-list li:last-child input')"""))
+        q('#idea-list textarea').value===otherDraft&&!q('#idea-list li:last-child textarea')"""))
     return 'EN dialog at 320px, duplicate names, long saved title, unrelated draft preserved'
 
 
 def stale_choice(p, ctx):
     seed(p)
     p.evaluate("editIdeaText(id,'third');tap('#err-dlg .ob-next')")
-    check(p.evaluate("stored()[0]==='third'&&q('#idea-list input').value==='draft'"))
+    check(p.evaluate("stored()[0]==='third'&&q('#idea-list textarea').value==='draft'"))
     p.evaluate("tap('#idea-list .save')")
     check('third' in p.locator('#err-dlg').inner_text())
     p.evaluate("deleteIdeaById(id);tap('#err-dlg .ob-next')")
-    check(p.evaluate("!stored().length&&!q('#idea-list input')"))
+    check(p.evaluate("!stored().length&&!q('#idea-list textarea')"))
     return 'Another change or deletion during confirmation invalidates the choice'
 
 
@@ -125,10 +125,10 @@ def retry(p, ctx):
     }""")
     p.locator('#err-dlg .ob-next').click()
     check(p.evaluate("""stored()[0]==='saved'&&findIdeaNode(id).node.text==='saved'&&
-        q('#idea-list input').value==='draft'"""))
+        q('#idea-list textarea').value==='draft'"""))
     p.locator('#idea-list .save').click()
     p.locator('#err-dlg .ob-next').click()
-    check(p.evaluate("stored().join()==='draft'&&!q('#idea-list input')"))
+    check(p.evaluate("stored().join()==='draft'&&!q('#idea-list textarea')"))
     return 'Quota failure rolls back only the attempted overwrite, retry succeeds'
 
 
@@ -136,14 +136,14 @@ def no_conflict(p, ctx):
     ready(p)
     check(p.evaluate("""() => {
       const id=addRootIdea('base').id;
-      tap('#idea-list [data-edit]');q('#idea-list input').value='mine';
+      tap('#idea-list [data-edit]');q('#idea-list textarea').value='mine';
       setIdeaStatus(id,'pending');
       changeIdeaMeta(id,m=>m.tags.push('keep'));
       tap('#idea-list .save');
       if(q('#err-dlg')||stored()[0]!=='mine'||ideaStatus(id)!=='pending'||getIdeaMeta(id).tags[0]!=='keep')return false;
-      tap('#idea-list [data-edit]');q('#idea-list input').value='equal';
+      tap('#idea-list [data-edit]');q('#idea-list textarea').value='equal';
       editIdeaText(id,'equal');
-      if(q('#idea-list input')||q('#err-dlg')||stored()[0]!=='equal')return false;
+      if(q('#idea-list textarea')||q('#err-dlg')||stored()[0]!=='equal')return false;
       editIdeaText(id,'a\\nb');
       tap('#idea-list [data-edit]');tap('#idea-list .save');
       return stored()[0]==='a\\nb';

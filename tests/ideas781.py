@@ -66,12 +66,12 @@ def inline_retry(p, ctx):
     ready(p)
     p.evaluate("addRootIdea('Same');addRootIdea('Same')")
     p.locator('#idea-list [data-edit]').last.click()
-    p.locator('#idea-list input').fill('Edited')
+    p.locator('#idea-list textarea').fill('Edited')
     p.evaluate("""() => {
       fault(()=>click('#idea-list .save'),'inline');
-      assertIdea(q('#idea-list input').value==='Edited','lost inline');
+      assertIdea(q('#idea-list textarea').value==='Edited','lost inline');
       addRootIdea('Another');
-      assertIdea(q('#idea-list input').value==='Edited','lost editor on refresh');
+      assertIdea(q('#idea-list textarea').value==='Edited','lost editor on refresh');
       click('#idea-list .save');
       assertIdea(dayIdeasForDisplay(activeDay).join()==='Same,Edited,Another','wrong duplicate edited');
     }""")

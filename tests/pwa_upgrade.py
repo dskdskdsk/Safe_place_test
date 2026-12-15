@@ -65,6 +65,10 @@ try:
           await _voicePut('upgrade_voice',new Blob(['AUDIO_BYTES'],{type:'audio/webm'}));
           addVoiceSummaryEntry('upgrade_voice',3);
           day().events=['UPGRADE_EVENT_LEGACY',{text:'UPGRADE_EVENT_TIME',time:'09:15',metadata:'keep'}];
+          const idea=addRootIdea('UPGRADE_IDEA',TODAY);
+          const child=addChildIdea(idea.id,'UPGRADE_CHILD');
+          S.ideaStatus[child.id]='pending';
+          S.ideaMeta[child.id]={tags:['upgrade'],subtasks:[{text:'UPGRADE_STEP',done:true}]};
           markNow();
         }""")
         archive = bytes(page.evaluate("""async () => {
@@ -100,6 +104,11 @@ try:
             !d.events[0].time && d.events[1].time==='09:15' && d.events[1].metadata==='keep' &&
             typeof d.events[0].id==='string' && d.events[0].id!==d.events[1].id;
         }""")
+        assert page.evaluate("""() => {
+          const child=rootIdeas()[0].children[0];
+          return child.text==='UPGRADE_CHILD' && getIdeaMeta(child.id).subtasks[0].done &&
+            ideaStatus(child.id)==='pending' && setIdeaStatus(child.id,'done');
+        }""")
         page.evaluate("addSummaryEntry('OFFLINE_AFTER_UPGRADE')")
         page.reload()
         page.wait_for_function('_writeReady')
@@ -108,14 +117,23 @@ try:
         page=context.new_page();page.goto(url);page.wait_for_function('_writeReady')
         assert page.evaluate('APP_VERSION') == CURRENT_VERSION
         assert page.evaluate("day().summary.includes('OFFLINE_AFTER_UPGRADE')")
+        assert page.evaluate("""() => {
+          const child=rootIdeas()[0].children[0];
+          return ideaStatus(child.id)==='done' && child.updatedAt>0;
+        }""")
         restored_context = browser.new_context()
         restored = restored_context.new_page()
         restored.goto(url)
         restored.wait_for_function('_writeReady')
         restored.locator('#import-file').set_input_files({
-            'name': 'journal-76.2.zip', 'mimeType': 'application/zip', 'buffer': archive
+            'name': f'journal-{BASE_VERSION}.zip', 'mimeType': 'application/zip', 'buffer': archive
         })
         restored.wait_for_function('!document.querySelector("#import-file").disabled && day().summaryEntries.length===2')
+        assert restored.evaluate("""() => {
+          const child=rootIdeas()[0].children[0];
+          return child.text==='UPGRADE_CHILD' && ideaStatus(child.id)==='pending' &&
+            getIdeaMeta(child.id).tags[0]==='upgrade' && getIdeaMeta(child.id).subtasks[0].done;
+        }""")
         assert restored.evaluate("""async () => {
           const d=day(),text=d.summaryEntries[0],voice=d.summaryEntries[1];
           return text.text.includes('UPGRADE_MARKER') && text.includeInDigest===false &&

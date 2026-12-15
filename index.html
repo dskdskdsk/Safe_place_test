@@ -1,7 +1,12 @@
 <!DOCTYPE html>
 <!--
-  ЩОДЕННИК · ВЕРСІЯ 77.6
-  Файл: 77.6_day-events.html
+  ЩОДЕННИК · ВЕРСІЯ 78.0
+  Файл: 78.0_ideas.html
+  Зміни 78.0 — Ідеї, етап A
+  - Об’єднання ідей за ID і часом зміни, облік видалень.
+  - Перенесення старих списків, перевірка структури перед збереженням.
+  - Відновлення вкладень після повного та періодного імпорту.
+
   Зміни 77.6 — Довгі тексти подій
   - Згортання після трьох рядків із напівпрозорим краєм.
   - Розгортання натисканням на текст без додаткового видимого напису.
@@ -479,7 +484,7 @@ if(remBtn)remBtn.addEventListener('click',()=>{requirePinVerification(()=>{const
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Щоденник">
-<title>Safe Place · 77.6</title>
+<title>Safe Place · 78.0</title>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="rgb(250 249 245)">
 <link rel="apple-touch-icon" href="/icon-192.png">
@@ -2354,6 +2359,9 @@ import_recovery_text:"Не вдалося перевірити медіа піс
 import_missing_title:"В архіві є не всі медіа",
 import_missing_text:"Не знайдено фото: {photos}. Голосових: {voices}. Файлів немає ні серед розпізнаних медіа архіву, ні в локальному сховищі. Це не означає, що весь архів пошкоджений.\n\nМожна відновити записи й доступні медіа. Посилання на відсутні файли залишаться для подальшого відновлення. Дні, які вже є в щоденнику, буде оновлено даними з архіву.",
 import_available:"Відновити доступне",
+idea_depth_limit:"Досягнуто межі вкладеності ідей.",
+import_ideas_rule:'Для кожної ідеї беремо новішу версію з її статусом, мітками й кроками. Враховуємо також видалення. Якщо час збігається або відсутній в обох копіях, залишаємо версію з пристрою.',
+import_ideas_title:"Оновити банк ідей?",
 import_replace_title:"Імпорт замінить наявні дні",
 import_session_edits:'Після заміни буде втрачено незбережених правок — {count}.',
 edit_emotion_draft_conflict:'Не вдалося перейменувати емоцію, бо для нової назви вже є інша незбережена правка.',
@@ -2404,7 +2412,7 @@ import_cleanup:"Імпорт не збережено. Не вдалося при
   btn_back:'\u2190 Назад',btn_next:'Далі \u2192',btn_close:'\u2715 Закрити',
   no_data:'н/д',lbl_today:'Сьогодні',lbl_yesterday:'Вчора',
   today_note_ph:'Як пройшов день...',today_rec_ph:'Назва...',
-  settings_lang:'Мова',settings_show_ai:'✨ AI-функції',voice_finish_before_hiding:'Спершу надішли або скасуй незавершений запис.',import_missing_text_general:'Не знайдено медіафайлів: {count}. Можна відновити записи та доступні медіа. Наявні дні буде замінено даними з архіву.',settings_footer_local:'Записи зберігаються локально · Версія 77.6',import_replace_text_local:'Дні, які буде повністю замінено: {days}.\n\nЛокальні повідомлення без відповідника в архіві: {missing}. Повідомлення з іншим текстом або посиланням на аудіо: {changed}. Дні з чернетками, які буде замінено або втрачено: {drafts}.\nДні зі змінами емоцій або коментарів: {comments}.',settings_theme:'🌙 Темна тема',settings_show_streak:'🔥 Показувати стрік',settings_show_voice:'🎙️ Голосові повідомлення',
+  settings_lang:'Мова',settings_show_ai:'✨ AI-функції',voice_finish_before_hiding:'Спершу надішли або скасуй незавершений запис.',import_missing_text_general:'Не знайдено медіафайлів: {count}. Можна відновити записи та доступні медіа. Наявні дні буде замінено даними з архіву.',settings_footer_local:'Записи зберігаються локально · Версія 78.0',import_replace_text_local:'Дні, які буде повністю замінено: {days}.\n\nЛокальні повідомлення без відповідника в архіві: {missing}. Повідомлення з іншим текстом або посиланням на аудіо: {changed}. Дні з чернетками, які буде замінено або втрачено: {drafts}.\nДні зі змінами емоцій або коментарів: {comments}.',settings_theme:'🌙 Темна тема',settings_show_streak:'🔥 Показувати стрік',settings_show_voice:'🎙️ Голосові повідомлення',
       notes_empty:'Поки немає ідей',notesViewCal:'📅 Календар',notesViewList:'📋 Список',
   lbl_status_day:'📍 Статус дня',lbl_events:'📅 Події дня',lbl_note:'📝 Опис дня',
   lbl_ideas:'💡 Ідеї',lbl_emotions:'😘 Емоційний стан',lbl_habits:'✅ Звички & Хобі',
@@ -2423,7 +2431,7 @@ import_cleanup:"Імпорт не збережено. Не вдалося при
   editing_label:'✏️ Редагуєш:',back_today:'← Сьогодні',
   streak_current:'Поточний',streak_record:'Рекорд',streak_start:'Початок стріку',streak_total:'Всього днів',
   btn_save_cs:'✓ Зберегти',btn_cancel_cs:'✗ Скасувати',
-  habit_daily:'Щодня',habit_goal_weekly:'З ціллю на тиждень',habit_times_week:'Скільки разів на тиждень?',habit_edit_title:'Редагувати звичку',habit_new_title:'Нова звичка',habit_save:'Зберегти',settings_cover_btn:'🖼️ Обрати обкладинку',settings_cover_remove:'🗑️ Видалити обкладинку',settings_group_export:'📤 Експорт',settings_group_import:'📥 Імпорт записів',settings_group_danger:'Видалення даних',ai_history:'Історичні AI-підсумки',settings_export:'📤 Експорт всього щоденника',settings_export_period_lbl:'📆 Період',settings_export_period_btn:'📤 Експортувати цей період',settings_import:'📥 Імпорт записів',settings_export_voice:'🎙️ Експорт голосових',settings_import_voice:'📥 Імпорт голосових',settings_clear:'🗑️ Очистити всі дані',settings_gemini_sub:'AI працює через Google Gemini: текст надсилається лише після підтвердження. Потрібен інтернет.',settings_gemini_link:'Отримати ключ',settings_gemini_save:'Зберегти ключ',settings_footer:'Записи зберігаються локально · AI використовує зовнішній сервіс · Версія 77.6',habit_daily:'Щодня',habit_times:'× на тиждень',
+  habit_daily:'Щодня',habit_goal_weekly:'З ціллю на тиждень',habit_times_week:'Скільки разів на тиждень?',habit_edit_title:'Редагувати звичку',habit_new_title:'Нова звичка',habit_save:'Зберегти',settings_cover_btn:'🖼️ Обрати обкладинку',settings_cover_remove:'🗑️ Видалити обкладинку',settings_group_export:'📤 Експорт',settings_group_import:'📥 Імпорт записів',settings_group_danger:'Видалення даних',ai_history:'Історичні AI-підсумки',settings_export:'📤 Експорт всього щоденника',settings_export_period_lbl:'📆 Період',settings_export_period_btn:'📤 Експортувати цей період',settings_import:'📥 Імпорт записів',settings_export_voice:'🎙️ Експорт голосових',settings_import_voice:'📥 Імпорт голосових',settings_clear:'🗑️ Очистити всі дані',settings_gemini_sub:'AI працює через Google Gemini: текст надсилається лише після підтвердження. Потрібен інтернет.',settings_gemini_link:'Отримати ключ',settings_gemini_save:'Зберегти ключ',settings_footer:'Записи зберігаються локально · AI використовує зовнішній сервіс · Версія 78.0',habit_daily:'Щодня',habit_times:'× на тиждень',
   em_modal_title:'Додати свою емоцію',em_example_ph:'Наприклад: натхненний 🚀',
   em_type_lbl:'Тип емоції (для графіку настрою):',
   em_pos:'😊 Позитивна',em_neu:'😐 Нейтральна',em_neg:'😔 Негативна',
@@ -2461,6 +2469,9 @@ import_recovery_text:"Media from an interrupted import could not be checked. No 
 import_missing_title:"Some media are missing",
 import_missing_text:"Photos not found: {photos}. Voice files: {voices}. These files were found neither among recognized archive media nor in local storage. This does not mean the entire archive is damaged.\n\nYou can restore entries and available media. References to missing files will be retained for later recovery. Existing days will be updated with the archive data.",
 import_available:"Restore available data",
+idea_depth_limit:"Idea nesting limit reached.",
+import_ideas_rule:'The latest change to each idea wins, including its status, tags, checklist or deletion. If both times match or both are missing, the copy on this device wins.',
+import_ideas_title:"Update the idea bank?",
 import_replace_title:"Import will replace existing days",
 import_session_edits:'Unsaved edits that will be lost after replacement — {count}.',
 edit_emotion_draft_conflict:'This emotion cannot be renamed because the new name already has a different unsaved edit.',
@@ -2511,7 +2522,7 @@ import_cleanup:"Import was not saved. New unlinked media could not be removed an
   btn_back:'\u2190 Back',btn_next:'Next \u2192',btn_close:'\u2715 Close',
   no_data:'n/a',lbl_today:'Today',lbl_yesterday:'Yesterday',
   today_note_ph:'How was your day...',today_rec_ph:'Name...',
-  settings_lang:'Language',settings_show_ai:'✨ AI features',voice_finish_before_hiding:'Send or cancel the unfinished recording first.',import_missing_text_general:'Media files not found: {count}. Entries and available media can be restored. Existing days will be replaced with archive data.',settings_footer_local:'Entries stored locally · Version 77.6',import_replace_text_local:'Days that will be fully replaced: {days}.\n\nLocal messages with no match in the archive: {missing}. Messages with different text or audio references: {changed}. Days with drafts that will change or be lost: {drafts}.\nDays with emotion or comment changes: {comments}.',settings_theme:'🌙 Dark theme',settings_show_streak:'🔥 Show streak',settings_show_voice:'🎙️ Voice messages',
+  settings_lang:'Language',settings_show_ai:'✨ AI features',voice_finish_before_hiding:'Send or cancel the unfinished recording first.',import_missing_text_general:'Media files not found: {count}. Entries and available media can be restored. Existing days will be replaced with archive data.',settings_footer_local:'Entries stored locally · Version 78.0',import_replace_text_local:'Days that will be fully replaced: {days}.\n\nLocal messages with no match in the archive: {missing}. Messages with different text or audio references: {changed}. Days with drafts that will change or be lost: {drafts}.\nDays with emotion or comment changes: {comments}.',settings_theme:'🌙 Dark theme',settings_show_streak:'🔥 Show streak',settings_show_voice:'🎙️ Voice messages',
       notes_empty:'No ideas yet',notesViewCal:'📅 Calendar',notesViewList:'📋 List',
   lbl_status_day:'📍 Day status',lbl_events:'📅 Day events',lbl_note:'📝 Day note',
   lbl_ideas:'💡 Ideas',lbl_emotions:'😘 Emotional state',lbl_habits:'✅ Habits & Hobbies',
@@ -2530,7 +2541,7 @@ import_cleanup:"Import was not saved. New unlinked media could not be removed an
   editing_label:'✏️ Editing:',back_today:'← Today',
   streak_current:'Current',streak_record:'Record',streak_start:'Streak start',streak_total:'Total days',
   btn_save_cs:'✓ Save',btn_cancel_cs:'✗ Cancel',
-  habit_daily:'Daily',habit_goal_weekly:'Weekly goal',habit_times_week:'How many times per week?',habit_edit_title:'Edit habit',habit_new_title:'New habit',habit_save:'Save',settings_cover_btn:'🖼️ Choose cover',settings_cover_remove:'🗑️ Remove cover',settings_group_export:'📤 Export',settings_group_import:'📥 Import',settings_group_danger:'Delete data',ai_history:'Historical AI summaries',settings_export:'📤 Export entire journal',settings_export_period_lbl:'📆 Period',settings_export_period_btn:'📤 Export this period',settings_import:'📥 Import entries',settings_export_voice:'🎙️ Export voice notes',settings_import_voice:'📥 Import voice notes',settings_clear:'🗑️ Clear all data',settings_gemini_sub:'AI uses Google Gemini: text is sent only after confirmation. Internet required.',settings_gemini_link:'Get API key',settings_gemini_save:'Save key',settings_footer:'Entries stored locally · AI uses an external service · Version 77.6',habit_daily:'Daily',habit_times:'× per week',
+  habit_daily:'Daily',habit_goal_weekly:'Weekly goal',habit_times_week:'How many times per week?',habit_edit_title:'Edit habit',habit_new_title:'New habit',habit_save:'Save',settings_cover_btn:'🖼️ Choose cover',settings_cover_remove:'🗑️ Remove cover',settings_group_export:'📤 Export',settings_group_import:'📥 Import',settings_group_danger:'Delete data',ai_history:'Historical AI summaries',settings_export:'📤 Export entire journal',settings_export_period_lbl:'📆 Period',settings_export_period_btn:'📤 Export this period',settings_import:'📥 Import entries',settings_export_voice:'🎙️ Export voice notes',settings_import_voice:'📥 Import voice notes',settings_clear:'🗑️ Clear all data',settings_gemini_sub:'AI uses Google Gemini: text is sent only after confirmation. Internet required.',settings_gemini_link:'Get API key',settings_gemini_save:'Save key',settings_footer:'Entries stored locally · AI uses an external service · Version 78.0',habit_daily:'Daily',habit_times:'× per week',
   em_modal_title:'Add custom emotion',em_example_ph:'E.g.: inspired 🚀',
   em_type_lbl:'Emotion type (for mood chart):',
   em_pos:'😊 Positive',em_neu:'😐 Neutral',em_neg:'😔 Negative',
@@ -2611,6 +2622,194 @@ function normalizeDayEvents(d,dateKey){
   });
   return d.events;
 }
+// Ideas use globally unique IDs. One revision covers text, date, status, tags
+// and checklist. Children carry independent revisions. Collapse is local UI.
+const MAX_IDEA_DEPTH=100;
+function checkIdea(condition){
+  if(!condition)throw new Error('Invalid idea data');
+}
+function validIdeaId(id){
+  return typeof id==='string'&&id.trim()!==''&&!['__proto__','constructor','prototype'].includes(id);
+}
+function validIdeaTime(value){
+  return Number.isSafeInteger(value)&&value>0&&value<=8640000000000000;
+}
+function indexIdeas(roots){
+  const byId=new Map();
+  function visit(nodes,parentId,depth){
+    for(const node of nodes){
+      checkIdea(depth<=MAX_IDEA_DEPTH&&validIdeaId(node?.id)&&!byId.has(node.id));
+      checkIdea(node.children===undefined||Array.isArray(node.children));
+      byId.set(node.id,{node,parentId});
+      visit(node.children||[],node.id,depth+1);
+    }
+  }
+  visit(roots,null,0);
+  return byId;
+}
+
+// Only called on a detached copy, before linking it to the live journal.
+function normalizeIdeaData(s){
+  const record=value=>value!==null&&typeof value==='object'&&!Array.isArray(value);
+  if(s.ideaTree===undefined)s.ideaTree={roots:[]};
+  const tree=s.ideaTree;
+  checkIdea(record(tree)&&Array.isArray(tree.roots));
+  const index=indexIdeas(tree.roots);
+  for(const {node} of index.values()){
+    checkIdea(typeof node.text==='string');
+    if(node.date!=null&&node.date!=='')checkIdea(insightDateKey(node.date));
+    if(node.collapsed!==undefined)checkIdea(typeof node.collapsed==='boolean');
+    if(node.children===undefined)node.children=[];
+    if(node.createdAt!==undefined)checkIdea(validIdeaTime(node.createdAt));
+    if(node.updatedAt!==undefined)checkIdea(validIdeaTime(node.updatedAt)&&node.updatedAt>=(node.createdAt||0));
+  }
+  // Old archives identify an idea by day and position, not by its text.
+  // Import each day independently even when the local tree is already migrated.
+  for(const date of Object.keys(s.days).sort()){
+    const dayData=s.days[date];
+    if(!dayData.ideas)continue;
+    dayData.ideas.forEach((text,i)=>{
+      checkIdea(typeof text==='string'&&insightDateKey(date));
+      let id=date+'_'+i;
+      const existing=index.get(id);
+      if(existing){
+        if(existing.node.date===date&&existing.node.text===text)return;
+        // A mixed archive can hold both the old array and a distinct tree node.
+        id='legacy_'+id;
+        while(index.has(id)){
+          const other=index.get(id).node;
+          if(other.date===date&&other.text===text)return;
+          id+='_';
+        }
+      }
+      const node={id,date,text,children:[],collapsed:false};
+      tree.roots.push(node);
+      index.set(id,{node,parentId:null});
+    });
+    delete dayData.ideas;
+  }
+  tree._migrated=true;
+  for(const [id,status] of Object.entries(s.ideaStatus)){
+    checkIdea(validIdeaId(id)&&['active','done','pending'].includes(status));
+  }
+  for(const [id,meta] of Object.entries(s.ideaMeta)){
+    checkIdea(validIdeaId(id)&&record(meta));
+    if(meta.tags===undefined)meta.tags=[];
+    if(meta.subtasks===undefined)meta.subtasks=[];
+    checkIdea(Array.isArray(meta.tags)&&meta.tags.every(tag=>typeof tag==='string'));
+    checkIdea(Array.isArray(meta.subtasks));
+    for(const step of meta.subtasks){
+      checkIdea(record(step)&&typeof step.text==='string');
+      if(step.done===undefined)step.done=false;
+      checkIdea(typeof step.done==='boolean');
+    }
+  }
+  if(s.ideaDeletions===undefined)s.ideaDeletions={};
+  checkIdea(record(s.ideaDeletions));
+  for(const [id,entry] of Object.entries(s.ideaDeletions)){
+    checkIdea(validIdeaId(id)&&!index.has(id)&&record(entry)&&validIdeaTime(entry.deletedAt));
+    if(entry.date!=null)checkIdea(insightDateKey(entry.date));
+    s.ideaDeletions[id]={deletedAt:entry.deletedAt,date:entry.date||null};
+  }
+  // Older period files may not have explicit bounds. A bounded archive
+  // must never apply a change to an idea from outside that interval.
+  if(s._periodExport===true&&(s._periodFrom!==undefined||s._periodTo!==undefined)){
+    checkIdea(insightDateKey(s._periodFrom)&&insightDateKey(s._periodTo)&&s._periodFrom<=s._periodTo);
+    const included=date=>date>=s._periodFrom&&date<=s._periodTo;
+    for(const {node} of index.values())checkIdea(included(node.date));
+    for(const deletion of Object.values(s.ideaDeletions))checkIdea(included(deletion.date));
+  }
+}
+
+function ideaRevision(node){
+  return node?.updatedAt||node?.createdAt||0;
+}
+function touchIdea(node){
+  node.updatedAt=Math.max(Date.now(),ideaRevision(node)+1);
+  checkIdea(validIdeaTime(node.updatedAt));
+}
+function ideaDataForIds(data,ids){
+  return Object.fromEntries(Object.entries(data||{}).filter(([id])=>ids.has(id)));
+}
+
+// A period backup can omit one or more ancestors. Keep the more specific
+// relation, and reject incompatible parents instead of silently moving a branch.
+function mergeIdeaParent(local,archive,id){
+  const a=local.get(id)?.parentId,b=archive.get(id)?.parentId;
+  if(!a||!b||a===b)return a||b||null;
+  function isAncestor(index,parent,target){
+    while(parent){
+      if(parent===target)return true;
+      parent=index.get(parent)?.parentId;
+    }
+    return false;
+  }
+  if(isAncestor(local,a,b))return a;
+  if(isAncestor(archive,b,a))return b;
+  throw new AppError('idea_conflict');
+}
+
+function planIdeaImport(current,incoming){
+  const archive=indexIdeas(incoming.ideaTree.roots);
+  if(!archive.size&&!Object.keys(incoming.ideaDeletions).length)return null;
+  const local=indexIdeas(current.ideaTree.roots);
+  const ids=new Set([...local.keys(),...archive.keys(),
+    ...Object.keys(current.ideaDeletions||{}),...Object.keys(incoming.ideaDeletions)]);
+  const nodes=new Map();
+  const ideaTree={...current.ideaTree,roots:[],_migrated:true};
+  // Keep old, unlinked local data available for recovery, but never export
+  // it or let it become attached to an unrelated incoming record.
+  const ideaMeta={...current.ideaMeta},ideaStatus={...current.ideaStatus},ideaDeletions={};
+  const counts={added:0,updated:0,deleted:0,kept:0};
+  for(const id of ids){
+    const old=local.get(id)?.node,next=archive.get(id)?.node;
+    const oldDelete=Object.hasOwn(current.ideaDeletions,id)?current.ideaDeletions[id]:null;
+    const nextDelete=Object.hasOwn(incoming.ideaDeletions,id)?incoming.ideaDeletions[id]:null;
+    const oldTime=oldDelete?.deletedAt||ideaRevision(old);
+    const nextTime=nextDelete?.deletedAt||ideaRevision(next);
+    const useArchive=(!old&&!oldDelete)||nextTime>oldTime;
+    delete ideaMeta[id];
+    delete ideaStatus[id];
+    const deleted=useArchive?nextDelete:oldDelete;
+    if(deleted){
+      ideaDeletions[id]=deleted;
+      if(old)counts.deleted++;
+      if(next)counts.kept++;
+      continue;
+    }
+    const source=useArchive?incoming:current;
+    const winner=useArchive?next:old;
+    const node={...winner,children:[]};
+    if(old&&next){
+      if(old.collapsed!==undefined)node.collapsed=old.collapsed;
+      const createdAt=old.createdAt||next.createdAt;
+      if(createdAt&&createdAt<=ideaRevision(node))node.createdAt=createdAt;
+      if(useArchive)counts.updated++;
+      else counts.kept++;
+    }else if(!old)counts.added++;
+    nodes.set(id,node);
+    if(Object.hasOwn(source.ideaMeta,id))ideaMeta[id]=source.ideaMeta[id];
+    if(Object.hasOwn(source.ideaStatus,id))ideaStatus[id]=source.ideaStatus[id];
+  }
+  // Assemble once after resolving all IDs. A surviving new child of a
+  // deleted branch stays available as a root, even if its parent is absent.
+  const attached=new Set();
+  for(const source of [local,archive]){
+    for(const [id,entry] of source){
+      if(!nodes.has(id)||attached.has(id))continue;
+      const parentId=mergeIdeaParent(local,archive,id);
+      // When a full backup restores a missing parent, use its sibling order.
+      if(entry.parentId!==parentId)continue;
+      const parent=nodes.get(parentId);
+      (parent?parent.children:ideaTree.roots).push(nodes.get(id));
+      attached.add(id);
+    }
+  }
+  // A cycle would make some nodes unreachable from the roots.
+  if(indexIdeas(ideaTree.roots).size!==nodes.size)throw new AppError('idea_conflict');
+  return {data:{ideaTree,ideaMeta,ideaStatus,ideaDeletions},counts};
+}
+
 function validateJournal(input){
   const obj=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
   const fail=()=>{throw new Error('Invalid journal structure');};
@@ -2670,16 +2869,30 @@ function validateJournal(input){
     ensureSummaryEntries(d);
     if(d.photoIds&&d.photoIds.some(id=>typeof id!=='string'))fail();
   }
-  if(s.ideaTree!==undefined){
-    if(!obj(s.ideaTree)||!Array.isArray(s.ideaTree.roots))fail();
-    const ids=new Set();
-    function nodes(list,depth){if(depth>100)fail();for(const n of list){
-      if(!obj(n)||typeof n.id!=='string'||typeof n.text!=='string'||ids.has(n.id))fail();ids.add(n.id);
-      if(n.children===undefined)n.children=[];
-      if(!Array.isArray(n.children))fail();nodes(n.children,depth+1);
-    }}nodes(s.ideaTree.roots,0);
-  }
+  normalizeIdeaData(s);
   return s;
+}
+
+// 77.6 could persist an exact copy of a lifted period root alongside the
+// original child. Only repair that unambiguous case in local storage. Keep
+// imported files strict and let recovery offer the raw data for other conflicts.
+function readStoredJournal(raw){
+  if(raw===null)return validateJournal({days:{}});
+  const stored=JSON.parse(raw);
+  const roots=stored?.ideaTree?.roots;
+  if(Array.isArray(roots)){
+    const rootIds=new Set(roots.map(node=>node?.id));
+    const copies=new Set();
+    function inspect(nodes){
+      for(const node of nodes){
+        if(rootIds.has(node?.id))copies.add(JSON.stringify(node));
+        if(Array.isArray(node?.children))inspect(node.children);
+      }
+    }
+    for(const root of roots)if(Array.isArray(root?.children))inspect(root.children);
+    if(copies.size)stored.ideaTree.roots=roots.filter(root=>!copies.has(JSON.stringify(root)));
+  }
+  return validateJournal(stored);
 }
 function showStorageRecovery(){
   setJournalInert(true);
@@ -2717,7 +2930,7 @@ async function recoverPendingImport(){
   const marker=JSON.parse(raw);
   if(!marker||marker.version!==1||!['photos','voices'].every(k=>Array.isArray(marker[k])&&marker[k].every(id=>typeof id==='string'&&id.startsWith('imp_'))))throw new Error('Invalid pending import marker');
   const saved=localStorage.getItem(SK);
-  const journal=saved===null?{days:{}}:validateJournal(JSON.parse(saved));
+  const journal=readStoredJournal(saved);
   const photos=new Set(),voices=new Set();
   Object.values(journal.days).forEach(d=>{
     (d.photoIds||[]).forEach(id=>photos.add(id));
@@ -2730,7 +2943,7 @@ async function recoverPendingVoice(){
   const raw=localStorage.getItem(PENDING_VOICE_KEY);if(raw===null)return;
   const marker=JSON.parse(raw);
   if(marker?.version!==1||typeof marker.audioId!=='string'||!/^v_[a-f0-9-]{36}$/.test(marker.audioId))throw new Error('Invalid pending voice marker');
-  const stored=localStorage.getItem(SK),saved=stored?validateJournal(JSON.parse(stored)):{days:{}};
+  const saved=readStoredJournal(localStorage.getItem(SK));
   const referenced=Object.values(saved.days).some(d=>(d.summaryEntries||[]).some(e=>e.audioId===marker.audioId));
   if(!referenced)await _voiceDel(marker.audioId);
   localStorage.removeItem(PENDING_VOICE_KEY);
@@ -2784,7 +2997,7 @@ function load(){
   let s;
   try{
     _storageOriginal=localStorage.getItem(SK);
-    s=_storageOriginal===null?validateJournal({days:{}}):validateJournal(JSON.parse(_storageOriginal));
+    s=readStoredJournal(_storageOriginal);
   }catch(e){
     _storageBlocked=true;
     s={days:{},settings:{},customEmotions:[],rollups:{}};
@@ -2812,7 +3025,9 @@ function aiSources(){
       events:d.events||[],ideas:d.ideas||[],gratitude:(d.gratitude||[]).filter(Boolean),media:d.media||[],habits:d.habits||{}};
     if(entries.length||Object.values(value).some(v=>typeof v==='string'?!!v:Array.isArray(v)?!!v.length:typeof v==='number'?!!v:Object.keys(v).length))days[key]=value;
   }
-  return JSON.stringify({days,habits:S.habits||[],habitLog:S.habitLog||{},ideas:S.ideaTree||{},
+  // A metadata-only edit updates the revision but does not change the AI prompt.
+  const ideas=rootIdeas().map(({id,date,text})=>({id,date,text}));
+  return JSON.stringify({days,habits:S.habits||[],habitLog:S.habitLog||{},ideas,
     emotions:S.customEmotions||[],statuses:S.settings?.customStatuses||[]});
 }
 function commitAiDerived(apply){
@@ -5858,14 +6073,14 @@ function setupList(inId,btnId,listId,field,dot,withTime=false){
   function add(){
     const v=inp.value.trim();if(!v)return;
     if(field==='ideas'){
-      addRootIdea(v,activeDay);
+      if(!addRootIdea(v,activeDay))return;
     } else if(field==='events'){
       if(!addDayEvent(v,JSON.parse(inp.dataset.eventDraftKey||eventDraftKey(activeDay))[0]))return;
     } else {
       day()[field].push(withTime?{text:v,time:nowTime()}:v);
     }
     inp.value='';inp.style.height='';
-    if(field!=='events')markNow();
+    if(field!=='events'&&field!=='ideas')markNow();
     renderList(list,field,dot,withTime);renderStats();
   }
   btn.addEventListener('click',add);
@@ -5966,7 +6181,8 @@ function renderList(list,field,dot,withTime=false){
       const current=field==='ideas'?item.text:(withTime?(item.text??item):item);
       beginInlineTextEdit(b.closest('.eitem'),current,value=>{
         if(field==='ideas'){
-          const found=findIdeaNode(item.id);if(!found)throw new Error('Idea no longer exists');found.node.text=value;
+          if(_importBusy)throw new Error('Import in progress');
+          editIdeaText(item.id,value);
         }else{
           const target=day(dateKey)[field][i];day(dateKey)[field][i]=withTime&&target&&typeof target==='object'?{...target,text:value}:value;
         }
@@ -6090,7 +6306,7 @@ function _voiceMime(){
 // ═══ UNIFIED DIALOGS & ERRORS ═══
 // One window (same look as the info slider, no picture) for errors, warnings, summaries and confirmations.
 // All text goes in via textContent, never as HTML.
-const APP_VERSION='77.6';
+const APP_VERSION='78.0';
 const _errLog=[];
 function _redact(s){
   return String(s==null?'':s).replace(/([?&]key=)[^&\s"']+/gi,'$1***').replace(/AIza[0-9A-Za-z_\-]{20,}/g,'AIza***');
@@ -6234,6 +6450,7 @@ function _errTexts(kind,ctx,en){
     ai_model:[['Модель AI недоступна','AI model unavailable'],['Google більше не пропонує модель, яку використовує застосунок. Потрібне оновлення застосунку.','Google no longer offers the model this app uses. The app needs an update.']],
     ai_other:[['AI повернув помилку','AI returned an error'],['Не вдалося отримати відповідь. Спробуйте ще раз. Якщо це повторюється, скопіюйте подробиці.','Could not get an answer. Try again. If it keeps happening, copy the details.']],
     zip_lib:[['Бібліотека ZIP не завантажилась','ZIP library did not load'],['Не вдалося завантажити компонент для роботи з ZIP. Перевірте інтернет і спробуйте ще раз.','The ZIP component could not be loaded. Check your internet and try again.']],
+    idea_conflict:[['Не вдалося об’єднати ідеї','Could not merge ideas'],['У копії та в журналі різні зв’язки між ідеями. Імпорт скасовано. Спробуй іншу копію.','The backup and the journal have conflicting idea links. Import cancelled. Try another backup.']],
     bad_file:[['Файл не підходить','File not accepted'],['Файл пошкоджено або це не резервна копія «Щоденника».','The file is damaged or is not a Journal backup.']],
     storage_full:[['Не вистачає місця','Not enough space'],['Сховище браузера заповнене. Зробіть експорт і звільніть місце.','Browser storage is full. Export a backup and free some space.']],
     network:[['Немає зʼєднання','No connection'],['Перевірте інтернет і спробуйте ще раз.','Check your internet connection and try again.']],
@@ -6291,10 +6508,19 @@ function reportError(err,opts){
   return showDialog({aiOnly:ctx==='ai'||kind.startsWith('ai_'),kind:'error',title:opts.title||tt.title,text:tt.text,details,actions});
 }
 // Import result window (info, or warning when something could not be restored)
+function ideaImportSummary(counts,en){
+  if(!counts)return '';
+  const labels=en?['added','updated','deleted','kept local']:['додано','оновлено','видалено','залишено локально'];
+  const numbers=[counts.added,counts.updated,counts.deleted,counts.kept];
+  const parts=labels.flatMap((label,i)=>numbers[i]?[label+' '+numbers[i]]:[]);
+  return parts.length?(en?'Ideas · ':'Ідеї · ')+parts.join(' · '):'';
+}
 function showImportSummary(en,res,x){
   x=x||{};const L=[];
   L.push(en?`New days: ${res.addedDays}`:`Нових днів: ${res.addedDays}`);
   L.push(en?`Updated: ${res.updatedDays}`:`Оновлено: ${res.updatedDays}`);
+  const ideas=ideaImportSummary(res.ideaCounts,en);
+  if(ideas)L.push(ideas);
   if(res.skippedDays)L.push(en?`Skipped (invalid date): ${res.skippedDays}`:`Пропущено (некоректна дата): ${res.skippedDays}`);
   if(x.photos)L.push(en?`Photos restored: ${x.photos}`:`Відновлено фото: ${x.photos}`);
   if(isVoiceEnabled()&&x.voices)L.push(en?`Voice notes restored: ${x.voices}`:`Відновлено голосових: ${x.voices}`);
@@ -6306,6 +6532,7 @@ function showImportSummary(en,res,x){
   if(bad.length)text+='\n\n'+(en?'Problems: ':'Проблеми: ')+bad.join('; ')+'.';
   if(bad.length||res.skippedDays)return showDialog({kind:'warning',title:en?'Imported with problems':'Імпортовано з проблемами',text});
   const parts=[en?`New: ${res.addedDays}`:`Нових: ${res.addedDays}`,en?`updated: ${res.updatedDays}`:`оновлено: ${res.updatedDays}`];
+  if(ideas)parts.push(ideas);
   if(x.photos)parts.push(en?`photos: ${x.photos}`:`фото: ${x.photos}`);
   if(isVoiceEnabled()&&x.voices)parts.push(en?`voice: ${x.voices}`:`голосових: ${x.voices}`);
   showToast((en?'Import complete · ':'Імпорт завершено · ')+parts.join(' · '),3500,'success');
@@ -8228,41 +8455,36 @@ let ibankPage=0;
 const IBANK_PAGE_SIZE=5;
 function saveIbankState(){S.ibankState={tab:ibankTab,period:ibankPeriod,offset:ibankPeriodOffset};save();}
 
-function ensureIdeaTree(){
-  if(!S.ideaTree)S.ideaTree={roots:[]};
-  if(!Array.isArray(S.ideaTree.roots))S.ideaTree.roots=[];
-  return S.ideaTree;
-}
-
-function migrateIdeasToTree(){
-  const tree=ensureIdeaTree();
-  if(tree._migrated)return tree;
-  const days=Object.keys(S.days||{}).sort();
-  days.forEach(date=>{
-    const arr=(S.days[date] && S.days[date].ideas) || [];
-    arr.forEach((text,i)=>{
-      const oldId=`${date}_${i}`;
-      const node={id:oldId,text,date,children:[],collapsed:false};
-      tree.roots.push(node);
-    });
-    if(S.days[date])delete S.days[date].ideas;
-  });
-  tree._migrated=true;
-  save();
-  return tree;
-}
-
-function findIdeaNode(id,nodes){
-  const list=nodes||ensureIdeaTree().roots;
-  for(let i=0;i<list.length;i++){
-    const n=list[i];
-    if(n.id===id)return {node:n,siblings:list,index:i};
-    if(Array.isArray(n.children)&&n.children.length){
-      const found=findIdeaNode(id,n.children);
+function findIdeaNode(id,nodes=rootIdeas(),depth=0){
+  for(const [index,node] of nodes.entries()){
+    if(node.id===id)return {node,siblings:nodes,index,depth};
+    if(node.children?.length){
+      const found=findIdeaNode(id,node.children,depth+1);
       if(found)return found;
     }
   }
   return null;
+}
+
+function commitIdeaChange(change){
+  if(_importBusy||!edit73Commit(change))return false;
+  renderStats();
+  renderCal();
+  return true;
+}
+
+function createIdea(text,date){
+  const now=Date.now();
+  return {id:genIdeaId(),text,date,createdAt:now,updatedAt:now,children:[],collapsed:false};
+}
+
+function editIdeaText(id,value){
+  const found=findIdeaNode(id);
+  if(!found)throw new Error('Idea no longer exists');
+  if(found.node.text!==value){
+    found.node.text=value;
+    touchIdea(found.node);
+  }
 }
 
 function genIdeaId(){
@@ -8270,20 +8492,23 @@ function genIdeaId(){
 }
 
 function addChildIdea(parentId,text){
-  const t=String(text||'').trim();
-  if(!t)return null;
+  const value=String(text||'').trim();
+  if(!value)return null;
   const found=findIdeaNode(parentId);
   if(!found)return null;
-  if(!Array.isArray(found.node.children))found.node.children=[];
-  const child={id:genIdeaId(),text:t,date:found.node.date,children:[],collapsed:false};
-  found.node.children.push(child);
-  found.node.collapsed=false;
-  save();
-  return child;
+  if(found.depth>=MAX_IDEA_DEPTH){
+    showToast(t('idea_depth_limit'));
+    return null;
+  }
+  const child=createIdea(value,found.node.date);
+  const saved=commitIdeaChange(()=>{
+    found.node.children.push(child);
+    found.node.collapsed=false;
+  });
+  return saved?child:null;
 }
 
 function allIdeasFlat(){
-  migrateIdeasToTree();
   const ideas=[];
   function walk(nodes,depth,parentId){
     (nodes||[]).forEach(n=>{
@@ -8293,29 +8518,40 @@ function allIdeasFlat(){
       }
     });
   }
-  walk(ensureIdeaTree().roots,0,null);
+  walk(rootIdeas(),0,null);
   return ideas;
 }
 
 function ideaStatus(id){
-  return(S.ideaStatus||{})[id]||'active';
+  return Object.hasOwn(S.ideaStatus,id)?S.ideaStatus[id]:'active';
 }
 
 function setIdeaStatus(id,status){
-  if(!S.ideaStatus)S.ideaStatus={};
-  S.ideaStatus[id]=status;
-  save();
+  const found=findIdeaNode(id);
+  if(!found||!['active','pending','done'].includes(status))return false;
+  if(ideaStatus(id)===status)return true;
+  return commitIdeaChange(()=>{
+    S.ideaStatus[id]=status;
+    touchIdea(found.node);
+  });
 }
 
 function deleteIdeaById(id){
   const found=findIdeaNode(id);
   if(!found)return false;
-  found.siblings.splice(found.index,1);
-  if(S.ideaStatus)delete S.ideaStatus[id];
-  if(S.ideaMeta)delete S.ideaMeta[id];
-  if(ideaDetailId===id)closeIdeaDetail();
-  save();
-  return true;
+  const branch=indexIdeas([found.node]);
+  const saved=commitIdeaChange(()=>{
+    found.siblings.splice(found.index,1);
+    for(const [key,{node}] of branch){
+      const deletedAt=Math.max(Date.now(),ideaRevision(node)+1);
+      checkIdea(validIdeaTime(deletedAt));
+      S.ideaDeletions[key]={deletedAt,date:node.date||null};
+      delete S.ideaStatus[key];
+      delete S.ideaMeta[key];
+    }
+  });
+  if(saved&&branch.has(ideaDetailId))closeIdeaDetail();
+  return saved;
 }
 window.__ibankDeleteIdea=function(id){ if(deleteIdeaById(id)){ if(typeof syncIbankList==='function')syncIbankList(); const c=document.getElementById('ibank-inner'); if(c)renderIdeaBank(c);} };
 
@@ -8368,21 +8604,30 @@ function getIbankPeriodLabel(){
   return en?'All time':'Весь час';
 }
 function getIdeaMeta(id){
-  if(!S.ideaMeta)S.ideaMeta={};
-  if(!S.ideaMeta[id])S.ideaMeta[id]={tags:[],subtasks:[]};
-  if(!S.ideaMeta[id].tags)S.ideaMeta[id].tags=[];
-  if(!S.ideaMeta[id].subtasks)S.ideaMeta[id].subtasks=[];
-  return S.ideaMeta[id];
+  const meta=Object.hasOwn(S.ideaMeta,id)?S.ideaMeta[id]:null;
+  return {...meta,tags:meta?.tags||[],subtasks:meta?.subtasks||[]};
 }
+
+function changeIdeaMeta(id,change){
+  const found=findIdeaNode(id);
+  if(!found)return false;
+  return commitIdeaChange(()=>{
+    const meta=getIdeaMeta(id);
+    change(meta);
+    S.ideaMeta[id]=meta;
+    touchIdea(found.node);
+  });
+}
+
 function allIdeaTags(){
-  if(!S.ideaMeta)return[];
   const set=new Set();
-  Object.values(S.ideaMeta).forEach(m=>(m.tags||[]).forEach(t=>set.add(t)));
+  for(const id of indexIdeas(rootIdeas()).keys()){
+    for(const tag of getIdeaMeta(id).tags)set.add(tag);
+  }
   return Array.from(set).sort();
 }
 const IDEA_TAG_COLORS=['var(--pri)','var(--suc)','var(--gold)','var(--org)','var(--err)','var(--pur)','var(--blu)'];
-function ideaTagColor(tag){
-  const tags=allIdeaTags();
+function ideaTagColor(tag,tags){
   const idx=tags.indexOf(tag);
   return IDEA_TAG_COLORS[idx>=0?idx%IDEA_TAG_COLORS.length:0];
 }
@@ -8446,21 +8691,46 @@ function renderIdeaDetail(){
       const cur=idea.text||'';
       textView.outerHTML=`<div class="idea-edit-wrap" style="margin-bottom:var(--s2);padding:var(--s3);background:var(--off);border-radius:var(--r3);border-left:3px solid var(--pri)"><textarea class="txt-input" id="idea-edit-textarea" rows="2" style="width:100%;font-size:var(--sm);line-height:1.5;border:none;background:transparent;padding:0;display:block;box-sizing:border-box">${esc(cur)}</textarea></div><div class="idea-edit-actions" style="display:flex;gap:var(--s2);margin-bottom:var(--s3)"><button class="add-btn" id="idea-edit-save-btn" style="flex:1;background:var(--fill)">${en?'Save':'Зберегти'}</button><button class="add-btn" id="idea-edit-cancel-btn" style="flex:1;background:var(--off);color:var(--txm);border:1px solid var(--bdr)">${en?'Cancel':'Скасувати'}</button></div>`;
       document.getElementById('idea-edit-save-btn').addEventListener('click',()=>{
-        const ta=document.getElementById('idea-edit-textarea');const v=ta.value.trim();if(!v)return;const n=findIdeaNode(id);if(n)n.node.text=v;save();renderIdeaDetail();syncIbankList();if(activeDay===idea.date&&typeof renderToday==='function')renderToday();if(typeof renderDash==='function'&&document.getElementById('dash-content'))renderDash();});
+        const ta=document.getElementById('idea-edit-textarea');const v=ta.value.trim();if(!v)return;if(!commitIdeaChange(()=>editIdeaText(id,v)))return;renderIdeaDetail();syncIbankList();if(activeDay===idea.date&&typeof renderToday==='function')renderToday();if(typeof renderDash==='function'&&document.getElementById('dash-content'))renderDash();});
       document.getElementById('idea-edit-cancel-btn').addEventListener('click',()=>{renderIdeaDetail();});
     });
   }
-  document.getElementById('idea-add-tag-btn').addEventListener('click',()=>{const inp=document.getElementById('idea-new-tag-input');const v=inp.value.trim();if(!v)return;if(!m.tags.includes(v))m.tags.push(v);inp.value='';save();renderIdeaDetail();});
-  document.getElementById('idea-new-tag-input').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();document.getElementById('idea-add-tag-btn').click();}});
-  body.querySelectorAll('.idea-tag-del').forEach(el=>el.addEventListener('click',()=>{m.tags=m.tags.filter(t=>t!==el.dataset.tag);save();renderIdeaDetail();}));
-  document.getElementById('idea-add-subtask-btn').addEventListener('click',()=>{const inp=document.getElementById('idea-new-subtask-input');const v=inp.value.trim();if(!v)return;m.subtasks.push({text:v,done:false});inp.value='';save();renderIdeaDetail();syncIbankList();});
-  document.getElementById('idea-new-subtask-input').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();document.getElementById('idea-add-subtask-btn').click();}});
-  body.querySelectorAll('[data-sti]').forEach(el=>el.addEventListener('click',()=>{const i=parseInt(el.dataset.sti);m.subtasks[i].done=!m.subtasks[i].done;save();renderIdeaDetail();syncIbankList();}));
-  body.querySelectorAll('[data-stdel]').forEach(el=>el.addEventListener('click',()=>{const i=parseInt(el.dataset.stdel);m.subtasks.splice(i,1);save();renderIdeaDetail();syncIbankList();}));
+  function updateMeta(change){
+    if(!changeIdeaMeta(id,change))return;
+    renderIdeaDetail();
+    syncIbankList();
+  }
+  function bindAdd(fieldId,buttonId,add){
+    const field=document.getElementById(fieldId),button=document.getElementById(buttonId);
+    button.addEventListener('click',()=>{
+      const value=field.value.trim();
+      if(value)add(value);
+    });
+    field.addEventListener('keydown',e=>{
+      if(e.key==='Enter'&&!e.isComposing){e.preventDefault();button.click();}
+    });
+  }
+  bindAdd('idea-new-tag-input','idea-add-tag-btn',value=>{
+    if(!m.tags.includes(value))updateMeta(meta=>meta.tags.push(value));
+  });
+  bindAdd('idea-new-subtask-input','idea-add-subtask-btn',value=>{
+    updateMeta(meta=>meta.subtasks.push({text:value,done:false}));
+  });
+  body.querySelectorAll('.idea-tag-del').forEach(el=>el.addEventListener('click',()=>{
+    updateMeta(meta=>{meta.tags=meta.tags.filter(tag=>tag!==el.dataset.tag);});
+  }));
+  body.querySelectorAll('[data-sti]').forEach(el=>el.addEventListener('click',()=>{
+    updateMeta(meta=>{
+      const step=meta.subtasks[Number(el.dataset.sti)];
+      step.done=!step.done;
+    });
+  }));
+  body.querySelectorAll('[data-stdel]').forEach(el=>el.addEventListener('click',()=>{
+    updateMeta(meta=>meta.subtasks.splice(Number(el.dataset.stdel),1));
+  }));
 }
 function rootIdeas(){
-  migrateIdeasToTree();
-  return ensureIdeaTree().roots;
+  return S.ideaTree?.roots||[];
 }
 
 function renderIdeaNodeCard(node,en,depth){
@@ -8480,7 +8750,7 @@ function renderIdeaNodeCard(node,en,depth){
   html+=`<div class="ibank-body" data-open="${esc(id)}" style="cursor:pointer">`;
   html+=`<div class="ibank-txt">${hasKids?`<span class="idea-arrow" data-toggle-collapse="${esc(id)}" style="display:inline-block;margin-right:6px;cursor:pointer;transition:transform var(--tr);transform:rotate(${collapsed?'0':'90'}deg)">▸</span>`:''}${esc(node.text)}</div>`;
   html+=`<div class="ibank-meta">${node.date?fmtBig(node.date):''}${p.total?` · ${p.done}/${p.total} ${en?'subtasks':'підпунктів'}`:''}${hasKids?` · ${node.children.length} ${en?'sub-ideas':'під-ідей'}`:''}</div>`;
-  if(m.tags.length){html+=`<div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:4px">${m.tags.map(t=>{const cl=ideaTagColor(t);return `<span style="font-size:9px;padding:1px 6px;border-radius:var(--rf);background:var(--off);color:var(--txm);border:1px solid var(--bdr)">${esc(t)}</span>`;}).join('')}</div>`;}
+  if(m.tags.length){html+=`<div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:4px">${m.tags.map(t=>{return `<span style="font-size:9px;padding:1px 6px;border-radius:var(--rf);background:var(--off);color:var(--txm);border:1px solid var(--bdr)">${esc(t)}</span>`;}).join('')}</div>`;}
   html+=`<div class="ibank-actions">`;
   if(st==='active') html+=`<button class="ibank-act pend" data-id="${esc(id)}" data-action="pending">${en?'Postpone':'Відкласти'}</button>`;
   if(st==='pending') html+=`<button class="ibank-act ret" data-id="${esc(id)}" data-action="active">${en?'Return':'Повернути'}</button><button class="ibank-act" data-id="${esc(id)}" data-action="done">${en?'Complete':'Завершити'}</button>`;
@@ -8524,7 +8794,7 @@ function bindIdeaNodeEvents(container,en){
     if(!inp)return;
     const v=inp.value.trim();
     if(!v)return;
-    addChildIdea(id,v);
+    if(!addChildIdea(id,v))return;
     renderIdeaBank(container.closest('#ibank-inner')||container);
   }));
   container.querySelectorAll('.idea-addchild-input').forEach(inp=>inp.addEventListener('keydown',e=>{
@@ -8533,7 +8803,7 @@ function bindIdeaNodeEvents(container,en){
       const id=inp.id.replace('idea-addchild-input-','');
       const v=inp.value.trim();
       if(!v)return;
-      addChildIdea(id,v);
+      if(!addChildIdea(id,v))return;
       renderIdeaBank(container.closest('#ibank-inner')||container);
     }
   }));
@@ -8543,28 +8813,20 @@ function dayIdeasForDisplay(dateKey){
   return dayIdeaNodes(dateKey).map(n=>n.text);
 }
 function dayIdeaNodes(dateKey){
-  migrateIdeasToTree();
-  const tree=ensureIdeaTree();
-  return (tree.roots||[]).filter(n=>n.date===dateKey);
+  return rootIdeas().filter(n=>n.date===dateKey);
 }
 function dayIdeasCount(dateKey){
   return dayIdeasForDisplay(dateKey).length;
 }
 
 function addRootIdea(text,date){
-  migrateIdeasToTree();
-  const v=String(text||'').trim();
-  if(!v)return null;
-  const tree=ensureIdeaTree();
-  const node={id:genIdeaId(),text:v,date:date||activeDay,children:[],collapsed:false};
-  tree.roots.push(node);
-  save();
-  return node;
+  const value=String(text||'').trim();
+  if(!value||!insightDateKey(date||activeDay))return null;
+  const node=createIdea(value,date||activeDay);
+  return commitIdeaChange(()=>S.ideaTree.roots.push(node))?node:null;
 }
 
 function renderIdeaBank(container){
-  if(!S.ideaStatus)S.ideaStatus={};
-  if(!S.ideaMeta)S.ideaMeta={};
   const allRoots=rootIdeas();
   const en=getLang()==='en';
   const counts={active:allRoots.filter(n=>ideaStatus(n.id)==='active').length,done:allRoots.filter(n=>ideaStatus(n.id)==='done').length,pending:allRoots.filter(n=>ideaStatus(n.id)==='pending').length};
@@ -8573,7 +8835,7 @@ function renderIdeaBank(container){
   let html=`<div class="ibank-tabs"><div class="ibank-tab ${ibankTab==='active'?'active':''}" data-tab="active" style="border:1.5px solid ${ibankTab==='active'?'var(--pri)':'var(--bdr)'};background:${ibankTab==='active'?'oklch(from var(--pri) l c h / .08)':'var(--surface)'};color:${ibankTab==='active'?'var(--pri)':'var(--txm)'}">${en?'In progress':'В процесі'}</div><div class="ibank-tab ${ibankTab==='done'?'active':''}" data-tab="done" style="border:1.5px solid ${ibankTab==='done'?'var(--suc)':'var(--bdr)'};background:${ibankTab==='done'?'oklch(from var(--suc) l c h / .08)':'var(--surface)'};color:${ibankTab==='done'?'var(--suc)':'var(--txm)'}">${en?'Done':'Готово'}</div><div class="ibank-tab ${ibankTab==='pending'?'active':''}" data-tab="pending" style="border:1.5px solid ${ibankTab==='pending'?'var(--pur)':'var(--bdr)'};background:${ibankTab==='pending'?'oklch(from var(--pur) l c h / .08)':'var(--surface)'};color:${ibankTab==='pending'?'var(--pur)':'var(--txm)'}">${en?'Postponed':'Відкладено'}</div></div><div class="ins-period" style="margin-bottom:var(--s3)"><div class="ins-period-tabs"><div class="ins-ptab ${ibankPeriod==='all'?'active':''}" data-ip="all">${en?'All':'Усі'}</div><div class="ins-ptab ${ibankPeriod==='week'?'active':''}" data-ip="week">${en?'Week':'Тиждень'}</div><div class="ins-ptab ${ibankPeriod==='month'?'active':''}" data-ip="month">${en?'Month':'Місяць'}</div><div class="ins-ptab ${ibankPeriod==='year'?'active':''}" data-ip="year">${en?'Year':'Рік'}</div></div></div>`;
   if(hasNav) html+=`<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--s3)"><button id="ibank-prev" style="background:var(--off);border:1px solid var(--bdr);border-radius:var(--r2);width:28px;height:28px;cursor:pointer;color:var(--txm);display:flex;align-items:center;justify-content:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg></button><span style="font-size:var(--sm);font-weight:600;color:var(--tx)">${getIbankPeriodLabel()}</span><button id="ibank-next" style="background:var(--off);border:1px solid var(--bdr);border-radius:var(--r2);width:28px;height:28px;cursor:pointer;color:var(--txm);display:flex;align-items:center;justify-content:center;opacity:${nextDisabled?.3:1}" ${nextDisabled?'disabled':''}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></button></div>`;
   const allTags=allIdeaTags();
-  if(allTags.length){html+=`<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:var(--s3)">${allTags.map(t=>{const cl=ideaTagColor(t),a=ideaTagFilter.includes(t);return `<button class="idea-filter-chip" data-tag="${esc(t)}" style="padding:3px 10px;border-radius:var(--rf);font-size:var(--xs);font-weight:600;cursor:pointer;transition:all var(--tr);border:1.5px solid ${esc(cl)};background:${esc(a?`oklch(from ${cl} l c h / .16)`:'var(--surface)')};color:${esc(cl)}">${esc(t)}</button>`;}).join('')}</div>`;}
+  if(allTags.length){html+=`<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:var(--s3)">${allTags.map(t=>{const cl=ideaTagColor(t,allTags),a=ideaTagFilter.includes(t);return `<button class="idea-filter-chip" data-tag="${esc(t)}" style="padding:3px 10px;border-radius:var(--rf);font-size:var(--xs);font-weight:600;cursor:pointer;transition:all var(--tr);border:1.5px solid ${esc(cl)};background:${esc(a?`oklch(from ${cl} l c h / .16)`:'var(--surface)')};color:${esc(cl)}">${esc(t)}</button>`;}).join('')}</div>`;}
   let items=allRoots.filter(n=>ideaStatus(n.id)===ibankTab).map(n=>({id:n.id,date:n.date,node:n}));
   items=filterByTime(items).reverse();
   if(ideaTagFilter.length) items=items.filter(x=>ideaTagFilter.some(t=>getIdeaMeta(x.id).tags.includes(t)));
@@ -8966,8 +9228,9 @@ async function buildFullExportObj(){
     }catch(e){logError('export photos',e);}
   }
   _exportGaps.photos=new Set(allIds).size-Object.keys(photoData).length;
-const exported=Object.assign({},S,{photoData,customTags:mergeCustomTags(S.customTags)});
-return exported;
+  const ids=indexIdeas(rootIdeas());
+  return {...S,photoData,customTags:mergeCustomTags(S.customTags),
+    ideaMeta:ideaDataForIds(S.ideaMeta,ids),ideaStatus:ideaDataForIds(S.ideaStatus,ids)};
 }
 async function buildPeriodExportObj(fromKey,toKey){
   syncAiSources();
@@ -9008,14 +9271,15 @@ async function buildPeriodExportObj(fromKey,toKey){
     });
   }
   const ideaTree={roots:filterIdeaNodes(S.ideaTree?.roots),_migrated:true};
-  const filterIdeaData=data=>Object.fromEntries(Object.entries(data||{}).filter(([id])=>ideaIds.has(id)));
+  const ideaDeletions=Object.fromEntries(Object.entries(S.ideaDeletions||{}).filter(([,entry])=>inRange(entry.date)));
   const usedTags=new Set(Object.values(daysFiltered).flatMap(d=>extractTags(readDayTagText(d))));
   const exportObj={
     days:daysFiltered,
     customTags:mergeCustomTags(S.customTags).filter(tag=>usedTags.has(toCanonicalTag(tag))),
     ideaTree,
-    ideaStatus:filterIdeaData(S.ideaStatus),
-    ideaMeta:filterIdeaData(S.ideaMeta),
+    ideaStatus:ideaDataForIds(S.ideaStatus,ideaIds),
+    ideaMeta:ideaDataForIds(S.ideaMeta,ideaIds),
+    ideaDeletions,
     customEmotions:(S.customEmotions||[]).filter(e=>emotionIds.has('c_'+(typeof e==='string'?e:e.label))),
     // Generated monthly and annual summaries can quote previous periods.
     rollups:{},
@@ -9280,7 +9544,9 @@ async function safeImportJournal(input,zip=null,voiceOnly=false,confirmReplaceme
     ]);
     const draftsBefore=draftTexts();
     const unchanged=()=>JSON.stringify(S)===before&&localStorage.getItem(SK)===diskBefore&&draftTexts()===draftsBefore;
-    const imp=validateJournal(input);
+    let imp;
+    try{imp=validateJournal(input);}catch{throw new AppError('bad_file');}
+    const ideaPlan=voiceOnly?null:planIdeaImport(S,imp);
     if(voiceOnly&&Object.keys(imp.days).length)throw mediaError('VOICE_IMPORT_DAYS_UNEXPECTED');
     db=await _openPDB();
     const get=(store,id)=>new Promise((resolve,reject)=>{
@@ -9375,21 +9641,31 @@ async function safeImportJournal(input,zip=null,voiceOnly=false,confirmReplaceme
     if(!unchanged())throw new Error(t('import_changed'));
     const impact=confirmReplacement?summarizeImportReplacement(S.days,imp.days):null;
     const hasMissingMedia=zip&&(missingPhotos||missingVoices);
-    if(impact?.days||impact?.sessionEdits||hasMissingMedia){
+    const ideaCounts=impact&&ideaPlan?.counts;
+    const changingIdeas=ideaCounts&&(ideaCounts.updated||ideaCounts.deleted);
+    if(impact?.days||impact?.sessionEdits||changingIdeas||hasMissingMedia){
       const sections=[];
       if(impact?.days){
         sections.push(t(isAiEnabled()?'import_replace_text':'import_replace_text_local')
           .replace('{days}',impact.days).replace('{missing}',impact.missing)
           .replace('{changed}',impact.changed).replace('{drafts}',impact.drafts).replace('{privacy}',impact.privacy).replace('{comments}',impact.comments));
       }
+      if(ideaCounts&&(changingIdeas||ideaCounts.added||ideaCounts.kept)){
+        const {added,updated,deleted,kept}=ideaCounts;
+        const summary=getLang()==='en'
+          ?`Ideas · Add ${added} · Update ${updated} · Delete ${deleted} · Keep local ${kept}`
+          :`Ідеї · Додати ${added} · Оновити ${updated} · Видалити ${deleted} · Залишити на пристрої ${kept}`;
+        sections.push(summary+'\n'+t('import_ideas_rule'));
+      }
       if(impact?.sessionEdits)sections.push(t('import_session_edits').replace('{count}',impact.sessionEdits));
       if(hasMissingMedia){
         sections.push(t(isVoiceEnabled()?'import_missing_text':'import_missing_text_general').replace('{photos}',String(missingPhotos)).replace('{voices}',String(missingVoices)).replace('{count}',String(missingPhotos+missingVoices)));
       }
-      const accepted=await showDialog({kind:'warning',title:t((impact?.days||impact?.sessionEdits)?'import_replace_title':'import_missing_title'),
+      const accepted=await showDialog({kind:'warning',title:impact?.days||impact?.sessionEdits?t('import_replace_title'):
+        changingIdeas?t('import_ideas_title'):t('import_missing_title'),
         text:sections.join('\n\n'),dismissValue:false,
         actions:[{label:t('import_cancel'),value:false},
-          {label:t((impact?.days||impact?.sessionEdits)?'import_replace_confirm':'import_available'),primary:true,value:true}]});
+          {label:t((impact?.days||impact?.sessionEdits||changingIdeas)?'import_replace_confirm':'import_available'),primary:true,value:true}]});
       if(accepted!==true)throw new AppError('aborted','Import cancelled before media write');
     }
     for(const d of Object.values(imp.days)){
@@ -9406,7 +9682,7 @@ async function safeImportJournal(input,zip=null,voiceOnly=false,confirmReplaceme
     await importMediaTransaction(db,records);staged=true;
     if(!unchanged())throw new Error(t('import_changed'));
     // No await between final conflict check and the synchronous journal commit.
-    const result=importJournalJson(imp,getLang(),{voiceOnly});
+    const result=importJournalJson(imp,getLang(),{voiceOnly,ideaPlan});
     if(result.error)throw new Error(result.error);
     committed=true;
     if(pending){try{localStorage.removeItem(PENDING_IMPORT_KEY);}catch(e){console.error('Import marker cleanup deferred',e);}}
@@ -9430,8 +9706,14 @@ function importJournalJson(imp,_il,options={}){
       S.aiLegacyHistory=S.aiLegacyHistory||{days:{},rollups:{}};
       Object.assign(S.aiLegacyHistory.days,history.days);Object.assign(S.aiLegacyHistory.rollups,history.rollups);
     }
+    const {ideaPlan=options.voiceOnly?null:planIdeaImport(previous,validated)}=options;
     const result=mergeJournalJson(validated,_il);
+    if(ideaPlan){
+      Object.assign(S,ideaPlan.data);
+      result.ideaCounts=ideaPlan.counts;
+    }
     if(result.error)throw new Error(result.error);
+    validateJournal(S);
     if(!persist())throw new Error('Import commit failed');
     if(savedVoicePlayback&&Object.hasOwn(validated.days,savedVoicePlayback.date))stopVoicePlayback();
     if(options.voiceOnly){
@@ -9490,47 +9772,6 @@ function mergeJournalJson(imp,_il){
     S.days[k]=imp.days[k];
   });
 
-  if(imp.ideaTree&&Array.isArray(imp.ideaTree.roots)){
-    const curTree=ensureIdeaTree();
-    // A period archive can lift an in-range child out of an excluded parent.
-    // Reuse an existing node by ID wherever it lives in the local tree.
-    const periodNodes=new Map();
-    function indexIdeaNodes(nodes){
-      for(const node of nodes){
-        periodNodes.set(node.id,node);
-        indexIdeaNodes(node.children||[]);
-      }
-    }
-    if(imp._periodExport===true)indexIdeaNodes(curTree.roots);
-    function mergeChildLists(curList,impList){
-      const curById={};
-      curList.forEach(n=>{curById[n.id]=n;});
-      impList.forEach(impNode=>{
-        const existing=periodNodes.get(impNode.id)||curById[impNode.id];
-        if(existing){
-          existing.text=impNode.text!==undefined?impNode.text:existing.text;
-          existing.date=impNode.date!==undefined?impNode.date:existing.date;
-          existing.collapsed=impNode.collapsed!==undefined?impNode.collapsed:existing.collapsed;
-          if(!Array.isArray(existing.children))existing.children=[];
-          if(Array.isArray(impNode.children)&&impNode.children.length){
-            mergeChildLists(existing.children,impNode.children);
-          }
-        }else if(imp._periodExport===true){
-          const node={...impNode,children:[]};
-          curList.push(node);
-          periodNodes.set(node.id,node);
-          mergeChildLists(node.children,impNode.children||[]);
-        }else{
-          curList.push(impNode);
-        }
-      });
-    }
-    mergeChildLists(curTree.roots,imp.ideaTree.roots);
-    curTree._migrated=true;
-  }
-
-  if(imp.ideaStatus)Object.assign(S.ideaStatus=S.ideaStatus||{},imp.ideaStatus);
-  if(imp.ideaMeta)Object.assign(S.ideaMeta=S.ideaMeta||{},imp.ideaMeta);
   if(imp.rollups)Object.assign(S.rollups=S.rollups||{},imp.rollups);
   S.customTags=mergeCustomTags(S.customTags,imp.customTags);
 
@@ -9734,7 +9975,7 @@ else showToast(_msg);}
 const KEEP_SETTINGS=['lang','dark','showStreak','showVoice','showAi','bg','mediaDashOpen','recCollapsed'];
 const PENDING_WIPE_KEY='journal_pending_media_wipe_v1';
 function freshState(old){
-  const s={days:{},customEmotions:[],customTags:[],habits:[],habitLog:{},ideaTree:{roots:[]},ideaMeta:{},ideaStatus:{},rollups:{},uiRecCats:{},settings:{}};
+  const s={days:{},customEmotions:[],customTags:[],habits:[],habitLog:{},ideaTree:{roots:[],_migrated:true},ideaMeta:{},ideaStatus:{},ideaDeletions:{},rollups:{},uiRecCats:{},settings:{}};
   const os=(old&&old.settings)||{};
   KEEP_SETTINGS.forEach(k=>{if(k in os)s.settings[k]=os[k];});
   if(!('dark' in s.settings))s.settings.dark=false;

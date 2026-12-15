@@ -138,3 +138,11 @@ Synthetic collapsed and expanded images are saved as event-fade/event-wrap.
 Set EVENT_WEBKIT=1 and optionally SUMMARY_UI_HEADED=1 to use persistent
 WebKit profiles. The host needs installed Playwright WebKit dependencies
 and a display for headed execution. Do not disable animation frames.
+
+78.0 idea archives and conflict handling use `python tests/ideas780.py`.
+The tests cover both ZIP orders, detached period roots, legacy arrays, version
+ties, local and incoming deletions, invalid data, confirmation in both languages,
+rollback and reload. For the offline upgrade with nested ideas run
+`PWA_UPGRADE_BASE=3f6d327130a0bc552b20a50ef9d8ce330454bb90 python tests/pwa_upgrade.py`.
+Run the older import suite with `TEST_OPTIONAL_FEATURES=1 python tests/import769.py`
+to enable its voice and AI privacy cases.

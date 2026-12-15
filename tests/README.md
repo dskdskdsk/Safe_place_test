@@ -146,3 +146,10 @@ rollback and reload. For the offline upgrade with nested ideas run
 `PWA_UPGRADE_BASE=3f6d327130a0bc552b20a50ef9d8ce330454bb90 python tests/pwa_upgrade.py`.
 Run the older import suite with `TEST_OPTIONAL_FEATURES=1 python tests/import769.py`
 to enable its voice and AI privacy cases.
+
+78.1 idea writes and deletion use `python tests/ideas781.py`. The suite covers
+quota failures and retries on both screens, writer locks, timed confirmation,
+nested counts, cancellation, five-second undo, stale actions, ZIP round trips,
+wipe, counters, streaks and calendar updates. Use the clean-profile defaults.
+Run the offline upgrade from stage A with
+`PWA_UPGRADE_BASE=4eb26b6890bb79f95df1d4dce9a49599df8fdc6b python tests/pwa_upgrade.py`.

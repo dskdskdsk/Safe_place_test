@@ -200,3 +200,11 @@ They cover per-parent five-child limits with three total levels, independent
 first-level postponement, 22px action buttons and the 28×26 arrow target at four
 widths in both themes, and quota rollback/retry when adding inside a full main
 idea. Older limit and geometry expectations are updated to the current rules.
+
+
+78.3.4 uses `python tests/ideas7834.py` for two focused scenarios. The main
+idea retains five direct sub-ideas, each sub-idea accepts eight second-level
+records. Tests cover boundary rejection, localized 5/8 labels, delete/undo,
+removal of only the second-level line, and limit-badge style matching the
+header hint at four widths in both themes. Older capacity expectations are
+updated to eight details and a maximum 46 records in a newly created branch.

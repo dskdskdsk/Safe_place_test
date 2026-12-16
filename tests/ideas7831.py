@@ -113,8 +113,8 @@ def hierarchy(p,c):
  check(ev(p,"""id=>{
  if(indexIdeas(rootIdeas()).size!==6||!addChildIdea('p','Third child'))return false;
  while(rootIdeas()[0].children.length<5)addChildIdea('p','Another child');
- while(findIdeaNode(id).node.children.length<5)addChildIdea(id,'Another detail');
- return !addChildIdea('p','sixth')&&!addChildIdea(id,'sixth');
+ while(findIdeaNode(id).node.children.length<8)addChildIdea(id,'Another detail');
+ return !addChildIdea('p','sixth')&&!addChildIdea(id,'ninth');
  }""",sub))
  check(not p.locator('[data-addchild=p]').count() and not p.locator('[data-addchild="'+sub+'"]').count())
  # Filtered ancestor names use ordinary main/sub-idea labels.
@@ -125,7 +125,7 @@ def hierarchy(p,c):
  ev(p,"()=>setIdeaStatus('p','done')")
  check(ev(p,"[...indexIdeas(rootIdeas()).keys()].every(id=>ideaStatus(id)==='done')"))
  p.locator('#ibank-dash-card').screenshot(path=str(OUT/'ideas7831-hierarchy.png'))
- return 'One extra nested level, five direct children per parent, no further plus, quiet delete-only leaf actions, completion includes leaves'
+ return 'One extra nested level, five main sub-ideas and eight details per sub-idea, no further plus, quiet delete-only leaf actions, completion includes leaves'
 
 with sync_playwright() as pw:
  browser=pw.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])

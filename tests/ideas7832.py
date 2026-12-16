@@ -13,12 +13,12 @@ def per_parent(p,c):
  check(p.locator('[data-addchild="'+leaf+'"]').count()==0)
  check(ev(p,"id=>{const before=localStorage.getItem(SK);return !addChildIdea(id,'No fourth level')&&before===localStorage.getItem(SK)}",leaf))
  check(ev(p,"""()=>{
- for(const sub of rootIdeas()[0].children)while(sub.children.length<5){if(!addChildIdea(sub.id,'Detail '+sub.children.length))return false}
+ for(const sub of rootIdeas()[0].children)while(sub.children.length<8){if(!addChildIdea(sub.id,'Detail '+sub.children.length))return false}
  const before=localStorage.getItem(SK);
- if(indexIdeas(rootIdeas()).size!==31||addChildIdea(rootIdeas()[0].children[0].id,'Sixth')||localStorage.getItem(SK)!==before)return false;
+ if(indexIdeas(rootIdeas()).size!==46||addChildIdea(rootIdeas()[0].children[0].id,'Ninth')||localStorage.getItem(SK)!==before)return false;
  return setIdeaStatus('p','done')&&[...indexIdeas(rootIdeas()).keys()].every(id=>ideaStatus(id)==='done');
  }"""))
- return 'Five main sub-ideas each accept five details, maximum 31 nodes, no fourth level or sixth direct child, completion covers the full branch'
+ return 'Five main sub-ideas each accept eight details, maximum 46 nodes, no fourth level or sixth direct child, completion covers the full branch'
 
 def postpone(p,c):
  ready(p);ev(p,"()=>seed([node('p',[node('a',[node('leaf')]),node('b')])])")

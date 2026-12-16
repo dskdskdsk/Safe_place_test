@@ -1,7 +1,12 @@
 <!DOCTYPE html>
 <!--
-  ЩОДЕННИК · ВЕРСІЯ 78.6
-  Файл: 78.6_ideas.html
+  ЩОДЕННИК · ВЕРСІЯ 78.6.1
+  Файл: 78.6.1_ideas.html
+  Зміни 78.6.1 — Подвійний тап і захист міток
+  - Редагування мітки відкривається подвійним тапом, зайві підписи прибрано.
+  - Видалення потребує другого натискання, останнє можна скасувати протягом п’яти секунд.
+  - Мітка прибирається лише з поточної ідеї.
+
   Зміни 78.6 — Мітки та редагування кроків
   - Вибір наявних міток, глобальне перейменування й об’єднання без дублів.
   - Редагування кроків зі збереженням галочок, порядку й чернеток.
@@ -548,7 +553,7 @@ if(remBtn)remBtn.addEventListener('click',()=>{requirePinVerification(()=>{const
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Щоденник">
-<title>Safe Place · 78.6</title>
+<title>Safe Place · 78.6.1</title>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="rgb(250 249 245)">
 <link rel="apple-touch-icon" href="/icon-192.png">
@@ -1095,7 +1100,9 @@ a,button,[role=button]{transition:color var(--tr),background var(--tr),border-co
 .idea-tag-del{font:inherit;color:inherit;background:transparent;border:0;min-width:22px;padding:2px;cursor:pointer}
 .idea-tag-choices{display:flex;flex-wrap:wrap;gap:6px;max-height:96px;overflow-y:auto;overscroll-behavior:contain;margin:6px 0 16px}
 .idea-tag-choice{font:inherit;font-size:var(--xs);color:var(--pri);border:1px solid var(--bdr);background:var(--off);border-radius:var(--rf);padding:4px 8px;max-width:100%;overflow-wrap:anywhere;cursor:pointer}
-.idea-tag-rename-caption{font-size:var(--xs);color:var(--txm);margin:0 0 6px;overflow-wrap:anywhere}
+.idea-tag-edit{touch-action:manipulation}
+.idea-tag-del.tag-delete-armed{background:var(--err);color:#fff;border-radius:var(--rf)}
+.idea-tag-undo{font-size:var(--xs);color:var(--pri);background:var(--off);border:1px solid var(--bdr);border-radius:var(--r2);padding:4px 8px;margin:0 0 6px;cursor:pointer}
 .ibank-active-filters{display:flex;align-items:center;gap:6px;margin:0 0 var(--s3);font-size:var(--xs);color:var(--txm)}
 .ibank-active-label{min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ibank-active-filters button{flex-shrink:0;font:inherit;color:var(--pri);border:0;background:transparent;padding:4px;cursor:pointer}
@@ -2478,7 +2485,7 @@ import_recovery_text:"Не вдалося перевірити медіа піс
 import_missing_title:"В архіві є не всі медіа",
 import_missing_text:"Не знайдено фото: {photos}. Голосових: {voices}. Файлів немає ні серед розпізнаних медіа архіву, ні в локальному сховищі. Це не означає, що весь архів пошкоджений.\n\nМожна відновити записи й доступні медіа. Посилання на відсутні файли залишаться для подальшого відновлення. Дні, які вже є в щоденнику, буде оновлено даними з архіву.",
 import_available:"Відновити доступне",
-idea_tag_add:"Додати мітку",idea_step_complete:"Виконати крок",idea_detail_delete:"Видалити",idea_existing_tags:"Наявні мітки",idea_tag_find:"Знайди або додай мітку…",idea_tag_edit:"Перейменувати мітку",idea_tag_rename_all:"Перейменувати «{tag}» в усіх ідеях",idea_tag_finish:"Збережи або скасуй поточну назву мітки.",idea_step_edit:"Редагувати крок",idea_steps:"Кроки",idea_step_new:"Новий крок…",idea_detail_changed:"Цей запис уже змінився. Закрий редагування й відкрий його знову.",
+idea_tag_double:"Подвійний тап, щоб редагувати мітку",idea_tag_remove_confirm:"Натисни ще раз, щоб прибрати мітку з цієї ідеї",idea_tag_undo:"Скасувати видалення мітки",idea_tag_add:"Додати мітку",idea_step_complete:"Виконати крок",idea_detail_delete:"Видалити",idea_tag_find:"Знайди або додай мітку…",idea_tag_edit:"Перейменувати мітку",idea_tag_finish:"Збережи або скасуй поточну назву мітки.",idea_step_edit:"Редагувати крок",idea_steps:"Кроки",idea_step_new:"Новий крок…",idea_detail_changed:"Цей запис уже змінився. Закрий редагування й відкрий його знову.",
 idea_filters:"Фільтри",idea_filters_close:"Закрити фільтри",idea_filter_tags:"Мітки · {count}",idea_clear_selection:"Скинути",idea_complete:"Завершити ідею",idea_details:"Відкрити деталі ідеї",
 idea_search:"Пошук у Банку ідей",idea_search_close:"Закрити пошук",idea_search_hint:"Ідеї, мітки й кроки",idea_search_step:"Крок",idea_search_empty:"Збігів у цій вибірці немає. Спробуй інше слово або зміни фільтри.",
 idea_child_max:"До однієї ідеї можна додати до {count} під-ідей.",idea_child_depth:"Це останній рівень вкладення.",idea_child_full:"Додано всі {count} під-ідей",idea_child_legacy:"Ліміт — {count} під-ідей",idea_context:"Основна ідея",idea_subidea_context:"Під-ідея",idea_reset_filters:"Скинути фільтри",idea_reset_tags:"Скинути мітки",idea_children_expand:"Розгорнути під-ідеї",idea_children_collapse:"Згорнути під-ідеї",idea_no_matches:"За цими фільтрами ідей немає",idea_bank_empty:"Тут з’являться твої ідеї",idea_filter_removed:"Видалену мітку прибрано з фільтра.",idea_all_time:"Весь час",
@@ -2539,7 +2546,7 @@ import_cleanup:"Імпорт не збережено. Не вдалося при
   btn_back:'\u2190 Назад',btn_next:'Далі \u2192',btn_close:'\u2715 Закрити',
   no_data:'н/д',lbl_today:'Сьогодні',lbl_yesterday:'Вчора',
   today_note_ph:'Як пройшов день...',today_rec_ph:'Назва...',
-  settings_lang:'Мова',settings_show_ai:'✨ AI-функції',voice_finish_before_hiding:'Спершу надішли або скасуй незавершений запис.',import_missing_text_general:'Не знайдено медіафайлів: {count}. Можна відновити записи та доступні медіа. Наявні дні буде замінено даними з архіву.',settings_footer_local:'Записи зберігаються локально · Версія 78.6',import_replace_text_local:'Дні, які буде повністю замінено: {days}.\n\nЛокальні повідомлення без відповідника в архіві: {missing}. Повідомлення з іншим текстом або посиланням на аудіо: {changed}. Дні з чернетками, які буде замінено або втрачено: {drafts}.\nДні зі змінами емоцій або коментарів: {comments}.',settings_theme:'🌙 Темна тема',settings_show_streak:'🔥 Показувати стрік',settings_show_voice:'🎙️ Голосові повідомлення',
+  settings_lang:'Мова',settings_show_ai:'✨ AI-функції',voice_finish_before_hiding:'Спершу надішли або скасуй незавершений запис.',import_missing_text_general:'Не знайдено медіафайлів: {count}. Можна відновити записи та доступні медіа. Наявні дні буде замінено даними з архіву.',settings_footer_local:'Записи зберігаються локально · Версія 78.6.1',import_replace_text_local:'Дні, які буде повністю замінено: {days}.\n\nЛокальні повідомлення без відповідника в архіві: {missing}. Повідомлення з іншим текстом або посиланням на аудіо: {changed}. Дні з чернетками, які буде замінено або втрачено: {drafts}.\nДні зі змінами емоцій або коментарів: {comments}.',settings_theme:'🌙 Темна тема',settings_show_streak:'🔥 Показувати стрік',settings_show_voice:'🎙️ Голосові повідомлення',
       notes_empty:'Поки немає ідей',notesViewCal:'📅 Календар',notesViewList:'📋 Список',
   lbl_status_day:'📍 Статус дня',lbl_events:'📅 Події дня',lbl_note:'📝 Опис дня',
   lbl_ideas:'💡 Ідеї',lbl_emotions:'😘 Емоційний стан',lbl_habits:'✅ Звички & Хобі',
@@ -2558,7 +2565,7 @@ import_cleanup:"Імпорт не збережено. Не вдалося при
   editing_label:'✏️ Редагуєш:',back_today:'← Сьогодні',
   streak_current:'Поточний',streak_record:'Рекорд',streak_start:'Початок стріку',streak_total:'Всього днів',
   btn_save_cs:'✓ Зберегти',btn_cancel_cs:'✗ Скасувати',
-  habit_daily:'Щодня',habit_goal_weekly:'З ціллю на тиждень',habit_times_week:'Скільки разів на тиждень?',habit_edit_title:'Редагувати звичку',habit_new_title:'Нова звичка',habit_save:'Зберегти',settings_cover_btn:'🖼️ Обрати обкладинку',settings_cover_remove:'🗑️ Видалити обкладинку',settings_group_export:'📤 Експорт',settings_group_import:'📥 Імпорт записів',settings_group_danger:'Видалення даних',ai_history:'Історичні AI-підсумки',settings_export:'📤 Експорт всього щоденника',settings_export_period_lbl:'📆 Період',settings_export_period_btn:'📤 Експортувати цей період',settings_import:'📥 Імпорт записів',settings_export_voice:'🎙️ Експорт голосових',settings_import_voice:'📥 Імпорт голосових',settings_clear:'🗑️ Очистити всі дані',settings_gemini_sub:'AI працює через Google Gemini: текст надсилається лише після підтвердження. Потрібен інтернет.',settings_gemini_link:'Отримати ключ',settings_gemini_save:'Зберегти ключ',settings_footer:'Записи зберігаються локально · AI використовує зовнішній сервіс · Версія 78.6',habit_daily:'Щодня',habit_times:'× на тиждень',
+  habit_daily:'Щодня',habit_goal_weekly:'З ціллю на тиждень',habit_times_week:'Скільки разів на тиждень?',habit_edit_title:'Редагувати звичку',habit_new_title:'Нова звичка',habit_save:'Зберегти',settings_cover_btn:'🖼️ Обрати обкладинку',settings_cover_remove:'🗑️ Видалити обкладинку',settings_group_export:'📤 Експорт',settings_group_import:'📥 Імпорт записів',settings_group_danger:'Видалення даних',ai_history:'Історичні AI-підсумки',settings_export:'📤 Експорт всього щоденника',settings_export_period_lbl:'📆 Період',settings_export_period_btn:'📤 Експортувати цей період',settings_import:'📥 Імпорт записів',settings_export_voice:'🎙️ Експорт голосових',settings_import_voice:'📥 Імпорт голосових',settings_clear:'🗑️ Очистити всі дані',settings_gemini_sub:'AI працює через Google Gemini: текст надсилається лише після підтвердження. Потрібен інтернет.',settings_gemini_link:'Отримати ключ',settings_gemini_save:'Зберегти ключ',settings_footer:'Записи зберігаються локально · AI використовує зовнішній сервіс · Версія 78.6.1',habit_daily:'Щодня',habit_times:'× на тиждень',
   em_modal_title:'Додати свою емоцію',em_example_ph:'Наприклад: натхненний 🚀',
   em_type_lbl:'Тип емоції (для графіку настрою):',
   em_pos:'😊 Позитивна',em_neu:'😐 Нейтральна',em_neg:'😔 Негативна',
@@ -2596,7 +2603,7 @@ import_recovery_text:"Media from an interrupted import could not be checked. No 
 import_missing_title:"Some media are missing",
 import_missing_text:"Photos not found: {photos}. Voice files: {voices}. These files were found neither among recognized archive media nor in local storage. This does not mean the entire archive is damaged.\n\nYou can restore entries and available media. References to missing files will be retained for later recovery. Existing days will be updated with the archive data.",
 import_available:"Restore available data",
-idea_tag_add:"Add tag",idea_step_complete:"Complete step",idea_detail_delete:"Delete",idea_existing_tags:"Existing tags",idea_tag_find:"Find or add a tag…",idea_tag_edit:"Rename tag",idea_tag_rename_all:"Rename “{tag}” in all ideas",idea_tag_finish:"Save or cancel the current tag name first.",idea_step_edit:"Edit step",idea_steps:"Steps",idea_step_new:"New step…",idea_detail_changed:"This item has changed. Close the editor and open it again.",
+idea_tag_double:"Double-tap to edit tag",idea_tag_remove_confirm:"Tap again to remove this tag from this idea",idea_tag_undo:"Undo tag removal",idea_tag_add:"Add tag",idea_step_complete:"Complete step",idea_detail_delete:"Delete",idea_tag_find:"Find or add a tag…",idea_tag_edit:"Rename tag",idea_tag_finish:"Save or cancel the current tag name first.",idea_step_edit:"Edit step",idea_steps:"Steps",idea_step_new:"New step…",idea_detail_changed:"This item has changed. Close the editor and open it again.",
 idea_filters:"Filters",idea_filters_close:"Close filters",idea_filter_tags:"Tags · {count}",idea_clear_selection:"Clear",idea_complete:"Complete idea",idea_details:"Open idea details",
 idea_search:"Search the idea bank",idea_search_close:"Close search",idea_search_hint:"Ideas, tags and steps",idea_search_step:"Step",idea_search_empty:"No matches in this view. Try another word or change the filters.",
 idea_child_max:"An idea can have up to {count} sub-ideas.",idea_child_depth:"This is the last nesting level.",idea_child_full:"All {count} sub-ideas added",idea_child_legacy:"Limit of {count} sub-ideas",idea_context:"Main idea",idea_subidea_context:"Sub-idea",idea_reset_filters:"Reset filters",idea_reset_tags:"Clear tags",idea_children_expand:"Expand sub-ideas",idea_children_collapse:"Collapse sub-ideas",idea_no_matches:"No ideas match these filters",idea_bank_empty:"Your ideas will appear here",idea_filter_removed:"A deleted tag was removed from the filter.",idea_all_time:"All time",
@@ -2657,7 +2664,7 @@ import_cleanup:"Import was not saved. New unlinked media could not be removed an
   btn_back:'\u2190 Back',btn_next:'Next \u2192',btn_close:'\u2715 Close',
   no_data:'n/a',lbl_today:'Today',lbl_yesterday:'Yesterday',
   today_note_ph:'How was your day...',today_rec_ph:'Name...',
-  settings_lang:'Language',settings_show_ai:'✨ AI features',voice_finish_before_hiding:'Send or cancel the unfinished recording first.',import_missing_text_general:'Media files not found: {count}. Entries and available media can be restored. Existing days will be replaced with archive data.',settings_footer_local:'Entries stored locally · Version 78.6',import_replace_text_local:'Days that will be fully replaced: {days}.\n\nLocal messages with no match in the archive: {missing}. Messages with different text or audio references: {changed}. Days with drafts that will change or be lost: {drafts}.\nDays with emotion or comment changes: {comments}.',settings_theme:'🌙 Dark theme',settings_show_streak:'🔥 Show streak',settings_show_voice:'🎙️ Voice messages',
+  settings_lang:'Language',settings_show_ai:'✨ AI features',voice_finish_before_hiding:'Send or cancel the unfinished recording first.',import_missing_text_general:'Media files not found: {count}. Entries and available media can be restored. Existing days will be replaced with archive data.',settings_footer_local:'Entries stored locally · Version 78.6.1',import_replace_text_local:'Days that will be fully replaced: {days}.\n\nLocal messages with no match in the archive: {missing}. Messages with different text or audio references: {changed}. Days with drafts that will change or be lost: {drafts}.\nDays with emotion or comment changes: {comments}.',settings_theme:'🌙 Dark theme',settings_show_streak:'🔥 Show streak',settings_show_voice:'🎙️ Voice messages',
       notes_empty:'No ideas yet',notesViewCal:'📅 Calendar',notesViewList:'📋 List',
   lbl_status_day:'📍 Day status',lbl_events:'📅 Day events',lbl_note:'📝 Day note',
   lbl_ideas:'💡 Ideas',lbl_emotions:'😘 Emotional state',lbl_habits:'✅ Habits & Hobbies',
@@ -2676,7 +2683,7 @@ import_cleanup:"Import was not saved. New unlinked media could not be removed an
   editing_label:'✏️ Editing:',back_today:'← Today',
   streak_current:'Current',streak_record:'Record',streak_start:'Streak start',streak_total:'Total days',
   btn_save_cs:'✓ Save',btn_cancel_cs:'✗ Cancel',
-  habit_daily:'Daily',habit_goal_weekly:'Weekly goal',habit_times_week:'How many times per week?',habit_edit_title:'Edit habit',habit_new_title:'New habit',habit_save:'Save',settings_cover_btn:'🖼️ Choose cover',settings_cover_remove:'🗑️ Remove cover',settings_group_export:'📤 Export',settings_group_import:'📥 Import',settings_group_danger:'Delete data',ai_history:'Historical AI summaries',settings_export:'📤 Export entire journal',settings_export_period_lbl:'📆 Period',settings_export_period_btn:'📤 Export this period',settings_import:'📥 Import entries',settings_export_voice:'🎙️ Export voice notes',settings_import_voice:'📥 Import voice notes',settings_clear:'🗑️ Clear all data',settings_gemini_sub:'AI uses Google Gemini: text is sent only after confirmation. Internet required.',settings_gemini_link:'Get API key',settings_gemini_save:'Save key',settings_footer:'Entries stored locally · AI uses an external service · Version 78.6',habit_daily:'Daily',habit_times:'× per week',
+  habit_daily:'Daily',habit_goal_weekly:'Weekly goal',habit_times_week:'How many times per week?',habit_edit_title:'Edit habit',habit_new_title:'New habit',habit_save:'Save',settings_cover_btn:'🖼️ Choose cover',settings_cover_remove:'🗑️ Remove cover',settings_group_export:'📤 Export',settings_group_import:'📥 Import',settings_group_danger:'Delete data',ai_history:'Historical AI summaries',settings_export:'📤 Export entire journal',settings_export_period_lbl:'📆 Period',settings_export_period_btn:'📤 Export this period',settings_import:'📥 Import entries',settings_export_voice:'🎙️ Export voice notes',settings_import_voice:'📥 Import voice notes',settings_clear:'🗑️ Clear all data',settings_gemini_sub:'AI uses Google Gemini: text is sent only after confirmation. Internet required.',settings_gemini_link:'Get API key',settings_gemini_save:'Save key',settings_footer:'Entries stored locally · AI uses an external service · Version 78.6.1',habit_daily:'Daily',habit_times:'× per week',
   em_modal_title:'Add custom emotion',em_example_ph:'E.g.: inspired 🚀',
   em_type_lbl:'Emotion type (for mood chart):',
   em_pos:'😊 Positive',em_neu:'😐 Neutral',em_neg:'😔 Negative',
@@ -6624,7 +6631,7 @@ function _voiceMime(){
 // ═══ UNIFIED DIALOGS & ERRORS ═══
 // One window (same look as the info slider, no picture) for errors, warnings, summaries and confirmations.
 // All text goes in via textContent, never as HTML.
-const APP_VERSION='78.6';
+const APP_VERSION='78.6.1';
 const _errLog=[];
 function _redact(s){
   return String(s==null?'':s).replace(/([?&]key=)[^&\s"']+/gi,'$1***').replace(/AIza[0-9A-Za-z_\-]{20,}/g,'AIza***');
@@ -8976,6 +8983,7 @@ let ideaSession=0;
 function resetIdeaSession(){
   ideaSession++;
   ideaUndos.length=0;
+  clearIdeaTagUndo();clearIdeaTagDeleteArm();ideaTagTap=null;
   if(_undoToast?.owner==='ideas')dismissUndoToast();
   if(ideaDetailId)closeIdeaDetail();
   document.getElementById('idea-detail-body').replaceChildren();
@@ -9329,6 +9337,7 @@ function renameIdeaTag(from,to){
     }
   });
   if(!saved){ideaTagFilter=previous;return false;}
+  if(ideaTagUndo?.tag===from)ideaTagUndo.tag=value;
   // Retarget a rename draft in another idea without losing the user's typed text.
   captureIdeaBankDrafts();
   for(const draft of ideaBankDrafts.values()){
@@ -9345,6 +9354,55 @@ function renameIdeaTag(from,to){
 }
 let ideaTagFilter=[];
 let ideaDetailId=null;
+let ideaTagTap=null,ideaTagDeleteArm=null,ideaTagUndo=null,ideaTagUndoTimer;
+function clearIdeaTagDeleteArm(){
+  const arm=ideaTagDeleteArm;if(!arm)return;
+  clearTimeout(arm.timer);arm.button.classList.remove('tag-delete-armed');arm.button.setAttribute('aria-label',arm.label);ideaTagDeleteArm=null;
+}
+function clearIdeaTagUndo(){
+  clearTimeout(ideaTagUndoTimer);ideaTagUndo=null;
+  document.querySelectorAll('[data-tag-undo]').forEach(button=>button.remove());
+}
+function scheduleIdeaTagUndo(entry){
+  clearTimeout(ideaTagUndoTimer);
+  ideaTagUndoTimer=setTimeout(()=>{if(ideaTagUndo===entry)clearIdeaTagUndo();},Math.max(0,entry.expires-Date.now()));
+}
+function removeIdeaTag(id,tag){
+  const meta=getIdeaMeta(id),index=meta.tags.indexOf(tag);
+  if(index<0)return false;
+  const saved=changeIdeaMeta(id,meta=>{meta.tags=meta.tags.filter(value=>value!==tag);});
+  if(!saved)return false;
+  clearIdeaTagUndo();
+  ideaTagUndo={id,tag,index,session:ideaSession,expires:Date.now()+5000};
+  scheduleIdeaTagUndo(ideaTagUndo);
+  if(ideaBankDrafts.get(ideaBankDraftKey(id,'tagRename'))?.edit?.target===tag)discardIdeaBankDraft(id,'tagRename');
+  if(ideaDetailId===id)renderIdeaDetail();
+  return true;
+}
+function undoIdeaTagRemoval(){
+  const entry=ideaTagUndo;
+  if(!entry||entry.session!==ideaSession||Date.now()>=entry.expires||!findIdeaNode(entry.id)){
+    clearIdeaTagUndo();return false;
+  }
+  const saved=getIdeaMeta(entry.id).tags.includes(entry.tag)||changeIdeaMeta(entry.id,meta=>meta.tags.splice(Math.min(entry.index,meta.tags.length),0,entry.tag));
+  if(saved){clearIdeaTagUndo();if(ideaDetailId===entry.id)renderIdeaDetail();}
+  else{entry.expires=Date.now()+5000;scheduleIdeaTagUndo(entry);}
+  return saved;
+}
+function requestIdeaTagRemoval(id,tag,button){
+  if(!canWriteIdeas()||!button.isConnected||!getIdeaMeta(id).tags.includes(tag))return;
+  const arm=ideaTagDeleteArm;
+  const confirmed=arm?.button===button&&arm.id===id&&arm.tag===tag&&arm.session===ideaSession&&arm.until>Date.now();
+  clearIdeaTagDeleteArm();ideaTagTap=null;
+  if(confirmed)return removeIdeaTag(id,tag);
+  const entry={id,tag,button,session:ideaSession,until:Date.now()+2500,label:button.getAttribute('aria-label')};
+  entry.timer=setTimeout(()=>{if(ideaTagDeleteArm===entry)clearIdeaTagDeleteArm();},2500);
+  ideaTagDeleteArm=entry;button.classList.add('tag-delete-armed');button.setAttribute('aria-label',t('idea_tag_remove_confirm'));
+}
+document.addEventListener('pointerdown',e=>{
+  if(ideaTagDeleteArm&&!ideaTagDeleteArm.button.contains(e.target))clearIdeaTagDeleteArm();
+  if(!e.target.closest('[data-tag-edit]'))ideaTagTap=null;
+},true);
 // Bank fields have stable owner IDs, including fields hidden by a filter or page.
 const ideaBankDrafts=new Map();
 function ideaBankDraftKey(id,kind){return JSON.stringify([id,kind]);}
@@ -9371,6 +9429,7 @@ function discardIdeaBankDraft(id,kind){
 }
 function clearIdeaBankDrafts(){
   ideaBankDrafts.clear();ibankPathCollapsed.clear();ibankView=null;
+  clearIdeaTagUndo();clearIdeaTagDeleteArm();ideaTagTap=null;
   ibankAnchorId=null;ibankHeightCache.clear();ibankReferenceHeights.clear();
   ibankSearch='';ibankSearchOpen=false;ibankFiltersOpen=false;
   document.querySelectorAll('[data-idea-bank-owner]').forEach(field=>{
@@ -9435,6 +9494,7 @@ function openIdeaDetail(id){
   setTimeout(()=>{if(sh) sh.scrollTop=0;},0);
 }
 function closeIdeaDetail(){
+  clearIdeaTagDeleteArm();ideaTagTap=null;
   captureIdeaBankDrafts();
   const ov=document.getElementById('idea-detail-ov');
   const sh=document.getElementById('idea-detail-sheet');
@@ -9447,6 +9507,7 @@ function ideaDetailEditor(kind,label){
   return `<div class="idea-detail-edit-row">${field}<button type="button" class="idea-detail-tool idea-detail-save" data-detail-save="${esc(kind)}" aria-label="${esc(t('edit_save'))}">✓</button><button type="button" class="idea-detail-tool" data-detail-cancel="${esc(kind)}" aria-label="${esc(t('edit_cancel'))}">×</button></div>`;
 }
 function renderIdeaDetail(){
+  clearIdeaTagDeleteArm();ideaTagTap=null;
   captureIdeaBankDrafts();
   const id=ideaDetailId;
   if(!id)return;
@@ -9465,17 +9526,18 @@ function renderIdeaDetail(){
     // Safari synthesizes clicks on this non-interactive backdrop when it has its own click listener.
     ov.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();closeIdeaDetail();});
   }
-  if(sh&&!sh.dataset.bound){sh.dataset.bound='1';['pointerdown','touchstart','click'].forEach(evt=>sh.addEventListener(evt,e=>e.stopPropagation(),{passive:false}));}
+  if(sh&&!sh.dataset.bound){sh.dataset.bound='1';['pointerdown','touchstart','click'].forEach(evt=>sh.addEventListener(evt,e=>e.stopPropagation(),{passive:false}));sh.addEventListener('scroll',()=>{clearIdeaTagDeleteArm();ideaTagTap=null;},true);}
   if(!body||!idea)return;
   const m=getIdeaMeta(id);
   let html=`<div id="idea-detail-text-view" data-idid="${esc(id)}" style="font-size:var(--sm);line-height:1.5;margin-bottom:var(--s3);padding:var(--s3);background:var(--off);border-radius:var(--r3);cursor:pointer;position:relative" title="${en?'Click to edit':'Натисни, щоб редагувати'}">${esc(idea.text)}<span style="position:absolute;top:6px;right:8px;font-size:11px;opacity:.5">✏️</span></div>`;
   html+=`<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--s2)"><div style="font-size:var(--xs);font-weight:700;color:var(--txm);text-transform:uppercase;letter-spacing:.05em">${en?'Tags':'Мітки'}</div></div>`;
   html+=`<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:var(--s2)" id="idea-detail-tags">`;
-  m.tags.forEach(tag=>{html+=`<span class="idea-tag-chip" data-tag="${esc(tag)}" style="display:inline-flex;align-items:center;gap:4px;padding:2px 6px;border-radius:var(--rf);background:var(--off);border:1px solid var(--bdr);color:var(--pri)"><button type="button" class="idea-tag-edit" data-tag-edit="${esc(tag)}" aria-label="${esc(t('idea_tag_edit')+' '+tag)}">${esc(tag)} <small aria-hidden="true">✎</small></button><button type="button" class="idea-tag-del" data-tag="${esc(tag)}" aria-label="${esc(t('idea_detail_delete')+' '+tag)}">×</button></span>`;});
+  m.tags.forEach(tag=>{html+=`<span class="idea-tag-chip" data-tag="${esc(tag)}" style="display:inline-flex;align-items:center;gap:4px;padding:2px 6px;border-radius:var(--rf);background:var(--off);border:1px solid var(--bdr);color:var(--pri)"><button type="button" class="idea-tag-edit" data-tag-edit="${esc(tag)}" aria-label="${esc(t('idea_tag_edit')+' '+tag)}">${esc(tag)}</button><button type="button" class="idea-tag-del" data-tag="${esc(tag)}" aria-label="${esc(t('idea_detail_delete')+' '+tag)}">×</button></span>`;});
   html+='</div>';
+  if(ideaTagUndo?.id===id&&ideaTagUndo.session===ideaSession&&ideaTagUndo.expires>Date.now())html+='<button type="button" class="idea-tag-undo" data-tag-undo>'+esc(t('idea_tag_undo'))+'</button>';
   const renameDraft=ideaBankDrafts.get(ideaBankDraftKey(id,'tagRename'));
   if(renameDraft?.edit&&m.tags.includes(renameDraft.edit.target)){
-    html+=`<div class="idea-tag-rename-caption">${esc(t('idea_tag_rename_all').replace('{tag}',renameDraft.edit.target))}</div>${ideaDetailEditor('tagRename',t('idea_tag_edit'))}`;
+    html+=ideaDetailEditor('tagRename',t('idea_tag_edit'));
   }
   html+=`<div style="display:flex;gap:var(--s2);margin:8px 0"><input type="text" class="txt-input" id="idea-new-tag-input" placeholder="${esc(t('idea_tag_find'))}" style="flex:1;min-width:0"><button type="button" class="add-btn" id="idea-add-tag-btn" aria-label="${esc(t('idea_tag_add'))}">+</button></div><div id="idea-tag-choices"></div>`;
   const p=subtaskProgress(id);
@@ -9543,7 +9605,7 @@ function renderIdeaDetail(){
   function renderChoices(){
     const field=document.getElementById('idea-new-tag-input'),box=document.getElementById('idea-tag-choices');
     const available=allIdeaTags().filter(tag=>!getIdeaMeta(id).tags.includes(tag)&&ideaSearchText(tag).includes(ideaSearchText(field.value)));
-    box.innerHTML=available.length?`<div style="font-size:var(--xs);color:var(--txm)">${esc(t('idea_existing_tags'))}</div><div class="idea-tag-choices">${available.map(tag=>`<button type="button" class="idea-tag-choice" data-choice-tag="${esc(tag)}">${esc(tag)}</button>`).join('')}</div>`:'';
+    box.innerHTML=available.length?`<div class="idea-tag-choices">${available.map(tag=>`<button type="button" class="idea-tag-choice" data-choice-tag="${esc(tag)}">${esc(tag)}</button>`).join('')}</div>`:'';
     box.querySelectorAll('[data-choice-tag]').forEach(button=>button.addEventListener('click',()=>addTag(button.dataset.choiceTag)));
   }
   bindAdd('idea-new-tag-input','idea-add-tag-btn',addTag);
@@ -9552,21 +9614,28 @@ function renderIdeaDetail(){
   bindAdd('idea-new-subtask-input','idea-add-subtask-btn',value=>{
     updateMeta(meta=>meta.subtasks.push({id:'step_'+crypto.randomUUID(),text:value,done:false}),'idea-new-subtask-input');
   });
-  body.querySelectorAll('[data-tag-edit]').forEach(button=>button.addEventListener('click',()=>{
-    const previous=ideaBankDrafts.get(ideaBankDraftKey(id,'tagRename'));
-    if(previous&&previous.edit?.target!==button.dataset.tagEdit){
-      if(previous.text!==previous.edit?.initial){showToast(t('idea_tag_finish'));return;}
-      discardIdeaBankDraft(id,'tagRename');
-    }
-    openEditor('tagRename',button.dataset.tagEdit,button.dataset.tagEdit);
-  }));
-  body.querySelectorAll('.idea-tag-del').forEach(button=>button.addEventListener('click',()=>{
-    const tag=button.dataset.tag;
-    if(changeIdeaMeta(id,meta=>{meta.tags=meta.tags.filter(value=>value!==tag);})){
-      if(ideaBankDrafts.get(ideaBankDraftKey(id,'tagRename'))?.edit?.target===tag)discardIdeaBankDraft(id,'tagRename');
-      renderIdeaDetail();
-    }
-  }));
+  body.querySelector('[data-tag-undo]')?.addEventListener('click',undoIdeaTagRemoval);
+  body.querySelectorAll('[data-tag-edit]').forEach(button=>{
+    button.title=t('idea_tag_double');
+    const edit=()=>{
+      clearIdeaTagDeleteArm();ideaTagTap=null;
+      const previous=ideaBankDrafts.get(ideaBankDraftKey(id,'tagRename'));
+      if(previous&&previous.edit?.target!==button.dataset.tagEdit){
+        if(previous.text!==previous.edit?.initial){showToast(t('idea_tag_finish'));return;}
+        discardIdeaBankDraft(id,'tagRename');
+      }
+      openEditor('tagRename',button.dataset.tagEdit,button.dataset.tagEdit);
+    };
+    button.addEventListener('click',()=>{
+      const now=Date.now(),tag=button.dataset.tagEdit;
+      if(ideaTagTap?.id===id&&ideaTagTap.tag===tag&&now-ideaTagTap.at<430){edit();return;}
+      ideaTagTap={id,tag,at:now};
+    });
+    button.addEventListener('keydown',e=>{
+      if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();edit();}
+    });
+  });
+  body.querySelectorAll('.idea-tag-del').forEach(button=>button.addEventListener('click',()=>requestIdeaTagRemoval(id,button.dataset.tag,button)));
   body.querySelectorAll('[data-step-edit]').forEach(button=>button.addEventListener('click',()=>{
     const step=getIdeaMeta(id).subtasks.find(step=>step.id===button.dataset.stepEdit);
     if(step)openEditor('step-edit:'+step.id,step.id,step.text);

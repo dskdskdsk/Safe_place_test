@@ -29,7 +29,7 @@ def picker(p,c):
  check(ev(p,"!getIdeaMeta('a').tags.includes('NEW')"))
  p.locator('#idea-new-tag-input').press('Enter')
  check(ev(p,"getIdeaMeta('a').tags.includes('NEW')&&allIdeaTags().includes('NEW')"))
- p.locator('[data-tag-edit=Work]').click();p.locator('[data-tag-edit=Target]').click()
+ p.locator('[data-tag-edit=Work]').dblclick();p.locator('[data-tag-edit=Target]').dblclick()
  check(p.locator('[data-detail-field=tagRename]').input_value()=='Target')
  p.locator('[data-detail-cancel=tagRename]').click()
  return 'Existing tags can be selected and searched, assigned tags hidden, case-equivalent additions reuse labels, IME protected'
@@ -37,11 +37,11 @@ def picker(p,c):
 def rename(p,c):
  setup(p)
  ev(p,"()=>{setAiEnabled(true);ideaTagFilter=['Work','Target'];renderIdeaBank(q('#ibank-inner'));window.revision=S.aiSourceRevision}")
- p.locator('[data-tag-edit=Work]').click();p.locator('[data-detail-field=tagRename]').fill('Target')
- check('усіх ідеях' in p.locator('.idea-tag-rename-caption').inner_text())
+ p.locator('[data-tag-edit=Work]').dblclick();p.locator('[data-detail-field=tagRename]').fill('Target')
+ check(not p.locator('.idea-tag-rename-caption').count())
  p.locator('[data-detail-save=tagRename]').click()
  check(ev(p,"['a','b','child'].every(id=>getIdeaMeta(id).tags.join()==='Target')&&ideaTagFilter.join()==='Target'&&!allIdeaTags().includes('Work')&&S.aiSourceRevision===revision&&ideaStatus('b')==='done'"))
- p.locator('[data-tag-edit=Target]').click();p.locator('[data-detail-field=tagRename]').fill('CANCELLED');p.locator('[data-detail-cancel=tagRename]').click()
+ p.locator('[data-tag-edit=Target]').dblclick();p.locator('[data-detail-field=tagRename]').fill('CANCELLED');p.locator('[data-detail-cancel=tagRename]').click()
  check(ev(p,"allIdeaTags().join()==='Target'"))
  return 'Rename is global across root/child and status tabs, merges labels and selected filters, cancel and AI sources unchanged'
 
@@ -67,15 +67,15 @@ def drafts(p,c):
  p.locator('#idea-new-tag-input').fill('NEW_TAG');p.locator('#idea-add-tag-btn').click()
  check(p.locator('[data-detail-field="step-edit:'+step+'"]').input_value()=='')
  p.locator('[data-detail-field="step-edit:'+step+'"]').fill('UNSAVED_STEP')
- p.locator('[data-tag-edit=Work]').click();p.locator('[data-detail-field=tagRename]').fill('UNSAVED_TAG')
+ p.locator('[data-tag-edit=Work]').dblclick();p.locator('[data-detail-field=tagRename]').fill('UNSAVED_TAG')
  p.locator('#idea-new-subtask-input').fill('UNSAVED_NEW_STEP')
  p.locator('#idea-detail-text-view').click();p.locator('#idea-edit-textarea').fill('UNSAVED_TITLE')
  ev(p,"()=>{closeIdeaDetail();openIdeaDetail('b')}")
- p.locator('[data-tag-edit=Work]').click();p.locator('[data-detail-field=tagRename]').fill('Renamed')
+ p.locator('[data-tag-edit=Work]').dblclick();p.locator('[data-detail-field=tagRename]').fill('Renamed')
  p.locator('[data-detail-save=tagRename]').click()
  ev(p,"()=>{closeIdeaDetail();openIdeaDetail('a')}")
  check(p.locator('[data-detail-field=tagRename]').input_value()=='UNSAVED_TAG')
- check('Renamed' in p.locator('.idea-tag-rename-caption').inner_text())
+ check(p.locator('[data-tag-edit=Renamed]').count()==1)
  check(p.locator('[data-detail-field="step-edit:'+step+'"]').input_value()=='UNSAVED_STEP')
  check(p.locator('#idea-new-subtask-input').input_value()=='UNSAVED_NEW_STEP' and p.locator('#idea-edit-textarea').input_value()=='UNSAVED_TITLE')
  check(ev(p,"async()=>!JSON.stringify(await buildFullExportObj()).includes('UNSAVED')"))
@@ -93,7 +93,7 @@ def failures(p,c):
  ev(p,"()=>{Storage.prototype.setItem=write;q('#err-dlg .ob-next')?.click()}")
  p.locator('[data-detail-save="step-edit:'+ids[1]+'"]').click()
  check(ev(p,"getIdeaMeta('a').subtasks[1].text==='Retry text'"))
- p.locator('[data-tag-edit=Work]').click();p.locator('[data-detail-field=tagRename]').fill('RETRY_TAG')
+ p.locator('[data-tag-edit=Work]').dblclick();p.locator('[data-detail-field=tagRename]').fill('RETRY_TAG')
  ev(p,"()=>{window.disk=localStorage.getItem(SK);Storage.prototype.setItem=function(k,v){if(k===SK)throw new DOMException('quota','QuotaExceededError');return write.call(this,k,v)}}")
  p.locator('[data-detail-save=tagRename]').click()
  check(ev(p,"localStorage.getItem(SK)===disk&&['a','b','child'].every(id=>getIdeaMeta(id).tags.includes('Work'))"))
@@ -133,7 +133,7 @@ def layout(p,c):
   for dark in [True,False]:
    for lang in ['uk','en']:
     ev(p,"v=>{S.settings.lang=v.lang;applyI18n();applyTheme(v.dark);renderIdeaDetail()}",{'dark':dark,'lang':lang})
-    p.locator('[data-tag-edit=Work]').click()
+    p.locator('[data-tag-edit=Work]').dblclick()
     field=p.locator('[data-detail-field=tagRename]');field.fill('Нова назва')
     check(ev(p,"()=>{const sheet=q('#idea-detail-sheet');return sheet.scrollWidth<=sheet.clientWidth+1&&q('.idea-tag-choices').clientHeight<=96&&[...sheet.querySelectorAll('.idea-detail-tool')].every(el=>{const r=el.getBoundingClientRect();return Math.abs(r.width-r.height)<1})}"),[width,dark,lang])
     check(p.locator('#idea-new-tag-input').get_attribute('placeholder')==('Знайди або додай мітку…' if lang=='uk' else 'Find or add a tag…'))
@@ -147,7 +147,7 @@ def unchanged(p,c):
  p.locator('[data-step-edit="'+step+'"]').click()
  p.locator('[data-detail-save="step-edit:'+step+'"]').click()
  check(ev(p,"JSON.stringify(S)===before"))
- p.locator('.idea-tag-edit').first.click();p.locator('[data-detail-save=tagRename]').click()
+ p.locator('.idea-tag-edit').first.dblclick();p.locator('[data-detail-save=tagRename]').click()
  check(ev(p,"JSON.stringify(S)===before"))
  return 'Saving untouched imported multiline/whitespace values does not normalize or overwrite them'
 

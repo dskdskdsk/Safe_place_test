@@ -251,3 +251,10 @@ rename/merge, stable step IDs, duplicate text and neighbor deletion, drafts,
 quota rollback/retry, old/full/period ZIP compatibility, mobile layouts and
 untouched legacy text. For an offline upgrade run
 `PWA_UPGRADE_BASE=b83792f python tests/pwa_upgrade.py`.
+
+78.6.1 uses `python tests/ideas7861.py` for five focused gesture/removal checks
+with touch enabled. They cover double-tap editing, two-press removal,
+confirmation reset and expiry, inline five-second undo, independent tag
+assignments, storage failure, global rename while undo is pending, branch
+removal/restore and reload. Stage-78.6 selectors now use double-click and
+expect the two redundant captions to be absent.

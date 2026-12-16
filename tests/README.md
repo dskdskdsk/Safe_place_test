@@ -236,3 +236,11 @@ underlying cards, root-owned tabs with local child completion, saved progress
 through export/reload, and bounded tag areas at four widths in both themes.
 Earlier capacity labels and the stage-E status fixture use the accepted
 hyphenated Ukrainian spelling and root-owned tabs.
+
+78.5.2 uses `python tests/ideas7852.py` for five focused scenarios. The bank
+now shows up to four root branches, with fewer on a page when descendants
+are visible. Tests cover a fully open 46-node branch, ordered page groups,
+ID-based anchoring and scroll position, search, drafts, deletion/undo,
+export/reload, four widths, two themes and UA/EN. The previous tag-area check
+now expects no scroll hint. Older fixed five-root pagination expectations
+must follow the accepted four-root and measured-height rules.

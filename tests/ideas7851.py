@@ -84,7 +84,7 @@ def tag_areas(p,c):
    check(ev(p,"""()=>{
     const opts=q('.ibank-tag-options'),tags=q('.ibank-card-tags');
     return [opts,tags].every(el=>el.clientHeight<=96&&el.scrollHeight>el.clientHeight)&&
-      !q('.idea-tags-scroll-hint').hidden&&document.body.scrollWidth<=innerWidth+1;
+      !q('.idea-tags-scroll-hint')&&document.body.scrollWidth<=innerWidth+1;
    }"""),[width,dark])
    ev(p,"()=>{q('.ibank-tag-options').scrollTop=9999;openIdeaDetail('p')}")
    p.wait_for_timeout(120)
@@ -97,10 +97,10 @@ def tag_areas(p,c):
   ev(p,"lang=>{S.settings.lang=lang;applyI18n();renderIdeaBank(q('#ibank-inner'))}",lang)
   text=p.locator('#ibank-inner').inner_text()
   check(('під-ідея' in text and 'підіде' not in text) if lang=='uk' else 'sub-idea' in text)
-  check(ev(p,"t('idea_tags_scroll')")==('Гортай мітки ↕' if lang=='uk' else 'Scroll through tags ↕'))
+  check(not p.locator('.idea-tags-scroll-hint').count())
  ev(p,"()=>changeIdeaMeta('p',m=>m.tags=['one'])")
  check(not p.locator('.idea-tags-scroll-hint').is_visible())
- return 'Filter/card/detail tags scroll vertically within 96px at four widths and two themes, hint only on overflow, UK spelling and EN retained'
+ return 'Filter/card/detail tags scroll vertically within 96px at four widths and two themes, no redundant scroll hint, UK spelling and EN retained'
 
 with sync_playwright() as pw:
  browser=pw.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])

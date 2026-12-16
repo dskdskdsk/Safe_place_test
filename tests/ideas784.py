@@ -99,7 +99,7 @@ def filters(p,c):
  p.locator('#ibank-inner [data-dir="1"]').click()
  check(ev(p,"bankIds().join()==='top0,match0'"))
  field.fill('match6');check(ev(p,"ibankPage===0&&bankIds().join()==='top6,match6'"))
- field.fill('match');p.locator('.idea-filter-chip').click()
+ field.fill('match');p.locator('#ibank-filter-toggle').click();p.locator('.idea-filter-chip').click()
  check(ev(p,"bankIds().join()==='top0,match0'"))
  p.locator('#ibank-inner [data-ip=week]').click()
  check(ev(p,"bankIds().length===0"))
@@ -167,7 +167,7 @@ def layout(p,c):
     ev(p,"v=>{S.settings.lang=v.lang;applyI18n();applyTheme(v.dark);renderIdeaBank(q('#ibank-inner'))}",{'lang':lang,'dark':dark})
     info=ev(p,"""()=>{
      const el=q('#ibank-inner'),btn=q('#ibank-search-toggle'),input=q('#ibank-search');
-     return [el.scrollWidth-el.clientWidth,q('#ibank-inner [data-ip=year]').getBoundingClientRect().right-btn.getBoundingClientRect().left,
+     return [el.scrollWidth-el.clientWidth,q('#ibank-filter-toggle').getBoundingClientRect().right-btn.getBoundingClientRect().left,
        btn.getAttribute('aria-label'),input.placeholder,input.value,getComputedStyle(input).fontSize];
     }""")
     check(info[0]<=1 and info[1]<=0 and info[2:]==(['Закрити пошук','Ідеї, мітки й кроки'] if lang=='uk' else ['Close search','Ideas, tags and steps'])+['wrap','16px'],[width,lang,dark,info])

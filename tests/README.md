@@ -220,3 +220,12 @@ responses are simulated and external requests are blocked.
 For the related privacy checks run `TEST_OPTIONAL_FEATURES=1 python tests/privacy768.py`.
 For an offline upgrade and ZIP restore from 78.3.4 run
 `PWA_UPGRADE_BASE=66dd4ba python tests/pwa_upgrade.py`.
+
+## 78.5 · Compact filters and deferred bank rendering
+
+Run `python tests/ideas785.py` for six focused scenarios. They check new-profile
+and saved preferences, deferred rendering with fresh data, combined filters,
+keyboard access, drafts, completion scroll position, and tag focus/scroll.
+Layouts include 20, 100 and 300 distinct tags, four phone widths, both themes
+and UA/EN. No Gemini requests are made. Older stage-E selectors now account
+for the collapsible filters and the separate search toolbar.

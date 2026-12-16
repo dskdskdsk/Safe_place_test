@@ -79,7 +79,7 @@ def paths(p,c):
  p.locator('[data-toggle-collapse=p]').click();check(ev(p,"bankIds().join()==='p'"))
  p.locator('[data-toggle-collapse=p]').click();check(ev(p,"bankIds().join()==='p,c'"))
  check(ev(p,'[JSON.stringify(S),localStorage.getItem(SK)]')==before)
- p.locator('.ibank-reset-filters').click();check(ev(p,"rootIdeas()[0].collapsed&&bankIds().join()==='p'"))
+ p.locator('[data-tab=active]').click();check(ev(p,"rootIdeas()[0].collapsed&&bankIds().join()==='p'"))
  ev(p,"async()=>{const p=node('p',[node('c',[node('g')])]);p.collapsed=true;p.children[0].collapsed=true;await seed([p],{c:'done'})}")
  check(ev(p,"bankIds().join()==='p,c,g'&&rootIdeas()[0].collapsed&&rootIdeas()[0].children[0].collapsed"))
  return 'Filtered paths open temporarily without journal writes, explicit collapse works, reset restores old collapse, legacy deeper context remains visible'
@@ -96,10 +96,10 @@ def tags_and_pages(p,c):
  ev(p,"()=>changeIdeaMeta('p1',m=>m.tags.push('only'))")
  p.locator('.idea-filter-chip').click();check(ev(p,"bankIds().join()==='p1'"))
  ev(p,"()=>changeIdeaMeta('p1',m=>m.tags=[])")
- check(ev(p,"!ideaTagFilter.length&&!q('.idea-filter-chip')&&!!q('.ibank-reset-filters')&&!!q('.ibank-filter-note')"))
- p.locator('.ibank-reset-filters').click();check(not p.locator('.ibank-filter-note').count())
+ check(ev(p,"!ideaTagFilter.length&&!q('.idea-filter-chip')&&!q('.ibank-reset-filters')&&!!q('.ibank-filter-note')"))
+ p.locator('[data-tab=active]').click();check(not p.locator('.ibank-filter-note').count())
  p.locator('[data-tab=done]').click();check(p.locator('.ibank-empty').inner_text()=='За цими фільтрами ідей немає')
- p.locator('.ibank-reset-filters').click()
+ p.locator('[data-tab=active]').click()
  ev(p,"()=>seed([])");check(p.locator('.ibank-empty').inner_text()=='Тут з’являться твої ідеї')
  return '11→10 and 6→5 pagination, first Back works, root counts, stale last tag reset, empty bank distinct from no matches'
 
@@ -183,7 +183,7 @@ def legacy_and_responsive(p,c):
    for dark in [False,True]:
     ev(p,"v=>{S.settings.lang=v.lang;applyI18n();applyTheme(v.dark);ibankTab='done';renderIdeaBank(q('#ibank-inner'))}",{'lang':lang,'dark':dark})
     check(ev(p,"document.body.scrollWidth<=innerWidth+1&&bankIds().join()==='p,c0,g'"),[width,lang,dark])
-    check(p.locator('.ibank-reset-filters').inner_text()==('Скинути фільтри' if lang=='uk' else 'Reset filters'))
+    check(not p.locator('.ibank-reset-filters').count())
  ev(p,"()=>{S.settings.lang='uk';applyI18n();ibankTab='active';ibankPeriod='all';renderIdeaBank(q('#ibank-inner'))}")
  p.locator('#ibank-dash-card').screenshot(path=str(OUT/'ideas783-legacy.png'))
  return 'Pre-limit seven-child/deep archive remains viewable/editable/importable; filtered context and reset fit four widths, two themes and languages'

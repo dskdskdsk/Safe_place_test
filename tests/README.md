@@ -185,3 +185,11 @@ limit to retain old-archive coverage. The storage validator still allows its
 original 100-level safety bound.
 For offline upgrade run
 `PWA_UPGRADE_BASE=04279738644208a9b2ed07c3ece86078bab77cc1 python tests/pwa_upgrade.py`.
+
+
+78.3.1 uses `python tests/ideas7831.py` for six focused scenarios only.
+They cover atomic branch completion and quota retry, preservation on reopening,
+month names and tag-only reset, arrow edge taps/keyboard at four widths and two
+themes, archive revisions/reload, and the extra nesting level with a shared
+five-descendant limit. Contexts enable touch. Earlier stage-D expectations for
+the removed general reset button are updated without rerunning the full suite.

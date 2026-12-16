@@ -208,3 +208,15 @@ records. Tests cover boundary rejection, localized 5/8 labels, delete/undo,
 removal of only the second-level line, and limit-badge style matching the
 header hint at four widths in both themes. Older capacity expectations are
 updated to eight details and a maximum 46 records in a newly created branch.
+
+## 78.4 · Ideas across the journal
+
+Run `python tests/ideas784.py` with a clean profile and the default feature
+settings. Eight scenarios cover the dashboard, records and calendar,
+selective AI dependencies, temporary search paths, filters, read-only
+memories, consent and stale responses, and mobile layouts. All Gemini
+responses are simulated and external requests are blocked.
+
+For the related privacy checks run `TEST_OPTIONAL_FEATURES=1 python tests/privacy768.py`.
+For an offline upgrade and ZIP restore from 78.3.4 run
+`PWA_UPGRADE_BASE=66dd4ba python tests/pwa_upgrade.py`.

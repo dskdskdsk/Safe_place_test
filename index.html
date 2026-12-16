@@ -1,7 +1,12 @@
 <!DOCTYPE html>
 <!--
-  ЩОДЕННИК · ВЕРСІЯ 78.3.4
-  Файл: 78.3.4_ideas.html
+  ЩОДЕННИК · ВЕРСІЯ 78.4
+  Файл: 78.4_ideas.html
+  Зміни 78.4 — Ідеї, пошук і зв’язки з іншими модулями
+  - Пошук у Банку ідей за текстом, підідеями, мітками й кроками.
+  - Узгоджено дати в Записах і статистиці, у спогадах видно вкладеність.
+  - Редагування тексту ідеї більше не скидає дайджести інших днів.
+
   Зміни 78.3.4 — Уточнення компактних підідей
   - До восьми підідей другого рівня, без додаткової лінії ліворуч.
   - Позначка ліміту оформлена як підказка Банку ідей.
@@ -523,7 +528,7 @@ if(remBtn)remBtn.addEventListener('click',()=>{requirePinVerification(()=>{const
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Щоденник">
-<title>Safe Place · 78.3.4</title>
+<title>Safe Place · 78.4</title>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="rgb(250 249 245)">
 <link rel="apple-touch-icon" href="/icon-192.png">
@@ -1050,6 +1055,15 @@ a,button,[role=button]{transition:color var(--tr),background var(--tr),border-co
 
 
 /* IDEA BANK */
+#ibank-inner .ins-period{display:flex;align-items:stretch;gap:var(--s1)}
+#ibank-inner .ins-period-tabs{flex:1;min-width:0}
+#ibank-search-toggle{display:grid;place-items:center;flex:0 0 34px;border-radius:var(--r3);background:var(--off);color:var(--txm);border:1px solid var(--bdr);cursor:pointer}
+#ibank-search-toggle[aria-expanded=true]{color:var(--pri);border-color:currentColor}
+#ibank-search{font-size:16px;margin-bottom:var(--s3)}
+#ibank-inner :is(.ibank-txt,.ibank-step-match,.idea-filter-chip,.ibank-body span){overflow-wrap:anywhere;max-width:100%}
+.ibank-step-match{font-size:var(--xs);color:var(--txm);margin-top:var(--s1)}
+@media(max-width:375px){#ibank-inner .ins-ptab{padding-inline:1px;flex:auto}}
+
 .ibank-tabs{display:flex;gap:var(--s1);margin-bottom:var(--s3);background:var(--off);border-radius:var(--r3);padding:3px}
 .ibank-tab{flex:1;padding:var(--s2) var(--s1);text-align:center;font-size:var(--xs);font-weight:600;border-radius:calc(var(--r3) - 2px);cursor:pointer;transition:all var(--tr);color:var(--txm);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.3;gap:1px}
 .ibank-tab.active{background:var(--surface);color:var(--tx);box-shadow:var(--sh1)}
@@ -2416,6 +2430,7 @@ import_recovery_text:"Не вдалося перевірити медіа піс
 import_missing_title:"В архіві є не всі медіа",
 import_missing_text:"Не знайдено фото: {photos}. Голосових: {voices}. Файлів немає ні серед розпізнаних медіа архіву, ні в локальному сховищі. Це не означає, що весь архів пошкоджений.\n\nМожна відновити записи й доступні медіа. Посилання на відсутні файли залишаться для подальшого відновлення. Дні, які вже є в щоденнику, буде оновлено даними з архіву.",
 import_available:"Відновити доступне",
+idea_search:"Пошук у Банку ідей",idea_search_close:"Закрити пошук",idea_search_hint:"Ідеї, мітки й кроки",idea_search_step:"Крок",idea_search_empty:"Збігів у цій вибірці немає. Спробуй інше слово або зміни фільтри.",
 idea_child_max:"До однієї ідеї можна додати до {count} підідей.",idea_child_depth:"Це останній рівень вкладення.",idea_child_full:"Додано всі {count} підідей",idea_child_legacy:"Ліміт — {count} підідей",idea_context:"Основна ідея",idea_subidea_context:"Підідея",idea_reset_filters:"Скинути фільтри",idea_reset_tags:"Скинути мітки",idea_children_expand:"Розгорнути підідеї",idea_children_collapse:"Згорнути підідеї",idea_no_matches:"За цими фільтрами ідей немає",idea_bank_empty:"Тут з’являться твої ідеї",idea_filter_removed:"Видалену мітку прибрано з фільтра.",idea_all_time:"Весь час",
 idea_pages:"Сторінки ідей",idea_page_previous:"Попередні ідеї",idea_page_next:"Наступні ідеї",idea_delete:"Видалити ідею",idea_expand_aria:"Розгорнути ідею",idea_collapse_aria:"Згорнути ідею",
 idea_conflict_title:"Який текст залишити?",idea_saved_text:"Збережений текст",idea_draft_text:"Твоя чернетка",
@@ -2474,7 +2489,7 @@ import_cleanup:"Імпорт не збережено. Не вдалося при
   btn_back:'\u2190 Назад',btn_next:'Далі \u2192',btn_close:'\u2715 Закрити',
   no_data:'н/д',lbl_today:'Сьогодні',lbl_yesterday:'Вчора',
   today_note_ph:'Як пройшов день...',today_rec_ph:'Назва...',
-  settings_lang:'Мова',settings_show_ai:'✨ AI-функції',voice_finish_before_hiding:'Спершу надішли або скасуй незавершений запис.',import_missing_text_general:'Не знайдено медіафайлів: {count}. Можна відновити записи та доступні медіа. Наявні дні буде замінено даними з архіву.',settings_footer_local:'Записи зберігаються локально · Версія 78.3.4',import_replace_text_local:'Дні, які буде повністю замінено: {days}.\n\nЛокальні повідомлення без відповідника в архіві: {missing}. Повідомлення з іншим текстом або посиланням на аудіо: {changed}. Дні з чернетками, які буде замінено або втрачено: {drafts}.\nДні зі змінами емоцій або коментарів: {comments}.',settings_theme:'🌙 Темна тема',settings_show_streak:'🔥 Показувати стрік',settings_show_voice:'🎙️ Голосові повідомлення',
+  settings_lang:'Мова',settings_show_ai:'✨ AI-функції',voice_finish_before_hiding:'Спершу надішли або скасуй незавершений запис.',import_missing_text_general:'Не знайдено медіафайлів: {count}. Можна відновити записи та доступні медіа. Наявні дні буде замінено даними з архіву.',settings_footer_local:'Записи зберігаються локально · Версія 78.4',import_replace_text_local:'Дні, які буде повністю замінено: {days}.\n\nЛокальні повідомлення без відповідника в архіві: {missing}. Повідомлення з іншим текстом або посиланням на аудіо: {changed}. Дні з чернетками, які буде замінено або втрачено: {drafts}.\nДні зі змінами емоцій або коментарів: {comments}.',settings_theme:'🌙 Темна тема',settings_show_streak:'🔥 Показувати стрік',settings_show_voice:'🎙️ Голосові повідомлення',
       notes_empty:'Поки немає ідей',notesViewCal:'📅 Календар',notesViewList:'📋 Список',
   lbl_status_day:'📍 Статус дня',lbl_events:'📅 Події дня',lbl_note:'📝 Опис дня',
   lbl_ideas:'💡 Ідеї',lbl_emotions:'😘 Емоційний стан',lbl_habits:'✅ Звички & Хобі',
@@ -2493,7 +2508,7 @@ import_cleanup:"Імпорт не збережено. Не вдалося при
   editing_label:'✏️ Редагуєш:',back_today:'← Сьогодні',
   streak_current:'Поточний',streak_record:'Рекорд',streak_start:'Початок стріку',streak_total:'Всього днів',
   btn_save_cs:'✓ Зберегти',btn_cancel_cs:'✗ Скасувати',
-  habit_daily:'Щодня',habit_goal_weekly:'З ціллю на тиждень',habit_times_week:'Скільки разів на тиждень?',habit_edit_title:'Редагувати звичку',habit_new_title:'Нова звичка',habit_save:'Зберегти',settings_cover_btn:'🖼️ Обрати обкладинку',settings_cover_remove:'🗑️ Видалити обкладинку',settings_group_export:'📤 Експорт',settings_group_import:'📥 Імпорт записів',settings_group_danger:'Видалення даних',ai_history:'Історичні AI-підсумки',settings_export:'📤 Експорт всього щоденника',settings_export_period_lbl:'📆 Період',settings_export_period_btn:'📤 Експортувати цей період',settings_import:'📥 Імпорт записів',settings_export_voice:'🎙️ Експорт голосових',settings_import_voice:'📥 Імпорт голосових',settings_clear:'🗑️ Очистити всі дані',settings_gemini_sub:'AI працює через Google Gemini: текст надсилається лише після підтвердження. Потрібен інтернет.',settings_gemini_link:'Отримати ключ',settings_gemini_save:'Зберегти ключ',settings_footer:'Записи зберігаються локально · AI використовує зовнішній сервіс · Версія 78.3.4',habit_daily:'Щодня',habit_times:'× на тиждень',
+  habit_daily:'Щодня',habit_goal_weekly:'З ціллю на тиждень',habit_times_week:'Скільки разів на тиждень?',habit_edit_title:'Редагувати звичку',habit_new_title:'Нова звичка',habit_save:'Зберегти',settings_cover_btn:'🖼️ Обрати обкладинку',settings_cover_remove:'🗑️ Видалити обкладинку',settings_group_export:'📤 Експорт',settings_group_import:'📥 Імпорт записів',settings_group_danger:'Видалення даних',ai_history:'Історичні AI-підсумки',settings_export:'📤 Експорт всього щоденника',settings_export_period_lbl:'📆 Період',settings_export_period_btn:'📤 Експортувати цей період',settings_import:'📥 Імпорт записів',settings_export_voice:'🎙️ Експорт голосових',settings_import_voice:'📥 Імпорт голосових',settings_clear:'🗑️ Очистити всі дані',settings_gemini_sub:'AI працює через Google Gemini: текст надсилається лише після підтвердження. Потрібен інтернет.',settings_gemini_link:'Отримати ключ',settings_gemini_save:'Зберегти ключ',settings_footer:'Записи зберігаються локально · AI використовує зовнішній сервіс · Версія 78.4',habit_daily:'Щодня',habit_times:'× на тиждень',
   em_modal_title:'Додати свою емоцію',em_example_ph:'Наприклад: натхненний 🚀',
   em_type_lbl:'Тип емоції (для графіку настрою):',
   em_pos:'😊 Позитивна',em_neu:'😐 Нейтральна',em_neg:'😔 Негативна',
@@ -2531,6 +2546,7 @@ import_recovery_text:"Media from an interrupted import could not be checked. No 
 import_missing_title:"Some media are missing",
 import_missing_text:"Photos not found: {photos}. Voice files: {voices}. These files were found neither among recognized archive media nor in local storage. This does not mean the entire archive is damaged.\n\nYou can restore entries and available media. References to missing files will be retained for later recovery. Existing days will be updated with the archive data.",
 import_available:"Restore available data",
+idea_search:"Search the idea bank",idea_search_close:"Close search",idea_search_hint:"Ideas, tags and steps",idea_search_step:"Step",idea_search_empty:"No matches in this view. Try another word or change the filters.",
 idea_child_max:"An idea can have up to {count} sub-ideas.",idea_child_depth:"This is the last nesting level.",idea_child_full:"All {count} sub-ideas added",idea_child_legacy:"Limit of {count} sub-ideas",idea_context:"Main idea",idea_subidea_context:"Sub-idea",idea_reset_filters:"Reset filters",idea_reset_tags:"Clear tags",idea_children_expand:"Expand sub-ideas",idea_children_collapse:"Collapse sub-ideas",idea_no_matches:"No ideas match these filters",idea_bank_empty:"Your ideas will appear here",idea_filter_removed:"A deleted tag was removed from the filter.",idea_all_time:"All time",
 idea_pages:"Idea pages",idea_page_previous:"Previous ideas",idea_page_next:"Next ideas",idea_delete:"Delete idea",idea_expand_aria:"Expand idea",idea_collapse_aria:"Collapse idea",
 idea_conflict_title:"Which text do you want to keep?",idea_saved_text:"Saved text",idea_draft_text:"Your draft",
@@ -2589,7 +2605,7 @@ import_cleanup:"Import was not saved. New unlinked media could not be removed an
   btn_back:'\u2190 Back',btn_next:'Next \u2192',btn_close:'\u2715 Close',
   no_data:'n/a',lbl_today:'Today',lbl_yesterday:'Yesterday',
   today_note_ph:'How was your day...',today_rec_ph:'Name...',
-  settings_lang:'Language',settings_show_ai:'✨ AI features',voice_finish_before_hiding:'Send or cancel the unfinished recording first.',import_missing_text_general:'Media files not found: {count}. Entries and available media can be restored. Existing days will be replaced with archive data.',settings_footer_local:'Entries stored locally · Version 78.3.4',import_replace_text_local:'Days that will be fully replaced: {days}.\n\nLocal messages with no match in the archive: {missing}. Messages with different text or audio references: {changed}. Days with drafts that will change or be lost: {drafts}.\nDays with emotion or comment changes: {comments}.',settings_theme:'🌙 Dark theme',settings_show_streak:'🔥 Show streak',settings_show_voice:'🎙️ Voice messages',
+  settings_lang:'Language',settings_show_ai:'✨ AI features',voice_finish_before_hiding:'Send or cancel the unfinished recording first.',import_missing_text_general:'Media files not found: {count}. Entries and available media can be restored. Existing days will be replaced with archive data.',settings_footer_local:'Entries stored locally · Version 78.4',import_replace_text_local:'Days that will be fully replaced: {days}.\n\nLocal messages with no match in the archive: {missing}. Messages with different text or audio references: {changed}. Days with drafts that will change or be lost: {drafts}.\nDays with emotion or comment changes: {comments}.',settings_theme:'🌙 Dark theme',settings_show_streak:'🔥 Show streak',settings_show_voice:'🎙️ Voice messages',
       notes_empty:'No ideas yet',notesViewCal:'📅 Calendar',notesViewList:'📋 List',
   lbl_status_day:'📍 Day status',lbl_events:'📅 Day events',lbl_note:'📝 Day note',
   lbl_ideas:'💡 Ideas',lbl_emotions:'😘 Emotional state',lbl_habits:'✅ Habits & Hobbies',
@@ -2608,7 +2624,7 @@ import_cleanup:"Import was not saved. New unlinked media could not be removed an
   editing_label:'✏️ Editing:',back_today:'← Today',
   streak_current:'Current',streak_record:'Record',streak_start:'Streak start',streak_total:'Total days',
   btn_save_cs:'✓ Save',btn_cancel_cs:'✗ Cancel',
-  habit_daily:'Daily',habit_goal_weekly:'Weekly goal',habit_times_week:'How many times per week?',habit_edit_title:'Edit habit',habit_new_title:'New habit',habit_save:'Save',settings_cover_btn:'🖼️ Choose cover',settings_cover_remove:'🗑️ Remove cover',settings_group_export:'📤 Export',settings_group_import:'📥 Import',settings_group_danger:'Delete data',ai_history:'Historical AI summaries',settings_export:'📤 Export entire journal',settings_export_period_lbl:'📆 Period',settings_export_period_btn:'📤 Export this period',settings_import:'📥 Import entries',settings_export_voice:'🎙️ Export voice notes',settings_import_voice:'📥 Import voice notes',settings_clear:'🗑️ Clear all data',settings_gemini_sub:'AI uses Google Gemini: text is sent only after confirmation. Internet required.',settings_gemini_link:'Get API key',settings_gemini_save:'Save key',settings_footer:'Entries stored locally · AI uses an external service · Version 78.3.4',habit_daily:'Daily',habit_times:'× per week',
+  habit_daily:'Daily',habit_goal_weekly:'Weekly goal',habit_times_week:'How many times per week?',habit_edit_title:'Edit habit',habit_new_title:'New habit',habit_save:'Save',settings_cover_btn:'🖼️ Choose cover',settings_cover_remove:'🗑️ Remove cover',settings_group_export:'📤 Export',settings_group_import:'📥 Import',settings_group_danger:'Delete data',ai_history:'Historical AI summaries',settings_export:'📤 Export entire journal',settings_export_period_lbl:'📆 Period',settings_export_period_btn:'📤 Export this period',settings_import:'📥 Import entries',settings_export_voice:'🎙️ Export voice notes',settings_import_voice:'📥 Import voice notes',settings_clear:'🗑️ Clear all data',settings_gemini_sub:'AI uses Google Gemini: text is sent only after confirmation. Internet required.',settings_gemini_link:'Get API key',settings_gemini_save:'Save key',settings_footer:'Entries stored locally · AI uses an external service · Version 78.4',habit_daily:'Daily',habit_times:'× per week',
   em_modal_title:'Add custom emotion',em_example_ph:'E.g.: inspired 🚀',
   em_type_lbl:'Emotion type (for mood chart):',
   em_pos:'😊 Positive',em_neu:'😐 Neutral',em_neg:'😔 Negative',
@@ -3083,21 +3099,21 @@ function load(){
 let aiInsightCache=null, aiInsightPeriod=null;
 let aiSourceSnapshot=null;
 let aiPrivacyPurge=false;
-function aiSources(){
-  const days={};
-  for(const key of Object.keys(S.days||{}).sort()){
-    const d=S.days[key], entries=(d.summaryEntries||[]).map(e=>({
+function aiSources(summaryDate=undefined){
+  const days={},byDate=ideaTextsByDate(S);
+  for(const key of journalDates(S,byDate)){
+    const d=S.days[key]||{}, entries=(d.summaryEntries||[]).map(e=>({
       id:e.id||null,type:e.type==='voice'?'voice':'text',text:e.type==='voice'?'':String(e.text||'').trim(),
       audioId:e.audioId||null,includeInDigest:e.includeInDigest!==false,emotions:e.emotions||[]
     }));
     const value={entries,summary:entries.length?'':(d.summary||''),emotions:d.emotions||[],
       status:d.status||'',statusNote:d.statusNote||'',rating:d.dayRatings||[],dayRating:d.dayRating||0,
-      events:d.events||[],ideas:d.ideas||[],gratitude:(d.gratitude||[]).filter(Boolean),media:d.media||[],habits:d.habits||{}};
-    if(entries.length||Object.values(value).some(v=>typeof v==='string'?!!v:Array.isArray(v)?!!v.length:typeof v==='number'?!!v:Object.keys(v).length))days[key]=value;
+      events:d.events||[],gratitude:(d.gratitude||[]).filter(Boolean),media:d.media||[],habits:d.habits||{}};
+    if(byDate.has(key)||entries.length||Object.values(value).some(v=>typeof v==='string'?!!v:Array.isArray(v)?!!v.length:typeof v==='number'?!!v:Object.keys(v).length))days[key]=value;
   }
-  // A metadata-only edit updates the revision but does not change the AI prompt.
-  const ideas=rootIdeas().map(({id,date,text})=>({id,date,text}));
-  return JSON.stringify({days,habits:S.habits||[],habitLog:S.habitLog||{},ideas,
+  // Track all dates locally. Only a day summary request depends on the text for its date.
+  const ideaTexts=summaryDate===undefined?Object.fromEntries(byDate):byDate.get(summaryDate);
+  return JSON.stringify({days,ideaTexts,habits:S.habits||[],habitLog:S.habitLog||{},
     emotions:S.customEmotions||[],statuses:S.settings?.customStatuses||[]});
 }
 function commitAiDerived(apply){
@@ -3152,7 +3168,7 @@ function clearAiDerived(preserveLegacy=false,changedDates=null,dependencies={}){
   for(const id of ['ai-day-result','ai-ins-result']){const el=document.getElementById(id);if(el)el.style.display='none';}
   for(const id of ['digest-view-popup','rollup-view-popup'])document.getElementById(id)?.classList.remove('on','show','open');
 }
-// Events belong to the day summary. Digest facts do not include event text.
+// Events and main ideas belong to the day summary, not to the digest.
 function aiDigestDaySource(value){
   if(!value)return null;
   const {events,...facts}=value;
@@ -3169,6 +3185,8 @@ function syncAiSources(){
    }else if(current!==aiSourceSnapshot){
     const before=JSON.parse(aiSourceSnapshot),after=JSON.parse(current);
     const oldDays=before.days,newDays=after.days;delete before.days;delete after.days;
+    const dayIdeasChanged=JSON.stringify(before.ideaTexts[activeDay])!==JSON.stringify(after.ideaTexts[activeDay]);
+    delete before.ideaTexts;delete after.ideaTexts;
     const changedDates=JSON.stringify(before)===JSON.stringify(after)
       ?new Set([...Object.keys(oldDays),...Object.keys(newDays)].filter(key=>JSON.stringify(oldDays[key])!==JSON.stringify(newDays[key])))
       :null;
@@ -3177,18 +3195,21 @@ function syncAiSources(){
     // New/removed source days can affect panorama coverage and frequency denominators.
     const rollupDates=changedDates?new Set([...changedDates].filter(date=>
       digestDates.has(date)||!!oldDays[date]!==!!newDays[date])):null;
-    clearAiDerived(false,changedDates,{digestDates,rollupDates});
+    if(changedDates?.size===0&&!aiPrivacyPurge){
+      // Idea titles changed, but neither digest facts nor day coverage changed.
+      if(dayIdeasChanged)document.getElementById('ai-day-result').style.display='none';
+    }else clearAiDerived(false,changedDates,{digestDates,rollupDates});
   }
   aiSourceSnapshot=current;
 }
-function aiRequestGuard(){
+function aiRequestGuard(summaryDate=null){
   const featureRevision=aiFeatureRevision;
   syncAiSources();
-  const revision=S.aiSourceRevision,source=aiSources(),date=activeDay;
+  const revision=S.aiSourceRevision,source=aiSources(summaryDate),date=activeDay;
   const period=[insPeriod,insCustomFrom,insCustomTo,insCustomAll].join('|');
   return ()=>{
     assertAiEnabled();
-    if(featureRevision!==aiFeatureRevision||revision!==S.aiSourceRevision||source!==aiSources()||date!==activeDay||period!==[insPeriod,insCustomFrom,insCustomTo,insCustomAll].join('|'))
+    if(featureRevision!==aiFeatureRevision||revision!==S.aiSourceRevision||source!==aiSources(summaryDate)||date!==activeDay||period!==[insPeriod,insCustomFrom,insCustomTo,insCustomAll].join('|'))
       throw new AppError('aborted','Journal changed during AI request');
   };
 }
@@ -6540,7 +6561,7 @@ function _voiceMime(){
 // ═══ UNIFIED DIALOGS & ERRORS ═══
 // One window (same look as the info slider, no picture) for errors, warnings, summaries and confirmations.
 // All text goes in via textContent, never as HTML.
-const APP_VERSION='78.3.4';
+const APP_VERSION='78.4';
 const _errLog=[];
 function _redact(s){
   return String(s==null?'':s).replace(/([?&]key=)[^&\s"']+/gi,'$1***').replace(/AIza[0-9A-Za-z_\-]{20,}/g,'AIza***');
@@ -7241,9 +7262,9 @@ function countDayVoiceEntries(d){
   return (d?.summaryEntries||[]).filter(entry=>entry?.type==='voice'&&entry.audioId).length;
 }
 
-function hasRealContent(k,hasIdeas=rootIdeas().some(n=>n.date===k)){
-  if(hasIdeas)return true;
-  const d=S.days[k];
+function hasRealContent(k,hasIdeas,snapshot=S){
+  if(hasIdeas??(dayIdeaNodes(k,snapshot).length>0))return true;
+  const d=snapshot.days[k];
   if(!d)return false;
   return !!(
     (d.summary&&d.summary.trim()) ||
@@ -7259,13 +7280,13 @@ function hasRealContent(k,hasIdeas=rootIdeas().some(n=>n.date===k)){
 }
 function calcStreakStats(){
   const nowKey=todayKey();
-  const ideaDates=new Set(rootIdeas().map(n=>n.date).filter(Boolean));
+  const ideaDates=ideaTextsByDate(S);
   let current=0,startDate=null;
   for(let i=0;i<365;i++){
     const k=addDaysKey(nowKey,-i);
     if(hasRealContent(k,ideaDates.has(k))){current++;startDate=k;}else if(i>0)break;
   }
-  const allKeys=[...new Set([...Object.keys(S.days),...ideaDates])].filter(k=>hasRealContent(k,ideaDates.has(k))).sort();
+  const allKeys=journalDates(S,ideaDates).filter(k=>hasRealContent(k,ideaDates.has(k)));
   let best=0,cur=0,prev=0;
   allKeys.forEach(k=>{
     const d=Date.UTC(+k.slice(0,4),+k.slice(5,7)-1,+k.slice(8,10));
@@ -7755,16 +7776,9 @@ async function renderDash(){
   ['mood','habits','insights','ibank','timeline','recs'].forEach(key=>{if(typeof S.dashCollapsed[key]!=='boolean')S.dashCollapsed[key]=true;});
 
   // Stats
-  const allDays=Object.keys(S.days).sort();
   const ti=rootIdeas().length;
   const streak=calcStreakStats().current;
-  let totalDaysSinceStart=0;
-  if(allDays.length){
-    const firstKey=allDays[0];
-    const firstUTC=Date.UTC(+firstKey.slice(0,4),+firstKey.slice(5,7)-1,+firstKey.slice(8,10));
-    const nowUTC=Date.UTC(+TODAY.slice(0,4),+TODAY.slice(5,7)-1,+TODAY.slice(8,10));
-    totalDaysSinceStart=Math.round((nowUTC-firstUTC)/86400000)+1;
-  }
+  const totalDaysSinceStart=journalDayStats(S).total;
   const sr=document.createElement('div');sr.className='stat-row';
   sr.innerHTML=`<div class="statc" id="stat-days" style="cursor:pointer"><div class="statnum">${totalDaysSinceStart}</div><div class="statlbl">${getLang()==='en'?'Days':'Дні'}</div></div><div class="statc" id="stat-streak" style="cursor:pointer"><div class="statnum">${streak}</div><div class="statlbl">${getLang()==='en'?'Streak 🔥':'Стрік 🔥'}</div></div><div class="statc" id="stat-ideas" style="cursor:pointer"><div class="statnum">${ti}</div><div class="statlbl">${getLang()==='en'?'Ideas':'Ідеї'}</div></div>`;
   cont.appendChild(sr);
@@ -8629,14 +8643,8 @@ function renderNotesList(){ renderTagsRow(); renderNotesContent(); }
 function renderNotesContent(){
   const PER=10,cont=document.getElementById('notes-content');
   const searchTag=isCompleteTag(searchQuery)?toCanonicalTag(searchQuery):null;
-  const ideasByDay=new Map();
-  for(const node of rootIdeas()){
-    if(!node.date)continue;
-    if(!ideasByDay.has(node.date))ideasByDay.set(node.date,[]);
-    ideasByDay.get(node.date).push(node.text);
-  }
-  const dates=new Set([...Object.keys(S.days),...ideasByDay.keys()]);
-  const allDays=[...dates].sort((a,b)=>b.localeCompare(a)).filter(k=>{
+  const ideasByDay=ideaTextsByDate(S);
+  const allDays=journalDates(S,ideasByDay).reverse().filter(k=>{
     if(!hasRealContent(k,ideasByDay.has(k)))return false;
     const d=S.days[k]||{};
     const text=[d.summary||'',getStatusDefinition(d.status)?.label||'',readStatusNote(d),readDayEvents(d).map(e=>e.text).join(' '),(ideasByDay.get(k)||[]).join(' '),(d.emotions||[]).map(e=>emotionLabel(e.id)+' '+((e.comments||[]).map(c=>c.text).filter(Boolean).join(' '))).join(' '),(d.media||[]).map(m=>m.name+' '+(m.note||'')).join(' '),(d.gratitude||[]).filter(x=>x&&x.trim()).join(' '),(d.photoIds||[]).length?('photos '+(d.photoIds||[]).length):''].join(' ').toLowerCase();
@@ -8694,6 +8702,7 @@ let ibankTab=S.ibankState.tab||'active'; // active | done | pending
 let ibankPeriod=S.ibankState.period||'week'; // week | month | year | all
 let ibankPeriodOffset=S.ibankState.offset||0;
 let ibankPage=0;
+let ibankSearch='',ibankSearchOpen=false;
 const IBANK_PAGE_SIZE=5;
 function selectIbankView(container,{tab=ibankTab,period=ibankPeriod,offset=ibankPeriodOffset,tags=ideaTagFilter}){
   if(!canWriteIdeas()||!edit73Commit(()=>{S.ibankState={tab,period,offset};}))return;
@@ -8756,6 +8765,8 @@ function refreshIdeaViews(preparedStreak,addedChildTo){
   for(const el of document.querySelectorAll('#stat-ideas .statnum,#ibank-count'))el.textContent=count;
   renderList(document.getElementById('idea-list'),'ideas','var(--gold)',false,true);
   renderStats(preparedStreak);
+  const days=document.querySelector('#stat-days .statnum');
+  if(days)days.textContent=journalDayStats(S).total;
   const streak=document.querySelector('#stat-streak .statnum');
   if(streak)streak.textContent=preparedStreak.streak;
   renderCal();
@@ -9058,8 +9069,13 @@ function getIbankPeriodLabel(bounds=getIbankPeriodBounds()){
 }
 
 // Select nodes before grouping by root. Viewing never modifies the journal.
+function ideaSearchText(value){
+  return value.normalize('NFC').replace(/[’ʼ]/g,"'").toLowerCase().trim().replace(/\s+/gu,' ');
+}
 function queryIdeaBank(snapshot,{tab=ibankTab,period=ibankPeriod,offset=ibankPeriodOffset,
-  tags=ideaTagFilter,page=ibankPage,anchor=todayKey()}={}){
+  tags=ideaTagFilter,page=ibankPage,anchor=todayKey(),search=''}={}){
+  const needle=ideaSearchText(search),stepMatches=new Map();
+  const contains=text=>ideaSearchText(text).includes(needle);
   const roots=snapshot.ideaTree?.roots||[],index=indexIdeas(roots);
   const bounds=getIbankPeriodBounds(period,offset,anchor);
   const allTags=[...new Set([...index.keys()].flatMap(id=>snapshot.ideaMeta?.[id]?.tags||[]))].sort();
@@ -9069,9 +9085,17 @@ function queryIdeaBank(snapshot,{tab=ibankTab,period=ibankPeriod,offset=ibankPer
     if((snapshot.ideaStatus?.[id]||'active')!==tab)continue;
     if(bounds&&!(typeof node.date==='string'&&node.date>=bounds.from&&node.date<=bounds.to))continue;
     if(validTags.length&&!validTags.some(tag=>(snapshot.ideaMeta?.[id]?.tags||[]).includes(tag)))continue;
+    if(needle){
+      const meta=snapshot.ideaMeta?.[id];
+      if(!contains(node.text)&&!meta?.tags?.some(contains)){
+        const step=meta?.subtasks?.find(item=>contains(item.text));
+        if(!step)continue;
+        stepMatches.set(id,step.text);
+      }
+    }
     matches.add(id);
   }
-  const constrained=period!=='all'||validTags.length>0||tab!=='active';
+  const constrained=!!needle||period!=='all'||validTags.length>0||tab!=='active';
   for(const id of matches){
     visible.add(id);
     const path=[];
@@ -9082,7 +9106,7 @@ function queryIdeaBank(snapshot,{tab=ibankTab,period=ibankPeriod,offset=ibankPer
   const groups=roots.filter(node=>visible.has(node.id)).slice().reverse();
   const pages=Math.max(1,Math.ceil(groups.length/IBANK_PAGE_SIZE));
   const selectedPage=Math.max(0,Math.min(pages-1,Number.isInteger(page)?page:0));
-  return {allTags,validTags,bounds,matches,visible,forcedOpen,groups,pages,page:selectedPage,
+  return {allTags,validTags,bounds,needle,stepMatches,matches,visible,forcedOpen,groups,pages,page:selectedPage,
     pageItems:groups.slice(selectedPage*IBANK_PAGE_SIZE,(selectedPage+1)*IBANK_PAGE_SIZE)};
 }
 let ibankView=null,ibankFilterKey='',ibankFiltersAdjusted=false;
@@ -9154,6 +9178,7 @@ function discardIdeaBankDraft(id,kind){
 }
 function clearIdeaBankDrafts(){
   ideaBankDrafts.clear();ibankPathCollapsed.clear();ibankView=null;
+  ibankSearch='';ibankSearchOpen=false;
   document.querySelectorAll('[data-idea-bank-owner]').forEach(field=>{
     delete field.dataset.ideaBankOwner;delete field.dataset.ideaBankField;
     field.value='';
@@ -9313,8 +9338,29 @@ function renderIdeaDetail(){
   }
 
 }
-function rootIdeas(){
-  return S.ideaTree?.roots||[];
+function rootIdeas(snapshot=S){
+  return snapshot?.ideaTree?.roots||[];
+}
+
+function ideaTextsByDate(snapshot){
+  const byDate=new Map();
+  for(const node of rootIdeas(snapshot)){
+    if(!node.date||!node.text.trim())continue;
+    if(!byDate.has(node.date))byDate.set(node.date,[]);
+    byDate.get(node.date).push(node.text);
+  }
+  return byDate;
+}
+
+function journalDates(snapshot,byDate=ideaTextsByDate(snapshot)){
+  return [...new Set([...Object.keys(snapshot.days||{}),...byDate.keys()])].sort();
+}
+
+function journalDayStats(snapshot){
+  const byDate=ideaTextsByDate(snapshot),dates=journalDates(snapshot,byDate);
+  const total=dates.length?daysBetweenKeys(dates[0],TODAY):0;
+  const active=dates.filter(k=>hasRealContent(k,byDate.has(k),snapshot)).length;
+  return {total,active};
 }
 
 function renderIdeaNodeCard(node,en,depth,view=null){
@@ -9340,6 +9386,7 @@ function renderIdeaNodeCard(node,en,depth,view=null){
   html+=`<div class="ibank-check ${isDone?'done':''}" data-id="${esc(id)}" data-action="toggle"></div>`;
   html+=`<div class="ibank-body" data-open="${esc(id)}" style="cursor:pointer">`;
   html+=`<div class="ibank-txt">${hasKids?`<button type="button" class="idea-arrow" data-toggle-collapse="${esc(id)}" aria-expanded="${!collapsed}" aria-label="${esc(t(collapsed?'idea_children_expand':'idea_children_collapse'))}"><span aria-hidden="true" style="display:inline-block;transform:rotate(${collapsed?'0':'90'}deg)">▸</span></button>`:''}${esc(node.text)}</div>`;
+  if(view?.stepMatches.has(id))html+=`<div class="ibank-step-match">${esc(t('idea_search_step'))} · ${esc(view.stepMatches.get(id))}</div>`;
   html+=`<div class="ibank-meta">${view&&!view.matches.has(id)?esc(t(depth===0?'idea_context':'idea_subidea_context'))+' · ':''}${node.date?fmtBig(node.date):''}${p.total?` · ${p.done}/${p.total} ${en?'subtasks':'підпунктів'}`:''}${hasKids?` · ${childCount} ${childWord}`:''}</div>`;
   if(m.tags.length){html+=`<div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:4px">${m.tags.map(t=>{return `<span style="font-size:9px;padding:1px 6px;border-radius:var(--rf);background:var(--off);color:var(--txm);border:1px solid var(--bdr)">${esc(t)}</span>`;}).join('')}</div>`;}
   html+=`<div class="ibank-actions${depth>=2?' idea-leaf-actions':''}">`;
@@ -9398,11 +9445,11 @@ function bindIdeaNodeEvents(container,en){
   }));
 }
 
-function dayIdeasForDisplay(dateKey){
-  return dayIdeaNodes(dateKey).map(n=>n.text);
+function dayIdeasForDisplay(dateKey,snapshot=S){
+  return dayIdeaNodes(dateKey,snapshot).map(n=>n.text);
 }
-function dayIdeaNodes(dateKey){
-  return rootIdeas().filter(n=>n.date===dateKey);
+function dayIdeaNodes(dateKey,snapshot=S){
+  return rootIdeas(snapshot).filter(n=>n.date===dateKey&&n.text.trim());
 }
 function dayIdeasCount(dateKey){
   return dayIdeasForDisplay(dateKey).length;
@@ -9415,40 +9462,59 @@ function addRootIdea(text,date){
   return commitIdeaChange(()=>S.ideaTree.roots.push(node),{updateDay:true})?node:null;
 }
 
-function renderIdeaBank(container,addedChildTo=null){
-  captureIdeaBankDrafts();
-  if(addedChildTo!==null)discardIdeaBankDraft(addedChildTo,'child');
-  const allRoots=rootIdeas(),en=getLang()==='en';
-  let view=queryIdeaBank(S);
+function readIdeaBankView(){
+  let view=queryIdeaBank(S,{search:ibankSearch});
   if(view.validTags.length!==ideaTagFilter.length){
     ideaTagFilter=view.validTags;ibankPage=0;ibankFiltersAdjusted=true;
     view={...view,page:0,pageItems:view.groups.slice(0,IBANK_PAGE_SIZE)};
   }
-  const filterKey=JSON.stringify([ibankTab,ibankPeriod,ibankPeriodOffset,[...ideaTagFilter].sort()]);
+  const filterKey=JSON.stringify([ibankTab,ibankPeriod,ibankPeriodOffset,[...ideaTagFilter].sort(),view.needle]);
   if(filterKey!==ibankFilterKey){ibankPathCollapsed.clear();ibankFilterKey=filterKey;}
   for(const id of ibankPathCollapsed)if(!view.visible.has(id))ibankPathCollapsed.delete(id);
   ibankView=view;ibankPage=view.page;
-  const totalPages=view.pages,page=view.page,pageItems=view.pageItems;
+  return view;
+}
+
+function renderIdeaBank(container,addedChildTo=null){
+  captureIdeaBankDrafts();
+  if(addedChildTo!==null)discardIdeaBankDraft(addedChildTo,'child');
+  const en=getLang()==='en';
+  const view=readIdeaBankView();
   const allTags=view.allTags;
   refreshIdeaCounts();
   const hasNav=ibankPeriod!=='all';
   const nextDisabled=ibankPeriodOffset>=0;
-  let html=`<div class="ibank-tabs"><div class="ibank-tab ${ibankTab==='active'?'active':''}" data-tab="active" style="border:1.5px solid ${ibankTab==='active'?'var(--pri)':'var(--bdr)'};background:${ibankTab==='active'?'oklch(from var(--pri) l c h / .08)':'var(--surface)'};color:${ibankTab==='active'?'var(--pri)':'var(--txm)'}">${en?'In progress':'В процесі'}</div><div class="ibank-tab ${ibankTab==='done'?'active':''}" data-tab="done" style="border:1.5px solid ${ibankTab==='done'?'var(--suc)':'var(--bdr)'};background:${ibankTab==='done'?'oklch(from var(--suc) l c h / .08)':'var(--surface)'};color:${ibankTab==='done'?'var(--suc)':'var(--txm)'}">${en?'Done':'Готово'}</div><div class="ibank-tab ${ibankTab==='pending'?'active':''}" data-tab="pending" style="border:1.5px solid ${ibankTab==='pending'?'var(--pur)':'var(--bdr)'};background:${ibankTab==='pending'?'oklch(from var(--pur) l c h / .08)':'var(--surface)'};color:${ibankTab==='pending'?'var(--pur)':'var(--txm)'}">${en?'Postponed':'Відкладено'}</div></div><div class="ins-period" style="margin-bottom:var(--s3)"><div class="ins-period-tabs"><div class="ins-ptab ${ibankPeriod==='all'?'active':''}" data-ip="all">${en?'All':'Усі'}</div><div class="ins-ptab ${ibankPeriod==='week'?'active':''}" data-ip="week">${en?'Week':'Тиждень'}</div><div class="ins-ptab ${ibankPeriod==='month'?'active':''}" data-ip="month">${en?'Month':'Місяць'}</div><div class="ins-ptab ${ibankPeriod==='year'?'active':''}" data-ip="year">${en?'Year':'Рік'}</div></div></div>`;
+  let html=`<div class="ibank-tabs"><div class="ibank-tab ${ibankTab==='active'?'active':''}" data-tab="active" style="border:1.5px solid ${ibankTab==='active'?'var(--pri)':'var(--bdr)'};background:${ibankTab==='active'?'oklch(from var(--pri) l c h / .08)':'var(--surface)'};color:${ibankTab==='active'?'var(--pri)':'var(--txm)'}">${en?'In progress':'В процесі'}</div><div class="ibank-tab ${ibankTab==='done'?'active':''}" data-tab="done" style="border:1.5px solid ${ibankTab==='done'?'var(--suc)':'var(--bdr)'};background:${ibankTab==='done'?'oklch(from var(--suc) l c h / .08)':'var(--surface)'};color:${ibankTab==='done'?'var(--suc)':'var(--txm)'}">${en?'Done':'Готово'}</div><div class="ibank-tab ${ibankTab==='pending'?'active':''}" data-tab="pending" style="border:1.5px solid ${ibankTab==='pending'?'var(--pur)':'var(--bdr)'};background:${ibankTab==='pending'?'oklch(from var(--pur) l c h / .08)':'var(--surface)'};color:${ibankTab==='pending'?'var(--pur)':'var(--txm)'}">${en?'Postponed':'Відкладено'}</div></div><div class="ins-period" style="margin-bottom:var(--s3)"><div class="ins-period-tabs"><div class="ins-ptab ${ibankPeriod==='all'?'active':''}" data-ip="all">${en?'All':'Усі'}</div><div class="ins-ptab ${ibankPeriod==='week'?'active':''}" data-ip="week">${en?'Week':'Тиждень'}</div><div class="ins-ptab ${ibankPeriod==='month'?'active':''}" data-ip="month">${en?'Month':'Місяць'}</div><div class="ins-ptab ${ibankPeriod==='year'?'active':''}" data-ip="year">${en?'Year':'Рік'}</div></div>
+    <button id="ibank-search-toggle" type="button" aria-controls="ibank-search" aria-expanded="${ibankSearchOpen}" aria-label="${esc(t(ibankSearchOpen?'idea_search_close':'idea_search'))}">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">${ibankSearchOpen?'<path d="M6 6l12 12M18 6L6 18"/>':'<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>'}</svg>
+    </button></div>
+    <input id="ibank-search" type="search" class="txt-input" autocomplete="off" enterkeyhint="search" aria-label="${esc(t('idea_search'))}" placeholder="${esc(t('idea_search_hint'))}" ${ibankSearchOpen?'':'hidden'}>`;
   if(hasNav) html+=`<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--s3)"><button id="ibank-prev" style="background:var(--off);border:1px solid var(--bdr);border-radius:var(--r2);width:28px;height:28px;cursor:pointer;color:var(--txm);display:flex;align-items:center;justify-content:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg></button><span style="font-size:var(--sm);font-weight:600;color:var(--tx)">${getIbankPeriodLabel(view.bounds)}</span><button id="ibank-next" style="background:var(--off);border:1px solid var(--bdr);border-radius:var(--r2);width:28px;height:28px;cursor:pointer;color:var(--txm);display:flex;align-items:center;justify-content:center;opacity:${nextDisabled?.3:1}" ${nextDisabled?'disabled':''}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></button></div>`;
 
   if(allTags.length){html+=`<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:var(--s3)">${allTags.map(t=>{const cl=ideaTagColor(t,allTags),a=ideaTagFilter.includes(t);return `<button class="idea-filter-chip" data-tag="${esc(t)}" style="padding:3px 10px;border-radius:var(--rf);font-size:var(--xs);font-weight:600;cursor:pointer;transition:all var(--tr);border:1.5px solid ${esc(cl)};background:${esc(a?`oklch(from ${cl} l c h / .16)`:'var(--surface)')};color:${esc(cl)}">${esc(t)}</button>`;}).join('')}</div>`;}
   if(ibankFiltersAdjusted)html+='<div class="ibank-filter-note">'+esc(t('idea_filter_removed'))+'</div>';
   if(ideaTagFilter.length)html+='<button type="button" class="ibank-reset-filters">'+esc(t('idea_reset_tags'))+'</button>';
-  if(!view.groups.length){html+='<div class="ibank-empty">'+esc(t(allRoots.length?'idea_no_matches':'idea_bank_empty'))+'</div>';} else {
-    pageItems.forEach(node=>{html+=renderIdeaNodeCard(node,en,0,view);});
-    if(totalPages>1){html+=`<div style="display:flex;align-items:center;justify-content:space-between;margin-top:var(--s3);padding-top:var(--s3);border-top:1px solid var(--div)"><button class="ibank-pg-btn" data-dir="-1" style="padding:var(--s2) var(--s4);border-radius:var(--r2);background:var(--off);border:1px solid var(--bdr);color:${page===0?'var(--txf)':'var(--tx)'};font-size:var(--sm);cursor:${page===0?'default':'pointer'}" ${page===0?'disabled':''}>${en?'← Back':'← Назад'}</button><span style="font-size:var(--xs);color:var(--txm)">${page+1} ${en?'of':'з'} ${totalPages}</span><button class="ibank-pg-btn" data-dir="1" style="padding:var(--s2) var(--s4);border-radius:var(--r2);background:var(--off);border:1px solid var(--bdr);color:${page===totalPages-1?'var(--txf)':'var(--tx)'};font-size:var(--sm);cursor:${page===totalPages-1?'default':'pointer'}" ${page===totalPages-1?'disabled':''}>${en?'Next →':'Далі →'}</button></div>`;}
-  }
-  container.innerHTML=html;
-  container.querySelectorAll('.idea-addchild-input').forEach(input=>{
-    const id=input.id.slice('idea-addchild-input-'.length);
-    bindIdeaBankField(input,id,'child');
-    const draft=ideaBankDrafts.get(ideaBankDraftKey(id,'child'));
-    if(draft?.open)input.parentElement.style.display='flex';
+  container.innerHTML=html+'<div class="ibank-results"></div>';
+  const input=container.querySelector('#ibank-search'),toggle=container.querySelector('#ibank-search-toggle');
+  input.value=ibankSearch;
+  toggle.addEventListener('click',()=>{
+    ibankSearchOpen=!ibankSearchOpen;
+    if(!ibankSearchOpen&&ibankSearch){ibankPage=0;ibankSearch='';}
+    renderIdeaBank(container);
+    container.querySelector(ibankSearchOpen?'#ibank-search':'#ibank-search-toggle').focus();
+  });
+  const applySearch=()=>{
+    if(input.value===ibankSearch)return;
+    captureIdeaBankDrafts();
+    ibankSearch=input.value;ibankPage=0;
+    renderIdeaResults(container,readIdeaBankView(),en);
+  };
+  input.addEventListener('input',e=>{if(!e.isComposing)applySearch();});
+  input.addEventListener('compositionend',applySearch);
+  input.addEventListener('keydown',e=>{
+    if(e.isComposing)return;
+    if(e.key==='Escape'){e.preventDefault();toggle.click();}
+    if(e.key==='Enter'){e.preventDefault();applySearch();input.blur();}
   });
   container.querySelector('.ibank-reset-filters')?.addEventListener('click',()=>{
     ideaTagFilter=[];ibankPage=0;ibankFiltersAdjusted=false;renderIdeaBank(container);
@@ -9458,16 +9524,34 @@ function renderIdeaBank(container,addedChildTo=null){
   container.querySelector('#ibank-prev')?.addEventListener('click',()=>selectIbankView(container,{offset:ibankPeriodOffset-1}));
   container.querySelector('#ibank-next')?.addEventListener('click',()=>selectIbankView(container,{offset:ibankPeriodOffset+1}));
   container.querySelectorAll('.idea-filter-chip').forEach(el=>el.addEventListener('click',()=>{const t=el.dataset.tag; ideaTagFilter=ideaTagFilter.includes(t)?ideaTagFilter.filter(x=>x!==t):[...ideaTagFilter,t]; ibankPage=0; renderIdeaBank(container);}));
-  container.querySelectorAll('.ibank-pg-btn').forEach(btn=>btn.addEventListener('click',()=>{ibankPage=Math.max(0,Math.min(ibankPage+parseInt(btn.dataset.dir),totalPages-1)); renderIdeaBank(container);}));
-  container.querySelectorAll('[data-open]').forEach(el=>el.addEventListener('click',e=>{if(e.target.closest('[data-toggle-collapse]'))return;openIdeaDetail(el.dataset.open);}));
-  container.querySelectorAll('[data-action]').forEach(btn=>btn.addEventListener('click',e=>{
+  renderIdeaResults(container,view,en);
+}
+
+function renderIdeaResults(container,view,en){
+  const results=container.querySelector('.ibank-results');
+  const {pages:totalPages,page,pageItems}=view;
+  let html='';
+  if(!view.groups.length){html+='<div class="ibank-empty">'+esc(t(!rootIdeas().length?'idea_bank_empty':view.needle?'idea_search_empty':'idea_no_matches'))+'</div>';} else {
+    pageItems.forEach(node=>{html+=renderIdeaNodeCard(node,en,0,view);});
+    if(totalPages>1){html+=`<div style="display:flex;align-items:center;justify-content:space-between;margin-top:var(--s3);padding-top:var(--s3);border-top:1px solid var(--div)"><button class="ibank-pg-btn" data-dir="-1" style="padding:var(--s2) var(--s4);border-radius:var(--r2);background:var(--off);border:1px solid var(--bdr);color:${page===0?'var(--txf)':'var(--tx)'};font-size:var(--sm);cursor:${page===0?'default':'pointer'}" ${page===0?'disabled':''}>${en?'← Back':'← Назад'}</button><span style="font-size:var(--xs);color:var(--txm)">${page+1} ${en?'of':'з'} ${totalPages}</span><button class="ibank-pg-btn" data-dir="1" style="padding:var(--s2) var(--s4);border-radius:var(--r2);background:var(--off);border:1px solid var(--bdr);color:${page===totalPages-1?'var(--txf)':'var(--tx)'};font-size:var(--sm);cursor:${page===totalPages-1?'default':'pointer'}" ${page===totalPages-1?'disabled':''}>${en?'Next →':'Далі →'}</button></div>`;}
+  }
+  results.innerHTML=html;
+  results.querySelectorAll('.idea-addchild-input').forEach(input=>{
+    const id=input.id.slice('idea-addchild-input-'.length);
+    bindIdeaBankField(input,id,'child');
+    const draft=ideaBankDrafts.get(ideaBankDraftKey(id,'child'));
+    if(draft?.open)input.parentElement.style.display='flex';
+  });
+  results.querySelectorAll('.ibank-pg-btn').forEach(btn=>btn.addEventListener('click',()=>{ibankPage=Math.max(0,Math.min(ibankPage+parseInt(btn.dataset.dir),totalPages-1)); renderIdeaBank(container);}));
+  results.querySelectorAll('[data-open]').forEach(el=>el.addEventListener('click',e=>{if(e.target.closest('[data-toggle-collapse]'))return;openIdeaDetail(el.dataset.open);}));
+  results.querySelectorAll('[data-action]').forEach(btn=>btn.addEventListener('click',e=>{
     e.stopPropagation();
     const {id,action}=btn.dataset;
     if(action==='delete')return requestIdeaDeletion(id,btn);
     const status=action==='toggle'?(ideaStatus(id)==='done'?'active':'done'):action;
     setIdeaStatus(id,status);
   }));
-  bindIdeaNodeEvents(container,en);
+  bindIdeaNodeEvents(results,en);
 }
 
 
@@ -10887,7 +10971,7 @@ async function generateMonthPanorama(mo){
   const lang = getLang();
   const [yy, mm] = mo.split('-').map(Number);
   const daysInMonth = new Date(yy, mm, 0).getDate();
-  const moDays = Object.keys(S.days).filter(k => k.startsWith(mo)).sort();
+  const moDays = journalDates(S).filter(k => k.startsWith(mo));
   const moDaysWithDigest = moDays.filter(k => S.days[k]?.digest);
 
   if(moDaysWithDigest.length < MIN_DAYS_FOR_PANORAMA){
@@ -12000,11 +12084,27 @@ function readMemoryDay(snapshot,dateKey){
     const raw=e.source.endsWith(':summary')?{text:d.summary}:list(d.summaryEntries)[Number(e.source.split(':').pop())]||{};
     return {...e,text:e.type==='voice'?'':raw.text||'',audioId:e.type==='voice'?raw.audioId:null,duration:raw.duration||0,emotions:list(raw.emotions)};
   });
-  const ideas=list(d.ideas).slice();
-  function visit(nodes){for(const n of list(nodes)){if(n?.date===dateKey&&typeof n.text==='string'&&n.text.trim())ideas.push(n.text);visit(n?.children);}}
-  visit(snapshot.ideaTree?.roots);
+  const ideas=[],ideaDepths=[],seen=new Map();
+  function visit(nodes,depth){
+    for(const node of list(nodes)){
+      const visible=node?.date===dateKey&&typeof node.text==='string'&&node.text.trim();
+      if(visible){
+        ideas.push(node.text);ideaDepths.push(Math.min(depth,2));seen.set(node.id,node.text);
+      }
+      visit(node?.children,visible?depth+1:0);
+    }
+  }
+  visit(snapshot.ideaTree?.roots,0);
+  // A mixed legacy snapshot may carry the same position in both representations.
+  list(d.ideas).forEach((value,i)=>{
+    const id=dateKey+'_'+i;
+    if(typeof value!=='string'||!value.trim()||seen.get(id)===value)return;
+    let legacy='legacy_'+id;
+    while(seen.has(legacy)){if(seen.get(legacy)===value)return;legacy+='_';}
+    ideas.push(value);ideaDepths.push(0);
+  });
   const statusDef=getStatusDefinition(profile.status.id,snapshot);
-  return copy({dateKey,profile,entries,emotions:list(d.emotions),statusNote:readStatusNote(d),gratitude:list(d.gratitude),events:list(d.events),ideas,media:list(d.media),photoIds:list(d.photoIds),photos:list(d.photos),habits:profile.habits.markedIds.map(id=>{const h=list(snapshot.habits).find(x=>x.id===id);return{id,name:h?.name||id,freq:h?.freq||null};}),statusDef});
+  return copy({dateKey,profile,entries,emotions:list(d.emotions),statusNote:readStatusNote(d),gratitude:list(d.gratitude),events:list(d.events),ideas,ideaDepths,media:list(d.media),photoIds:list(d.photoIds),photos:list(d.photos),habits:profile.habits.markedIds.map(id=>{const h=list(snapshot.habits).find(x=>x.id===id);return{id,name:h?.name||id,freq:h?.freq||null};}),statusDef});
 }
 function hasMemoryContent(snapshot,key){return readInsightDay(snapshot,key,key).flags.hasSubmittedData;}
 function getMemoryTargets(snapshot,anchor){return ['month','year'].map(kind=>({kind,dateKey:getExactMemoryDate(anchor,kind)})).filter(x=>x.dateKey&&hasMemoryContent(snapshot,x.dateKey));}
@@ -12024,7 +12124,10 @@ function closeMemoryPhoto(){
 function renderMemoryDay(p){
   const text=v=>typeof v==='string'?v:v&&typeof v==='object'?(v.text||v.name||v.title||''):'';
   const card=(icon,key,body,cls='',headerExtra='')=>body?`<section class="card memory-card ${cls}"><div class="ch"><span class="clabel">${icon} ${esc(t(key))}</span>${headerExtra}</div><div class="cb">${body}</div></section>`:'';
-  const listRows=(items,color,withTime=false)=>{const body=items.map(item=>{const value=text(item);if(!value.trim())return'';const time=withTime&&item&&typeof item==='object'?item.time:null;return`<li class="eitem"><span class="edot" style="background:${color}"></span><span class="etxt">${esc(value)}</span>${time?`<span class="etime">${esc(time)}</span>`:''}</li>`;}).join('');return body?`<ul class="elist memory-list">${body}</ul>`:'';};
+  const ideaRows=p.ideas.map((value,i)=>{
+    const depth=p.ideaDepths[i];
+    return `<li class="eitem" style="margin-inline-start:${depth*12}px"><span class="edot" style="background:var(--gold)"></span><span class="etxt">${esc(value)}</span></li>`;
+  }).join('');
   const emotionComments=id=>{const em=p.emotions.find(x=>x?.id===id);const comments=(em?.comments||[]).filter(x=>x&&String(x.text||'').trim());return comments.length?`<div class="emotion-from-entries">${comments.map(c=>`<div class="emotion-from-entry-item"><span class="emotion-from-entry-time">${esc(c.time||'')}</span><span class="emotion-from-entry-text">${esc(c.text)}</span></div>`).join('')}</div>`:'';};
   const entryEmotionChips=e=>(e.emotions||[]).map(link=>{const id=typeof link==='string'?link:link?.id;if(!id)return'';const color=emotionColor(id);return`<span class="se-emo-tag memory-emotion-tag" style="background:${esc(color)};border-color:${esc(color)};color:#fff">${esc(emotionLabel(id))}</span>`;}).join('');
   const entries=p.entries.map((e,i)=>({e,i})).filter(({e})=>isVoiceEnabled()||e.type!=='voice').map(({e,i})=>`<article class="summary-entry${e.type==='voice'?' summary-entry-voice':''}">${e.type==='voice'?`<div data-memory-audio="${i}" class="memory-audio-slot"><div class="voice-msg"><span class="memory-loader">${esc(t('memory_loading'))}</span></div></div>`:`<div class="summary-entry-text">${escWithTags(e.text)}</div>`}<div class="summary-entry-head"><time class="summary-entry-time">${esc(e.time||'')}</time></div>${entryEmotionChips(e)?`<div class="se-emo-chips-row">${entryEmotionChips(e)}</div>`:''}</article>`).join('');
@@ -12038,7 +12141,7 @@ function renderMemoryDay(p){
   let html=card('📍','memory_status',status,'memory-status-card');
   html+=card('📅','memory_events',renderEventRows({events:p.events},true));
   html+=card('📝','memory_notes',entries,'memory-summary-card');
-  html+=card('💡','memory_ideas',listRows(p.ideas,'var(--gold)'));
+  html+=card('💡','memory_ideas',ideaRows?`<ul class="elist memory-list">${ideaRows}</ul>`:'');
   html+=card('😘','memory_emotions',emotions);
   html+=card('✅','memory_habits',habits);
   html+=card('🎬','memory_media',media);
@@ -12128,7 +12231,7 @@ function initDayMemories(){
     #memory-date{font-size:var(--xl);font-weight:700;letter-spacing:-.02em;line-height:1.1}.memory-meta{display:flex;align-items:center;gap:8px;margin-top:6px;color:var(--txm);font-size:var(--xs)}#memory-readonly{display:inline-flex;align-items:center;padding:2px 8px;border-radius:var(--rf);color:var(--pri);background:oklch(from var(--pri) l c h/.08);border:1px solid oklch(from var(--pri) l c h/.16);font-size:10px}
     .memory-nav{display:flex;flex-direction:column;gap:5px;align-items:stretch;flex:0 0 auto}.memory-nav button{min-height:36px;max-width:145px;padding:6px 11px;border:1px solid var(--bdr);border-radius:var(--rf);background:var(--surface);color:var(--txm);font-size:11px;font-weight:600;white-space:nowrap}.memory-nav button:disabled{opacity:.4}
     #memory-body{overflow-y:auto;overscroll-behavior:contain;min-height:0;flex:1;padding:0 var(--s4) var(--s5);touch-action:pan-y;display:flex;flex-direction:column}
-    .memory-card{margin-bottom:var(--s3)}.memory-card .ch{padding-bottom:var(--s3)}.memory-card .cb{user-select:text;-webkit-user-select:text}.memory-list{margin-top:0}
+    .memory-card{margin-bottom:var(--s3)}.memory-card .ch{padding-bottom:var(--s3)}.memory-card .cb{user-select:text;-webkit-user-select:text}.memory-list{margin-top:0}.memory-list .etxt{white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}
     .memory-readonly-field{width:100%;background:var(--off);border:1px solid var(--bdr);border-radius:var(--r3);padding:var(--s3);font-size:var(--sm);line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
     .memory-status-bar{grid-template-columns:minmax(0,1fr);padding:0 0 var(--s3)}.memory-status-bar .status-chip{cursor:default;width:100%}
     .memory-summary-card .summary-entry{margin-bottom:var(--s2)}.memory-summary-card .summary-entry:last-child{margin-bottom:0}.memory-summary-card .summary-entry-text,.memory-summary-card .memory-audio-slot{order:1}.memory-summary-card .se-emo-chips-row{order:2}.memory-summary-card .summary-entry-head{order:3;justify-content:flex-end}.memory-summary-card .summary-entry-time:empty{display:none}.memory-emotion-tag{cursor:default;padding-right:10px}
@@ -12561,21 +12664,13 @@ window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!_dlgCtl)closeIdeaDet
       // Empty cells before first day
       for(let i=0;i<startDow;i++) html += `<div class="cal-day other-month"><span class="cal-num"></span></div>`;
 
-      const ideaDates=new Set(rootIdeas().map(n=>n.date));
+      const ideaDates=ideaTextsByDate(S);
       for(let d=1; d<=lastDay.getDate(); d++){
         const k = `${calYear}-${pad(calMonth+1)}-${pad(d)}`;
         const isToday = k === todayKey_;
         const isFuture = k > todayKey_;
         const dayData = S.days[k]||{};
-        const hasData = (
-          (dayData.summary&&dayData.summary.trim()) ||
-          countDayVoiceEntries(dayData) ||
-          (dayData.emotions&&dayData.emotions.length) ||
-          dayData.dayRating ||
-          ideaDates.has(k) ||
-          (dayData.events&&dayData.events.length) ||
-          (dayData.media&&dayData.media.length)
-        );
+        const hasData = hasRealContent(k,ideaDates.has(k));
         const dotColor = hasData
           ? (dayData.dayRating ? DOT_COLORS[dayData.dayRating] : NO_RATING_COLOR)
           : null;
@@ -12836,16 +12931,7 @@ function closeDaysPopup(){
     const en=getLang()==='en';
     document.getElementById('dp-title').textContent=en?'📅 Days':'📅 Дні';
 
-    const allKeys=Object.keys(S.days).sort();
-    let totalDays=0;
-    if(allKeys.length){
-      const firstKey=allKeys[0];
-      const first=Date.UTC(+firstKey.slice(0,4),+firstKey.slice(5,7)-1,+firstKey.slice(8,10));
-      const now=Date.UTC(+TODAY.slice(0,4),+TODAY.slice(5,7)-1,+TODAY.slice(8,10));
-      totalDays=Math.round((now-first)/86400000)+1;
-    }
-
-    const activeDays=allKeys.filter(k=>hasRealContent(k)).length;
+    const {total:totalDays,active:activeDays}=journalDayStats(S);
     const emptyDays=Math.max(totalDays-activeDays,0);
     const rate=totalDays>0?Math.round((activeDays/totalDays)*100):0;
 
@@ -13144,7 +13230,7 @@ function parseMarkdown(txt) {
 
 document.getElementById('ai-day-btn').addEventListener('click', async () => {
   if(!isAiEnabled())return;
-  const assertCurrent=aiRequestGuard();
+  const assertCurrent=aiRequestGuard(activeDay);
   const btn = document.getElementById('ai-day-btn');
   const lbl = document.getElementById('ai-day-btn-lbl');
   const result = document.getElementById('ai-day-result');
@@ -13170,7 +13256,8 @@ document.getElementById('ai-day-btn').addEventListener('click', async () => {
     const _digestText=getDigestSourceText(d);
     if(_digestText.trim()) parts.push(`Опис дня:\n${_digestText}`);
     if(d.events?.length) parts.push(`Події: ${readDayEvents(d).map(e=>e.text).join('; ')}`);
-    if(dayIdeasForDisplay(activeDay).length) parts.push(`Ідеї: ${dayIdeasForDisplay(activeDay).join('; ')}`);
+    const ideas=dayIdeasForDisplay(activeDay);
+    if(ideas.length) parts.push(`Ідеї: ${ideas.join('; ')}`);
     if(d.gratitude?.some(x=>x?.trim())) parts.push(`Вдячний за: ${d.gratitude.filter(x=>x?.trim()).join('; ')}`);
     if(d.media?.length) parts.push(`Медіа: ${d.media.map(m=>m.name).join(', ')}`);
     if(d.habits) {
@@ -13525,13 +13612,13 @@ window.addEventListener('DOMContentLoaded', function(){
 const OB_PAGES = {
   notes: {
     uk: [
-      {title:'Банк ідей та записів', text:'Тут зберігаються всі твої ідеї та нотатки. Додавай думки в будь-який момент — не обовʼязково привʼязувати до дня.', ph:'Скрін: сторінка записів'},
-      {title:'Пошук', text:'Використовуй пошук щоб швидко знайти будь-який запис або ідею за ключовим словом.', ph:'Скрін: поле пошуку'},
+      {title:'Записи за днями', text:'У календарі та списку видно записи й основні ідеї за кожну дату.', ph:'Скрін: сторінка записів'},
+      {title:'Пошук', text:'Шукай записи й основні ідеї за словом. Підідеї, мітки та кроки можна знайти в Банку ідей на дашборді.', ph:'Скрін: поле пошуку'},
       {title:'Теги', text:'Додавай #теги в опис дня або події. Вони доступні в пошуку й статистиці тегів. Повторення тегу протягом дня рахується один раз.', ph:'Скрін: теги в записах'},
     ],
     en: [
-      {title:'Ideas & Notes', text:'All your ideas and notes live here. Add thoughts anytime — no need to attach them to a specific day.', ph:'Screenshot: notes page'},
-      {title:'Search', text:'Use search to quickly find any note or idea by keyword.', ph:'Screenshot: search bar'},
+      {title:'Entries by day', text:'The calendar and list show your entries and main ideas for each date.', ph:'Screenshot: notes page'},
+      {title:'Search', text:'Search entries and main ideas by keyword. Find sub-ideas, tags and steps in the idea bank on the dashboard.', ph:'Screenshot: search bar'},
       {title:'Tags', text:'Add #tags in the day summary or events. They are available in search and tag statistics. Repeating a tag during one day counts once.', ph:'Screenshot: tags in notes'},
     ]
   },

@@ -21,16 +21,16 @@ def limits(p,c):
  ready(p);ev(p,"()=>seed([node('p')])")
  for i in range(5):
   p.locator('[data-addchild=p]').click();p.locator('#idea-addchild-input-p').fill('Child '+str(i));p.locator('[data-addchild-save=p]').click()
- check(not p.locator('[data-addchild]').count())
+ check(not p.locator('[data-addchild=p]').count())
  check(p.locator('.idea-child-limit').inner_text()=='Додано всі 5 підідей')
  check(ev(p,"""()=>{
   const before=JSON.stringify(S),disk=localStorage.getItem(SK),child=rootIdeas()[0].children[0];
-  return !addChildIdea('p','six')&&!addChildIdea(child.id,'deep')&&JSON.stringify(S)===before&&localStorage.getItem(SK)===disk;
+  return !addChildIdea('p','six')&&JSON.stringify(S)===before&&localStorage.getItem(SK)===disk;
  }"""))
  ev(p,"()=>deleteIdeaById(rootIdeas()[0].children[0].id)")
  check(p.locator('[data-addchild=p]').count()==1)
- p.locator('#undo-btn').click();check(not p.locator('[data-addchild]').count())
- return 'Five direct sub-ideas, no deeper additions, denied writes immutable, delete restores plus and undo restores limit'
+ p.locator('#undo-btn').click();check(not p.locator('[data-addchild=p]').count())
+ return 'Five direct sub-ideas, own parent limit, denied writes immutable, delete restores plus and undo restores limit'
 
 def periods(p,c):
  ready(p)
@@ -162,7 +162,7 @@ def import_and_wipe(p,c):
 def legacy_and_responsive(p,c):
  ready(p)
  ev(p,"async()=>{const kids=Array.from({length:7},(_,i)=>node('c'+i));kids[0].children=[node('g')];await seed([node('p',kids)],{g:'done'})}")
- check(not p.locator('[data-addchild]').count())
+ check(not p.locator('[data-addchild=p]').count())
  ev(p,"()=>{openIdeaDetail('g');tap('#idea-detail-text-view');q('#idea-edit-textarea').value='Edited legacy';tap('#idea-edit-save-btn');closeIdeaDetail()}")
  check(ev(p,"findIdeaNode('g').node.text==='Edited legacy'"))
  check(ev(p,"""async()=>{

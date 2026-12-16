@@ -1,7 +1,11 @@
 <!DOCTYPE html>
 <!--
-  ЩОДЕННИК · ВЕРСІЯ 78.3.1
-  Файл: 78.3.1_ideas.html
+  ЩОДЕННИК · ВЕРСІЯ 78.3.2
+  Файл: 78.3.2_ideas.html
+  Зміни 78.3.2 — Підідеї та компактні кнопки
+  - До п’яти безпосередніх підідей на кожному з двох рівнів додавання.
+  - Відкладання для підідей першого рівня, нижчі кнопки й менша стрілка.
+
   Зміни 78.3.1 — Завершення гілки та вигляд Банку ідей
   - Завершення ідеї позначає готовою всю її гілку одним записом.
   - Повні назви місяців, більша зона стрілки, скидання лише вибраних міток.
@@ -512,7 +516,7 @@ if(remBtn)remBtn.addEventListener('click',()=>{requirePinVerification(()=>{const
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Щоденник">
-<title>Safe Place · 78.3.1</title>
+<title>Safe Place · 78.3.2</title>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="rgb(250 249 245)">
 <link rel="apple-touch-icon" href="/icon-192.png">
@@ -1054,7 +1058,7 @@ a,button,[role=button]{transition:color var(--tr),background var(--tr),border-co
 .idea-child-limit,.ibank-filter-note{font-size:var(--xs);color:var(--txm);line-height:1.5;margin:var(--s2) 0}
 .idea-leaf-actions{justify-content:flex-end;margin-top:2px}
 .idea-leaf-actions .ibank-del{width:26px;min-width:26px;height:26px;min-height:26px;padding:0;border-color:transparent;background:transparent;color:var(--txf)}
-.idea-arrow{display:inline-flex;align-items:center;justify-content:center;width:44px;min-width:44px;height:36px;padding:0;margin-right:4px;vertical-align:middle;border:0;border-radius:var(--r2);background:transparent;color:inherit;font-size:18px;cursor:pointer}
+.idea-arrow{display:inline-flex;align-items:center;justify-content:center;width:28px;min-width:28px;height:26px;padding:0;margin-right:4px;vertical-align:middle;border:0;border-radius:var(--r2);background:transparent;color:inherit;font-size:16px;cursor:pointer}
 .idea-arrow:focus-visible{outline:2px solid var(--pri);outline-offset:1px}
 .ibank-reset-filters{font-size:var(--xs);color:var(--pri);padding:4px 8px;border:1px solid var(--bdr);border-radius:var(--r2);background:var(--off);margin-bottom:var(--s2)}
 .ibank-txt{font-size:var(--sm);line-height:1.5}
@@ -1590,8 +1594,9 @@ body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none
 .ibank-dash-title{min-width:0;white-space:nowrap;flex-shrink:1}
 .ibank-dash-hint{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;text-align:center;font-size:10px;color:var(--pri);padding:2px 7px;border-radius:var(--rf);background:oklch(from var(--pri) l c h/.08);border:1px solid oklch(from var(--pri) l c h/.16)}
 #ibank-dash-card>.ibank-dash-head>.mood-coll-btn{flex:0 0 30px;width:30px;height:30px}
-.ibank-actions .ibank-act{min-height:26px;height:26px;width:auto;padding:2px 10px;border-radius:var(--rf);line-height:1}
-.ibank-actions :is(.idea-add-child-btn,.ibank-del){min-width:34px;width:34px;padding:0}
+.ibank-actions .ibank-act{min-height:22px;height:22px;width:auto;padding:0 9px;border-radius:var(--rf);line-height:1}
+.ibank-actions :is(.idea-add-child-btn,.ibank-del){min-width:32px;width:32px;padding:0}
+#ibank-inner .idea-leaf-actions .ibank-del{width:24px;min-width:24px;height:22px;min-height:22px}
 .cal-day{position:relative}.cal-status-icon{position:absolute;left:50%;top:50%;transform:translate(-50%,-48%);font-size:10px;line-height:1;filter:drop-shadow(0 1px 1px oklch(0% 0 0/.08));pointer-events:none}
 
 /* 75.0: fluid spacing; 375px → 16/14px, 400px → 18/15px, 425px+ → 20/16px. */
@@ -2458,7 +2463,7 @@ import_cleanup:"Імпорт не збережено. Не вдалося при
   btn_back:'\u2190 Назад',btn_next:'Далі \u2192',btn_close:'\u2715 Закрити',
   no_data:'н/д',lbl_today:'Сьогодні',lbl_yesterday:'Вчора',
   today_note_ph:'Як пройшов день...',today_rec_ph:'Назва...',
-  settings_lang:'Мова',settings_show_ai:'✨ AI-функції',voice_finish_before_hiding:'Спершу надішли або скасуй незавершений запис.',import_missing_text_general:'Не знайдено медіафайлів: {count}. Можна відновити записи та доступні медіа. Наявні дні буде замінено даними з архіву.',settings_footer_local:'Записи зберігаються локально · Версія 78.3.1',import_replace_text_local:'Дні, які буде повністю замінено: {days}.\n\nЛокальні повідомлення без відповідника в архіві: {missing}. Повідомлення з іншим текстом або посиланням на аудіо: {changed}. Дні з чернетками, які буде замінено або втрачено: {drafts}.\nДні зі змінами емоцій або коментарів: {comments}.',settings_theme:'🌙 Темна тема',settings_show_streak:'🔥 Показувати стрік',settings_show_voice:'🎙️ Голосові повідомлення',
+  settings_lang:'Мова',settings_show_ai:'✨ AI-функції',voice_finish_before_hiding:'Спершу надішли або скасуй незавершений запис.',import_missing_text_general:'Не знайдено медіафайлів: {count}. Можна відновити записи та доступні медіа. Наявні дні буде замінено даними з архіву.',settings_footer_local:'Записи зберігаються локально · Версія 78.3.2',import_replace_text_local:'Дні, які буде повністю замінено: {days}.\n\nЛокальні повідомлення без відповідника в архіві: {missing}. Повідомлення з іншим текстом або посиланням на аудіо: {changed}. Дні з чернетками, які буде замінено або втрачено: {drafts}.\nДні зі змінами емоцій або коментарів: {comments}.',settings_theme:'🌙 Темна тема',settings_show_streak:'🔥 Показувати стрік',settings_show_voice:'🎙️ Голосові повідомлення',
       notes_empty:'Поки немає ідей',notesViewCal:'📅 Календар',notesViewList:'📋 Список',
   lbl_status_day:'📍 Статус дня',lbl_events:'📅 Події дня',lbl_note:'📝 Опис дня',
   lbl_ideas:'💡 Ідеї',lbl_emotions:'😘 Емоційний стан',lbl_habits:'✅ Звички & Хобі',
@@ -2477,7 +2482,7 @@ import_cleanup:"Імпорт не збережено. Не вдалося при
   editing_label:'✏️ Редагуєш:',back_today:'← Сьогодні',
   streak_current:'Поточний',streak_record:'Рекорд',streak_start:'Початок стріку',streak_total:'Всього днів',
   btn_save_cs:'✓ Зберегти',btn_cancel_cs:'✗ Скасувати',
-  habit_daily:'Щодня',habit_goal_weekly:'З ціллю на тиждень',habit_times_week:'Скільки разів на тиждень?',habit_edit_title:'Редагувати звичку',habit_new_title:'Нова звичка',habit_save:'Зберегти',settings_cover_btn:'🖼️ Обрати обкладинку',settings_cover_remove:'🗑️ Видалити обкладинку',settings_group_export:'📤 Експорт',settings_group_import:'📥 Імпорт записів',settings_group_danger:'Видалення даних',ai_history:'Історичні AI-підсумки',settings_export:'📤 Експорт всього щоденника',settings_export_period_lbl:'📆 Період',settings_export_period_btn:'📤 Експортувати цей період',settings_import:'📥 Імпорт записів',settings_export_voice:'🎙️ Експорт голосових',settings_import_voice:'📥 Імпорт голосових',settings_clear:'🗑️ Очистити всі дані',settings_gemini_sub:'AI працює через Google Gemini: текст надсилається лише після підтвердження. Потрібен інтернет.',settings_gemini_link:'Отримати ключ',settings_gemini_save:'Зберегти ключ',settings_footer:'Записи зберігаються локально · AI використовує зовнішній сервіс · Версія 78.3.1',habit_daily:'Щодня',habit_times:'× на тиждень',
+  habit_daily:'Щодня',habit_goal_weekly:'З ціллю на тиждень',habit_times_week:'Скільки разів на тиждень?',habit_edit_title:'Редагувати звичку',habit_new_title:'Нова звичка',habit_save:'Зберегти',settings_cover_btn:'🖼️ Обрати обкладинку',settings_cover_remove:'🗑️ Видалити обкладинку',settings_group_export:'📤 Експорт',settings_group_import:'📥 Імпорт записів',settings_group_danger:'Видалення даних',ai_history:'Історичні AI-підсумки',settings_export:'📤 Експорт всього щоденника',settings_export_period_lbl:'📆 Період',settings_export_period_btn:'📤 Експортувати цей період',settings_import:'📥 Імпорт записів',settings_export_voice:'🎙️ Експорт голосових',settings_import_voice:'📥 Імпорт голосових',settings_clear:'🗑️ Очистити всі дані',settings_gemini_sub:'AI працює через Google Gemini: текст надсилається лише після підтвердження. Потрібен інтернет.',settings_gemini_link:'Отримати ключ',settings_gemini_save:'Зберегти ключ',settings_footer:'Записи зберігаються локально · AI використовує зовнішній сервіс · Версія 78.3.2',habit_daily:'Щодня',habit_times:'× на тиждень',
   em_modal_title:'Додати свою емоцію',em_example_ph:'Наприклад: натхненний 🚀',
   em_type_lbl:'Тип емоції (для графіку настрою):',
   em_pos:'😊 Позитивна',em_neu:'😐 Нейтральна',em_neg:'😔 Негативна',
@@ -2573,7 +2578,7 @@ import_cleanup:"Import was not saved. New unlinked media could not be removed an
   btn_back:'\u2190 Back',btn_next:'Next \u2192',btn_close:'\u2715 Close',
   no_data:'n/a',lbl_today:'Today',lbl_yesterday:'Yesterday',
   today_note_ph:'How was your day...',today_rec_ph:'Name...',
-  settings_lang:'Language',settings_show_ai:'✨ AI features',voice_finish_before_hiding:'Send or cancel the unfinished recording first.',import_missing_text_general:'Media files not found: {count}. Entries and available media can be restored. Existing days will be replaced with archive data.',settings_footer_local:'Entries stored locally · Version 78.3.1',import_replace_text_local:'Days that will be fully replaced: {days}.\n\nLocal messages with no match in the archive: {missing}. Messages with different text or audio references: {changed}. Days with drafts that will change or be lost: {drafts}.\nDays with emotion or comment changes: {comments}.',settings_theme:'🌙 Dark theme',settings_show_streak:'🔥 Show streak',settings_show_voice:'🎙️ Voice messages',
+  settings_lang:'Language',settings_show_ai:'✨ AI features',voice_finish_before_hiding:'Send or cancel the unfinished recording first.',import_missing_text_general:'Media files not found: {count}. Entries and available media can be restored. Existing days will be replaced with archive data.',settings_footer_local:'Entries stored locally · Version 78.3.2',import_replace_text_local:'Days that will be fully replaced: {days}.\n\nLocal messages with no match in the archive: {missing}. Messages with different text or audio references: {changed}. Days with drafts that will change or be lost: {drafts}.\nDays with emotion or comment changes: {comments}.',settings_theme:'🌙 Dark theme',settings_show_streak:'🔥 Show streak',settings_show_voice:'🎙️ Voice messages',
       notes_empty:'No ideas yet',notesViewCal:'📅 Calendar',notesViewList:'📋 List',
   lbl_status_day:'📍 Day status',lbl_events:'📅 Day events',lbl_note:'📝 Day note',
   lbl_ideas:'💡 Ideas',lbl_emotions:'😘 Emotional state',lbl_habits:'✅ Habits & Hobbies',
@@ -2592,7 +2597,7 @@ import_cleanup:"Import was not saved. New unlinked media could not be removed an
   editing_label:'✏️ Editing:',back_today:'← Today',
   streak_current:'Current',streak_record:'Record',streak_start:'Streak start',streak_total:'Total days',
   btn_save_cs:'✓ Save',btn_cancel_cs:'✗ Cancel',
-  habit_daily:'Daily',habit_goal_weekly:'Weekly goal',habit_times_week:'How many times per week?',habit_edit_title:'Edit habit',habit_new_title:'New habit',habit_save:'Save',settings_cover_btn:'🖼️ Choose cover',settings_cover_remove:'🗑️ Remove cover',settings_group_export:'📤 Export',settings_group_import:'📥 Import',settings_group_danger:'Delete data',ai_history:'Historical AI summaries',settings_export:'📤 Export entire journal',settings_export_period_lbl:'📆 Period',settings_export_period_btn:'📤 Export this period',settings_import:'📥 Import entries',settings_export_voice:'🎙️ Export voice notes',settings_import_voice:'📥 Import voice notes',settings_clear:'🗑️ Clear all data',settings_gemini_sub:'AI uses Google Gemini: text is sent only after confirmation. Internet required.',settings_gemini_link:'Get API key',settings_gemini_save:'Save key',settings_footer:'Entries stored locally · AI uses an external service · Version 78.3.1',habit_daily:'Daily',habit_times:'× per week',
+  habit_daily:'Daily',habit_goal_weekly:'Weekly goal',habit_times_week:'How many times per week?',habit_edit_title:'Edit habit',habit_new_title:'New habit',habit_save:'Save',settings_cover_btn:'🖼️ Choose cover',settings_cover_remove:'🗑️ Remove cover',settings_group_export:'📤 Export',settings_group_import:'📥 Import',settings_group_danger:'Delete data',ai_history:'Historical AI summaries',settings_export:'📤 Export entire journal',settings_export_period_lbl:'📆 Period',settings_export_period_btn:'📤 Export this period',settings_import:'📥 Import entries',settings_export_voice:'🎙️ Export voice notes',settings_import_voice:'📥 Import voice notes',settings_clear:'🗑️ Clear all data',settings_gemini_sub:'AI uses Google Gemini: text is sent only after confirmation. Internet required.',settings_gemini_link:'Get API key',settings_gemini_save:'Save key',settings_footer:'Entries stored locally · AI uses an external service · Version 78.3.2',habit_daily:'Daily',habit_times:'× per week',
   em_modal_title:'Add custom emotion',em_example_ph:'E.g.: inspired 🚀',
   em_type_lbl:'Emotion type (for mood chart):',
   em_pos:'😊 Positive',em_neu:'😐 Neutral',em_neg:'😔 Negative',
@@ -6523,7 +6528,7 @@ function _voiceMime(){
 // ═══ UNIFIED DIALOGS & ERRORS ═══
 // One window (same look as the info slider, no picture) for errors, warnings, summaries and confirmations.
 // All text goes in via textContent, never as HTML.
-const APP_VERSION='78.3.1';
+const APP_VERSION='78.3.2';
 const _errLog=[];
 function _redact(s){
   return String(s==null?'':s).replace(/([?&]key=)[^&\s"']+/gi,'$1***').replace(/AIza[0-9A-Za-z_\-]{20,}/g,'AIza***');
@@ -8808,9 +8813,7 @@ function genIdeaId(){
 
 function ideaChildAllowance(node,depth){
   if(depth>1)return {allowed:false,reason:'idea_child_depth'};
-  let owner=findIdeaNode(node.id);
-  while(owner&&owner.parentId!==null)owner=findIdeaNode(owner.parentId);
-  const count=indexIdeas([owner?.node||node]).size-1;
+  const count=node.children?.length||0;
   return {allowed:count<IDEA_CHILD_LIMIT,reason:'idea_child_max',count};
 }
 
@@ -9327,13 +9330,13 @@ function renderIdeaNodeCard(node,en,depth,view=null){
   html+=`<div class="ibank-meta">${view&&!view.matches.has(id)?esc(t(depth===0?'idea_context':'idea_subidea_context'))+' · ':''}${node.date?fmtBig(node.date):''}${p.total?` · ${p.done}/${p.total} ${en?'subtasks':'підпунктів'}`:''}${hasKids?` · ${childCount} ${childWord}`:''}</div>`;
   if(m.tags.length){html+=`<div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:4px">${m.tags.map(t=>{return `<span style="font-size:9px;padding:1px 6px;border-radius:var(--rf);background:var(--off);color:var(--txm);border:1px solid var(--bdr)">${esc(t)}</span>`;}).join('')}</div>`;}
   html+=`<div class="ibank-actions${depth>=2?' idea-leaf-actions':''}">`;
-  if(depth===0&&st==='active') html+=`<button class="ibank-act pend" data-id="${esc(id)}" data-action="pending">${en?'Postpone':'Відкласти'}</button>`;
-  if(depth===0&&st==='pending') html+=`<button class="ibank-act ret" data-id="${esc(id)}" data-action="active">${en?'Return':'Повернути'}</button><button class="ibank-act" data-id="${esc(id)}" data-action="done">${en?'Complete':'Завершити'}</button>`;
-  if(depth===0&&st==='done') html+=`<button class="ibank-act ret" data-id="${esc(id)}" data-action="active">${en?'Return':'Повернути'}</button>`;
+  if(depth<=1&&st==='active') html+=`<button class="ibank-act pend" data-id="${esc(id)}" data-action="pending">${en?'Postpone':'Відкласти'}</button>`;
+  if(depth<=1&&st==='pending') html+=`<button class="ibank-act ret" data-id="${esc(id)}" data-action="active">${en?'Return':'Повернути'}</button><button class="ibank-act" data-id="${esc(id)}" data-action="done">${en?'Complete':'Завершити'}</button>`;
+  if(depth<=1&&st==='done') html+=`<button class="ibank-act ret" data-id="${esc(id)}" data-action="active">${en?'Return':'Повернути'}</button>`;
   if(allowance.allowed)html+=`<button class="ibank-act idea-add-child-btn" data-addchild="${esc(id)}" aria-label="${en?'Add sub-idea':'Додати під-ідею'}">+</button>`;
   html+=`<button class="ibank-act ibank-del" data-id="${esc(id)}" data-action="delete" aria-label="${en?'Delete idea':'Видалити ідею'}">✕</button>`;
   html+=`</div></div></div>`;
-  if(depth===0&&!allowance.allowed)html+='<div class="idea-child-limit">'+esc(t(allowance.count===IDEA_CHILD_LIMIT?'idea_child_full':'idea_child_legacy'))+'</div>';
+  if(depth<=1&&!allowance.allowed)html+='<div class="idea-child-limit">'+esc(t(allowance.count===IDEA_CHILD_LIMIT?'idea_child_full':'idea_child_legacy'))+'</div>';
   if(allowance.allowed){
   html+=`<div class="idea-addchild-row" id="idea-addchild-row-${esc(id)}" style="display:none;margin-top:var(--s2);margin-left:${depth>0?'28px':'8px'};gap:var(--s2)">`;
   html+=`<input type="text" class="txt-input idea-addchild-input" id="idea-addchild-input-${esc(id)}" placeholder="${en?'New sub-idea...':'Нова під-ідея...'}" style="flex:1">`;

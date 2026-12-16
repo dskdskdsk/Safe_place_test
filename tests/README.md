@@ -193,3 +193,10 @@ month names and tag-only reset, arrow edge taps/keyboard at four widths and two
 themes, archive revisions/reload, and the extra nesting level with a shared
 five-descendant limit. Contexts enable touch. Earlier stage-D expectations for
 the removed general reset button are updated without rerunning the full suite.
+
+
+78.3.2 uses `python tests/ideas7832.py` for four focused scenarios.
+They cover per-parent five-child limits with three total levels, independent
+first-level postponement, 22px action buttons and the 28×26 arrow target at four
+widths in both themes, and quota rollback/retry when adding inside a full main
+idea. Older limit and geometry expectations are updated to the current rules.

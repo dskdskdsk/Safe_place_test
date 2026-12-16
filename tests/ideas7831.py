@@ -71,8 +71,8 @@ def arrow(p,c):
   for dark in [False,True]:
    ev(p,"dark=>{applyTheme(dark);if(!rootIdeas()[0].collapsed)toggleIdeaCollapsed('p');renderIdeaBank(q('#ibank-inner'))}",dark)
    button=p.locator('[data-toggle-collapse=p]')
-   r=button.bounding_box();check(r['width']==44 and r['height']==36,[width,dark,r])
-   button.tap(position={'x':2,'y':18})
+   r=button.bounding_box();check(r['width']==28 and r['height']==26,[width,dark,r])
+   button.tap(position={'x':2,'y':13})
    check(button.get_attribute('aria-expanded')=='true' and ev(p,"!rootIdeas()[0].collapsed&&ideaDetailId===null"))
    button.press('Enter');check(button.get_attribute('aria-expanded')=='false')
    button.press('Space');check(button.get_attribute('aria-expanded')=='true')
@@ -81,7 +81,7 @@ def arrow(p,c):
   ev(p,"lang=>{S.settings.lang=lang;applyI18n();renderIdeaBank(q('#ibank-inner'))}",lang)
   check(button.get_attribute('aria-label')==('Згорнути підідеї' if lang=='uk' else 'Collapse sub-ideas'))
  p.locator('#ibank-dash-card').screenshot(path=str(OUT/'ideas7831-arrow.png'))
- return '44×36 arrow target at four widths and two themes, edge tap and Enter/Space toggle without opening details, localized labels'
+ return '28×26 arrow target at four widths and two themes, edge tap and Enter/Space toggle without opening details, localized labels'
 
 def archive(p,c):
  ready(p)
@@ -105,13 +105,18 @@ def hierarchy(p,c):
  p.locator('[data-addchild="'+sub+'"]').click();p.locator('#idea-addchild-input-'+sub).fill('Detail');p.locator('[data-addchild-save="'+sub+'"]').click()
  leaf=ev(p,"rootIdeas()[0].children[0].children[0].id")
  check(p.locator('[data-addchild="'+leaf+'"]').count()==0)
- check(p.locator('.ibank-item[data-id="'+sub+'"] [data-action=pending]').count()==0)
+ check(p.locator('.ibank-item[data-id="'+sub+'"] [data-action=pending]').count()==1)
  check(p.locator('.ibank-item[data-id="'+leaf+'"] .ibank-actions button').count()==1)
  check(p.locator('.ibank-item[data-id="'+leaf+'"] .ibank-check').count()==1)
  check(ev(p,"id=>{const before=localStorage.getItem(SK);return !addChildIdea(id,'too deep')&&localStorage.getItem(SK)===before}",leaf))
  ev(p,"id=>{addChildIdea(id,'Detail 2');addChildIdea('p','Other');addChildIdea(id,'Detail 3')}",sub)
- check(ev(p,"indexIdeas(rootIdeas()).size===6&&!addChildIdea('p','six')"))
- check(not p.locator('[data-addchild]').count())
+ check(ev(p,"""id=>{
+ if(indexIdeas(rootIdeas()).size!==6||!addChildIdea('p','Third child'))return false;
+ while(rootIdeas()[0].children.length<5)addChildIdea('p','Another child');
+ while(findIdeaNode(id).node.children.length<5)addChildIdea(id,'Another detail');
+ return !addChildIdea('p','sixth')&&!addChildIdea(id,'sixth');
+ }""",sub))
+ check(not p.locator('[data-addchild=p]').count() and not p.locator('[data-addchild="'+sub+'"]').count())
  # Filtered ancestor names use ordinary main/sub-idea labels.
  ev(p,"id=>{setIdeaStatus(id,'done');selectIbankView(q('#ibank-inner'),{tab:'done'})}",leaf)
  check('Основна ідея' in p.locator('.ibank-item[data-id=p] .ibank-meta').inner_text())
@@ -120,7 +125,7 @@ def hierarchy(p,c):
  ev(p,"()=>setIdeaStatus('p','done')")
  check(ev(p,"[...indexIdeas(rootIdeas()).keys()].every(id=>ideaStatus(id)==='done')"))
  p.locator('#ibank-dash-card').screenshot(path=str(OUT/'ideas7831-hierarchy.png'))
- return 'One extra nested level, five descendants per root across branches, no further plus, quiet delete-only leaf actions, completion includes leaves'
+ return 'One extra nested level, five direct children per parent, no further plus, quiet delete-only leaf actions, completion includes leaves'
 
 with sync_playwright() as pw:
  browser=pw.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])

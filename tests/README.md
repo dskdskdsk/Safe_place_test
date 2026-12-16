@@ -171,3 +171,17 @@ with four widths in both themes and UA/EN. Idea editor selectors in the older
 structure and AI scope remain unchanged. Session drafts end on reload.
 For offline upgrade from stage B run
 `PWA_UPGRADE_BASE=ee08af1274e86b87a22675bed926f9b3c95b8456 python tests/pwa_upgrade.py`.
+
+
+78.3 bank limits, calendar periods and descendant filtering use
+`python tests/ideas783.py`. Eight scenarios cover five-child/two-level input,
+pre-limit archives, pure selection with AND/OR filters, parent context and
+temporary expansion, stale tags, 11→10 and 6→5 pagination, bank field drafts,
+import conflicts/cancellation/quota/races/voice-only restore, wipe/undo and
+four widths in two themes/languages. Period cases include Monday afternoon,
+Sunday morning, year/leap-month boundaries and Kyiv/New York DST. The
+78.0/78.1 legacy depth/deletion fixtures intentionally bypass the new creation
+limit to retain old-archive coverage. The storage validator still allows its
+original 100-level safety bound.
+For offline upgrade run
+`PWA_UPGRADE_BASE=04279738644208a9b2ed07c3ece86078bab77cc1 python tests/pwa_upgrade.py`.

@@ -249,9 +249,14 @@ def confirmation(page, ctx):
 def depth(page, ctx):
     ready(page)
     page.evaluate("""() => {
+      // Existing archive fixture. UI creation now stops at one sub-idea level.
       let node=addRootIdea('Root');
-      for(let i=1;i<=100;i++)node=addChildIdea(node.id,'Depth '+i);
-      if(!node||addChildIdea(node.id,'Too deep'))throw Error('writer depth mismatch');
+      for(let i=1;i<=100;i++){const child=createIdea('Depth '+i,node.date);node.children.push(child);node=child;}
+      if(!markNow()||addChildIdea(node.id,'Too deep'))throw Error('legacy compatibility mismatch');
+      const invalid=structuredClone(S);let end=invalid.ideaTree.roots[0];
+      while(end.children.length)end=end.children[0];end.children.push(createIdea('101',end.date));
+      let rejected=false;try{validateJournal(invalid)}catch{rejected=true}
+      if(!rejected)throw Error('archive safety depth removed');
     }""")
     page.reload()
     ready(page)

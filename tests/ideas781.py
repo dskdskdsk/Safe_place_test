@@ -8,6 +8,12 @@ exec(src[:src.index('with sync_playwright() as pw:')], globals())
 def ready(p):
     p.wait_for_function('_writeReady && !_storageBlocked')
     p.evaluate("""() => {
+      // Synthetic pre-limit archives still need nested deletion/undo coverage.
+      window.legacyChild=(id,text)=>{
+        let child;
+        if(!commitIdeaChange(({node})=>{child=createIdea(text,node.date);node.children.push(child);node.collapsed=false;},{id,addedChildTo:id}))throw Error('fixture write');
+        return child;
+      };
       window.q = selector => document.querySelector(selector);
       window.click = selector => q(selector).click();
       window.assertIdea = (condition, msg) => {if(!condition)throw Error(msg)};
@@ -206,7 +212,7 @@ def confirmation(p, ctx):
     ready(p)
     p.evaluate("""() => {
       const root=addRootIdea('Plan <b>safe</b>'), child=addChildIdea(root.id,'child');
-      const nested=addChildIdea(child.id,'deeper');
+      const nested=legacyChild(child.id,'deeper');
       for(const id of [root.id,child.id,nested.id])changeIdeaMeta(id,m=>m.subtasks.push({text:'check',done:true}));
       toggleIdeaCollapsed(root.id);
     }""")
@@ -266,7 +272,7 @@ def undo_position(p, ctx):
     ready(p)
     p.evaluate("""() => {
       const first=addRootIdea('same'), second=addRootIdea('same'), third=addRootIdea('same');
-      const sub=addChildIdea(second.id,'sub'),leaf=addChildIdea(sub.id,'leaf');
+      const sub=addChildIdea(second.id,'sub'),leaf=legacyChild(sub.id,'leaf');
       setIdeaStatus(second.id,'done');setIdeaStatus(sub.id,'pending');
       changeIdeaMeta(leaf.id,m=>{m.tags.push('leaf');m.subtasks.push({text:'ok',done:true})});
       toggleIdeaCollapsed(sub.id);
@@ -330,7 +336,7 @@ def zip_roundtrip(p, ctx):
     p.evaluate("""async () => {
       const left=addRootIdea('duplicate'),root=addRootIdea('duplicate'),right=addRootIdea('other');
       const child=addChildIdea(root.id,'private-child');
-      const leaf=addChildIdea(child.id,'private-leaf');
+      const leaf=legacyChild(child.id,'private-leaf');
       const ids=[root.id,child.id,leaf.id];
       setIdeaStatus(root.id,'pending');setIdeaStatus(child.id,'done');
       changeIdeaMeta(leaf.id,m=>{m.tags.push('private-tag');m.subtasks.push({text:'private-step',done:true})});

@@ -244,3 +244,10 @@ ID-based anchoring and scroll position, search, drafts, deletion/undo,
 export/reload, four widths, two themes and UA/EN. The previous tag-area check
 now expects no scroll hint. Older fixed five-root pagination expectations
 must follow the accepted four-root and measured-height rules.
+
+78.6 uses `python tests/ideas786.py` for eight focused detail-editor scenarios.
+Contexts enable touch. Checks cover an explicit existing-tag picker, global
+rename/merge, stable step IDs, duplicate text and neighbor deletion, drafts,
+quota rollback/retry, old/full/period ZIP compatibility, mobile layouts and
+untouched legacy text. For an offline upgrade run
+`PWA_UPGRADE_BASE=b83792f python tests/pwa_upgrade.py`.

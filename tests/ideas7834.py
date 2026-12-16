@@ -14,7 +14,7 @@ def limits(p,c):
  const before=localStorage.getItem(SK),leaf=findIdeaNode(sub).node.children[0];
  return !addChildIdea(sub,'Ninth')&&!addChildIdea('p','Sixth')&&!addChildIdea(leaf.id,'Fourth level')&&before===localStorage.getItem(SK);
  }"""))
- for lang,labels in [('uk',['Додано всі 5 підідей','Додано всі 8 підідей']),('en',['All 5 sub-ideas added','All 8 sub-ideas added'])]:
+ for lang,labels in [('uk',['Додано всі 5 під-ідей','Додано всі 8 під-ідей']),('en',['All 5 sub-ideas added','All 8 sub-ideas added'])]:
   ev(p,"lang=>{S.settings.lang=lang;applyI18n();renderIdeaBank(q('#ibank-inner'))}",lang)
   check(p.locator('.idea-child-limit').all_text_contents()==labels)
  ev(p,"()=>deleteIdeaById(findIdeaNode(sub).node.children[0].id)")

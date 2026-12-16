@@ -229,3 +229,10 @@ keyboard access, drafts, completion scroll position, and tag focus/scroll.
 Layouts include 20, 100 and 300 distinct tags, four phone widths, both themes
 and UA/EN. No Gemini requests are made. Older stage-E selectors now account
 for the collapsible filters and the separate search toolbar.
+
+78.5.1 uses `python tests/ideas7851.py` for four focused scenarios, with
+mouse and touch contexts. They cover backdrop dismissal without activating
+underlying cards, root-owned tabs with local child completion, saved progress
+through export/reload, and bounded tag areas at four widths in both themes.
+Earlier capacity labels and the stage-E status fixture use the accepted
+hyphenated Ukrainian spelling and root-owned tabs.

@@ -91,7 +91,7 @@ def filters(p,c):
  ev(p,"""async()=>{
  const roots=Array.from({length:7},(_,i)=>node('top'+i,[node('match'+i)]));
  roots[0].children[0].date=addDaysKey(TODAY,-90);
- await seed(roots,{match1:'done'},{match0:{tags:['filter']},match1:{tags:['filter']}});
+ await seed(roots,{top1:'done'},{match0:{tags:['filter']},match1:{tags:['filter']}});
  tap('#ibank-search-toggle');
  }""")
  field=p.locator('#ibank-search');field.fill('match')

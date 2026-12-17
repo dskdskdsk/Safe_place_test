@@ -258,3 +258,26 @@ confirmation reset and expiry, inline five-second undo, independent tag
 assignments, storage failure, global rename while undo is pending, branch
 removal/restore and reload. Stage-78.6 selectors now use double-click and
 expect the two redundant captions to be absent.
+
+## 78.7.1 · Period ZIP and day-summary privacy
+
+Use clean local profiles and synthetic data. Gemini is stubbed.
+
+```sh
+python tests/ideas7871.py
+python tests/ideas780.py
+python tests/ideas784.py
+python tests/roundtrip.py
+python tests/connections.py
+TEST_OPTIONAL_FEATURES=1 python tests/import769.py
+TEST_OPTIONAL_FEATURES=1 python tests/privacy768.py
+PWA_UPGRADE_BASE=3f6d327130a0bc552b20a50ef9d8ce330454bb90 python tests/pwa_upgrade.py
+PWA_UPGRADE_BASE=80a540e python tests/pwa_upgrade.py
+python tests/ideas_final_gaps.py
+```
+
+The last script covers both 78.7 stages. On 78.7.1 expect PASS for
+`gap_period_export` and `gap_recorded_as_child` and five outstanding
+78.7.2 cases (exit 1). In `connections.py` inspect the observations for
+an empty period error string and false childIncluded/metaIncluded values
+before and after each restore. The 400-day streak is a separate observation.

@@ -14,8 +14,9 @@ def observations(p,c):
   child='a0' if depth==1 else 'd0'
   rem=p.locator('[data-action=delete][data-id='+child+']')
   rem.click();rem.click()
-  p.locator('[data-addchild='+owner+']').click();p.locator('#idea-addchild-input-'+owner).fill('New');p.locator('[data-addchild-save='+owner+']').click()
+  check(not p.locator('[data-addchild='+owner+']').count(),'deleted place must remain reserved')
   if p.locator('#undo-toast.show').count():p.locator('#undo-btn').click(timeout=1600)
+  check(ev(p,'id=>findIdeaNode(id).node.children.length',owner)==(5 if depth==1 else 8))
   print('limit'+str(depth),ev(p,"""id=>({children:findIdeaNode(id).node.children.map(n=>n.text),label:findAll('.idea-child-limit').map(x=>x.innerText),onDisk:indexIdeas(JSON.parse(localStorage.getItem(SK)).ideaTree.roots).get(id).node.children.length})""",owner))
  ev(p,"""async()=>{await seed([node('left'),node('right')],{},{left:{tags:['Work','Project'],subtasks:[{id:'one',text:'Task 1',done:true}]},right:{tags:['Project']}});openIdeaDetail('left')}""")
  p.locator('[data-tag-edit=Project]').dblclick()
@@ -54,3 +55,5 @@ with sync_playwright() as pw:
  for fn in [paths,observations,case_import]:run('ideas783_'+fn.__name__,['Additional'],fn)
  browser.close()
 server.shutdown()
+
+raise SystemExit(any(r['status']=='FAIL' or r.get('pageErrors') for r in results))

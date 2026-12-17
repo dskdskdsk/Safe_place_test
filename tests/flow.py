@@ -13,7 +13,8 @@ def observations(p,c):
  p.locator('#idea-addchild-input-p2').fill('NEW ON 4th')
  p.locator('[data-addchild-save=p2]').click()
  print('after add',ev(p,"[pageInfo(),findIdeaNode('p2').node.children[0].text]"))
- p.locator('.ibank-pg-btn[data-dir="1"]').click()
+ check(ev(p,"bankIds().includes('p2')&&ibankPage===1"),'new branch must remain visible')
+ p.locator('.ibank-pg-btn[data-dir="-1"]').click()
  print('next page',ev(p,'pageInfo()'))
  ev(p,"async()=>await seed([node('p',[node('s')])],{},{p:{tags:['Same']},s:{tags:['Same']}})")
  p.wait_for_timeout(500)
@@ -46,3 +47,5 @@ with sync_playwright() as pw:
  run('observations',['Manual probes'],observations)
  browser.close()
 server.shutdown()
+
+raise SystemExit(any(r['status']=='FAIL' or r.get('pageErrors') for r in results))

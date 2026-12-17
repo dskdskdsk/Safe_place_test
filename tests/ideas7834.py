@@ -18,7 +18,7 @@ def limits(p,c):
   ev(p,"lang=>{S.settings.lang=lang;applyI18n();renderIdeaBank(q('#ibank-inner'))}",lang)
   check(p.locator('.idea-child-limit').all_text_contents()==labels)
  ev(p,"()=>deleteIdeaById(findIdeaNode(sub).node.children[0].id)")
- check(p.locator('[data-addchild="'+ev(p,'sub')+'"]').count()==1)
+ check(p.locator('[data-addchild="'+ev(p,'sub')+'"]').count()==0)
  p.locator('#undo-btn').click();check(ev(p,"findIdeaNode(sub).node.children.length===8"))
  check(not p.locator('[data-addchild="'+ev(p,'sub')+'"]').count())
  return 'Main idea stays at five, sub-idea accepts eight, ninth/fourth-level rejected without writes, localized 5/8 labels, delete/undo restores capacity'

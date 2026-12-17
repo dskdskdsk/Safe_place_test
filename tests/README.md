@@ -281,3 +281,13 @@ The last script covers both 78.7 stages. On 78.7.1 expect PASS for
 78.7.2 cases (exit 1). In `connections.py` inspect the observations for
 an empty period error string and false childIncluded/metaIncluded values
 before and after each restore. The 400-day streak is a separate observation.
+
+## 78.7.2 · Ideas interaction and undo
+
+Run `python tests/ideas7872.py` for independent step/tag undo, duplicate step
+identity and metadata, quota retry, draft/timer, import/wipe invalidation,
+capacity reservation/expiry, legacy oversized trees, canonical tag renames,
+Enter/plus branch anchoring and paragraph/URL layout at four widths in both
+languages and themes. All seven `ideas_final_gaps.py` checks should now pass.
+The 78.3 and 78.3.4 checks expect a deleted child's place to stay reserved
+while undo is offered. After five seconds the place becomes available.

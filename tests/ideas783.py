@@ -28,9 +28,9 @@ def limits(p,c):
   return !addChildIdea('p','six')&&JSON.stringify(S)===before&&localStorage.getItem(SK)===disk;
  }"""))
  ev(p,"()=>deleteIdeaById(rootIdeas()[0].children[0].id)")
- check(p.locator('[data-addchild=p]').count()==1)
+ check(p.locator('[data-addchild=p]').count()==0)
  p.locator('#undo-btn').click();check(not p.locator('[data-addchild=p]').count())
- return 'Five direct sub-ideas, own parent limit, denied writes immutable, delete restores plus and undo restores limit'
+ return 'Five direct sub-ideas, own parent limit, denied writes immutable, delete reserves capacity and undo restores limit'
 
 def periods(p,c):
  ready(p)

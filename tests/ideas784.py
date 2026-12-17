@@ -95,9 +95,12 @@ def filters(p,c):
  tap('#ibank-search-toggle');
  }""")
  field=p.locator('#ibank-search');field.fill('match')
- check(ev(p,"ibankView.pages===2&&bankIds().length===10"))
- p.locator('#ibank-inner [data-dir="1"]').click()
- check(ev(p,"bankIds().join()==='top0,match0'"))
+ check(ev(p,"ibankView.pages>1&&ibankView.pageGroups.every(g=>g.length<=4)"))
+ visited=ev(p,"bankIds()")
+ while not p.locator('#ibank-inner [data-dir="1"]').is_disabled():
+  p.locator('#ibank-inner [data-dir="1"]').click()
+  visited+=ev(p,"bankIds()")
+ check(visited==[s+str(i) for i in [6,5,4,3,2,0] for s in ['top','match']],visited)
  field.fill('match6');check(ev(p,"ibankPage===0&&bankIds().join()==='top6,match6'"))
  field.fill('match');p.locator('#ibank-filter-toggle').click();p.locator('.idea-filter-chip').click()
  check(ev(p,"bankIds().join()==='top0,match0'"))

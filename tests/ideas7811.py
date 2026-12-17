@@ -25,7 +25,9 @@ def via_bank(p, draft=None):
     p.wait_for_selector('#ibank-dash-card')
     if p.locator('#ibank-dash-card.mood-collapsed').count():
         p.locator('.ibank-dash-head').click()
+    p.locator('#ibank-filter-toggle').click()
     p.locator('#ibank-inner [data-ip=all]').click()
+    p.locator('#ibank-filter-toggle').click()
     p.locator('.ibank-body[data-open]').click()
     p.locator('#idea-detail-text-view').click()
     p.locator('#idea-edit-textarea').fill('Нова назва')

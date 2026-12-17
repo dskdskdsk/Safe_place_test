@@ -47,7 +47,9 @@ def dashboard(p):
     p.wait_for_selector('#ibank-dash-card')
     if p.locator('#ibank-dash-card.mood-collapsed').count():
         p.locator('.ibank-dash-head').click()
+    p.locator('#ibank-filter-toggle').click()
     p.locator('#ibank-inner [data-ip=all]').click()
+    p.locator('#ibank-filter-toggle').click()
 
 
 def add_retry(p, ctx):
@@ -149,7 +151,9 @@ def details_retry(p, ctx):
       assertIdea(m.tags.join()==='existing,New tag'&&m.subtasks.length===1&&m.subtasks[0].done,'metadata retry');
       assertIdea(q('#idea-list .etxt').textContent==='Edited'&&q('.ibank-meta').textContent.includes('1/1'),'views');
       for(const sel of ['.idea-tag-del','[data-stdel]']){
+        if(sel==='.idea-tag-del')click(sel);
         fault(()=>click(sel),sel);
+        if(sel==='.idea-tag-del')click(sel);
         click(sel);
       }
       assertIdea(getIdeaMeta(id).tags.join()==='New tag'&&!getIdeaMeta(id).subtasks.length,'delete retry');
@@ -424,7 +428,7 @@ def views(p, ctx):
       editIdeaText(root.id,'Updated title');
       checkViews(1,'Updated title');
       changeIdeaMeta(root.id,m=>m.tags.push('single-tag'));
-      click('.idea-filter-chip');
+      click('#ibank-filter-toggle');click('.idea-filter-chip');
       deleteIdeaById(child.id);
       assertIdea(!q('.idea-arrow')&&ideaTagFilter.length===1,'parent count');
       deleteIdeaById(root.id);
@@ -508,6 +512,7 @@ def bank_preferences(p, ctx):
     p.evaluate("""async () => {
       await buildBank();
       fault(()=>click('#ibank-inner [data-tab=done]'),'tab');
+      click('#ibank-filter-toggle');
       fault(()=>click('#ibank-inner [data-ip=year]'),'period');
       fault(()=>click('.ibank-dash-head'),'collapse bank');
       assertIdea(ibankPeriod==='all'&&ibankTab==='active'&&!S.dashCollapsed.ibank,'preference rollback');

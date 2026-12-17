@@ -50,19 +50,23 @@ def months_and_tags(p,c):
  return true;
  }"""))
  ev(p,"()=>seed([node('p')],{},{p:{tags:['x']}})")
+ p.locator('#ibank-filter-toggle').click()
  for period in ['week','month','year','all']:
-  p.locator('[data-ip='+period+']').click();check(not p.locator('.ibank-reset-filters').count())
+  p.locator('[data-ip='+period+']').click()
+  check(bool(p.locator('#ibank-clear-selection').count())==(period!='all'))
  p.locator('[data-ip=month]').click();p.locator('#ibank-prev').click()
  p.locator('.idea-filter-chip').click()
- check(p.locator('.ibank-reset-filters').inner_text()=='Clear tags')
+ check(p.locator('#ibank-clear-selection').inner_text()=='Clear')
  before=ev(p,'[JSON.stringify(S.ibankState),localStorage.getItem(SK)]')
- p.locator('.ibank-reset-filters').click()
+ p.locator('.idea-filter-chip').click()
  check(ev(p,"!ideaTagFilter.length&&ibankPeriod==='month'&&ibankPeriodOffset===-1&&ibankTab==='active'"))
  check(ev(p,'[JSON.stringify(S.ibankState),localStorage.getItem(SK)]')==before)
- check(not p.locator('.ibank-reset-filters').count())
  ev(p,"()=>{S.settings.lang='uk';ideaTagFilter=['x'];renderIdeaBank(q('#ibank-inner'))}")
- check(p.locator('.ibank-reset-filters').inner_text()=='Скинути мітки')
- return 'All 12 full capitalized months in UA/EN, tag-reset only for selected tags, clearing tags preserves status and period without a write'
+ check(p.locator('#ibank-clear-selection').inner_text()=='Скинути')
+ p.locator('#ibank-clear-selection').click()
+ check(ev(p,"!ideaTagFilter.length&&ibankPeriod==='all'&&ibankPeriodOffset===0&&ibankTab==='active'"))
+ check(not p.locator('#ibank-clear-selection').count())
+ return '12 months UA/EN, tag deselect keeps period, common clear resets period/tags'
 
 def arrow(p,c):
  ready(p);ev(p,"async()=>{const root=node('p',[node('a')]);root.collapsed=true;await seed([root])}")
@@ -79,7 +83,7 @@ def arrow(p,c):
    check(ev(p,'document.body.scrollWidth<=innerWidth+1'))
  for lang in ['uk','en']:
   ev(p,"lang=>{S.settings.lang=lang;applyI18n();renderIdeaBank(q('#ibank-inner'))}",lang)
-  check(button.get_attribute('aria-label')==('Згорнути підідеї' if lang=='uk' else 'Collapse sub-ideas'))
+  check(button.get_attribute('aria-label')==('Згорнути під-ідеї' if lang=='uk' else 'Collapse sub-ideas'))
  p.locator('#ibank-dash-card').screenshot(path=str(OUT/'ideas7831-arrow.png'))
  return '28×26 arrow target at four widths and two themes, edge tap and Enter/Space toggle without opening details, localized labels'
 
@@ -118,9 +122,9 @@ def hierarchy(p,c):
  }""",sub))
  check(not p.locator('[data-addchild=p]').count() and not p.locator('[data-addchild="'+sub+'"]').count())
  # Filtered ancestor names use ordinary main/sub-idea labels.
- ev(p,"id=>{setIdeaStatus(id,'done');selectIbankView(q('#ibank-inner'),{tab:'done'})}",leaf)
+ ev(p,"id=>{setIdeaStatus(id,'done');ibankSearch='Detail';selectIbankView(q('#ibank-inner'),{tab:'active'})}",leaf)
  check('Основна ідея' in p.locator('.ibank-item[data-id=p] .ibank-meta').inner_text())
- check('Підідея' in p.locator('.ibank-item[data-id="'+sub+'"] .ibank-meta').inner_text())
+ check('Під-ідея' in p.locator('.ibank-item[data-id="'+sub+'"] .ibank-meta').inner_text())
  # Completing the parent includes the extra level and persists every status.
  ev(p,"()=>setIdeaStatus('p','done')")
  check(ev(p,"[...indexIdeas(rootIdeas()).keys()].every(id=>ideaStatus(id)==='done')"))

@@ -27,6 +27,9 @@ def postpone(p,c):
  p.locator('.ibank-item[data-id=a] [data-action=pending]').click()
  check(ev(p,"ideaStatus('a')==='pending'&&ideaStatus('p')==='active'&&ideaStatus('leaf')==='active'&&ideaDetailId===null"))
  p.locator('[data-tab=pending]').click()
+ check(ev(p,"!bankIds().length"))
+ p.locator('[data-tab=active]').click()
+ check(ev(p,"bankIds().join()==='p,a,leaf,b'"))
  p.locator('.ibank-item[data-id=a] [data-action=active]').click()
  check(ev(p,"ideaStatus('a')==='active'&&ideaStatus('leaf')==='active'"))
  return 'First-level sub-idea can postpone/return independently, last level has only delete and completion checkbox'

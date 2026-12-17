@@ -22,7 +22,7 @@ def limits(p,c):
  for i in range(5):
   p.locator('[data-addchild=p]').click();p.locator('#idea-addchild-input-p').fill('Child '+str(i));p.locator('[data-addchild-save=p]').click()
  check(not p.locator('[data-addchild=p]').count())
- check(p.locator('.idea-child-limit').inner_text()=='Додано всі 5 підідей')
+ check(p.locator('.idea-child-limit').inner_text()=='Додано всі 5 під-ідей')
  check(ev(p,"""()=>{
   const before=JSON.stringify(S),disk=localStorage.getItem(SK),child=rootIdeas()[0].children[0];
   return !addChildIdea('p','six')&&JSON.stringify(S)===before&&localStorage.getItem(SK)===disk;
@@ -60,48 +60,48 @@ def filtering(p,c):
  delete roots[2].date;
  await seed(roots,{p:'active',c:'done',d:'done',x:'done',other:'done'},{c:{tags:['a']},d:{tags:['b']},x:{tags:['a']},other:{tags:['z']}});
  const before=JSON.stringify(S),disk=localStorage.getItem(SK);
- const view=queryIdeaBank(S,{tab:'done',period:'week',anchor:'2026-12-14',tags:['a','b']});
+ const view=queryIdeaBank(S,{tab:'active',period:'week',anchor:'2026-12-14',tags:['a','b']});
  if(view.matches.size!==2||view.groups.length!==1||view.groups[0].id!=='p'||view.visible.size!==3||!view.forcedOpen.has('p'))return false;
  if(view.visible.has('x')||view.matches.has('p'))return false;
  if(queryIdeaBank(S,{tab:'active',period:'week',anchor:'2026-12-14'}).matches.has('undated'))return false;
  if(!queryIdeaBank(S,{tab:'active',period:'all'}).matches.has('undated'))return false;
  return before===JSON.stringify(S)&&disk===localStorage.getItem(SK);
  }"""))
- ev(p,"()=>{ibankTab='done';ideaTagFilter=['a','b'];renderIdeaBank(q('#ibank-inner'))}")
+ ev(p,"()=>{ibankTab='active';ideaTagFilter=['a','b'];renderIdeaBank(q('#ibank-inner'))}")
  check(ev(p,"bankIds().join()==='p,c,d,x'"))
  check(p.locator('[data-id=p].ibank-context').count()==1)
  return 'Status/date/tag AND, tag OR, descendant matches grouped once with ancestors, undated only all-time, pure query'
 
 def paths(p,c):
- ready(p);ev(p,"async()=>{const p=node('p',[node('c')]);p.collapsed=true;await seed([p],{c:'done'});tap('#ibank-inner [data-tab=done]')}")
+ ready(p);ev(p,"async()=>{const p=node('p',[node('c')]);p.collapsed=true;await seed([p],{c:'done'},{c:{tags:['match']}});tap('#ibank-filter-toggle');tap('.idea-filter-chip')}")
  check(ev(p,"bankIds().join()==='p,c'&&rootIdeas()[0].collapsed"))
  before=ev(p,'[JSON.stringify(S),localStorage.getItem(SK)]')
  p.locator('[data-toggle-collapse=p]').click();check(ev(p,"bankIds().join()==='p'"))
  p.locator('[data-toggle-collapse=p]').click();check(ev(p,"bankIds().join()==='p,c'"))
  check(ev(p,'[JSON.stringify(S),localStorage.getItem(SK)]')==before)
- p.locator('[data-tab=active]').click();check(ev(p,"rootIdeas()[0].collapsed&&bankIds().join()==='p'"))
- ev(p,"async()=>{const p=node('p',[node('c',[node('g')])]);p.collapsed=true;p.children[0].collapsed=true;await seed([p],{c:'done'})}")
+ p.locator('#ibank-clear-selection').click();check(ev(p,"rootIdeas()[0].collapsed&&bankIds().join()==='p'"))
+ ev(p,"async()=>{const p=node('p',[node('c',[node('g')])]);p.collapsed=true;p.children[0].collapsed=true;await seed([p],{c:'done'},{g:{tags:['match']}});tap('#ibank-filter-toggle');tap('.idea-filter-chip')}")
  check(ev(p,"bankIds().join()==='p,c,g'&&rootIdeas()[0].collapsed&&rootIdeas()[0].children[0].collapsed"))
  return 'Filtered paths open temporarily without journal writes, explicit collapse works, reset restores old collapse, legacy deeper context remains visible'
 
 def tags_and_pages(p,c):
  ready(p)
- ev(p,"()=>seed(Array.from({length:11},(_,i)=>node('p'+i)))")
- ev(p,"()=>{ibankPage=2;renderIdeaBank(q('#ibank-inner'))}")
+ ev(p,"()=>seed(Array.from({length:9},(_,i)=>node('p'+i)))")
+ ev(p,"()=>{ibankAnchorId=null;ibankPage=2;renderIdeaBank(q('#ibank-inner'))}")
  check(ev(p,"bankIds().join()==='p0'"));ev(p,"()=>deleteIdeaById('p0')")
  check(ev(p,'ibankPage===1'))
  p.locator('.ibank-pg-btn[data-dir="-1"]').click();check(ev(p,'ibankPage===0'))
- ev(p,"async()=>{await seed(Array.from({length:6},(_,i)=>node('p'+i)));ibankPage=1;renderIdeaBank(q('#ibank-inner'));deleteIdeaById('p0')}")
- check(ev(p,"ibankPage===0&&bankIds().length===5&&!q('.ibank-pg-btn')&&q('#stat-ideas .statnum').textContent==='5'&&q('#ibank-count').textContent==='5'"))
+ ev(p,"async()=>{await seed(Array.from({length:5},(_,i)=>node('p'+i)));ibankAnchorId=null;ibankPage=1;renderIdeaBank(q('#ibank-inner'));deleteIdeaById('p0')}")
+ check(ev(p,"ibankPage===0&&bankIds().length===4&&!q('.ibank-pg-btn')&&q('#stat-ideas .statnum').textContent==='4'&&q('#ibank-count').textContent==='4'"))
  ev(p,"()=>changeIdeaMeta('p1',m=>m.tags.push('only'))")
- p.locator('.idea-filter-chip').click();check(ev(p,"bankIds().join()==='p1'"))
+ p.locator('#ibank-filter-toggle').click();p.locator('.idea-filter-chip').click();check(ev(p,"bankIds().join()==='p1'"))
  ev(p,"()=>changeIdeaMeta('p1',m=>m.tags=[])")
- check(ev(p,"!ideaTagFilter.length&&!q('.idea-filter-chip')&&!q('.ibank-reset-filters')&&!!q('.ibank-filter-note')"))
+ check(ev(p,"!ideaTagFilter.length&&!q('.idea-filter-chip')&&!q('#ibank-clear-selection')&&!!q('.ibank-filter-note')"))
  p.locator('[data-tab=active]').click();check(not p.locator('.ibank-filter-note').count())
  p.locator('[data-tab=done]').click();check(p.locator('.ibank-empty').inner_text()=='За цими фільтрами ідей немає')
  p.locator('[data-tab=active]').click()
  ev(p,"()=>seed([])");check(p.locator('.ibank-empty').inner_text()=='Тут з’являться твої ідеї')
- return '11→10 and 6→5 pagination, first Back works, root counts, stale last tag reset, empty bank distinct from no matches'
+ return '9→8 and 5→4 pagination, first Back works, root counts, stale last tag reset, empty bank distinct from no matches'
 
 def drafts(p,c):
  ready(p);ev(p,"()=>seed([node('a'),node('b')])")
@@ -181,10 +181,10 @@ def legacy_and_responsive(p,c):
   p.set_viewport_size({'width':width,'height':844})
   for lang in ['uk','en']:
    for dark in [False,True]:
-    ev(p,"v=>{S.settings.lang=v.lang;applyI18n();applyTheme(v.dark);ibankTab='done';renderIdeaBank(q('#ibank-inner'))}",{'lang':lang,'dark':dark})
+    ev(p,"v=>{S.settings.lang=v.lang;applyI18n();applyTheme(v.dark);ibankTab='active';ibankSearch='Idea g';renderIdeaBank(q('#ibank-inner'))}",{'lang':lang,'dark':dark})
     check(ev(p,"document.body.scrollWidth<=innerWidth+1&&bankIds().join()==='p,c0,g'"),[width,lang,dark])
-    check(not p.locator('.ibank-reset-filters').count())
- ev(p,"()=>{S.settings.lang='uk';applyI18n();ibankTab='active';ibankPeriod='all';renderIdeaBank(q('#ibank-inner'))}")
+    check(not p.locator('#ibank-clear-selection').count())
+ ev(p,"()=>{S.settings.lang='uk';applyI18n();ibankTab='active';ibankPeriod='all';ibankSearch='';renderIdeaBank(q('#ibank-inner'))}")
  p.locator('#ibank-dash-card').screenshot(path=str(OUT/'ideas783-legacy.png'))
  return 'Pre-limit seven-child/deep archive remains viewable/editable/importable; filtered context and reset fit four widths, two themes and languages'
 

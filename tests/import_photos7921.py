@@ -35,7 +35,8 @@ def zip_shared_photos(p, ctx):
     dialog = p.locator('#err-dlg')
     warning = dialog.locator('#err-dlg-text').inner_text()
     check('Відсутні фото · 2' in warning and '14 грудня 2025' in warning and '· 2' in warning, warning)
-    check('10 грудня 2025' not in warning and 'Ідеї' not in warning and 'голосові' not in warning, warning)
+    check('10 грудня 2025' not in warning and 'голосові' not in warning and '· 0' not in warning, warning)
+    check('Записи й доступні файли відновляться' in warning and 'З архіву буде додано нові ідеї · 1' in warning, warning)
     more = dialog.locator('details')
     check('· 2' in more.locator('summary').inner_text())
     more.locator('summary').click()
@@ -50,13 +51,14 @@ def zip_shared_photos(p, ctx):
     p.wait_for_function("!_importBusy && document.getElementById('err-dlg-text')?.textContent.includes('Відновлено фото')")
     warning = dialog.locator('#err-dlg-text').inner_text()
     check('Відсутні фото · 2' in warning and '14 грудня 2025' in warning and 'Відновлено фото: 1' in warning, warning)
+    check('Посилання на відсутні файли залишилися в записах' in warning, warning)
     check(ev(p, """async()=>{
       const d=S.days['2025-12-14'];
       return d.photoIds.includes('shared') && d.photoIds.includes('also-missing') &&
         d.photoIds.includes('local') && d.photoIds.some(id=>id.startsWith('imp_')) &&
         S.days['2025-12-10'].photoIds.includes('shared') && rootIdeas().length===1;
     }"""))
-    return 'Two files missing across five dates, expand remaining dates, no zero idea counters, cancel leaves data intact and restore keeps references'
+    return 'Two files missing across five dates, expand remaining dates, restore context and new ideas, cancel leaves data intact and restore keeps references'
 
 
 def json_replacement_en(p, ctx):
@@ -73,8 +75,8 @@ def json_replacement_en(p, ctx):
     dialog = p.locator('#err-dlg')
     warning = dialog.locator('#err-dlg-text').inner_text()
     check('Missing photos · 1' in warning and '3 February 2025' in warning, warning)
-    check('Days to replace · 1' in warning and 'Posts absent from the archive · 1' in warning, warning)
-    check(' · 0' not in warning and 'AI' not in warning, warning)
+    check('Existing days will be replaced with data from the archive · 1' in warning and 'Posts absent from the archive · 1' in warning, warning)
+    check('Entries and available files will be restored' in warning and '· 0' not in warning and 'AI' not in warning, warning)
     check(dialog.get_by_role('button', name='Import and replace').is_visible())
     dialog.locator('.ob-skip').click()
     p.wait_for_function("!document.getElementById('import-file').disabled")
@@ -113,7 +115,7 @@ with sync_playwright() as pw:
     else:
         browser = pw.chromium.launch(executable_path='/usr/bin/chromium', args=['--no-sandbox'])
     for case in [zip_shared_photos, json_replacement_en, voice_toggle]:
-        run(case.__name__, ['79.2.1'], case)
+        run(case.__name__, ['79.2.2'], case)
     browser.close()
 server.shutdown()
 raise SystemExit(any(r['status']!='PASS' or r['pageErrors'] for r in results))

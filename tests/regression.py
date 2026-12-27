@@ -356,7 +356,7 @@ def summary_stage_d(p,c):
  dialog=p.locator('#err-dlg')
  check(dialog.locator('#err-dlg-title').inner_text()=='Імпорт замінить наявні дні')
  warning=dialog.locator('#err-dlg-text').inner_text()
- for clause in ('Днів буде замінено · 2','Дописів немає в архіві · 1','Дописів відрізняється від архіву · 1','Днів зі зміненими або відсутніми чернетками · 1'):
+ for clause in ('Дні, які вже є в щоденнику, буде замінено даними з архіву · 2','Дописів немає в архіві · 1','Дописів відрізняється від архіву · 1','Днів зі зміненими або відсутніми чернетками · 1'):
   check(clause in warning,warning)
  dialog.get_by_role('button',name='Скасувати',exact=True).click()
  p.wait_for_function("!document.getElementById('import-file').disabled")

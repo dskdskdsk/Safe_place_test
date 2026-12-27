@@ -1,7 +1,12 @@
 <!DOCTYPE html>
 <!--
-  ЩОДЕННИК · ВЕРСІЯ 79.0
-  Файл: 79.0_emotions.html
+  ЩОДЕННИК · ВЕРСІЯ 79.1
+  Файл: 79.1_emotions.html
+  Зміни 79.1 — Емоції · вибір і коментарі
+  - Швидкі натискання зберігають вибір за датою, подвійний тап відкриває перейменування.
+  - При відмові сховища вибір відкочується, а текст у редакторах зберігається.
+  - Серія й календар оновлюються після збереження, видалення зв’язку з дописом можна скасувати.
+
   Зміни 79.0 — Емоції · імпорт та приватність
   - Перевірка даних до запису, відновлення старих нотаток та окремі ID коментарів.
   - Перевірка джерела коментаря для ШІ, локальне збереження непідтверджених зв’язків.
@@ -570,7 +575,7 @@ if(remBtn)remBtn.addEventListener('click',()=>{requirePinVerification(()=>{const
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Щоденник">
-<title>Safe Place · 79.0</title>
+<title>Safe Place · 79.1</title>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="rgb(250 249 245)">
 <link rel="apple-touch-icon" href="/icon-192.png">
@@ -700,7 +705,7 @@ a,button,[role=button]{transition:color var(--tr),background var(--tr),border-co
 .edit-text-dialog{width:calc(100% - 32px);max-width:390px;margin:auto;padding:20px;border:1px solid var(--bdr);border-radius:var(--r4);background:var(--surface);color:var(--tx);box-shadow:var(--sh3)}
 .edit-text-dialog::backdrop{background:rgb(0 0 0/.48)}
 .edit-text-dialog h3{font-size:var(--base);margin:0 0 12px}.edit-text-dialog input{width:100%;margin-bottom:12px}.edit-text-dialog-actions{display:flex;gap:8px;justify-content:flex-end}.edit-text-dialog-actions button{min-height:38px;padding:7px 14px;border-radius:var(--rf);border:1px solid var(--bdr);background:var(--off);color:var(--txm);font-size:var(--xs)}.edit-text-dialog-actions .save{background:var(--fill);border-color:var(--fill);color:#fff}
-.custom-emotion-editing{box-shadow:0 0 0 2px oklch(from var(--pri) l c h/.22)}
+#egrid .echip[data-id^="c_"]{touch-action:manipulation}
 
 /* EMOTIONS */
 .egrid{display:flex;flex-wrap:wrap;gap:var(--s2)}
@@ -2491,7 +2496,9 @@ function mergeCustomTags(...lists){
 // ═══ i18n ═══
 const LANG={
 uk:{
-emotion_archive:'Архів емоцій',emotion_archive_action:'Архівувати емоцію',emotion_archived:'Емоцію перенесено в архів',emotion_restore:'Відновити',emotion_restore_hint:'Ця емоція в архіві. Віднови її зі списку архіву.',day_voice_entries:'Голосові повідомлення',
+emotion_archive:'Архів емоцій',emotion_archive_action:'Архівувати емоцію',emotion_archived:'Емоцію перенесено в архів',emotion_restore:'Відновити',emotion_restore_hint:'Ця емоція в архіві. Віднови її зі списку архіву.',
+emotion_has_comment:'Є коментар до цієї емоції',emotion_has_post:'Емоцію додано до допису',emotion_unlinked:'Емоцію прибрано з допису',
+day_voice_entries:'Голосові повідомлення',
 memory_title:'Цей день у минулому',memory_past:'Минуле',memory_month:'Місяць тому',memory_year:'Рік тому',memory_return:'Повернутися',memory_next:'Далі в минуле',memory_back:'Попередній спогад',memory_empty:'За ці дати ще немає записів',memory_voice_busy:'Спочатку збережи або скасуй голосовий запис.',memory_readonly:'Лише перегляд',memory_missing_audio:'Аудіозапис недоступний у цьому архіві.',memory_missing_photo:'Фото недоступне у цьому архіві.',memory_notes:'Опис дня',memory_ratings:'Оцінки дня',memory_emotions:'Емоції',memory_status:'Статус',memory_gratitude:'Вдячності',memory_events:'Події',memory_ideas:'Ідеї',memory_habits:'Відмітки звичок',memory_photos:'Фото',memory_media:'Медіа',memory_audio_unplayable:'Не вдалося відтворити цей запис на цьому пристрої.',memory_loading:'Завантаження…',memory_photo:'Відкрити або згорнути фото',
 tab_title:"Щоденник відкритий в іншій вкладці",
 tab_text:"Редагування доступне лише в одній вкладці. Закрий іншу вкладку або вікно цього щоденника, потім перезавантаж цю сторінку.",
@@ -2566,7 +2573,7 @@ import_cleanup:"Імпорт не збережено. Не вдалося при
   btn_back:'\u2190 Назад',btn_next:'Далі \u2192',btn_close:'\u2715 Закрити',
   no_data:'н/д',lbl_today:'Сьогодні',lbl_yesterday:'Вчора',
   today_note_ph:'Як пройшов день...',today_rec_ph:'Назва...',
-  settings_lang:'Мова',settings_show_ai:'✨ AI-функції',voice_finish_before_hiding:'Спершу надішли або скасуй незавершений запис.',import_missing_text_general:'Не знайдено медіафайлів: {count}. Можна відновити записи та доступні медіа. Наявні дні буде замінено даними з архіву.',settings_footer_local:'Записи зберігаються локально · Версія 79.0',import_replace_text_local:'Дні, які буде повністю замінено: {days}.\n\nЛокальні повідомлення без відповідника в архіві: {missing}. Повідомлення з іншим текстом або посиланням на аудіо: {changed}. Дні з чернетками, які буде замінено або втрачено: {drafts}.\nДні зі змінами емоцій або коментарів: {comments}.',settings_theme:'🌙 Темна тема',settings_show_streak:'🔥 Показувати стрік',settings_show_voice:'🎙️ Голосові повідомлення',
+  settings_lang:'Мова',settings_show_ai:'✨ AI-функції',voice_finish_before_hiding:'Спершу надішли або скасуй незавершений запис.',import_missing_text_general:'Не знайдено медіафайлів: {count}. Можна відновити записи та доступні медіа. Наявні дні буде замінено даними з архіву.',settings_footer_local:'Записи зберігаються локально · Версія 79.1',import_replace_text_local:'Дні, які буде повністю замінено: {days}.\n\nЛокальні повідомлення без відповідника в архіві: {missing}. Повідомлення з іншим текстом або посиланням на аудіо: {changed}. Дні з чернетками, які буде замінено або втрачено: {drafts}.\nДні зі змінами емоцій або коментарів: {comments}.',settings_theme:'🌙 Темна тема',settings_show_streak:'🔥 Показувати стрік',settings_show_voice:'🎙️ Голосові повідомлення',
       notes_empty:'Поки немає ідей',notesViewCal:'📅 Календар',notesViewList:'📋 Список',
   lbl_status_day:'📍 Статус дня',lbl_events:'📅 Події дня',lbl_note:'📝 Опис дня',
   lbl_ideas:'💡 Ідеї',lbl_emotions:'😘 Емоційний стан',lbl_habits:'✅ Звички & Хобі',
@@ -2585,7 +2592,7 @@ import_cleanup:"Імпорт не збережено. Не вдалося при
   editing_label:'✏️ Редагуєш:',back_today:'← Сьогодні',
   streak_current:'Поточний',streak_record:'Рекорд',streak_start:'Початок стріку',streak_total:'Всього днів',
   btn_save_cs:'✓ Зберегти',btn_cancel_cs:'✗ Скасувати',
-  habit_daily:'Щодня',habit_goal_weekly:'З ціллю на тиждень',habit_times_week:'Скільки разів на тиждень?',habit_edit_title:'Редагувати звичку',habit_new_title:'Нова звичка',habit_save:'Зберегти',settings_cover_btn:'🖼️ Обрати обкладинку',settings_cover_remove:'🗑️ Видалити обкладинку',settings_group_export:'📤 Експорт',settings_group_import:'📥 Імпорт записів',settings_group_danger:'Видалення даних',ai_history:'Історичні AI-підсумки',settings_export:'📤 Експорт всього щоденника',settings_export_period_lbl:'📆 Період',settings_export_period_btn:'📤 Експортувати цей період',settings_import:'📥 Імпорт записів',settings_export_voice:'🎙️ Експорт голосових',settings_import_voice:'📥 Імпорт голосових',settings_clear:'🗑️ Очистити всі дані',settings_gemini_sub:'AI працює через Google Gemini: текст надсилається лише після підтвердження. Потрібен інтернет.',settings_gemini_link:'Отримати ключ',settings_gemini_save:'Зберегти ключ',settings_footer:'Записи зберігаються локально · AI використовує зовнішній сервіс · Версія 79.0',habit_daily:'Щодня',habit_times:'× на тиждень',
+  habit_daily:'Щодня',habit_goal_weekly:'З ціллю на тиждень',habit_times_week:'Скільки разів на тиждень?',habit_edit_title:'Редагувати звичку',habit_new_title:'Нова звичка',habit_save:'Зберегти',settings_cover_btn:'🖼️ Обрати обкладинку',settings_cover_remove:'🗑️ Видалити обкладинку',settings_group_export:'📤 Експорт',settings_group_import:'📥 Імпорт записів',settings_group_danger:'Видалення даних',ai_history:'Історичні AI-підсумки',settings_export:'📤 Експорт всього щоденника',settings_export_period_lbl:'📆 Період',settings_export_period_btn:'📤 Експортувати цей період',settings_import:'📥 Імпорт записів',settings_export_voice:'🎙️ Експорт голосових',settings_import_voice:'📥 Імпорт голосових',settings_clear:'🗑️ Очистити всі дані',settings_gemini_sub:'AI працює через Google Gemini: текст надсилається лише після підтвердження. Потрібен інтернет.',settings_gemini_link:'Отримати ключ',settings_gemini_save:'Зберегти ключ',settings_footer:'Записи зберігаються локально · AI використовує зовнішній сервіс · Версія 79.1',habit_daily:'Щодня',habit_times:'× на тиждень',
   em_modal_title:'Додати свою емоцію',em_example_ph:'Наприклад: натхненний 🚀',
   em_type_lbl:'Тип емоції (для графіку настрою):',
   em_pos:'😊 Позитивна',em_neu:'😐 Нейтральна',em_neg:'😔 Негативна',
@@ -2609,7 +2616,9 @@ import_cleanup:"Імпорт не збережено. Не вдалося при
   months_gen:['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'],
 },
 en:{
-emotion_archive:'Emotion archive',emotion_archive_action:'Archive emotion',emotion_archived:'Emotion archived',emotion_restore:'Restore',emotion_restore_hint:'This emotion is archived. Restore it from the archive.',day_voice_entries:'Voice notes',
+emotion_archive:'Emotion archive',emotion_archive_action:'Archive emotion',emotion_archived:'Emotion archived',emotion_restore:'Restore',emotion_restore_hint:'This emotion is archived. Restore it from the archive.',
+emotion_has_comment:'This emotion has a comment',emotion_has_post:'This emotion is attached to a post',emotion_unlinked:'Emotion removed from the post',
+day_voice_entries:'Voice notes',
 memory_title:'Day in the past',memory_past:'Past',memory_month:'A month ago',memory_year:'A year ago',memory_return:'Return',memory_next:'Further back',memory_back:'Previous memory',memory_empty:'No entries for these dates yet',memory_voice_busy:'Save or discard your voice recording first.',memory_readonly:'Read only',memory_missing_audio:'This audio recording is unavailable in this archive.',memory_missing_photo:'This photo is unavailable in this archive.',memory_notes:'Day description',memory_ratings:'Day ratings',memory_emotions:'Emotions',memory_status:'Status',memory_gratitude:'Gratitude',memory_events:'Events',memory_ideas:'Ideas',memory_habits:'Habit marks',memory_photos:'Photos',memory_media:'Media',memory_audio_unplayable:'This recording could not be played on this device.',memory_loading:'Loading…',memory_photo:'Expand or collapse photo',
 tab_title:"Journal open in another tab",
 tab_text:"Only one tab can edit the journal. Close the other journal tab or window, then reload this page.",
@@ -2684,7 +2693,7 @@ import_cleanup:"Import was not saved. New unlinked media could not be removed an
   btn_back:'\u2190 Back',btn_next:'Next \u2192',btn_close:'\u2715 Close',
   no_data:'n/a',lbl_today:'Today',lbl_yesterday:'Yesterday',
   today_note_ph:'How was your day...',today_rec_ph:'Name...',
-  settings_lang:'Language',settings_show_ai:'✨ AI features',voice_finish_before_hiding:'Send or cancel the unfinished recording first.',import_missing_text_general:'Media files not found: {count}. Entries and available media can be restored. Existing days will be replaced with archive data.',settings_footer_local:'Entries stored locally · Version 79.0',import_replace_text_local:'Days that will be fully replaced: {days}.\n\nLocal messages with no match in the archive: {missing}. Messages with different text or audio references: {changed}. Days with drafts that will change or be lost: {drafts}.\nDays with emotion or comment changes: {comments}.',settings_theme:'🌙 Dark theme',settings_show_streak:'🔥 Show streak',settings_show_voice:'🎙️ Voice messages',
+  settings_lang:'Language',settings_show_ai:'✨ AI features',voice_finish_before_hiding:'Send or cancel the unfinished recording first.',import_missing_text_general:'Media files not found: {count}. Entries and available media can be restored. Existing days will be replaced with archive data.',settings_footer_local:'Entries stored locally · Version 79.1',import_replace_text_local:'Days that will be fully replaced: {days}.\n\nLocal messages with no match in the archive: {missing}. Messages with different text or audio references: {changed}. Days with drafts that will change or be lost: {drafts}.\nDays with emotion or comment changes: {comments}.',settings_theme:'🌙 Dark theme',settings_show_streak:'🔥 Show streak',settings_show_voice:'🎙️ Voice messages',
       notes_empty:'No ideas yet',notesViewCal:'📅 Calendar',notesViewList:'📋 List',
   lbl_status_day:'📍 Day status',lbl_events:'📅 Day events',lbl_note:'📝 Day note',
   lbl_ideas:'💡 Ideas',lbl_emotions:'😘 Emotional state',lbl_habits:'✅ Habits & Hobbies',
@@ -2703,7 +2712,7 @@ import_cleanup:"Import was not saved. New unlinked media could not be removed an
   editing_label:'✏️ Editing:',back_today:'← Today',
   streak_current:'Current',streak_record:'Record',streak_start:'Streak start',streak_total:'Total days',
   btn_save_cs:'✓ Save',btn_cancel_cs:'✗ Cancel',
-  habit_daily:'Daily',habit_goal_weekly:'Weekly goal',habit_times_week:'How many times per week?',habit_edit_title:'Edit habit',habit_new_title:'New habit',habit_save:'Save',settings_cover_btn:'🖼️ Choose cover',settings_cover_remove:'🗑️ Remove cover',settings_group_export:'📤 Export',settings_group_import:'📥 Import',settings_group_danger:'Delete data',ai_history:'Historical AI summaries',settings_export:'📤 Export entire journal',settings_export_period_lbl:'📆 Period',settings_export_period_btn:'📤 Export this period',settings_import:'📥 Import entries',settings_export_voice:'🎙️ Export voice notes',settings_import_voice:'📥 Import voice notes',settings_clear:'🗑️ Clear all data',settings_gemini_sub:'AI uses Google Gemini: text is sent only after confirmation. Internet required.',settings_gemini_link:'Get API key',settings_gemini_save:'Save key',settings_footer:'Entries stored locally · AI uses an external service · Version 79.0',habit_daily:'Daily',habit_times:'× per week',
+  habit_daily:'Daily',habit_goal_weekly:'Weekly goal',habit_times_week:'How many times per week?',habit_edit_title:'Edit habit',habit_new_title:'New habit',habit_save:'Save',settings_cover_btn:'🖼️ Choose cover',settings_cover_remove:'🗑️ Remove cover',settings_group_export:'📤 Export',settings_group_import:'📥 Import',settings_group_danger:'Delete data',ai_history:'Historical AI summaries',settings_export:'📤 Export entire journal',settings_export_period_lbl:'📆 Period',settings_export_period_btn:'📤 Export this period',settings_import:'📥 Import entries',settings_export_voice:'🎙️ Export voice notes',settings_import_voice:'📥 Import voice notes',settings_clear:'🗑️ Clear all data',settings_gemini_sub:'AI uses Google Gemini: text is sent only after confirmation. Internet required.',settings_gemini_link:'Get API key',settings_gemini_save:'Save key',settings_footer:'Entries stored locally · AI uses an external service · Version 79.1',habit_daily:'Daily',habit_times:'× per week',
   em_modal_title:'Add custom emotion',em_example_ph:'E.g.: inspired 🚀',
   em_type_lbl:'Emotion type (for mood chart):',
   em_pos:'😊 Positive',em_neu:'😐 Neutral',em_neg:'😔 Negative',
@@ -3668,41 +3677,62 @@ function deleteSummaryEntry(entryId,dateKey=activeDay){
   if(_importBusy)return false;
   const previousPurge=aiPrivacyPurge;
   let audioId;
-  const saved=edit73Commit(()=>{
+  const saved=commitEmotionChange(()=>{
     const d=day(dateKey);
     const arr=ensureSummaryEntries(d);
     const i=arr.findIndex(x=>x.id===entryId);
     if(i<0)throw new Error('Message is unavailable');
     if(arr[i].type==='voice')audioId=arr[i].audioId;
     delete S.aiLegacyHistory;aiPrivacyPurge=true;
-    arr.splice(i,1);
+    const [removed]=arr.splice(i,1);
     if(arr.length===0){d._summaryCleared=true;d.summary='';}
-    removeEmotionCommentByEntry(d,entryId);
+    for(const {id} of removed.emotions)removeEmotionCommentByEntry(d,entryId,id);
     rebuildDaySummary(d);
   });
   if(!saved){aiPrivacyPurge=previousPurge;return false;}
   if(savedVoicePlayback?.date===dateKey&&savedVoicePlayback.entryId===entryId)stopVoicePlayback();
   clearSummaryDrafts(dateKey,entryId);
+  dismissEntryEmotionUndo({date:dateKey,entryId});
   if(audioId&&!collectAllVoiceIds().includes(audioId))_voiceDel(audioId).catch(()=>{});
-  renderStats();
-  if(typeof renderCal==='function')renderCal();
   return true;
 }
 
 // ═══ ENTRY EMOTIONS (link between summary entries and emotions module) ═══
-function removeEmotionCommentByEntry(d,entryId,emotionId){
-  if(!d.emotions)return;
-  d.emotions.forEach(em=>{
-    if((emotionId===undefined||em.id===emotionId)&&em.comments&&em.comments.length){
-      em.comments=em.comments.filter(cm=>cm.entryId!==entryId);
+function commitEmotionChange(change,updateDay=true){
+  if(_importBusy){showToast(t('import_busy'));return false;}
+  if(_storageBlocked||!_writeReady||_writeBlocked){
+    showToast(t(_storageBlocked?'storage_blocked':'tab_text'));
+    return false;
+  }
+  let streak;
+  const saved=edit73Commit(()=>{
+    change();
+    if(updateDay)streak=prepareStreak();
+  });
+  if(saved&&updateDay){
+    renderStats(streak);
+    renderCal();
+    if(document.getElementById('page-notes').classList.contains('active')){
+      renderNotesList();
+      const drawer=document.querySelector('#day-drawer.on');
+      if(drawer?.dataset.dayKey)openDrawer(drawer.dataset.dayKey);
     }
-  });
-  const stillLinked=new Set();
-  ensureSummaryEntries(d).forEach(en=>{
-    ensureEntryEmotions(en).forEach(link=>stillLinked.add(link.id));
-  });
-  // Old records without provenance may be independent manual marks.
-  d.emotions=d.emotions.filter(em=>em.isManual!==false||stillLinked.has(em.id)||(em.comments&&em.comments.length>0));
+  }
+  return saved;
+}
+function hasEmotionLink(d,emotionId){
+  return d.summaryEntries?.some(entry=>entry.emotions?.some(link=>link.id===emotionId))??false;
+}
+function pruneUnlinkedEmotion(d,emotion){
+  // Marks from old journals without an explicit source count as independent selections.
+  if(emotion.isManual!==false||emotion.comments?.length||hasEmotionLink(d,emotion.id))return;
+  d.emotions.splice(d.emotions.indexOf(emotion),1);
+}
+function removeEmotionCommentByEntry(d,entryId,emotionId){
+  const emotion=d.emotions.find(mark=>mark.id===emotionId);
+  if(!emotion)return;
+  emotion.comments=(emotion.comments||[]).filter(comment=>comment.entryId!==entryId);
+  pruneUnlinkedEmotion(d,emotion);
 }
 function ensureEntryEmotions(entry){
   if(!Array.isArray(entry.emotions))entry.emotions=[];
@@ -3716,7 +3746,7 @@ function getEntryEmotionNote(d,entryId,emotionId){
   return cm?cm.text||'':'';
 }
 function addEntryEmotion(entryId,emotionId,commentText,dateKey=activeDay){
-  return edit73Commit(()=>{
+  const saved=commitEmotionChange(()=>{
     const d=day(dateKey);
     const arr=ensureSummaryEntries(d);
     const entry=arr.find(x=>x.id===entryId);
@@ -3736,9 +3766,11 @@ function addEntryEmotion(entryId,emotionId,commentText,dateKey=activeDay){
     if(note)em.comments.push({entryId:entry.id,text:note,time:entry.time||nowTime()});
     rebuildDaySummary(d);
   });
+  if(saved&&_undoToast?.owner===entryEmotionUndoOwner(dateKey,entryId,emotionId))dismissUndoToast();
+  return saved;
 }
 function removeEntryEmotion(entryId,emotionId,dateKey=activeDay){
-  const saved=edit73Commit(()=>{
+  const saved=commitEmotionChange(()=>{
     const d=day(dateKey),entry=ensureSummaryEntries(d).find(x=>x.id===entryId);
     if(!entry)throw new Error('Message is unavailable');
     entry.emotions=ensureEntryEmotions(entry).filter(link=>link.id!==emotionId);
@@ -3748,14 +3780,53 @@ function removeEntryEmotion(entryId,emotionId,dateKey=activeDay){
   if(saved)clearSummaryDrafts(dateKey,entryId,emotionId);
   return saved;
 }
+const ENTRY_EMOTION_UNDO_PREFIX='entry-emotion:';
+function entryEmotionUndoOwner(date,entryId,emotionId){
+  return ENTRY_EMOTION_UNDO_PREFIX+JSON.stringify([date,entryId,emotionId]);
+}
+function dismissEntryEmotionUndo({date,entryId,emotionId}={}){
+  const owner=_undoToast?.owner;
+  if(!owner?.startsWith(ENTRY_EMOTION_UNDO_PREFIX))return;
+  const [undoDate,undoEntry,undoEmotion]=JSON.parse(owner.slice(ENTRY_EMOTION_UNDO_PREFIX.length));
+  if(date!==undefined&&date!==undoDate)return;
+  if(entryId!==undefined&&entryId!==undoEntry)return;
+  if(emotionId!==undefined&&emotionId!==undoEmotion)return;
+  dismissUndoToast();
+}
+function unlinkEntryEmotionWithUndo(entryId,emotionId,date=activeDay){
+  const d=day(date);
+  const links=d.summaryEntries.find(entry=>entry.id===entryId)?.emotions||[];
+  const linkIndex=links.findIndex(link=>link.id===emotionId);
+  if(linkIndex<0)return false;
+  const link={...links[linkIndex]};
+  const comments=d.emotions.find(emotion=>emotion.id===emotionId)?.comments||[];
+  const commentIndex=comments.findIndex(comment=>comment.entryId===entryId);
+  const comment=commentIndex<0?null:{...comments[commentIndex]};
+  if(!removeEntryEmotion(entryId,emotionId,date))return false;
+  showUndoToast(t('emotion_unlinked'),()=>{
+    const currentEntry=S.days[date]?.summaryEntries?.find(post=>post.id===entryId);
+    if(!currentEntry||currentEntry.emotions.some(ref=>ref.id===emotionId))return;
+    if(!commitEmotionChange(()=>{
+      const d=day(date);
+      const entry=d.summaryEntries.find(post=>post.id===entryId);
+      entry.emotions.splice(linkIndex,0,link);
+      let emotion=d.emotions.find(mark=>mark.id===emotionId);
+      if(!emotion){
+        emotion={id:emotionId,isManual:false,comments:[]};
+        d.emotions.push(emotion);
+      }
+      emotion.comments=emotion.comments||[];
+      if(comment)emotion.comments.splice(commentIndex,0,comment);
+    }))return;
+    if(date===activeDay){renderEmotions();renderSummaryEntries();}
+  },{owner:entryEmotionUndoOwner(date,entryId,emotionId)});
+  return true;
+}
 function removeEntryEmotionComment(entryId,emotionId,dateKey=activeDay){
-  return edit73Commit(()=>{
-    const em=day(dateKey).emotions?.find(x=>x.id===emotionId);
-    if(em?.comments)em.comments=em.comments.filter(cm=>cm.entryId!==entryId);
-  });
+  return commitEmotionChange(()=>removeEmotionCommentByEntry(day(dateKey),entryId,emotionId));
 }
 function updateEntryEmotionComment(entryId,emotionId,newText,dateKey=activeDay){
-  return edit73Commit(()=>{
+  return commitEmotionChange(()=>{
     const d=day(dateKey);
     const arr=ensureSummaryEntries(d);
     const entry=arr.find(x=>x.id===entryId);
@@ -3771,16 +3842,19 @@ function updateEntryEmotionComment(entryId,emotionId,newText,dateKey=activeDay){
       }
     }
     rebuildDaySummary(d);
-  });
+  },false);
 }
 function removeManualEmotionComment(emotionId,cid,dateKey=activeDay){
-  return edit73Commit(()=>{
-    const em=day(dateKey).emotions?.find(x=>x.id===emotionId);
-    if(em?.comments)em.comments=em.comments.filter(cm=>cm.cid!==cid);
+  return commitEmotionChange(()=>{
+    const d=day(dateKey);
+    const em=d.emotions.find(mark=>mark.id===emotionId);
+    if(!em||!cid)return;
+    em.comments=(em.comments||[]).filter(cm=>cm.cid!==cid);
+    pruneUnlinkedEmotion(d,em);
   });
 }
 function updateManualEmotionComment(emotionId,cid,newText,dateKey=activeDay){
-  return edit73Commit(()=>{
+  return commitEmotionChange(()=>{
     const d=day(dateKey);
     const note=String(newText||'').trim();
     if(!d.emotions)throw new Error('Emotion or message is unavailable');
@@ -3789,11 +3863,11 @@ function updateManualEmotionComment(emotionId,cid,newText,dateKey=activeDay){
       const cm=em.comments.find(c=>c.cid===cid);
       if(cm)cm.text=note;
     }
-  });
+  },false);
 }
 
 function addManualEmotionComment(emotionId,text,dateKey=activeDay){
-  return edit73Commit(()=>{
+  return commitEmotionChange(()=>{
     const d=day(dateKey);
     const note=String(text||'').trim();
     if(!note||!emotionId)throw new Error('Emotion or message is unavailable');
@@ -4391,7 +4465,7 @@ function renderSummaryEntries(){
       pendingEmoSelectEntryId=id;pendingEmoSelectEmotionId=emoId;
       pendingCommentByDay.set(activeDay,{entry:id,emotion:emoId});
     }else if(already){
-      if(!removeEntryEmotion(id,emoId))return;
+      if(!unlinkEntryEmotionWithUndo(id,emoId))return;
       openEmoDropdownEntryId=null;pendingEmoSelectEntryId=null;pendingEmoSelectEmotionId=null;
     }else{
       if(!addEntryEmotion(id,emoId,''))return;
@@ -4410,7 +4484,7 @@ function renderSummaryEntries(){
     e.preventDefault();e.stopPropagation();
     const id=btn.dataset.seEmoClear;
     const emoId=btn.dataset.clearEmoId;
-    if(!removeEntryEmotion(id,emoId))return;
+    if(!unlinkEntryEmotionWithUndo(id,emoId))return;
     openEmoDropdownEntryId=null;pendingEmoSelectEntryId=null;pendingEmoSelectEmotionId=null;
     if(typeof renderEmotions==='function')renderEmotions();
     renderSummaryEntries();
@@ -4972,7 +5046,10 @@ document.getElementById('ai-features-tog').addEventListener('click',()=>setAiEna
 // ═══ NAV ═══
 document.querySelectorAll('.ni').forEach(btn=>{
   btn.addEventListener('click',()=>{
-    if(btn.dataset.page!=='today')stopVoicePlayback();
+    if(btn.dataset.page!=='today'){
+      finishPendingEmotionTap();
+      stopVoicePlayback();
+    }
     document.querySelectorAll('.ni').forEach(b=>b.classList.remove('active'));
     document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
     btn.classList.add('active');
@@ -5048,12 +5125,9 @@ function setCustomEmotionArchived(label, archived){
   if(index<0)return false;
   const previous=definitions[index];
   if((previous.archived===true)===archived)return false;
-  const definition=typeof previous==='string'?{label,level:'neu'}:previous;
-  definitions[index]={...definition,archived};
-  if(!markNow()){
-    definitions[index]=previous;
-    return false;
-  }
+  const definition=typeof previous==='string'?{label}:previous;
+  if(!commitEmotionChange(()=>{S.customEmotions[index]={...definition,archived};},false))return false;
+  if(archived&&pendingEmotionTap?.id==='c_'+label)takePendingEmotionTap();
   renderEmotions();
   renderSummaryEntries();
   return true;
@@ -5116,7 +5190,7 @@ function renameCustomEmotion(oldLabel,newLabel){
     }
     if(!previous||draft.text.trim())renamed.set(target,draft);
   }
-  const ok=edit73Commit(()=>{
+  const ok=commitEmotionChange(()=>{
     S.customEmotions=(S.customEmotions||[]).map(e=>{
       const label=typeof e==='string'?e:e.label;if(label!==oldLabel)return e;
       return typeof e==='string'?value:{...e,label:value};
@@ -5132,8 +5206,10 @@ function renameCustomEmotion(oldLabel,newLabel){
         });
       });
     });
-  });
+  },false);
   if(ok){
+    if(pendingEmotionTap?.id===oldId)takePendingEmotionTap();
+    dismissEntryEmotionUndo({emotionId:oldId});
     summaryDrafts.clear();renamed.forEach((v,k)=>summaryDrafts.set(k,v));
     document.querySelectorAll('textarea[data-draft-key]').forEach(field=>{
       const key=remapKey(field.dataset.draftKey);
@@ -5149,6 +5225,45 @@ function renameCustomEmotion(oldLabel,newLabel){
     renderEmotions();renderSummaryEntries();renderStats();
   }
   return ok;
+}
+
+const EMOTION_DOUBLE_TAP_MS=430;
+let pendingEmotionTap=null;
+function takePendingEmotionTap(){
+  const tap=pendingEmotionTap;
+  if(tap)clearTimeout(tap.timer);
+  pendingEmotionTap=null;
+  return tap;
+}
+function finishPendingEmotionTap(){
+  if(_importBusy)return;
+  const tap=takePendingEmotionTap();
+  if(tap)toggleDayEmotion(tap.date,tap.id);
+}
+function toggleDayEmotion(date,id){
+  const mark=S.days[date]?.emotions?.find(emotion=>emotion.id===id);
+  if(mark?.comments?.length){showToast(t('emotion_has_comment'));return;}
+  if(mark&&hasEmotionLink(S.days[date],id)){showToast(t('emotion_has_post'));return;}
+  const saved=commitEmotionChange(()=>{
+    const d=day(date);
+    const index=d.emotions.findIndex(emotion=>emotion.id===id);
+    if(index>=0)d.emotions.splice(index,1);
+    else d.emotions.push({id,isManual:true,comments:[]});
+  });
+  if(saved&&date===activeDay)renderEmotions();
+}
+function handleEmotionTap(date,id,label){
+  if(_importBusy){showToast(t('import_busy'));return;}
+  const isCustom=id.startsWith('c_');
+  const pending=pendingEmotionTap;
+  if(isCustom&&pending?.date===date&&pending.id===id&&performance.now()-pending.at<EMOTION_DOUBLE_TAP_MS){
+    takePendingEmotionTap();
+    openTextEditDialog(t('edit_emotion'),label,value=>renameCustomEmotion(label,value));
+    return;
+  }
+  finishPendingEmotionTap();
+  if(!isCustom){toggleDayEmotion(date,id);return;}
+  pendingEmotionTap={date,id,at:performance.now(),timer:setTimeout(finishPendingEmotionTap,EMOTION_DOUBLE_TAP_MS)};
 }
 
 function renderEmotions(){
@@ -5190,6 +5305,7 @@ function renderEmotions(){
         btn.className='echip '+(active?em.cls:'unsel');
       }
       btn.dataset.id=em.id;btn.dataset.cls=em.cls;
+      btn.setAttribute('aria-pressed',String(!!active));
       btn.textContent=em.label;
       if(em.id.startsWith('c_')){
         btn.title=t('edit_emotion_hint');
@@ -5200,50 +5316,30 @@ function renderEmotions(){
         del.addEventListener('click',e=>{
           e.stopPropagation();
           e.preventDefault();
-          clearTimeout(customTapTimer);
           if(setCustomEmotionArchived(em.label,true)){
             showUndoToast(t('emotion_archived')+' · '+em.label,()=>setCustomEmotionArchived(em.label,false));
           }
         });
         btn.appendChild(del);
       }
-      const toggleEmotion=()=>{
-        if(!btn.isConnected)return;
-        const idx=d.emotions.findIndex(x=>x.id===em.id);
-        if(idx>=0){
-          const stillLinked=ensureSummaryEntries(d).some(en=>ensureEntryEmotions(en).some(link=>link.id===em.id));
-          d.emotions[idx].isManual=false;
-          if(!stillLinked&&(!d.emotions[idx].comments||!d.emotions[idx].comments.length)){d.emotions.splice(idx,1);}
-        }
-        else{d.emotions.push({id:em.id,note:'',isManual:true,comments:[]});}
-        markNow();renderEmotions();
-      };
-      let customTapAt=0,customTapTimer=null;
-      btn.addEventListener('click',(e)=>{
-        if(e.target.tagName==='SPAN')return;
-        if(!em.id.startsWith('c_')){toggleEmotion();return;}
-        const now=Date.now();
-        if(now-customTapAt<430){
-          clearTimeout(customTapTimer);customTapAt=0;btn.classList.add('custom-emotion-editing');
-          openTextEditDialog(t('edit_emotion'),em.label,value=>renameCustomEmotion(em.label,value));
-          return;
-        }
-        customTapAt=now;customTapTimer=setTimeout(()=>{customTapAt=0;toggleEmotion();},320);
-      });
+      btn.addEventListener('click',()=>handleEmotionTap(date,em.id,em.label));
       grid.appendChild(btn);
     });
   });
   // Кнопка t('em_add_own') завжди в кінці
   const add=document.createElement('button');
   add.className='add-emotion-btn';add.textContent=t('em_add_own');
-  add.addEventListener('click',openEmotionSheet);
+  add.addEventListener('click',()=>{
+    finishPendingEmotionTap();
+    openEmotionSheet();
+  });
   grid.appendChild(add);
   const archived=all.filter(emotion=>emotion.archived);
   if(archived.length)grid.append(renderArchivedEmotions(archived,archiveOpen));
   // Note fields для вибраних емоцій
   noteArea.innerHTML='';
-  d.emotions.forEach((em,i)=>{
-    const emDef=allEmotions().find(x=>x.id===em.id)||{label:em.id,cls:'sel-custom'};
+  d.emotions.forEach(em=>{
+    const emDef=all.find(x=>x.id===em.id)||{label:em.id,cls:'sel-custom'};
     const cl=emotionColor(em.id);
     const wrap=document.createElement('div');
     wrap.style.cssText='margin-top:var(--s2)';
@@ -5421,21 +5517,22 @@ document.getElementById('elvl-neu').className='elvl sel-neu';
 document.getElementById('custom-emotion-save').addEventListener('click',()=>{
   const val=document.getElementById('custom-emotion-input').value.trim();
   if(!val)return;
-  if(!S.customEmotions)S.customEmotions=[];
-  const exists=S.customEmotions.find(e=>(typeof e==='string'?e:e.label)===val);
+  const exists=(S.customEmotions||[]).find(e=>(typeof e==='string'?e:e.label)===val);
   if(exists?.archived){
     showToast(t('emotion_restore_hint'));
     return;
   }
   const emColor=document.getElementById('custom-emotion-color').value;
-  if(!exists)S.customEmotions.push({label:val,level:_selectedLevel,color:emColor});
+  if(!exists&&!commitEmotionChange(()=>{
+    (S.customEmotions||(S.customEmotions=[])).push({label:val,level:_selectedLevel,color:emColor});
+  },false))return;
   document.getElementById('custom-emotion-input').value='';
   // reset level
   _selectedLevel='neu';
   ['pos','neu','neg'].forEach(l=>document.getElementById('elvl-'+l).className='elvl');
   document.getElementById('elvl-neu').className='elvl sel-neu';
   document.getElementById('custom-emotion-color').value=LEVEL_COLORS['neu'];
-  closeEmotionSheet();save();renderEmotions();
+  closeEmotionSheet();renderEmotions();renderSummaryEntries();
 });
 
 
@@ -6794,7 +6891,7 @@ function _voiceMime(){
 // ═══ UNIFIED DIALOGS & ERRORS ═══
 // One window (same look as the info slider, no picture) for errors, warnings, summaries and confirmations.
 // All text goes in via textContent, never as HTML.
-const APP_VERSION='79.0';
+const APP_VERSION='79.1';
 const _errLog=[];
 function _redact(s){
   return String(s==null?'':s).replace(/([?&]key=)[^&\s"']+/gi,'$1***').replace(/AIza[0-9A-Za-z_\-]{20,}/g,'AIza***');
@@ -11083,7 +11180,10 @@ async function safeImportJournal(input,zip=null,voiceOnly=false,confirmReplaceme
   }catch(e){
     if(pending&&!committed){try{await recoverPendingImport();await recoverPendingVoice();}catch(cleanup){throw new Error(t('import_cleanup'));}}
     throw e;
-  }finally{_importBusy=false;}
+  }finally{
+    _importBusy=false;
+    if(pendingEmotionTap&&performance.now()-pendingEmotionTap.at>=EMOTION_DOUBLE_TAP_MS)finishPendingEmotionTap();
+  }
 }
 function importJournalJson(imp,_il,options={}){
   if(_storageBlocked)return {error:t('storage_blocked')};
@@ -11109,6 +11209,8 @@ function importJournalJson(imp,_il,options={}){
     if(result.error)throw new Error(result.error);
     validateJournal(S);
     if(!persist())throw new Error('Import commit failed');
+    takePendingEmotionTap();
+    dismissEntryEmotionUndo();
     if(savedVoicePlayback&&Object.hasOwn(validated.days,savedVoicePlayback.date))stopVoicePlayback();
     if(options.voiceOnly){
       document.querySelectorAll('textarea[data-draft-key]').forEach(rememberSummaryDraft);
@@ -11413,6 +11515,7 @@ function _referencedMediaIds(){
 async function wipeAllData(opts){
 if(voiceBusy()){showToast(getLang()==='en'?'Send or cancel the voice message before deleting data.':'Перед видаленням даних надішли або скасуй голосове повідомлення.');throw new AppError('aborted','Voice message in progress');}
 if(!_writeReady||_writeBlocked)throw new Error(t('tab_text'));
+finishPendingEmotionTap();
 const previousState=S;
 _wipeFailures=[];
 const undoable=!!(opts&&opts.undoable);
@@ -11423,6 +11526,7 @@ const undoable=!!(opts&&opts.undoable);
   S=freshState(S);
   dirty=true;if(!persist()){S=previousState;_wipeFailures.push('journal');throw new Error(t('import_unsaved'));}
   stopVoicePlayback();
+  dismissEntryEmotionUndo();
   resetIdeaSession();
   clearSummaryDrafts();clearEventDrafts();clearIdeaDrafts();clearIdeaBankDrafts();
   try{localStorage.removeItem(GEMINI_KEY_SK);}catch(e){}
@@ -13500,6 +13604,7 @@ window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!_dlgCtl)closeIdeaDet
     function goEditDay(k){
       if(k > TODAY||!voiceCanChangeDay(k)) return;
       closeDrawer();
+      finishPendingEmotionTap();
       activeDay = k;
       document.querySelectorAll('.ni').forEach(b=>b.classList.remove('active'));
       document.querySelectorAll('.ni')[0].classList.add('active');
@@ -13525,6 +13630,7 @@ window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!_dlgCtl)closeIdeaDet
     if(backBtn){
       backBtn.addEventListener('click', ()=>{
         if(!voiceCanChangeDay(TODAY))return;
+        finishPendingEmotionTap();
         activeDay = TODAY;
         renderToday();
         updateDayNavBtns();
@@ -13551,6 +13657,7 @@ function updateDayNavBtns() {
 
 document.getElementById('day-prev-btn').addEventListener('click', () => {
   if(!voiceCanChangeDay(addDays(activeDay,-1)))return;
+  finishPendingEmotionTap();
   activeDay = addDays(activeDay, -1);
   renderToday();
   updateDayNavBtns();
@@ -13558,6 +13665,7 @@ document.getElementById('day-prev-btn').addEventListener('click', () => {
 
 document.getElementById('day-next-btn').addEventListener('click', () => {
   if(activeDay >= TODAY||!voiceCanChangeDay(addDays(activeDay,1))) return;
+  finishPendingEmotionTap();
   activeDay = addDays(activeDay, 1);
   renderToday();
   updateDayNavBtns();
@@ -14614,8 +14722,8 @@ window.addEventListener('DOMContentLoaded', function(){
 <script>
 // ═══ VERSION 67.0: autosave flush + day rollover ═══
 // Write pending changes the moment the app is hidden or closed (localStorage is synchronous, so this is reliable).
-document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'){stopVoicePlayback();flushAutosave();}});
-window.addEventListener('pagehide',function(){stopVoicePlayback();flushAutosave();});
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'){finishPendingEmotionTap();stopVoicePlayback();flushAutosave();}});
+window.addEventListener('pagehide',function(){finishPendingEmotionTap();stopVoicePlayback();flushAutosave();});
 document.addEventListener('freeze',function(){flushAutosave();});
 
 // Keep "today" correct when the app stays open past midnight.
@@ -14634,6 +14742,7 @@ function checkDayRollover(){
   const nk=todayKey();
   if(nk===TODAY)return false;
   if(_userIsComposing())return false;      // retried on blur, on resume and every 30 s
+  finishPendingEmotionTap();
   flushAutosave();
   const old=TODAY;TODAY=nk;
   if(activeDay===old){stopVoicePlayback();activeDay=TODAY;}       // only follow if the user was looking at "today"

@@ -1,7 +1,12 @@
 <!DOCTYPE html>
 <!--
-  ЩОДЕННИК · ВЕРСІЯ 79.2.2
-  Файл: 79.2.2_import.html
+  ЩОДЕННИК · ВЕРСІЯ 79.3
+  Файл: 79.3_emotions.html
+  Зміни 79.3 — Емоції у пошуку, спогадах і статистиці
+  - Пошук показує уривок коментаря, а розподіл оцінок підписано діапазонами балів.
+  - Частота емоцій рахується за днями. Однаково часті емоції мають спільний підсумок.
+  - Дайджести й панорами реагують на зміни емоцій та коментарів, доступних для ШІ.
+
   Зміни 79.2.2 — Імпорт пояснює, що відновиться та які дані буде замінено.
 
   Зміни 79.2.1 — Коротке попередження імпорту з датами відсутніх фото.
@@ -583,7 +588,7 @@ if(remBtn)remBtn.addEventListener('click',()=>{requirePinVerification(()=>{const
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Щоденник">
-<title>Safe Place · 79.2.2</title>
+<title>Safe Place · 79.3</title>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="rgb(250 249 245)">
 <link rel="apple-touch-icon" href="/icon-192.png">
@@ -1045,6 +1050,9 @@ a,button,[role=button]{transition:color var(--tr),background var(--tr),border-co
 .ml-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
 
 /* Mood stats summary */
+.mood-distribution-title{font-size:var(--xs);font-weight:600;color:var(--txm);margin-top:var(--s3)}
+.notes-emotion-match{margin-top:4px;color:var(--txm);font-size:var(--xs);white-space:normal;overflow-wrap:anywhere}
+.notes-emotion-chip-match{margin-block:4px}
 .mood-summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2);margin-top:var(--s3)}
 .mood-sum-item{padding:var(--s2) var(--s3);border-radius:var(--r3);font-size:var(--xs);text-align:center;background:transparent}
 .mood-sum-num{font-size:var(--lg);font-weight:700;line-height:1}
@@ -2375,7 +2383,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   <div class="stitle" data-i18n="em_modal_title">Додати свою емоцію</div>
   <div class="sbody">
     <input type="text" class="txt-input" id="custom-emotion-input" placeholder="Наприклад: натхненний 🚀" style="margin-bottom:var(--s2)">
-    <div style="font-size:var(--xs);color:var(--txm);margin-bottom:var(--s1)" data-i18n="em_type_lbl">Тип емоції (для графіку настрою):</div>
+    <div style="font-size:var(--xs);color:var(--txm);margin-bottom:var(--s1)" data-i18n="em_type_lbl">Група емоції</div>
     <div class="elevel-row">
       <button class="elvl" data-lvl="pos" id="elvl-pos" data-i18n="em_pos">😊 Позитивна</button>
       <button class="elvl" data-lvl="neu" id="elvl-neu" data-i18n="em_neu">😐 Нейтральна</button>
@@ -2591,7 +2599,7 @@ import_cleanup:"Імпорт не збережено. Не вдалося при
   btn_back:'\u2190 Назад',btn_next:'Далі \u2192',btn_close:'\u2715 Закрити',
   no_data:'н/д',lbl_today:'Сьогодні',lbl_yesterday:'Вчора',
   today_note_ph:'Як пройшов день...',today_rec_ph:'Назва...',
-  settings_lang:'Мова',settings_show_ai:'✨ AI-функції',voice_finish_before_hiding:'Спершу надішли або скасуй незавершений запис.',settings_footer_local:'Записи зберігаються локально · Версія 79.2.2',settings_theme:'🌙 Темна тема',settings_show_streak:'🔥 Показувати стрік',settings_show_voice:'🎙️ Голосові повідомлення',
+  settings_lang:'Мова',settings_show_ai:'✨ AI-функції',voice_finish_before_hiding:'Спершу надішли або скасуй незавершений запис.',settings_footer_local:'Записи зберігаються локально · Версія 79.3',settings_theme:'🌙 Темна тема',settings_show_streak:'🔥 Показувати стрік',settings_show_voice:'🎙️ Голосові повідомлення',
       notes_empty:'Поки немає ідей',notesViewCal:'📅 Календар',notesViewList:'📋 Список',
   lbl_status_day:'📍 Статус дня',lbl_events:'📅 Події дня',lbl_note:'📝 Опис дня',
   lbl_ideas:'💡 Ідеї',lbl_emotions:'😘 Емоційний стан',lbl_habits:'✅ Звички & Хобі',
@@ -2610,9 +2618,9 @@ import_cleanup:"Імпорт не збережено. Не вдалося при
   editing_label:'✏️ Редагуєш:',back_today:'← Сьогодні',
   streak_current:'Поточний',streak_record:'Рекорд',streak_start:'Початок стріку',streak_total:'Всього днів',
   btn_save_cs:'✓ Зберегти',btn_cancel_cs:'✗ Скасувати',
-  habit_daily:'Щодня',habit_goal_weekly:'З ціллю на тиждень',habit_times_week:'Скільки разів на тиждень?',habit_edit_title:'Редагувати звичку',habit_new_title:'Нова звичка',habit_save:'Зберегти',settings_cover_btn:'🖼️ Обрати обкладинку',settings_cover_remove:'🗑️ Видалити обкладинку',settings_group_export:'📤 Експорт',settings_group_import:'📥 Імпорт записів',settings_group_danger:'Видалення даних',ai_history:'Історичні AI-підсумки',settings_export:'📤 Експорт всього щоденника',settings_export_period_lbl:'📆 Період',settings_export_period_btn:'📤 Експортувати цей період',settings_import:'📥 Імпорт записів',settings_export_voice:'🎙️ Експорт голосових',settings_import_voice:'📥 Імпорт голосових',settings_clear:'🗑️ Очистити всі дані',settings_gemini_sub:'AI працює через Google Gemini: текст надсилається лише після підтвердження. Потрібен інтернет.',settings_gemini_link:'Отримати ключ',settings_gemini_save:'Зберегти ключ',settings_footer:'Записи зберігаються локально · AI використовує зовнішній сервіс · Версія 79.2.2',habit_daily:'Щодня',habit_times:'× на тиждень',
+  habit_daily:'Щодня',habit_goal_weekly:'З ціллю на тиждень',habit_times_week:'Скільки разів на тиждень?',habit_edit_title:'Редагувати звичку',habit_new_title:'Нова звичка',habit_save:'Зберегти',settings_cover_btn:'🖼️ Обрати обкладинку',settings_cover_remove:'🗑️ Видалити обкладинку',settings_group_export:'📤 Експорт',settings_group_import:'📥 Імпорт записів',settings_group_danger:'Видалення даних',ai_history:'Історичні AI-підсумки',settings_export:'📤 Експорт всього щоденника',settings_export_period_lbl:'📆 Період',settings_export_period_btn:'📤 Експортувати цей період',settings_import:'📥 Імпорт записів',settings_export_voice:'🎙️ Експорт голосових',settings_import_voice:'📥 Імпорт голосових',settings_clear:'🗑️ Очистити всі дані',settings_gemini_sub:'AI працює через Google Gemini: текст надсилається лише після підтвердження. Потрібен інтернет.',settings_gemini_link:'Отримати ключ',settings_gemini_save:'Зберегти ключ',settings_footer:'Записи зберігаються локально · AI використовує зовнішній сервіс · Версія 79.3',habit_daily:'Щодня',habit_times:'× на тиждень',
   em_modal_title:'Додати свою емоцію',em_example_ph:'Наприклад: натхненний 🚀',
-  em_type_lbl:'Тип емоції (для графіку настрою):',
+  em_type_lbl:'Група емоції',
   em_pos:'😊 Позитивна',em_neu:'😐 Нейтральна',em_neg:'😔 Негативна',
   em_color_lbl:'Колір кнопки:',em_color_auto:'автоматично по типу або свій',
   em_add_btn:'Додати',
@@ -2721,7 +2729,7 @@ import_cleanup:"Import was not saved. New unlinked media could not be removed an
   btn_back:'\u2190 Back',btn_next:'Next \u2192',btn_close:'\u2715 Close',
   no_data:'n/a',lbl_today:'Today',lbl_yesterday:'Yesterday',
   today_note_ph:'How was your day...',today_rec_ph:'Name...',
-  settings_lang:'Language',settings_show_ai:'✨ AI features',voice_finish_before_hiding:'Send or cancel the unfinished recording first.',settings_footer_local:'Entries stored locally · Version 79.2.2',settings_theme:'🌙 Dark theme',settings_show_streak:'🔥 Show streak',settings_show_voice:'🎙️ Voice messages',
+  settings_lang:'Language',settings_show_ai:'✨ AI features',voice_finish_before_hiding:'Send or cancel the unfinished recording first.',settings_footer_local:'Entries stored locally · Version 79.3',settings_theme:'🌙 Dark theme',settings_show_streak:'🔥 Show streak',settings_show_voice:'🎙️ Voice messages',
       notes_empty:'No ideas yet',notesViewCal:'📅 Calendar',notesViewList:'📋 List',
   lbl_status_day:'📍 Day status',lbl_events:'📅 Day events',lbl_note:'📝 Day note',
   lbl_ideas:'💡 Ideas',lbl_emotions:'😘 Emotional state',lbl_habits:'✅ Habits & Hobbies',
@@ -2740,9 +2748,9 @@ import_cleanup:"Import was not saved. New unlinked media could not be removed an
   editing_label:'✏️ Editing:',back_today:'← Today',
   streak_current:'Current',streak_record:'Record',streak_start:'Streak start',streak_total:'Total days',
   btn_save_cs:'✓ Save',btn_cancel_cs:'✗ Cancel',
-  habit_daily:'Daily',habit_goal_weekly:'Weekly goal',habit_times_week:'How many times per week?',habit_edit_title:'Edit habit',habit_new_title:'New habit',habit_save:'Save',settings_cover_btn:'🖼️ Choose cover',settings_cover_remove:'🗑️ Remove cover',settings_group_export:'📤 Export',settings_group_import:'📥 Import',settings_group_danger:'Delete data',ai_history:'Historical AI summaries',settings_export:'📤 Export entire journal',settings_export_period_lbl:'📆 Period',settings_export_period_btn:'📤 Export this period',settings_import:'📥 Import entries',settings_export_voice:'🎙️ Export voice notes',settings_import_voice:'📥 Import voice notes',settings_clear:'🗑️ Clear all data',settings_gemini_sub:'AI uses Google Gemini: text is sent only after confirmation. Internet required.',settings_gemini_link:'Get API key',settings_gemini_save:'Save key',settings_footer:'Entries stored locally · AI uses an external service · Version 79.2.2',habit_daily:'Daily',habit_times:'× per week',
+  habit_daily:'Daily',habit_goal_weekly:'Weekly goal',habit_times_week:'How many times per week?',habit_edit_title:'Edit habit',habit_new_title:'New habit',habit_save:'Save',settings_cover_btn:'🖼️ Choose cover',settings_cover_remove:'🗑️ Remove cover',settings_group_export:'📤 Export',settings_group_import:'📥 Import',settings_group_danger:'Delete data',ai_history:'Historical AI summaries',settings_export:'📤 Export entire journal',settings_export_period_lbl:'📆 Period',settings_export_period_btn:'📤 Export this period',settings_import:'📥 Import entries',settings_export_voice:'🎙️ Export voice notes',settings_import_voice:'📥 Import voice notes',settings_clear:'🗑️ Clear all data',settings_gemini_sub:'AI uses Google Gemini: text is sent only after confirmation. Internet required.',settings_gemini_link:'Get API key',settings_gemini_save:'Save key',settings_footer:'Entries stored locally · AI uses an external service · Version 79.3',habit_daily:'Daily',habit_times:'× per week',
   em_modal_title:'Add custom emotion',em_example_ph:'E.g.: inspired 🚀',
-  em_type_lbl:'Emotion type (for mood chart):',
+  em_type_lbl:'Emotion group',
   em_pos:'😊 Positive',em_neu:'😐 Neutral',em_neg:'😔 Negative',
   em_color_lbl:'Button color:',em_color_auto:'auto by type or custom',
   em_add_btn:'Add',
@@ -3441,22 +3449,28 @@ let aiInsightCache=null, aiInsightPeriod=null;
 let aiSourceSnapshot=null;
 let aiPrivacyPurge=false;
 function aiSources(summaryDate=undefined){
-  const days={},byDate=ideaTextsByDate(S);
-  for(const key of journalDates(S,byDate)){
+  const scopedDay=typeof summaryDate==='string';
+  const byDate=scopedDay?null:ideaTextsByDate(S);
+  const dates=scopedDay?[summaryDate]:journalDates(S,byDate);
+  const days={};
+  for(const key of dates){
     const d=S.days[key]||{}, entries=(d.summaryEntries||[]).map(e=>({
       id:e.id||null,type:e.type==='voice'?'voice':'text',text:e.type==='voice'?'':String(e.text||'').trim(),
-      audioId:e.audioId||null,includeInDigest:e.includeInDigest!==false,emotions:e.emotions||[]
+      audioId:e.audioId||null,includeInDigest:e.includeInDigest!==false
     }));
-    const value={entries,summary:entries.length?'':(d.summary||''),emotions:d.emotions||[],
+    // Compare the same emotion text and labels that the generators use.
+    // Archive flags, comment timestamps and private links do not change that input.
+    const value={entries,summary:entries.length?'':(d.summary||''),emotions:readAiEmotions(d),
       status:d.status||'',statusNote:d.statusNote||'',rating:d.dayRatings||[],dayRating:d.dayRating||0,
       events:d.events||[],gratitude:(d.gratitude||[]).filter(Boolean),media:d.media||[],habits:d.habits||{}};
-    if(byDate.has(key)||entries.length||Object.values(value).some(v=>typeof v==='string'?!!v:Array.isArray(v)?!!v.length:typeof v==='number'?!!v:Object.keys(v).length))days[key]=value;
+    if(byDate?.has(key)||entries.length||Object.values(value).some(v=>typeof v==='string'?!!v:Array.isArray(v)?!!v.length:typeof v==='number'?!!v:Object.keys(v).length))days[key]=value;
   }
-  // Track all dates locally. Only a day summary request depends on the text for its date.
   const eligible=summaryDate===null?null:summaryIdeaTextsByDate(S);
   const ideaTexts=summaryDate===undefined?Object.fromEntries(eligible):eligible?.get(summaryDate);
-  return JSON.stringify({days,ideaTexts,habits:S.habits||[],habitLog:S.habitLog||{},
-    emotions:S.customEmotions||[],statuses:S.settings?.customStatuses||[]});
+  const habitLog=S.habitLog||{},statuses=S.settings?.customStatuses||[];
+  return JSON.stringify({days,ideaTexts,habits:S.habits||[],
+    habitLog:scopedDay?Object.fromEntries(Object.entries(habitLog).filter(([key])=>key.endsWith('_'+summaryDate))):habitLog,
+    statuses:scopedDay?statuses.filter(status=>status.id===S.days[summaryDate]?.status):statuses});
 }
 function commitAiDerived(apply){
   const before=JSON.parse(JSON.stringify({rollups:S.rollups||{},dependencies:S.aiRollupDependencies||{},
@@ -3475,6 +3489,7 @@ function rememberAiHistory(kind,key,text){
 }
 function panoramaDependsOn(key,changedDates){
   if(!changedDates)return true;
+  if(!changedDates.size)return false;
   const periods=S.aiRollupDependencies?.[key];
   if(!Array.isArray(periods)||!periods.length)return true;
   return [...changedDates].some(date=>periods.some(period=>date.startsWith(period)));
@@ -3490,15 +3505,17 @@ function panoramaSources(period,inherited=[]){
   return [...periods].sort();
 }
 function clearAiDerived(preserveLegacy=false,changedDates=null,dependencies={}){
-  const {digestDates=changedDates,rollupDates=changedDates}=dependencies;
+  const {digestDates=changedDates,rollupDates=changedDates,dayIdeasChanged=false}=dependencies;
   if(aiPrivacyPurge)delete S.aiLegacyHistory;
   for(const [key,d] of Object.entries(S.days||{})){
     if(!digestDates||digestDates.has(key)){
       rememberAiHistory('days',key,d.digest);delete d.digest;
     }
   }
+  const removedRollups=new Set();
   for(const [key,text] of Object.entries(S.rollups||{})){
     if(panoramaDependsOn(key,rollupDates)){
+      removedRollups.add(key);
       rememberAiHistory('rollups',key,text);delete S.rollups[key];
       if(S.aiRollupDependencies)delete S.aiRollupDependencies[key];
     }
@@ -3507,8 +3524,14 @@ function clearAiDerived(preserveLegacy=false,changedDates=null,dependencies={}){
   S.aiSourceRevision=crypto.randomUUID();
   S.aiRulesVersion=3;
   aiInsightCache=null;aiInsightPeriod=null;
-  for(const id of ['ai-day-result','ai-ins-result']){const el=document.getElementById(id);if(el)el.style.display='none';}
-  for(const id of ['digest-view-popup','rollup-view-popup'])document.getElementById(id)?.classList.remove('on','show','open');
+  const summary=document.getElementById('ai-day-result');
+  if(summary&&(!changedDates||changedDates.has(activeDay)||dayIdeasChanged))summary.style.display='none';
+  const analysis=document.getElementById('ai-ins-result');
+  if(analysis)analysis.style.display='none';
+  const digestPopup=document.getElementById('digest-view-popup');
+  if(!digestDates||digestDates.has(digestPopup?.dataset.dateKey))digestPopup?.classList.remove('on','show','open');
+  const rollupPopup=document.getElementById('rollup-view-popup');
+  if(!rollupDates||removedRollups.has(rollupPopup?.dataset.period))rollupPopup?.classList.remove('on','show','open');
 }
 // Events and main ideas belong to the day summary, not to the digest.
 function aiDigestDaySource(value){
@@ -3546,7 +3569,7 @@ function syncAiSources(){
     if(changedDates?.size===0&&!aiPrivacyPurge){
       // Idea titles changed, but neither digest facts nor day coverage changed.
       if(dayIdeasChanged)document.getElementById('ai-day-result').style.display='none';
-    }else clearAiDerived(false,changedDates,{digestDates,rollupDates});
+    }else clearAiDerived(false,changedDates,{digestDates,rollupDates,dayIdeasChanged});
   }
   aiSourceSnapshot=current;
 }
@@ -3557,7 +3580,9 @@ function aiRequestGuard(summaryDate=null){
   const period=[insPeriod,insCustomFrom,insCustomTo,insCustomAll].join('|');
   return ()=>{
     assertAiEnabled();
-    if(featureRevision!==aiFeatureRevision||revision!==S.aiSourceRevision||source!==aiSources(summaryDate)||date!==activeDay||period!==[insPeriod,insCustomFrom,insCustomTo,insCustomAll].join('|'))
+    const periodChanged=summaryDate===null&&
+      (revision!==S.aiSourceRevision||period!==[insPeriod,insCustomFrom,insCustomTo,insCustomAll].join('|'));
+    if(featureRevision!==aiFeatureRevision||source!==aiSources(summaryDate)||date!==activeDay||periodChanged)
       throw new AppError('aborted','Journal changed during AI request');
   };
 }
@@ -4747,6 +4772,35 @@ function insightAvailableHistoryStart(snapshot,asOf,context=null){
   const readerContext=context||insightReadContext(snapshot);
   return [...readerContext.historyKeys].filter(k=>insightDateKey(k)&&k<=asOf).sort().find(k=>readInsightDay(snapshot,k,asOf,readerContext).flags.hasSubmittedData)||null;
 }
+function countEmotionDays(daysAndIds){
+  const daysById=new Map(),daysWithEmotions=new Set();
+  for(const [date,ids] of daysAndIds){
+    for(const id of ids){
+      if(!id)continue;
+      if(!daysById.has(id))daysById.set(id,new Set());
+      daysById.get(id).add(date);
+      daysWithEmotions.add(date);
+    }
+  }
+  const dayCount=daysWithEmotions.size;
+  const frequencies=[...daysById.keys()].sort().map(id=>{
+    const days=[...daysById.get(id)].sort();
+    return {id,count:days.length,denominator:dayCount,fraction:days.length/dayCount,days};
+  });
+  return {dayCount,frequencies};
+}
+function rankEmotionFrequencies(frequencies){
+  return frequencies.slice().sort((a,b)=>b.count-a.count||a.id.localeCompare(b.id));
+}
+function leadingEmotionFrequencies(frequencies){
+  const ranked=rankEmotionFrequencies(frequencies);
+  return ranked.filter(item=>item.count===ranked[0]?.count);
+}
+function shortEmotionList(items,lang){
+  const labels=items.slice(0,3).map(item=>emotionLabel(item.id));
+  const list=new Intl.ListFormat(lang==='en'?'en':'uk').format(labels);
+  return items.length>labels.length?list+' +'+(items.length-labels.length):list;
+}
 function summarizeInsightProfiles(days,requestedRange,asOf,availableHistoryStart){
   const count=days.length,rated=days.filter(d=>d.flags.hasRatings),values=rated.map(d=>d.ratings.mean),median=insightMedian(values);
   const channels={ratings:'hasRatings',emotions:'hasEmotions',status:'hasStatus',entries:'hasEntries',habits:'hasHabits',observed:'hasSubmittedData'},counts={},coverage={};
@@ -4756,9 +4810,8 @@ function summarizeInsightProfiles(days,requestedRange,asOf,availableHistoryStart
   counts.unobserved=count-counts.observed;
   const adjacentPairs=[];
   for(let i=1;i<days.length;i++)if(insightNextDay(days[i-1].dateKey)===days[i].dateKey&&days[i-1].flags.hasRatings&&days[i].flags.hasRatings)adjacentPairs.push({from:days[i-1].dateKey,to:days[i].dateKey,absoluteDifference:Math.abs(days[i].ratings.mean-days[i-1].ratings.mean)});
-  const frequencies=new Map();
-  days.forEach(d=>d.emotions.uniqueIds.forEach(id=>{if(!frequencies.has(id))frequencies.set(id,[]);frequencies.get(id).push(d.dateKey);}));
-  return {asOf,requestedRange:{...requestedRange},range:{from:count?days[0].dateKey:null,to:count?days.at(-1).dateKey:null},calendarDayCount:count,availableHistoryStart,days,counts,coverage,ratings:{count:rated.length,mean:values.length?values.reduce((a,b)=>a+b,0)/values.length:null,median,range:values.length>=2?Math.max(...values)-Math.min(...values):null,medianAbsoluteDeviation:values.length>=2?insightMedian(values.map(v=>Math.abs(v-median))):null,adjacentPairs,adjacentPairCount:adjacentPairs.length,meanAdjacentAbsoluteDifference:adjacentPairs.length?adjacentPairs.reduce((s,p)=>s+p.absoluteDifference,0)/adjacentPairs.length:null},entries:{count:days.reduce((s,d)=>s+d.entries.count,0),textCount:days.reduce((s,d)=>s+d.entries.textCount,0),voiceCount:days.reduce((s,d)=>s+d.entries.voiceCount,0),dayCount:counts.entries,medianPerRecordedDay:insightMedian(days.filter(d=>d.flags.hasEntries).map(d=>d.entries.count))},emotions:{dayCount:counts.emotions,frequencies:[...frequencies.keys()].sort().map(id=>({id,count:frequencies.get(id).length,denominator:counts.emotions,fraction:frequencies.get(id).length/counts.emotions,days:frequencies.get(id).slice()}))},limitations:['coverage-is-calendar-range','history-start-is-not-usage-start',...new Set(days.flatMap(d=>d.quality.limitations))]};
+  const emotions=countEmotionDays(days.map(day=>[day.dateKey,day.emotions.uniqueIds]));
+  return {asOf,requestedRange:{...requestedRange},range:{from:count?days[0].dateKey:null,to:count?days.at(-1).dateKey:null},calendarDayCount:count,availableHistoryStart,days,counts,coverage,ratings:{count:rated.length,mean:values.length?values.reduce((a,b)=>a+b,0)/values.length:null,median,range:values.length>=2?Math.max(...values)-Math.min(...values):null,medianAbsoluteDeviation:values.length>=2?insightMedian(values.map(v=>Math.abs(v-median))):null,adjacentPairs,adjacentPairCount:adjacentPairs.length,meanAdjacentAbsoluteDifference:adjacentPairs.length?adjacentPairs.reduce((s,p)=>s+p.absoluteDifference,0)/adjacentPairs.length:null},entries:{count:days.reduce((s,d)=>s+d.entries.count,0),textCount:days.reduce((s,d)=>s+d.entries.textCount,0),voiceCount:days.reduce((s,d)=>s+d.entries.voiceCount,0),dayCount:counts.entries,medianPerRecordedDay:insightMedian(days.filter(d=>d.flags.hasEntries).map(d=>d.entries.count))},emotions,limitations:['coverage-is-calendar-range','history-start-is-not-usage-start',...new Set(days.flatMap(d=>d.quality.limitations))]};
 }
 function readInsightPeriod(snapshot,from,to,asOf,context=null){
   if(![from,to,asOf].every(insightDateKey)||from>to)throw new TypeError('Expected ordered YYYY-MM-DD range and asOf');
@@ -6301,6 +6354,7 @@ function initDigestViewPopup(){
     document.getElementById('dv-title').textContent = '✨ Digest';
     document.getElementById('dv-date').textContent = fmtBig(activeDay);
     document.getElementById('dv-body').textContent = d.digest;
+    popup.dataset.dateKey=activeDay;
     popup.classList.add('on');
   }
   badge.addEventListener('click', e=>{
@@ -6330,6 +6384,7 @@ function initRollupViewPopup(){
     document.getElementById('rv-title').textContent = '✨ ' + (getLang()==='en'?'Month Panorama':'Панорама місяця');
     document.getElementById('rv-date').textContent = mo;
     document.getElementById('rv-body').textContent = text;
+    popup.dataset.period=mo;
     popup.classList.add('on');
   }
   if(closeBtn) closeBtn.addEventListener('click', e=>{ e.preventDefault(); e.stopPropagation(); closePopup(); });
@@ -6349,8 +6404,9 @@ setTimeout(()=>{ try { renderToday(); renderStats(); } catch(e) {} }, 50);
   const digestBtn = document.getElementById('digest-btn');
   if(digestBtn) digestBtn.addEventListener('click', async ()=>{
     if(!isAiEnabled())return;
-    const assertCurrent=aiRequestGuard();
-    const d = day();
+    const date=activeDay;
+    const assertCurrent=aiRequestGuard(date);
+    const d=day(date);
     const digestText = getDigestSourceText(d);
     if(!digestText || !digestText.trim()) return;
     const btn = document.getElementById('digest-btn');
@@ -6377,7 +6433,7 @@ setTimeout(()=>{ try { renderToday(); renderStats(); } catch(e) {} }, 50);
         finalFieldsBlock = buildDigestFieldsBlock(facts);
       }
       const finalItems = items.filter(it=>it.type==='summary').map(it=>it.text);
-      commitAiDerived(()=>{d.digest = assembleDigest(finalFieldsBlock, finalItems);});
+      commitAiDerived(()=>{day(date).digest=assembleDigest(finalFieldsBlock,finalItems);});
       renderDigestBadge();
       showAiToast(lang==='en'?'Digest saved':'Digest збережено');
     } catch(e) {
@@ -6984,7 +7040,7 @@ function _voiceMime(){
 // ═══ UNIFIED DIALOGS & ERRORS ═══
 // One window (same look as the info slider, no picture) for errors, warnings, summaries and confirmations.
 // All text goes in via textContent, never as HTML.
-const APP_VERSION='79.2.2';
+const APP_VERSION='79.3';
 const _errLog=[];
 function _redact(s){
   return String(s==null?'':s).replace(/([?&]key=)[^&\s"']+/gi,'$1***').replace(/AIza[0-9A-Za-z_\-]{20,}/g,'AIza***');
@@ -7965,8 +8021,8 @@ function selectMoodCards(model,evidence){
   if(p.ratings.count)cards.push({type:'summary',mean:p.ratings.mean,count:p.ratings.count,total:p.calendarDayCount,comparison:model.comparison,baseline:model.baseline});
   const ranked=evidence.candidates.filter(c=>c.level>=2).sort((a,b)=>Number(b.context.contradiction)-Number(a.context.contradiction)||b.level-a.level||Math.min(b.A.count,b.B.count)-Math.min(a.A.count,a.B.count)||a.type.localeCompare(b.type)||a.id.localeCompare(b.id));
   const link=ranked.find(c=>c.type!=='emotion');if(link)cards.push({type:'association',evidence:link});
-  const emotion=p.emotions.frequencies.slice().sort((a,b)=>b.count-a.count||a.id.localeCompare(b.id))[0];
-  if(emotion)cards.push({type:'emotion',emotion});
+  const leaders=leadingEmotionFrequencies(p.emotions.frequencies);
+  if(leaders.length)cards.push({type:'emotion',leaders});
   else if(p.ratings.count*2<p.calendarDayCount)cards.push({type:'missing',count:p.ratings.count,total:p.calendarDayCount});
   if(!cards.length)cards.push({type:'empty'});
   const cmp=model.comparison;
@@ -8005,7 +8061,19 @@ function renderMoodCards(model,snapshot,lang){
     }
     if(card.type==='missing'){title=tr('Поки даних мало','Not enough data yet');text=tr(`Оцінки є за ${card.count} із ${card.total} минулих днів. Для підсумку потрібні оцінки хоча б за половину періоду.`,`Ratings cover ${card.count} of ${card.total} elapsed days. A summary needs ratings for at least half of the period.`);foot=tr('У підсумку враховані лише дні з оцінкою.','Only rated days are included in the summary.');}
     if(card.type==='empty'){title=tr('Тут з’являться твої спостереження','Your observations will appear here');text=tr('Кілька оцінених днів дадуть перший підсумок. З часом з’являться обережні порівняння й повторювані зв’язки.','A few rated days will create the first summary. Careful comparisons and recurring associations will appear over time.');}
-    if(card.type==='emotion'){const e=card.emotion;title=tr('Найчастіша емоція','Most frequent emotion');text=tr(`Емоція «${emotionLabel(e.id)}» була у ${e.count} із ${e.denominator} днів, коли ти відзначав емоції.`,`“${emotionLabel(e.id)}” was present on ${e.count} of ${e.denominator} days when you recorded emotions.`);foot=tr('Це частота записів, а не оцінка якості дня.','This is recording frequency, not a judgement of the day.');}
+    if(card.type==='emotion'){
+      const [first]=card.leaders;
+      if(card.leaders.length===1){
+        title=tr('Найчастіша емоція','Most frequent emotion');
+        text=tr(`Емоція «${emotionLabel(first.id)}» була у ${first.count} із ${first.denominator} днів, коли ти відзначав емоції.`,
+          `“${emotionLabel(first.id)}” was present on ${first.count} of ${first.denominator} days when you recorded emotions.`);
+      }else{
+        title=tr('Однаково часті емоції','Equally frequent emotions');
+        const names=shortEmotionList(card.leaders,lang);
+        text=tr(`${names}. Кожна з цих емоцій була у ${first.count} із ${first.denominator} днів з емоціями.`,
+          `${names}. Each was present on ${first.count} of the ${first.denominator} days with emotions recorded.`);
+      }
+    }
     if(card.type==='swings'){
       const less=card.current<card.previous;
       title=less?tr('Менше перепадів між днями','Fewer day-to-day swings'):tr('Більше перепадів між днями','More day-to-day swings');
@@ -8105,29 +8173,16 @@ function buildMoodChart(container){
   const periodFacts=renderMoodCards(factsModel,S,getLang())+'<details class="insight-proof"><summary>'+esc(getLang()==='en'?'Behind these insights':'На чому ґрунтуються висновки')+'</summary>'+renderReadableEvidence(factsModel,getLang())+renderInsightPeriodFacts(factsModel,getLang()).replace(getLang()==='en'?'Period in numbers':'Числа за період',getLang()==='en'?'All metrics':'Усі показники')+'</details>';
   // Special all-time view — verdict card instead of chart
   if(moodPeriod==='all'){
-    const allKeys=Object.keys(S.days).filter(k=>k<=todayKey()&&(dayScore(S.days[k])||S.days[k].emotions?.length));
+    const profile=factsModel.summary;
+    const allKeys=profile.days.filter(day=>day.flags.hasRatings||day.flags.hasEmotions).map(day=>day.dateKey);
     if(!allKeys.length){container.innerHTML='<div style="text-align:center;color:var(--txm);padding:var(--s8);font-size:var(--sm)">'+(getLang()==='en'?'No data':'Немає даних')+'</div>'+periodFacts;bindPeriodFactsHeight(container);bindMoodStory(container);return;}
     const total=allKeys.length;
-    const rated=allKeys.filter(k=>{const d=S.days[k];return (d.dayRatings&&d.dayRatings.length)?calcDayRating(d)>0:(d.dayRating>0)});
-    const avg=rated.length?Math.round(rated.reduce((s,k)=>{const d=S.days[k];return s+((d.dayRatings&&d.dayRatings.length)?calcDayRating(d):d.dayRating);},0)/rated.length*10)/10:0;
-    const pct=avg;
-    const GRADES=[
-      {min:9,  emoji:'😎',label:getLang()==='en'?'Exceptional mood':'Винятковий настрій',color:'var(--suc)'},
-      {min:7.5,emoji:'🙃',label:getLang()==='en'?'Mostly joyful':'Переважно радісно',color:'var(--pri)'},
-      {min:6,  emoji:'😗',label:getLang()==='en'?'Mostly good':'Здебільшого добре',color:'var(--pri)'},
-      {min:4.5,emoji:'😐',label:getLang()==='en'?'Balanced':'Рівно, без крайнощів',color:'var(--gold)'},
-      {min:3,  emoji:'🫠',label:getLang()==='en'?'More difficult days':'Більше важких днів',color:'var(--org)'},
-      {min:1.5,emoji:'😔',label:getLang()==='en'?'Difficult period':'Складний період',color:'var(--err)'},
-      {min:0,  emoji:'🌧️',label:getLang()==='en'?'Very hard':'Дуже важко',color:'var(--err)'},
-    ];
-    const grade=rated.length?(GRADES.find(g=>pct>=g.min)||GRADES[GRADES.length-1]):{emoji:'—',color:'var(--txm)',label:getLang()==='en'?'No ratings yet':'Ще немає оцінок'};
-    // Most common emotion
-    const eCounts={};
-    allKeys.forEach(k=>{
-      const ems=S.days[k].emotions||[];
-      ems.forEach(e=>{if(e.id)eCounts[e.id]=(eCounts[e.id]||0)+1;});
-    });
-    const topEm=Object.entries(eCounts).sort((a,b)=>b[1]-a[1])[0];
+    const avg=profile.ratings.mean!==null?fmtScore(profile.ratings.mean):null;
+    const leaders=leadingEmotionFrequencies(profile.emotions.frequencies);
+    const bestEmotions=shortEmotionList(leaders,getLang())||'—';
+    const emotionCaption=leaders.length>1
+      ?(getLang()==='en'?'Equally frequent':'Однаково часто')
+      :(getLang()==='en'?'Most frequent emotion':'Найчастіша емоція');
     // Best month
     const mCounts={};
     allKeys.forEach(k=>{
@@ -8139,12 +8194,12 @@ function buildMoodChart(container){
     const bestMonth=Object.entries(mCounts).sort((a,b)=>(b[1].sum/b[1].cnt)-(a[1].sum/a[1].cnt))[0];
     const bestMonthLabel=bestMonth?MON[parseInt(bestMonth[0].split('-')[1])-1]+' '+bestMonth[0].split('-')[0]:'—';
     container.innerHTML=`<div class="mood-verdict">
-      <div class="verdict-emoji">${grade.emoji}</div>
-      <div class="verdict-pct" style="color:${esc(grade.color)}">${rated.length?avg+'/10':'—'}</div>
-      <div class="verdict-label">${grade.label}</div>
+      <div class="verdict-emoji">⭐</div>
+      <div class="verdict-pct" style="color:var(--pri)">${avg===null?'—':esc(avg)+'/10'}</div>
+      <div class="verdict-label">${getLang()==='en'?'Average rating':'Середня оцінка'}</div>
       <div class="verdict-stats">
         <div class="verdict-stat"><div class="verdict-stat-num">${total}</div><div class="verdict-stat-lbl">${getLang()==='en'?'Days':'Днів'}</div></div>
-        <div class="verdict-stat"><div class="verdict-stat-num">${esc(topEm?emotionLabel(topEm[0]):'—')}</div><div class="verdict-stat-lbl">${getLang()==='en'?'Top emotion':'Топ емоція'}</div></div>
+        <div class="verdict-stat"><div class="verdict-stat-num" data-mood-leaders>${esc(bestEmotions)}</div><div class="verdict-stat-lbl">${emotionCaption}</div></div>
         <div class="verdict-stat"><div class="verdict-stat-num" style="font-size:var(--sm)">${bestMonthLabel}</div><div class="verdict-stat-lbl">${getLang()==='en'?'Best month':'Кращий місяць'}</div></div>
       </div>
     </div>`;
@@ -8194,27 +8249,22 @@ function buildMoodChart(container){
 
   html+='</div></div>';
 
-  // Mood stats for this period
-  const moodCounts={};
-  let total=0;
-  if(moodPeriod==='year'){
-    days.forEach(({monthKeys})=>{monthKeys.forEach(k=>{const _d=S.days[k];const _r=k<=todayKey()?Math.round(dayScore(_d)):0;const em=_r?(['','bad','bad','meh','meh','ok','ok','good','good','great','great'][_r]||null):null;if(em){moodCounts[em]=(moodCounts[em]||0)+1;total++;}});});
-  } else {
-    days.forEach(k=>{const _d=S.days[k];const _r=k<=todayKey()?Math.round(dayScore(_d)):0;const em=_r?(['','bad','bad','meh','meh','ok','ok','good','good','great','great'][_r]||null):null;if(em){moodCounts[em]=(moodCounts[em]||0)+1;total++;}});
-  }
-
-  if(total>0){
-    const sorted=Object.entries(moodCounts).sort((a,b)=>b[1]-a[1]);
-    html+='<div class="mood-summary-grid">';
-    sorted.forEach(([id,cnt])=>{
-      const cl=emotionColor(id);
-      const pct=Math.round(cnt/total*100);
-      
-      html+=`<div class="mood-sum-item"><div class="mood-sum-num" style="color:${esc(cl)}">${pct}%</div><div class="mood-sum-lbl">${esc(emotionLabel(id))}: ${cnt}</div></div>`;
+  // Each rated day contributes its rounded average to one numeric band.
+  const bands=[['1–2','bad'],['3–4','meh'],['5–6','ok'],['7–8','good'],['9–10','great']];
+  const counts=[0,0,0,0,0];
+  const ratedDays=factsModel.summary.days.filter(day=>day.flags.hasRatings);
+  for(const day of ratedDays)counts[Math.ceil(Math.round(day.ratings.mean)/2)-1]++;
+  if(ratedDays.length){
+    const en=getLang()==='en';
+    const dayCount=new Intl.NumberFormat(en?'en':'uk',{style:'unit',unit:'day',unitDisplay:'long'});
+    html+=`<div class="mood-distribution-title">${en?'Rating distribution':'Розподіл оцінок'}</div><div class="mood-summary-grid">`;
+    bands.forEach(([range,tone],i)=>{
+      if(!counts[i])return;
+      const percent=Math.round(counts[i]/ratedDays.length*100);
+      html+=`<div class="mood-sum-item"><div class="mood-sum-num" style="color:${esc(moodBarColor(tone))}">${percent}%</div><div class="mood-sum-lbl">${range} ${en?'points':'балів'} · ${esc(dayCount.format(counts[i]))}</div></div>`;
     });
     html+='</div>';
   }
-
 
   // ── MOOD INSIGHT (short, non-analytical hint) ──
   const insightDayKeys = moodPeriod==='year' ? days.flatMap(x=>x.monthKeys) : days;
@@ -9121,15 +9171,35 @@ function renderTagsRow(){
 
 function renderNotesList(){ renderTagsRow(); renderNotesContent(); }
 
+function findEmotionCommentExcerpt(emotions,query){
+  if(!query)return null;
+  const needle=query.toLowerCase();
+  for(const emotion of emotions){
+    for(const comment of emotion.comments||[]){
+      const text=String(comment.text||'').trim().replace(/\s+/g,' ');
+      const match=text.toLowerCase().indexOf(needle);
+      if(match<0)continue;
+      const from=Math.max(0,match-35);
+      const to=Math.min(text.length,from+145);
+      return {id:emotion.id,text:(from?'…':'')+text.slice(from,to)+(to<text.length?'…':'')};
+    }
+  }
+  return null;
+}
 function renderNotesContent(){
   const PER=10,cont=document.getElementById('notes-content');
   const searchTag=isCompleteTag(searchQuery)?toCanonicalTag(searchQuery):null;
   const ideasByDay=ideaTextsByDate(S);
+  const excerpts=new Map();
   const allDays=journalDates(S,ideasByDay).reverse().filter(k=>{
     if(!hasRealContent(k,ideasByDay.has(k)))return false;
     const d=S.days[k]||{};
-    const text=[d.summary||'',getStatusDefinition(d.status)?.label||'',readStatusNote(d),readDayEvents(d).map(e=>e.text).join(' '),(ideasByDay.get(k)||[]).join(' '),(d.emotions||[]).map(e=>emotionLabel(e.id)+' '+((e.comments||[]).map(c=>c.text).filter(Boolean).join(' '))).join(' '),(d.media||[]).map(m=>m.name+' '+(m.note||'')).join(' '),(d.gratitude||[]).filter(x=>x&&x.trim()).join(' '),(d.photoIds||[]).length?('photos '+(d.photoIds||[]).length):''].join(' ').toLowerCase();
-    if(searchQuery&&!searchTag&&!text.includes(searchQuery))return false;
+    const text=[d.summary||'',getStatusDefinition(d.status)?.label||'',readStatusNote(d),readDayEvents(d).map(e=>e.text).join(' '),(ideasByDay.get(k)||[]).join(' '),(d.emotions||[]).map(e=>emotionLabel(e.id)).join(' '),(d.media||[]).map(m=>m.name+' '+(m.note||'')).join(' '),(d.gratitude||[]).filter(x=>x&&x.trim()).join(' '),(d.photoIds||[]).length?('photos '+(d.photoIds||[]).length):''].join(' ').toLowerCase();
+    if(searchQuery&&!searchTag){
+      const excerpt=findEmotionCommentExcerpt(d.emotions||[],searchQuery);
+      if(excerpt)excerpts.set(k,excerpt);
+      if(!excerpt&&!text.includes(searchQuery))return false;
+    }
     if(!activeTag&&!searchTag)return true;
     const tags=extractTags(readDayTagText(d));
     return (!activeTag||tags.includes(activeTag))&&(!searchTag||tags.includes(searchTag));
@@ -9156,7 +9226,16 @@ function renderNotesContent(){
     if(voiceCount)b+=`<div class="nsm">🎙️ ${esc(t('day_voice_entries'))} · ${voiceCount}</div>`;
     if(readStatusNote(d))b+='<div class="nsm">'+esc(readStatusNote(d))+'</div>';
     if(d.dayRating){const _ca=calcDayRating(d);const _cntA=(d.dayRatings||[]).length;const _da=_cntA>1?_ca.toFixed(1):d.dayRating;b+='<div class="nsm"><span>⭐ '+_da+'/10'+(_cntA>1?' ('+_cntA+')':'')+' </span></div>';}
-    if(d.emotions&&d.emotions.length)b+='<div class="nsm"><div class="nsml">'+(getLang()==='en'?'Mood':'Стан')+'</div><div>'+d.emotions.map(e=>'<span class="nebadge">'+esc(emotionLabel(e.id))+'</span>').join('')+'</div></div>';
+    if(d.emotions?.length){
+      const excerpt=excerpts.get(k);
+      const chips=d.emotions.map(emotion=>{
+        const badge='<span class="nebadge">'+esc(emotionLabel(emotion.id))+'</span>';
+        return excerpt?.id===emotion.id
+          ?`<div class="notes-emotion-chip-match">${badge}<div class="notes-emotion-match">${esc(excerpt.text)}</div></div>`
+          :badge;
+      }).join('');
+      b+='<div class="nsm"><div class="nsml">'+(lang==='en'?'Mood':'Стан')+'</div><div>'+chips+'</div></div>';
+    }
     if(d.summary&&d.summary.trim()){const _entries=ensureSummaryEntries(d).filter(e=>e.text&&e.text.trim());b+='<div class="nsm"><div class="day-summary-list">'+_entries.map(e=>'<div class="day-summary-preview">'+esc(e.text)+'</div>').join('')+'</div></div>';}
     if((ideasByDay.get(k)||[]).length)b+='<div class="nsm"><div class="nsml">'+(getLang()==='en'?'Ideas':'Ідеї')+'</div><div class="nsmb">'+(ideasByDay.get(k)||[]).map(x=>'• '+esc(x)).join('<br>')+'</div></div>';
     if(d.events&&d.events.length)b+='<div class="nsm"><div class="nsml">'+(getLang()==='en'?'Events':'події')+'</div><div class="nsmb">'+renderEventRows(d)+'</div></div>';
@@ -12426,13 +12505,11 @@ function getAiPeriodPrompt(periodLabel, fromKey, toKey, stats, blocks, lengthSpe
 
 
 function formatAiEmotionFrequencies(dates){
-  const counts=new Map();
-  for(const date of dates){
-    const emotionIds=new Set(readAiEmotions(S.days[date]||{}).map(emotion=>emotion.id));
-    for(const id of emotionIds)counts.set(id,(counts.get(id)||0)+1);
-  }
-  return [...counts.entries()].sort((a,b)=>b[1]-a[1]).slice(0,5)
-    .map(([id,count])=>`${emotionLabel(id)}(${count})`).join(', ');
+  const {frequencies}=countEmotionDays(dates.map(date=>[date,readAiEmotions(S.days[date]||{}).map(emotion=>emotion.id)]));
+  const ranked=rankEmotionFrequencies(frequencies);
+  const cutoff=ranked[4]?.count??0;
+  return ranked.filter(item=>item.count>=cutoff)
+    .map(({id,count})=>`${emotionLabel(id)}(${count})`).join(', ');
 }
 function buildPeriodStats(fromKey, toKey, tier){
   const days = Object.keys(S.days).filter(k=>k>=fromKey && k<=toKey);
@@ -12976,6 +13053,7 @@ function buildTimeline(yearFilter){
     html+=`<div class="tl-empty">${getLang()==='en'?'No periods for this status':'Немає проміжків із цим статусом'}</div>`;
   }
 
+  const emotionContext=insightReadContext(S);
   pageSegs.forEach((seg,si)=>{
     const st=getStatusDefinition(seg.status);
     const color=STATUS_COLORS[seg.status]||st?.color||'var(--txm)';
@@ -12994,9 +13072,12 @@ function buildTimeline(yearFilter){
     const allDateKeys=Object.keys(S.days).sort();const segKeys=allDateKeys.filter(k=>k>=seg.start&&k<=seg.end&&S.days[k].status===seg.status);
     const rated=segKeys.filter(k=>dayScore(S.days[k])>0);
     const avgMood=rated.length?Math.round(rated.reduce((s,k)=>s+dayScore(S.days[k]),0)/rated.length*10)/10:null;
-    const emotionCount={};
-    segKeys.forEach(k=>{(S.days[k].emotions||[]).forEach(e=>{emotionCount[e.id]=(emotionCount[e.id]||0)+1;});});
-    const topEmotions=Object.entries(emotionCount).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([id])=>esc(emotionLabel(id))).join(', ');
+    const dates=segKeys.filter(k=>k<=TODAY&&insightDateKey(k));
+    const {frequencies}=countEmotionDays(dates.map(k=>[k,readInsightDay(S,k,TODAY,emotionContext).emotions.uniqueIds]));
+    const leaders=leadingEmotionFrequencies(frequencies);
+    const topEmotions=leaders.length?esc(shortEmotionList(leaders,getLang())):'';
+    const emotionCaption=leaders.length>1?(getLang()==='en'?'Equally frequent':'Однаково часто')
+      :(getLang()==='en'?'Most frequent emotion':'Найчастіша емоція');
 
     const segId='tl-seg-'+si;
     html+=`<div style="background:var(--surface);border-radius:var(--r3);border:1px solid oklch(from var(--tx) l c h/.07);margin-bottom:var(--s2);border-left:3px solid ${esc(color)};overflow:hidden">
@@ -13010,8 +13091,8 @@ function buildTimeline(yearFilter){
         <span class="tl-arrow" style="color:var(--txf);font-size:1rem;transition:transform .25s ease;flex-shrink:0">›</span>
       </div>
       <div id="${esc(segId)}" style="display:none;padding:0 var(--s4) var(--s3);border-top:1px solid var(--div)">
-        ${avgMood!==null?('<div style="display:flex;align-items:center;gap:var(--s2);margin-top:var(--s3);font-size:var(--xs);color:var(--txm)">⭐ '+(getLang()==='en'?'Avg mood:':'Середній настрій:')+' <strong style="color:var(--tx)">'+avgMood+'/10</strong> ('+rated.length+(getLang()==='en'?' d':' дн')+')</div>'):''}
-        ${topEmotions?('<div style="font-size:var(--xs);color:var(--txm);margin-top:var(--s2)">😊 '+(getLang()==='en'?'Top emotions:':'Частіші емоції:')+' <strong style="color:var(--tx)">'+topEmotions+'</strong></div>'):''}
+        ${avgMood!==null?('<div style="display:flex;align-items:center;gap:var(--s2);margin-top:var(--s3);font-size:var(--xs);color:var(--txm)">⭐ '+(getLang()==='en'?'Average rating':'Середня оцінка')+' ·'+' <strong style="color:var(--tx)">'+avgMood+'/10</strong> ('+rated.length+(getLang()==='en'?' d':' дн')+')</div>'):''}
+        ${topEmotions?('<div style="font-size:var(--xs);color:var(--txm);margin-top:var(--s2)">😊 '+emotionCaption+' ·'+' <strong style="color:var(--tx)">'+topEmotions+'</strong></div>'):''}
         <div style="font-size:var(--xs);color:var(--txm);margin-top:var(--s2)">📅 ${getLang()==='en'?'Days with entries:':'Днів із записами:'} <strong style="color:var(--tx)">${segKeys.filter(k=>S.days[k]&&(S.days[k].summary||S.days[k].events&&S.days[k].events.length)).length}</strong></div>
       </div>
     </div>`;
@@ -13115,11 +13196,26 @@ function renderMemoryDay(p){
     const depth=p.ideaDepths[i];
     return `<li class="eitem" style="margin-inline-start:${depth*12}px"><span class="edot" style="background:var(--gold)"></span><span class="etxt">${esc(value)}</span></li>`;
   }).join('');
-  const emotionComments=id=>{const em=p.emotions.find(x=>x?.id===id);const comments=(em?.comments||[]).filter(x=>x&&String(x.text||'').trim());return comments.length?`<div class="emotion-from-entries">${comments.map(c=>`<div class="emotion-from-entry-item"><span class="emotion-from-entry-time">${esc(c.time||'')}</span><span class="emotion-from-entry-text">${esc(c.text)}</span></div>`).join('')}</div>`:'';};
+  const emotionComments=id=>{
+    const mark=p.emotions.find(emotion=>emotion?.id===id);
+    return (mark?.comments||[]).filter(comment=>String(comment?.text||'').trim());
+  };
+  const emotionChip=id=>{
+    const def=allEmotions().find(emotion=>emotion.id===id);
+    const color=emotionColor(id);
+    return `<span class="echip ${def?.color?'':def?.cls||'sel-custom'}"${def?.color?` style="background:${esc(color)}22;border-color:${esc(color)};color:${esc(color)}"`:''}>${esc(emotionLabel(id))}</span>`;
+  };
   const entryEmotionChips=e=>(e.emotions||[]).map(link=>{const id=typeof link==='string'?link:link?.id;if(!id)return'';const color=emotionColor(id);return`<span class="se-emo-tag memory-emotion-tag" style="background:${esc(color)};border-color:${esc(color)};color:#fff">${esc(emotionLabel(id))}</span>`;}).join('');
   const entries=p.entries.map((e,i)=>({e,i})).filter(({e})=>isVoiceEnabled()||e.type!=='voice').map(({e,i})=>`<article class="summary-entry${e.type==='voice'?' summary-entry-voice':''}">${e.type==='voice'?`<div data-memory-audio="${i}" class="memory-audio-slot"><div class="voice-msg"><span class="memory-loader">${esc(t('memory_loading'))}</span></div></div>`:`<div class="summary-entry-text">${escWithTags(e.text)}</div>`}<div class="summary-entry-head"><time class="summary-entry-time">${esc(e.time||'')}</time></div>${entryEmotionChips(e)?`<div class="se-emo-chips-row">${entryEmotionChips(e)}</div>`:''}</article>`).join('');
   const status=p.statusDef?`<div class="status-bar memory-status-bar"><div class="status-chip ${esc(p.statusDef.cls)}"${p.statusDef.color?` style="background:${esc(p.statusDef.color)}22;border-color:${esc(p.statusDef.color)};color:${esc(p.statusDef.color)}"`:''}>${esc(p.statusDef.icon)} <span>${esc(p.statusDef.label)}</span></div></div>${p.statusNote?`<div class="memory-readonly-field">${esc(p.statusNote)}</div>`:''}`:'';
-  const emotions=p.profile.emotions.uniqueIds.length?`<div class="egrid memory-emotion-grid">${p.profile.emotions.uniqueIds.map(id=>{const def=allEmotions().find(x=>x.id===id),color=emotionColor(id);return`<span class="echip ${def?.color?'':def?.cls||'sel-custom'}"${def?.color?` style="background:${esc(color)}22;border-color:${esc(color)};color:${esc(color)}"`:''}>${esc(emotionLabel(id))}</span>`;}).join('')}</div>${p.profile.emotions.uniqueIds.map(emotionComments).join('')}`:'';
+  const memoryEmotions=p.profile.emotions.uniqueIds.map(id=>({id,comments:emotionComments(id)}));
+  const plainChips=memoryEmotions.filter(emotion=>!emotion.comments.length).map(emotion=>emotionChip(emotion.id)).join('');
+  const commentGroups=memoryEmotions.filter(emotion=>emotion.comments.length).map(({id,comments})=>{
+    const rows=comments.map(comment=>`<div class="emotion-from-entry-item"><span class="emotion-from-entry-time">${esc(comment.time||'')}</span><span class="emotion-from-entry-text">${esc(comment.text)}</span></div>`).join('');
+    return `<div class="memory-emotion-group"><div class="memory-emotion-heading">${emotionChip(id)}</div><div class="emotion-from-entries">${rows}</div></div>`;
+  }).join('');
+  const memoryEmotionRows=(plainChips?`<div class="egrid">${plainChips}</div>`:'')+commentGroups;
+  const emotions=memoryEmotionRows?`<div class="memory-emotion-grid">${memoryEmotionRows}</div>`:'';
   const ratings=p.profile.ratings.entries.length?(()=>{const mean=p.profile.ratings.mean,rounded=Math.round(mean);const scale=Array.from({length:10},(_,i)=>{const n=i+1,color=RATING_COLORS[n];return`<span class="rating-value${n<=rounded?' is-lit':''}" style="--rating-tone:${color}">${n}</span>`;}).join('');const chips=p.profile.ratings.entries.map(r=>{const color=RATING_COLORS[Math.round(r.v)]||'var(--pri)';return`<span class="memory-rating-wrap"><span class="memory-rating-chip" style="background:oklch(from ${color} l c h/.15);border-color:${color};color:${color}">${esc(r.v)}</span>${r.t?`<small>${esc(r.t)}</small>`:''}</span>`;}).join('');return`<div class="memory-rating-scale">${scale}</div><div class="rating-label" style="color:${RATING_COLORS[rounded]}">${esc(getRatingLabel(rounded))}</div><div class="memory-rating-chips">${chips}</div>`;})():'';
   const ratingAverage=p.profile.ratings.entries.length>1?`<span class="memory-rating-average">∅ ${p.profile.ratings.mean.toFixed(1)}</span>`:'';
   const habits=p.habits.length?`<div class="habit-list">${p.habits.map(h=>`<div class="habit-row memory-habit-row"><span class="habit-cb checked" aria-hidden="true"></span><div class="habit-info"><div class="habit-name">${esc(h.name)}</div>${h.freq?`<div class="habit-freq">${esc(h.freq===7?t('habit_daily'):h.freq+t('habit_times'))}</div>`:''}</div></div>`).join('')}</div>`:'';
@@ -13222,7 +13318,7 @@ function initDayMemories(){
     .memory-readonly-field{width:100%;background:var(--off);border:1px solid var(--bdr);border-radius:var(--r3);padding:var(--s3);font-size:var(--sm);line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
     .memory-status-bar{grid-template-columns:minmax(0,1fr);padding:0 0 var(--s3)}.memory-status-bar .status-chip{cursor:default;width:100%}
     .memory-summary-card .summary-entry{margin-bottom:var(--s2)}.memory-summary-card .summary-entry:last-child{margin-bottom:0}.memory-summary-card .summary-entry-text,.memory-summary-card .memory-audio-slot{order:1}.memory-summary-card .se-emo-chips-row{order:2}.memory-summary-card .summary-entry-head{order:3;justify-content:flex-end}.memory-summary-card .summary-entry-time:empty{display:none}.memory-emotion-tag{cursor:default;padding-right:10px}
-    .memory-emotion-grid{margin-bottom:var(--s2)}.memory-emotion-grid .echip{cursor:default}.memory-emotion-grid+.emotion-from-entries{margin-top:var(--s3)}
+    .memory-emotion-grid{margin-bottom:var(--s2)}.memory-emotion-grid .echip{cursor:default}.memory-emotion-group+.memory-emotion-group{margin-top:var(--s3)}.memory-emotion-heading{margin-bottom:var(--s1)}.memory-emotion-heading .echip{cursor:default}
     .memory-habit-row{cursor:default}.memory-habit-row .habit-cb{cursor:default}.memory-media-item{align-items:flex-start}.memory-media-copy{flex:1;min-width:0}.memory-media-note{margin-top:6px;font-size:var(--xs);color:var(--txm);line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
     .memory-last{margin-bottom:0}.memory-rating-card>.ch{justify-content:flex-start;gap:8px}.memory-rating-scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:8px 0}.memory-rating-scale .rating-value{display:flex;align-items:center;justify-content:center;cursor:default}.memory-rating-chips{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:center;gap:6px;margin-top:8px}.memory-rating-wrap{display:inline-flex;flex-direction:column;align-items:center;gap:2px}.memory-rating-wrap small{font-size:9px;color:var(--txf)}.memory-rating-chip,.memory-rating-average{display:inline-flex;align-items:center;justify-content:center;padding:4px 10px;border-radius:var(--r3);border:1.5px solid;font-size:var(--sm);font-weight:700}.memory-rating-average{background:var(--off);border-color:var(--bdr);color:var(--txm)}
     .memory-photo{display:inline-flex;padding:0;border:0;border-radius:var(--r2);background:transparent}.memory-photo .photo-thumb{cursor:pointer}.memory-photo-lightbox{position:absolute;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:64px 16px 24px;background:oklch(0% 0 0/.9)}.memory-photo-lightbox.open{display:flex}.memory-photo-lightbox img{display:block;max-width:100%;max-height:100%;object-fit:contain;border-radius:var(--r2)}.memory-photo-close{position:absolute;top:calc(env(safe-area-inset-top) + 10px);right:12px;width:44px;height:44px;border-radius:50%;background:oklch(100% 0 0/.14);color:#fff;font-size:25px}.memory-loader,.memory-media-missing{font-size:var(--xs);color:var(--txm);line-height:1.5}.memory-media-missing{padding:var(--s3);background:var(--off);border:1px solid var(--bdr);border-radius:var(--r2)}.memory-voice-audio{display:none}

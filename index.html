@@ -1,7 +1,11 @@
 <!DOCTYPE html>
 <!--
-  ЩОДЕННИК · ВЕРСІЯ 79.3.1
-  Файл: 79.3.1_emotions.html
+  ЩОДЕННИК · ВЕРСІЯ 79.4
+  Файл: 79.4_emotions.html
+  Зміни 79.4 — Зручність та доступність емоцій
+  - Довгі назви переносяться, а маленькі дії мають більші зони натискання.
+  - Контрастні підписи, доступне перейменування й підтвердження видалення коментарів.
+
   Зміни 79.3.1 — Закриті панелі лишаються прихованими при відкритій клавіатурі.
 
   Зміни 79.3 — Емоції у пошуку, спогадах і статистиці
@@ -590,7 +594,7 @@ if(remBtn)remBtn.addEventListener('click',()=>{requirePinVerification(()=>{const
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Щоденник">
-<title>Safe Place · 79.3.1</title>
+<title>Safe Place · 79.4</title>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="rgb(250 249 245)">
 <link rel="apple-touch-icon" href="/icon-192.png">
@@ -744,6 +748,39 @@ a,button,[role=button]{transition:color var(--tr),background var(--tr),border-co
 .sel-custom{background:oklch(from var(--gold) l c h/.12);border-color:var(--gold);color:var(--gold)}
 .add-emotion-btn{padding:var(--s1) var(--s3);border-radius:var(--rf);font-size:var(--xs);font-weight:500;border:1.5px dashed var(--bdr);color:var(--txm);cursor:pointer;transition:all var(--tr)}
 .add-emotion-btn:hover{border-color:var(--pri);color:var(--pri)}
+#egrid .echip,.memory-emotion-grid .echip,.se-emo-tag,.nebadge,.se-emo-row-item{
+  min-inline-size:0;max-inline-size:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.3;
+}
+#egrid .echip[aria-pressed="true"],.memory-emotion-grid .echip{color:var(--tx)}
+.custom-emotion-chip{
+  display:inline-flex;align-items:stretch;min-inline-size:0;max-inline-size:100%;
+  border:1.5px solid var(--bdr);border-radius:var(--rf);background:var(--off);color:var(--tx);
+}
+#egrid .custom-emotion-select.echip{
+  border:none;background:transparent;color:inherit;padding-inline-end:var(--s1);
+}
+.emotion-archive-control{
+  display:inline-grid;place-items:center;min-inline-size:34px;min-block-size:36px;
+  flex:none;border:none;background:transparent;border-radius:var(--rf);color:var(--txm);font:inherit;cursor:pointer;
+}
+:is(.emotion-archive-control,.emotion-comment-action,.emotion-from-entry-cancel-btn,.se-emo-clear-btn,.emotion-rename-choice,#emotion-manage summary,#egrid .echip):focus-visible{
+  outline:2px solid var(--pri);outline-offset:2px;
+}
+#emotion-manage{
+  flex-basis:100%;min-inline-size:0;margin-top:var(--s1);font-size:var(--xs);color:var(--txm);
+}
+#emotion-manage summary{cursor:pointer;min-height:36px;padding:var(--s2) 0}
+.emotion-rename-choice{
+  display:block;min-height:36px;max-inline-size:100%;border:0;background:transparent;
+  padding:var(--s1) var(--s2);font:inherit;color:var(--tx);text-align:start;overflow-wrap:anywhere;cursor:pointer;
+}
+.emotion-archive-row .echip{flex-shrink:0}
+.emotion-note-heading{
+  font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--tx);border-inline-start:2px solid var(--emotion-accent,var(--bdr));padding-inline-start:6px;
+  margin-bottom:4px;overflow-wrap:anywhere;
+}
+.emotion-remove-mark{margin-top:var(--s1);font-size:var(--xs)}
 
 /* GRATITUDE */
 .grat-item{display:flex;gap:var(--s3);align-items:flex-start;margin-bottom:var(--s3)}
@@ -915,10 +952,13 @@ a,button,[role=button]{transition:color var(--tr),background var(--tr),border-co
 .emotion-from-entry-item.editing{display:block}
 .emotion-from-entry-time{flex-shrink:0;font-size:9px;color:var(--txf);font-weight:600}
 .emotion-from-entry-text{flex:1 1 auto;min-width:0;font-size:11px;line-height:1.35;color:var(--tx);overflow-wrap:anywhere;word-break:break-word;white-space:pre-wrap}
-.emotion-from-entry-edit{flex-shrink:0;cursor:pointer;font-size:11px;opacity:.6;padding:0 2px;line-height:1}
-.emotion-from-entry-edit:hover{opacity:1}
-.emotion-from-entry-del{flex-shrink:0;cursor:pointer;font-weight:700;font-size:13px;color:var(--txf);opacity:.6;padding:0 2px;line-height:1}
-.emotion-from-entry-del:hover{opacity:1;color:var(--err)}
+.emotion-comment-actions{display:flex;flex-shrink:0;gap:2px;align-self:start;margin-block:-3px}
+.emotion-comment-action{
+  min-inline-size:34px;min-block-size:36px;border:0;border-radius:var(--rf);background:transparent;
+  color:var(--txm);cursor:pointer;font-size:13px;font-weight:600;line-height:1;
+}
+.emotion-comment-action:hover,.emotion-from-entry-del[data-confirm-arm="1"]{color:var(--err)}
+.emotion-from-entry-del[data-confirm-arm="1"]{background:oklch(from var(--err) l c h/.18)}
 .emotion-from-entry-edit-row{display:flex;gap:6px;align-items:center}
 .emotion-from-entry-edit-ta{flex:1 1 auto;min-width:0;font-size:11px;line-height:1.35;color:var(--tx);background:var(--off);border:1px solid var(--bdr);border-radius:var(--r1);padding:5px 6px;resize:none;font-family:inherit}
 .emotion-from-entry-edit-ta:focus{outline:none;border-color:var(--pri)}
@@ -927,7 +967,7 @@ a,button,[role=button]{transition:color var(--tr),background var(--tr),border-co
 .emotion-from-entry-send-btn:disabled{opacity:.4;cursor:default}
 .emotion-from-entry-send-btn svg{width:12px;height:12px;transform:translateX(-1px)}
 .emotion-from-entry-cancel-row{margin-top:5px;display:flex;align-items:center;justify-content:space-between;gap:8px}
-.emotion-from-entry-cancel-btn{font-size:10px;color:var(--txm);cursor:pointer;opacity:.75}
+.emotion-from-entry-cancel-btn,.se-emo-clear-btn{min-height:32px;border:0;background:transparent;padding-inline:var(--s2);font-size:var(--xs);color:var(--txm);cursor:pointer}
 .emotion-from-entry-cancel-btn:hover{opacity:1;text-decoration:underline}
 .emotion-new-comment-row{display:flex;gap:6px;align-items:center;margin-top:6px}
 .emotion-new-comment-ta{flex:1 1 auto;min-width:0;font-size:12px;line-height:1.3;color:var(--tx);background:var(--off);border:1px solid var(--bdr);border-radius:var(--r2);padding:6px 8px;resize:none;font-family:inherit;min-height:32px;max-height:60px}
@@ -937,10 +977,10 @@ a,button,[role=button]{transition:color var(--tr),background var(--tr),border-co
 .se-emo-mini-trigger{font-size:13px;transition:all var(--tr)}
 .se-emo-mini-trigger.open{background:oklch(1 0 0/.16)}
 .se-emo-chips-row{margin-top:6px;display:flex;flex-wrap:wrap;gap:6px}
-.se-emo-tag-wrap{position:relative;display:inline-flex;align-items:stretch;font-size:var(--xs);font-weight:600;border:1.5px solid transparent;border-radius:var(--rf)}
+.se-emo-tag-wrap{max-inline-size:100%;min-inline-size:0;position:relative;display:inline-flex;align-items:stretch;font-size:var(--xs);font-weight:600;border:1.5px solid transparent;border-radius:var(--rf)}
 .se-emo-tag-wrap>.se-emo-tag{border:0;background:transparent;color:inherit;padding:3px 0 3px 10px}
 .se-emo-tag-wrap.has-note{box-shadow:inset 0 0 0 1px oklch(1 0 0/.5)}
-.se-emo-tag-wrap>.se-emo-tag-x{border:0;background:transparent;color:inherit;font:inherit;padding:3px 8px 3px 7px;border-radius:var(--rf);font-weight:700}
+.se-emo-tag-wrap>.se-emo-tag-x{flex:none;min-inline-size:32px;min-block-size:32px;border:0;background:transparent;color:inherit;font:inherit;padding:3px 8px 3px 7px;border-radius:var(--rf);font-weight:700}
 .se-emo-tag-wrap :is(.se-emo-tag,.se-emo-tag-x):focus-visible,.se-emo-tag-note-popover:focus-visible{outline:2px solid var(--pri);outline-offset:3px}
 .se-emo-tag{display:inline-flex;align-items:center;gap:5px;padding:3px 6px 3px 10px;border-radius:var(--rf);font-size:var(--xs);font-weight:600;border:1.5px solid transparent;cursor:pointer}
 
@@ -964,7 +1004,7 @@ a,button,[role=button]{transition:color var(--tr),background var(--tr),border-co
 .se-emo-row-item{min-height:34px;padding:6px 10px;border-radius:var(--rf);font-size:11px;font-weight:600;border:1.5px solid transparent;cursor:pointer;background:var(--surface);color:var(--tx);transition:all var(--tr);white-space:nowrap;line-height:1.3}
 .se-emo-row-item.active{box-shadow:0 0 0 2px currentColor inset}
 .se-emo-comment-inline{background:oklch(from var(--pri) l c h/.08);border:1px solid oklch(from var(--pri) l c h/.30);border-radius:var(--r2);padding:6px 8px;margin:2px 0 6px 0}
-.se-emo-comment-hdr{display:flex;align-items:center;gap:5px;font-size:10px;font-weight:600;color:var(--txm);margin-bottom:4px}
+.se-emo-comment-hdr{overflow-wrap:anywhere;display:flex;align-items:center;gap:5px;font-size:10px;font-weight:600;color:var(--txm);margin-bottom:4px}
 .se-emo-comment-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
 .se-emo-comment-row{display:flex;gap:6px;align-items:center}
 .se-emo-comment-ta{flex:1 1 auto;min-width:0;min-height:28px;max-height:44px;font-size:11px;line-height:1.3;color:var(--tx);background:oklch(from var(--pri) l c h/.05);border:1px solid oklch(from var(--pri) l c h/.20);border-radius:var(--r1);padding:4px 6px;resize:none;font-family:inherit}
@@ -974,7 +1014,6 @@ a,button,[role=button]{transition:color var(--tr),background var(--tr),border-co
 .se-emo-send-btn:disabled{opacity:.4;cursor:default}
 .se-emo-send-btn svg{width:13px;height:13px;transform:translateX(-1px)}
 .se-emo-comment-footer-row{margin-top:5px;display:flex;align-items:center;justify-content:space-between;gap:8px}
-.se-emo-clear-btn{font-size:10px;color:var(--txm);cursor:pointer;opacity:.75}
 .se-emo-clear-btn:hover{opacity:1;text-decoration:underline}
 .emotion-comment-counter{font-size:9px;color:var(--txf);flex-shrink:0}
 
@@ -2386,7 +2425,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   <div class="shandle"></div>
   <div class="stitle" data-i18n="em_modal_title">Додати свою емоцію</div>
   <div class="sbody">
-    <input type="text" class="txt-input" id="custom-emotion-input" placeholder="Наприклад: натхненний 🚀" style="margin-bottom:var(--s2)">
+    <input type="text" class="txt-input" id="custom-emotion-input" maxlength="80" data-i18n-aria="emotion_name" placeholder="Наприклад: натхненний 🚀" style="margin-bottom:var(--s2)">
     <div style="font-size:var(--xs);color:var(--txm);margin-bottom:var(--s1)" data-i18n="em_type_lbl">Група емоції</div>
     <div class="elevel-row">
       <button class="elvl" data-lvl="pos" id="elvl-pos" data-i18n="em_pos">😊 Позитивна</button>
@@ -2603,7 +2642,7 @@ import_cleanup:"Імпорт не збережено. Не вдалося при
   btn_back:'\u2190 Назад',btn_next:'Далі \u2192',btn_close:'\u2715 Закрити',
   no_data:'н/д',lbl_today:'Сьогодні',lbl_yesterday:'Вчора',
   today_note_ph:'Як пройшов день...',today_rec_ph:'Назва...',
-  settings_lang:'Мова',settings_show_ai:'✨ AI-функції',voice_finish_before_hiding:'Спершу надішли або скасуй незавершений запис.',settings_footer_local:'Записи зберігаються локально · Версія 79.3.1',settings_theme:'🌙 Темна тема',settings_show_streak:'🔥 Показувати стрік',settings_show_voice:'🎙️ Голосові повідомлення',
+  settings_lang:'Мова',settings_show_ai:'✨ AI-функції',voice_finish_before_hiding:'Спершу надішли або скасуй незавершений запис.',settings_footer_local:'Записи зберігаються локально · Версія 79.4',settings_theme:'🌙 Темна тема',settings_show_streak:'🔥 Показувати стрік',settings_show_voice:'🎙️ Голосові повідомлення',
       notes_empty:'Поки немає ідей',notesViewCal:'📅 Календар',notesViewList:'📋 Список',
   lbl_status_day:'📍 Статус дня',lbl_events:'📅 Події дня',lbl_note:'📝 Опис дня',
   lbl_ideas:'💡 Ідеї',lbl_emotions:'😘 Емоційний стан',lbl_habits:'✅ Звички & Хобі',
@@ -2622,7 +2661,7 @@ import_cleanup:"Імпорт не збережено. Не вдалося при
   editing_label:'✏️ Редагуєш:',back_today:'← Сьогодні',
   streak_current:'Поточний',streak_record:'Рекорд',streak_start:'Початок стріку',streak_total:'Всього днів',
   btn_save_cs:'✓ Зберегти',btn_cancel_cs:'✗ Скасувати',
-  habit_daily:'Щодня',habit_goal_weekly:'З ціллю на тиждень',habit_times_week:'Скільки разів на тиждень?',habit_edit_title:'Редагувати звичку',habit_new_title:'Нова звичка',habit_save:'Зберегти',settings_cover_btn:'🖼️ Обрати обкладинку',settings_cover_remove:'🗑️ Видалити обкладинку',settings_group_export:'📤 Експорт',settings_group_import:'📥 Імпорт записів',settings_group_danger:'Видалення даних',ai_history:'Історичні AI-підсумки',settings_export:'📤 Експорт всього щоденника',settings_export_period_lbl:'📆 Період',settings_export_period_btn:'📤 Експортувати цей період',settings_import:'📥 Імпорт записів',settings_export_voice:'🎙️ Експорт голосових',settings_import_voice:'📥 Імпорт голосових',settings_clear:'🗑️ Очистити всі дані',settings_gemini_sub:'AI працює через Google Gemini: текст надсилається лише після підтвердження. Потрібен інтернет.',settings_gemini_link:'Отримати ключ',settings_gemini_save:'Зберегти ключ',settings_footer:'Записи зберігаються локально · AI використовує зовнішній сервіс · Версія 79.3.1',habit_daily:'Щодня',habit_times:'× на тиждень',
+  habit_daily:'Щодня',habit_goal_weekly:'З ціллю на тиждень',habit_times_week:'Скільки разів на тиждень?',habit_edit_title:'Редагувати звичку',habit_new_title:'Нова звичка',habit_save:'Зберегти',settings_cover_btn:'🖼️ Обрати обкладинку',settings_cover_remove:'🗑️ Видалити обкладинку',settings_group_export:'📤 Експорт',settings_group_import:'📥 Імпорт записів',settings_group_danger:'Видалення даних',ai_history:'Історичні AI-підсумки',settings_export:'📤 Експорт всього щоденника',settings_export_period_lbl:'📆 Період',settings_export_period_btn:'📤 Експортувати цей період',settings_import:'📥 Імпорт записів',settings_export_voice:'🎙️ Експорт голосових',settings_import_voice:'📥 Імпорт голосових',settings_clear:'🗑️ Очистити всі дані',settings_gemini_sub:'AI працює через Google Gemini: текст надсилається лише після підтвердження. Потрібен інтернет.',settings_gemini_link:'Отримати ключ',settings_gemini_save:'Зберегти ключ',settings_footer:'Записи зберігаються локально · AI використовує зовнішній сервіс · Версія 79.4',habit_daily:'Щодня',habit_times:'× на тиждень',
   em_modal_title:'Додати свою емоцію',em_example_ph:'Наприклад: натхненний 🚀',
   em_type_lbl:'Група емоції',
   em_pos:'😊 Позитивна',em_neu:'😐 Нейтральна',em_neg:'😔 Негативна',
@@ -2636,7 +2675,13 @@ import_cleanup:"Імпорт не збережено. Не вдалося при
   rating_1:'1 — Жахливо',rating_2:'2 — Дуже зле',rating_3:'3 — Зле',rating_4:'4 — Погано',
   rating_5:'5 — Так собі',rating_6:'6 — Нормально',rating_7:'7 — Непогано',
   rating_8:'8 — Добре',rating_9:'9 — Чудово',rating_10:'10 — Ідеальний день',
-  emo_why:'Чому',
+  emotion_name:'Назва емоції',emotion_comment_placeholder:'Додати коментар…',
+  emotion_manage_rename:'Перейменувати емоцію',emotion_remove_mark:'Зняти з цього дня',
+  emotion_confirm_delete_comment:'Натисни ще раз, щоб видалити коментар',
+  emotion_delete_comment:'Видалити коментар',emotion_edit_comment:'Редагувати коментар',
+  emotion_name_too_long:'Назва емоції має вміщуватися у 80 символів.',
+  emotion_language_title:'Змінити мову?',emotion_language_draft:'Незбережені коментарі до емоцій буде втрачено. Можна повернутися й зберегти їх.',
+  emotion_language_continue:'Змінити мову',
   btn_save_fab:'Зберегти',
   toast_emo_deleted_pre:'Емоцію',toast_deleted:'видалено',toast_status_deleted:'Статус видалено',
   ai_result_title:'✨ AI Резюме',
@@ -2733,7 +2778,7 @@ import_cleanup:"Import was not saved. New unlinked media could not be removed an
   btn_back:'\u2190 Back',btn_next:'Next \u2192',btn_close:'\u2715 Close',
   no_data:'n/a',lbl_today:'Today',lbl_yesterday:'Yesterday',
   today_note_ph:'How was your day...',today_rec_ph:'Name...',
-  settings_lang:'Language',settings_show_ai:'✨ AI features',voice_finish_before_hiding:'Send or cancel the unfinished recording first.',settings_footer_local:'Entries stored locally · Version 79.3.1',settings_theme:'🌙 Dark theme',settings_show_streak:'🔥 Show streak',settings_show_voice:'🎙️ Voice messages',
+  settings_lang:'Language',settings_show_ai:'✨ AI features',voice_finish_before_hiding:'Send or cancel the unfinished recording first.',settings_footer_local:'Entries stored locally · Version 79.4',settings_theme:'🌙 Dark theme',settings_show_streak:'🔥 Show streak',settings_show_voice:'🎙️ Voice messages',
       notes_empty:'No ideas yet',notesViewCal:'📅 Calendar',notesViewList:'📋 List',
   lbl_status_day:'📍 Day status',lbl_events:'📅 Day events',lbl_note:'📝 Day note',
   lbl_ideas:'💡 Ideas',lbl_emotions:'😘 Emotional state',lbl_habits:'✅ Habits & Hobbies',
@@ -2752,7 +2797,7 @@ import_cleanup:"Import was not saved. New unlinked media could not be removed an
   editing_label:'✏️ Editing:',back_today:'← Today',
   streak_current:'Current',streak_record:'Record',streak_start:'Streak start',streak_total:'Total days',
   btn_save_cs:'✓ Save',btn_cancel_cs:'✗ Cancel',
-  habit_daily:'Daily',habit_goal_weekly:'Weekly goal',habit_times_week:'How many times per week?',habit_edit_title:'Edit habit',habit_new_title:'New habit',habit_save:'Save',settings_cover_btn:'🖼️ Choose cover',settings_cover_remove:'🗑️ Remove cover',settings_group_export:'📤 Export',settings_group_import:'📥 Import',settings_group_danger:'Delete data',ai_history:'Historical AI summaries',settings_export:'📤 Export entire journal',settings_export_period_lbl:'📆 Period',settings_export_period_btn:'📤 Export this period',settings_import:'📥 Import entries',settings_export_voice:'🎙️ Export voice notes',settings_import_voice:'📥 Import voice notes',settings_clear:'🗑️ Clear all data',settings_gemini_sub:'AI uses Google Gemini: text is sent only after confirmation. Internet required.',settings_gemini_link:'Get API key',settings_gemini_save:'Save key',settings_footer:'Entries stored locally · AI uses an external service · Version 79.3.1',habit_daily:'Daily',habit_times:'× per week',
+  habit_daily:'Daily',habit_goal_weekly:'Weekly goal',habit_times_week:'How many times per week?',habit_edit_title:'Edit habit',habit_new_title:'New habit',habit_save:'Save',settings_cover_btn:'🖼️ Choose cover',settings_cover_remove:'🗑️ Remove cover',settings_group_export:'📤 Export',settings_group_import:'📥 Import',settings_group_danger:'Delete data',ai_history:'Historical AI summaries',settings_export:'📤 Export entire journal',settings_export_period_lbl:'📆 Period',settings_export_period_btn:'📤 Export this period',settings_import:'📥 Import entries',settings_export_voice:'🎙️ Export voice notes',settings_import_voice:'📥 Import voice notes',settings_clear:'🗑️ Clear all data',settings_gemini_sub:'AI uses Google Gemini: text is sent only after confirmation. Internet required.',settings_gemini_link:'Get API key',settings_gemini_save:'Save key',settings_footer:'Entries stored locally · AI uses an external service · Version 79.4',habit_daily:'Daily',habit_times:'× per week',
   em_modal_title:'Add custom emotion',em_example_ph:'E.g.: inspired 🚀',
   em_type_lbl:'Emotion group',
   em_pos:'😊 Positive',em_neu:'😐 Neutral',em_neg:'😔 Negative',
@@ -2766,7 +2811,13 @@ import_cleanup:"Import was not saved. New unlinked media could not be removed an
   rating_1:'1 — Terrible',rating_2:'2 — Very bad',rating_3:'3 — Bad',rating_4:'4 — Poor',
   rating_5:'5 — So-so',rating_6:'6 — Normal',rating_7:'7 — Not bad',
   rating_8:'8 — Good',rating_9:'9 — Great',rating_10:'10 — Perfect day',
-  emo_why:'Why',
+  emotion_name:'Emotion name',emotion_comment_placeholder:'Add a comment…',
+  emotion_manage_rename:'Rename an emotion',emotion_remove_mark:'Remove from this day',
+  emotion_confirm_delete_comment:'Press again to delete the comment',
+  emotion_delete_comment:'Delete comment',emotion_edit_comment:'Edit comment',
+  emotion_name_too_long:'Use 80 characters or fewer for an emotion name.',
+  emotion_language_title:'Change language?',emotion_language_draft:'Unsaved emotion comments will be lost. You can go back and save them first.',
+  emotion_language_continue:'Change language',
   btn_save_fab:'Save',
   toast_emo_deleted_pre:'Emotion',toast_deleted:'deleted',toast_status_deleted:'Status deleted',
   ai_result_title:'✨ AI Summary',
@@ -4037,21 +4088,35 @@ function readSummaryDrafts(){
   });
   return drafts;
 }
+function summaryDraftOriginal(parts,days=S.days){
+  const [date,kind,id,emotion]=parts;
+  const d=days[date];
+  if(!d)return null;
+  if(kind==='post')return (d.summaryEntries||[]).find(e=>e.id===id&&e.type!=='voice')?.text??null;
+  if(kind==='manual-comment')return '';
+  if(kind==='post-comment'&&(d.summaryEntries||[]).some(e=>e.id===id&&(e.emotions||[]).some(link=>link.id===emotion))){
+    return getEntryEmotionNote(d,id,emotion);
+  }
+  if(kind==='emotion-edit'){
+    return (d.emotions||[]).find(e=>e.id===emotion)?.comments?.find(c=>c.entryId===id||c.cid===id)?.text??null;
+  }
+  return null;
+}
+function hasUnsavedEmotionComments(){
+  for(const [key,draft] of readSummaryDrafts()){
+    const parts=JSON.parse(key);
+    if(parts[1]==='post')continue;
+    const original=summaryDraftOriginal(parts);
+    if(original!==null&&draft.text!==original&&(draft.text.trim()||original.trim()))return true;
+  }
+  return false;
+}
 function countSessionEdits(dates,days=S.days,ideaPlan=undefined){
   let count=0;
   for(const [key,draft] of readSummaryDrafts()){
-    const [date,kind,id,emotion]=JSON.parse(key);
-    if(!Object.hasOwn(dates,date))continue;
-    const d=days[date];if(!d)continue;
-    let original=null;
-    if(kind==='post')original=(d.summaryEntries||[]).find(e=>e.id===id&&e.type!=='voice')?.text??null;
-    else if(kind==='manual-comment')original='';
-    else if(kind==='post-comment'){
-      if((d.summaryEntries||[]).some(e=>e.id===id&&(e.emotions||[]).some(link=>link.id===emotion)))
-        original=getEntryEmotionNote(d,id,emotion);
-    }else if(kind==='emotion-edit'){
-      original=(d.emotions||[]).find(e=>e.id===emotion)?.comments?.find(c=>c.entryId===id||c.cid===id)?.text??null;
-    }
+    const parts=JSON.parse(key);
+    if(!Object.hasOwn(dates,parts[0]))continue;
+    const original=summaryDraftOriginal(parts,days);
     if(original!==null&&draft.text!==original&&(draft.text.trim()||original.trim()))count++;
   }
   return count+countEventSessionEdits(dates,days)+countIdeaSessionEdits(dates,ideaPlan)+countIdeaBankSessionEdits(dates,ideaPlan);
@@ -4147,7 +4212,7 @@ function renderEntryEmotionUI(entry,en,index){
       const popoverId=`summary-emotion-note-${index}-${emotionIndex}`;
       const viewLabel=(en?'View comment for {emotion}':'Переглянути коментар до емоції «{emotion}»').replace('{emotion}',label);
       const removeLabel=(en?'Remove emotion {emotion}':'Прибрати емоцію «{emotion}»').replace('{emotion}',label);
-      let block=`<div class="se-emo-tag-wrap${hasNote?' has-note':''}" style="background:${esc(cl)};border-color:${esc(cl)};color:#fff">
+      let block=`<div class="se-emo-tag-wrap${hasNote?' has-note':''}" data-emotion-fill="${esc(cl)}" style="background:${esc(cl)};border-color:${esc(cl)};color:${emotionInkOnFill(cl)}">
         <button type="button" class="se-emo-tag${hasNote?' has-note':''}${isViewing?' viewing':''}" data-se-emo-tag="${esc(entry.id)}" data-tag-emo-id="${esc(link.id)}" aria-label="${esc(viewLabel)}" aria-expanded="${isViewing}" aria-controls="${popoverId}">${esc(label)}</button><button type="button" class="se-emo-tag-x" data-se-emo-clear="${esc(entry.id)}" data-clear-emo-id="${esc(link.id)}" aria-label="${esc(removeLabel)}">×</button></div>`;
       if(isViewing){
         // Keep the popover outside the colored pill, linked by aria-controls.
@@ -4169,7 +4234,7 @@ function renderEntryEmotionUI(entry,en,index){
     ems.forEach(em=>{
       const active=emos.some(x=>x.id===em.id);
       const chipColor=em.color||MOOD_COLORS[em.id]||'var(--tx)';
-      const style=active?`background:${chipColor}22;border-color:${chipColor};color:${chipColor}`:`border-color:${chipColor}40;color:var(--txm)`;
+      const style=active?`background:oklch(from ${chipColor} l c h/.14);border-color:${chipColor}`:`border-color:oklch(from ${chipColor} l c h/.35)`;
       html+=`<button type="button" class="se-emo-row-item${active?' active':''}" data-se-emo-pick="${esc(entry.id)}" data-emo-id="${esc(em.id)}" aria-pressed="${active?'true':'false'}" style="${esc(style)}">${active?'✓ ':''}${esc(em.label)}</button>`;
     });
     html+=`</div></div>`;
@@ -4197,10 +4262,10 @@ function renderEntryEmotionCommentSlot(en){
   slot.innerHTML=`<div class="se-emo-comment-inline" data-se-emo-comment-wrap="${esc(entry.id)}">
       <div class="se-emo-comment-hdr"><span class="se-emo-comment-dot" style="background:${esc(cl)}"></span>${en?'Comment for':'Коментар до'} «${esc(emDef.label)}»</div>
       <div class="se-emo-comment-row">
-        <textarea class="se-emo-comment-ta" data-se-emo-comment="${esc(entry.id)}" rows="1" maxlength="300" placeholder="${en?'Why this emotion?':'Чому саме ця емоція?'}">${esc(curVal)}</textarea>
+        <textarea class="se-emo-comment-ta" data-se-emo-comment="${esc(entry.id)}" rows="1" maxlength="300" placeholder="${esc(t('emotion_comment_placeholder'))}" aria-label="${esc(t('emotion_comment_placeholder'))}">${esc(curVal)}</textarea>
         <button type="button" class="se-emo-send-btn" data-se-emo-save="${esc(entry.id)}" aria-label="${en?'Send':'Відправити'}" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
       </div>
-      <div class="se-emo-comment-footer-row"><span class="emotion-comment-counter" data-se-emo-counter="${esc(entry.id)}">${curVal.length}/300</span><span class="se-emo-clear-btn" data-se-emo-clear-2="${esc(entry.id)}">${en?'Skip':'Пропустити'}</span></div>
+      <div class="se-emo-comment-footer-row"><span class="emotion-comment-counter" data-se-emo-counter="${esc(entry.id)}">${curVal.length}/300</span><button type="button" class="se-emo-clear-btn" data-se-emo-clear-2="${esc(entry.id)}">${en?'Skip':'Пропустити'}</button></div>
     </div>`;
   const ta=slot.querySelector('[data-se-emo-comment]');
   const date=activeDay,emotion=pendingEmoSelectEmotionId;
@@ -5052,7 +5117,8 @@ function beginInlineTextEdit(row,current,commit,refresh,multiline=true,commitVal
 function openTextEditDialog(title,current,onSave){
   const dialog=document.createElement('dialog');dialog.className='edit-text-dialog';
   const heading=document.createElement('h3');heading.textContent=title;
-  const input=document.createElement('input');input.className='txt-input';input.type='text';input.maxLength=80;input.value=current;
+  dialog.setAttribute('aria-label',title);
+  const input=document.createElement('input');input.className='txt-input';input.type='text';input.maxLength=80;input.value=current;input.setAttribute('aria-label',title);
   const actions=document.createElement('div');actions.className='edit-text-dialog-actions';
   const cancel=document.createElement('button');cancel.type='button';cancel.textContent=t('edit_cancel');
   const save=document.createElement('button');save.type='button';save.className='save';save.textContent=t('edit_save');
@@ -5076,6 +5142,9 @@ function applyTheme(dark){
   const chromeColor=document.querySelector('meta[name="theme-color"]');
   if(chromeColor)chromeColor.content=dark?'rgb(23 22 20)':'rgb(250 249 245)';
   document.documentElement.style.setProperty('color-scheme',dark?'dark':'light');
+  for(const badge of document.querySelectorAll('[data-emotion-fill]')){
+    badge.style.color=emotionInkOnFill(badge.dataset.emotionFill);
+  }
   const b=document.getElementById('theme-btn');
   b.innerHTML=dark
     ?'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>'
@@ -5177,8 +5246,19 @@ document.getElementById('ai-features-tog').addEventListener('click',()=>setAiEna
       enBtn.style.color=l==='en'?'var(--pri)':'var(--txm)';
     }
     updateBtns();
-    ukBtn.addEventListener('click',function(){ if(!S.settings)S.settings={}; S.settings.lang='uk'; writePrefs({lang:'uk'}); save(); location.reload(); });
-    enBtn.addEventListener('click',function(){ if(!S.settings)S.settings={}; S.settings.lang='en'; writePrefs({lang:'en'}); save(); location.reload(); });
+    async function changeLanguage(lang){
+      if(lang===getLang())return;
+      if(hasUnsavedEmotionComments()){
+        const confirmed=await appConfirm({title:t('emotion_language_title'),
+          text:t('emotion_language_draft'),confirmLabel:t('emotion_language_continue')});
+        if(!confirmed)return;
+      }
+      if(!edit73Commit(()=>{S.settings.lang=lang;}))return;
+      writePrefs({lang});
+      location.reload();
+    }
+    ukBtn.addEventListener('click',()=>changeLanguage('uk'));
+    enBtn.addEventListener('click',()=>changeLanguage('en'));
   })();
 
   // ── Apply i18n to static DOM ──
@@ -5318,7 +5398,7 @@ function renderArchivedEmotions(archived, open){
     row.className='emotion-archive-row';
     const label=document.createElement('span');
     label.textContent=emotion.label;
-    label.style.color=emotionColor(emotion.id);
+    label.style.color='var(--tx)';
     const restore=document.createElement('button');
     restore.type='button';
     restore.className='echip';
@@ -5355,12 +5435,32 @@ function emotionColor(id){
   return level==='pos'?'var(--suc)':level==='neg'?'var(--err)':'var(--gold)';
 }
 
+function emotionInkOnFill(color){
+  const token=/^var\((--[\w-]+)\)$/.exec(color)?.[1];
+  const value=(token?getComputedStyle(document.documentElement).getPropertyValue(token):color).trim();
+  const hex=/^#([0-9a-f]{6})$/i.exec(value)?.[1];
+  const rgb=hex?hex.match(/../g).map(part=>parseInt(part,16))
+    :/^rgb\(\s*(\d+)\s*[, ]\s*(\d+)\s*[, ]\s*(\d+)\s*\)$/i.exec(value)?.slice(1).map(Number);
+  if(!rgb)return '#111';
+  const [r,g,b]=rgb.map(channel=>{
+    const value=channel/255;
+    return value<=.04045?value/12.92:((value+.055)/1.055)**2.4;
+  });
+  return .2126*r+.7152*g+.0722*b>=.179?'#000':'#fff';
+}
+const EMOTION_NAME_LIMIT=80;
+function emotionNameTooLong(value){
+  if(value.length<=EMOTION_NAME_LIMIT)return false;
+  showToast(t('emotion_name_too_long'));
+  return true;
+}
 function renameCustomEmotion(id,newLabel){
   const definition=findCustomEmotion(id);
   if(!definition||definition.unresolved)return false;
   const value=String(newLabel||'').trim();
   if(!value)return false;
   if(value===definition.label)return true;
+  if(emotionNameTooLong(value))return false;
   if(customEmotionNameMatches(value,id).length){
     showToast(t('edit_duplicate_emotion'));
     return false;
@@ -5374,6 +5474,40 @@ function renameCustomEmotion(id,newLabel){
   renderEmotions();
   renderSummaryEntries();
   return true;
+}
+
+function openEmotionRename(id,fromMenu=false){
+  const definition=findCustomEmotion(id);
+  if(!definition||definition.unresolved)return;
+  openTextEditDialog(t('edit_emotion'),definition.label,value=>{
+    if(!renameCustomEmotion(id,value))return false;
+    if(fromMenu)requestAnimationFrame(()=>{
+      document.querySelector(`#emotion-manage [data-emotion-rename="${CSS.escape(id)}"]`)?.focus({preventScroll:true});
+    });
+    return true;
+  });
+}
+function renderEmotionManagement(custom,open){
+  const details=document.createElement('details');
+  details.id='emotion-manage';
+  details.open=open;
+  const heading=document.createElement('summary');
+  heading.textContent=t('emotion_manage_rename');
+  details.append(heading);
+  for(const emotion of custom){
+    const button=document.createElement('button');
+    button.type='button';
+    button.className='emotion-rename-choice';
+    button.dataset.emotionRename=emotion.id;
+    button.textContent=emotion.label;
+    button.setAttribute('aria-label',t('edit_emotion')+' · '+emotion.label);
+    button.addEventListener('click',()=>{
+      finishPendingEmotionTap();
+      openEmotionRename(emotion.id,true);
+    });
+    details.append(button);
+  }
+  return details;
 }
 
 const EMOTION_DOUBLE_TAP_MS=430;
@@ -5407,7 +5541,7 @@ function handleEmotionTap(date,id){
   const pending=pendingEmotionTap;
   if(custom&&pending?.date===date&&pending.id===id&&performance.now()-pending.at<EMOTION_DOUBLE_TAP_MS){
     takePendingEmotionTap();
-    openTextEditDialog(t('edit_emotion'),custom.label,value=>renameCustomEmotion(id,value));
+    openEmotionRename(id);
     return;
   }
   finishPendingEmotionTap();
@@ -5415,7 +5549,33 @@ function handleEmotionTap(date,id){
   pendingEmotionTap={date,id,at:performance.now(),timer:setTimeout(finishPendingEmotionTap,EMOTION_DOUBLE_TAP_MS)};
 }
 
+let armedEmotionComment=null;
+function resetEmotionCommentConfirmation(){
+  if(!armedEmotionComment)return;
+  const {button,timer}=armedEmotionComment;
+  clearTimeout(timer);
+  delete button.dataset.confirmArm;
+  button.setAttribute('aria-label',t('emotion_delete_comment'));
+  armedEmotionComment=null;
+}
+function confirmEmotionCommentDeletion(button){
+  if(armedEmotionComment?.button===button){
+    resetEmotionCommentConfirmation();
+    return true;
+  }
+  resetEmotionCommentConfirmation();
+  button.dataset.confirmArm='1';
+  button.setAttribute('aria-label',t('emotion_confirm_delete_comment'));
+  showToast(t('emotion_confirm_delete_comment'));
+  armedEmotionComment={button,timer:setTimeout(resetEmotionCommentConfirmation,3000)};
+  return false;
+}
+document.addEventListener('click',event=>{
+  if(armedEmotionComment&&!armedEmotionComment.button.contains(event.target))resetEmotionCommentConfirmation();
+},true);
+
 function renderEmotions(){
+  resetEmotionCommentConfirmation();
   const grid=document.getElementById('egrid');
   const noteArea=document.getElementById('emotion-notes-area');
   const date=activeDay;
@@ -5423,6 +5583,7 @@ function renderEmotions(){
   noteArea.querySelectorAll('textarea[data-draft-key]').forEach(rememberSummaryDraft);
   const d=day();
   const archiveOpen=grid.querySelector('#emotion-archive')?.open||false;
+  const manageOpen=grid.querySelector('#emotion-manage')?.open||false;
   grid.innerHTML='';
   const all=allEmotions();
   const groups=[
@@ -5443,36 +5604,39 @@ function renderEmotions(){
     ems.forEach(em=>{
       const active=d.emotions.find(x=>x.id===em.id);
       const btn=document.createElement('button');
-      // Кастомний колір для кастомних емоцій
-      if(em.color&&!active){
-        btn.className='echip unsel';
-        btn.style.cssText=`border-color:${em.color}40;color:var(--txm)`;
-      } else if(em.color&&active){
-        btn.className='echip';
-        btn.style.cssText=`background:${em.color}22;border-color:${em.color};color:${em.color}`;
-      } else {
-        btn.className='echip '+(active?em.cls:'unsel');
-      }
-      btn.dataset.id=em.id;btn.dataset.cls=em.cls;
+      btn.type='button';
+      btn.dataset.id=em.id;
+      btn.dataset.cls=em.cls;
       btn.setAttribute('aria-pressed',String(!!active));
       btn.textContent=em.label;
-      if(em.custom){
-        btn.title=t('edit_emotion_hint');
-        const del=document.createElement('span');
-        del.textContent=' ×';
-        del.title=t('emotion_archive_action');
-        del.style.cssText='opacity:.6;font-weight:700;margin-left:2px';
-        del.addEventListener('click',e=>{
-          e.stopPropagation();
-          e.preventDefault();
-          if(setCustomEmotionArchived(em.id,true)){
-            showUndoToast(t('emotion_archived')+' · '+em.label,()=>setCustomEmotionArchived(em.id,false));
-          }
-        });
-        btn.appendChild(del);
-      }
       btn.addEventListener('click',()=>handleEmotionTap(date,em.id));
-      grid.appendChild(btn);
+      if(!em.custom){
+        btn.className='echip '+(active?em.cls:'unsel');
+        grid.appendChild(btn);
+        return;
+      }
+      const chip=document.createElement('span');
+      chip.className='custom-emotion-chip'+(active?' '+em.cls:'');
+      if(em.color){
+        chip.style.borderColor=em.color;
+        if(active)chip.style.background=em.color+'22';
+      }
+      btn.className='echip custom-emotion-select';
+      btn.title=t('edit_emotion_hint');
+      const archive=document.createElement('button');
+      archive.type='button';
+      archive.className='emotion-archive-control';
+      archive.dataset.archiveEmotion=em.id;
+      archive.textContent='×';
+      archive.setAttribute('aria-label',t('emotion_archive_action')+' · '+em.label);
+      archive.addEventListener('click',()=>{
+        if(setCustomEmotionArchived(em.id,true)){
+          showUndoToast(t('emotion_archived')+' · '+em.label,()=>setCustomEmotionArchived(em.id,false));
+          grid.querySelector('.add-emotion-btn')?.focus({preventScroll:true});
+        }
+      });
+      chip.append(btn,archive);
+      grid.appendChild(chip);
     });
   });
   // Кнопка t('em_add_own') завжди в кінці
@@ -5483,6 +5647,8 @@ function renderEmotions(){
     openEmotionSheet();
   });
   grid.appendChild(add);
+  const custom=all.filter(emotion=>emotion.custom);
+  if(custom.length)grid.append(renderEmotionManagement(custom,manageOpen));
   const archived=all.filter(emotion=>emotion.archived);
   if(archived.length)grid.append(renderArchivedEmotions(archived,archiveOpen));
   // Note fields для вибраних емоцій
@@ -5492,7 +5658,14 @@ function renderEmotions(){
     const cl=emotionColor(em.id);
     const wrap=document.createElement('div');
     wrap.style.cssText='margin-top:var(--s2)';
-    wrap.innerHTML=`<div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:${esc(cl)};margin-bottom:4px">${esc(emDef.label)}</div>`;
+    wrap.innerHTML=`<div class="emotion-note-heading" style="--emotion-accent:${esc(cl)}">${esc(emDef.label)}</div>`;
+    if(isArchivedEmotion(em.id)&&!em.comments?.length&&!hasEmotionLink(d,em.id)){
+      const remove=document.createElement('button');
+      remove.type='button';remove.className='echip emotion-remove-mark';remove.dataset.removeEmotion=em.id;
+      remove.textContent=t('emotion_remove_mark');
+      remove.addEventListener('click',()=>toggleDayEmotion(date,em.id));
+      wrap.append(remove);
+    }
     if(em.comments&&em.comments.length){
       const cwrap=document.createElement('div');
       cwrap.className='emotion-from-entries';
@@ -5505,6 +5678,7 @@ function renderEmotions(){
           row.className='emotion-from-entry-edit-row';
           const ta=document.createElement('textarea');
           ta.className='emotion-from-entry-edit-ta';
+          ta.setAttribute('aria-label',t('emotion_edit_comment'));
           ta.rows=1;
           ta.maxLength=300;
           ta.value=cm.text||'';
@@ -5537,8 +5711,8 @@ function renderEmotions(){
           const cancelRow=document.createElement('div');
           cancelRow.className='emotion-from-entry-cancel-row';
           cancelRow.appendChild(editCount);
-          const cancelBtn=document.createElement('span');
-          cancelBtn.className='emotion-from-entry-cancel-btn';
+          const cancelBtn=document.createElement('button');
+          cancelBtn.type='button';cancelBtn.className='emotion-from-entry-cancel-btn';
           cancelBtn.textContent=(getLang()==='en'?'Cancel':'Скасувати');
           cancelBtn.addEventListener('click',(ev)=>{
             ev.stopPropagation();ev.preventDefault();
@@ -5556,26 +5730,40 @@ function renderEmotions(){
           const textSpan=document.createElement('span');
           textSpan.className='emotion-from-entry-text';
           textSpan.textContent=cm.text||'';
-          const editBtn=document.createElement('span');
-          editBtn.className='emotion-from-entry-edit';
+          const editBtn=document.createElement('button');
+          editBtn.type='button';editBtn.className='emotion-from-entry-edit emotion-comment-action';
+          editBtn.setAttribute('aria-label',t('emotion_edit_comment'));
           editBtn.textContent='✏️';
           editBtn.addEventListener('click',(ev)=>{
             ev.stopPropagation();ev.preventDefault();
             editingEntryCommentKey=key;
             renderEmotions();
+            noteArea.querySelector('.emotion-from-entry-edit-ta')?.focus({preventScroll:true});
           });
-          const delBtn=document.createElement('span');
-          delBtn.className='emotion-from-entry-del';
+          const delBtn=document.createElement('button');
+          delBtn.type='button';delBtn.className='emotion-from-entry-del emotion-comment-action';
+          delBtn.setAttribute('aria-label',t('emotion_delete_comment'));
           delBtn.textContent='×';
           delBtn.addEventListener('click',(ev)=>{
             ev.stopPropagation();ev.preventDefault();
-            const saved=cm.entryId?removeEntryEmotionComment(cm.entryId,em.id):cm.cid&&removeManualEmotionComment(em.id,cm.cid);
+            if(date!==activeDay||!confirmEmotionCommentDeletion(delBtn))return;
+            const restoreFocus=document.activeElement===delBtn;
+            const saved=cm.entryId
+              ?removeEntryEmotionComment(cm.entryId,em.id,date)
+              :cm.cid&&removeManualEmotionComment(em.id,cm.cid,date);
             if(!saved)return;
             summaryDrafts.delete(key);
             renderEmotions();
-            if(typeof renderSummaryEntries==='function')renderSummaryEntries();
+            renderSummaryEntries();
+            if(restoreFocus){
+              const selection=grid.querySelector(`[data-id="${CSS.escape(em.id)}"]`);
+              (selection||grid.querySelector('.add-emotion-btn'))?.focus({preventScroll:true});
+            }
           });
-          item.appendChild(timeSpan);item.appendChild(textSpan);item.appendChild(editBtn);item.appendChild(delBtn);
+          const actions=document.createElement('div');
+          actions.className='emotion-comment-actions';
+          actions.append(editBtn,delBtn);
+          item.append(timeSpan,textSpan,actions);
         }
         cwrap.appendChild(item);
       });
@@ -5590,7 +5778,8 @@ function renderEmotions(){
     newTa.maxLength=300;
     newTa.dataset.draftKey=summaryDraftKey(date,'manual-comment','',em.id);
     restoreSummaryDraft(newTa);
-    newTa.placeholder=`${t('emo_why')} ${emDef.label.replace(/^[^ ]+ /,'')}...`;
+    newTa.placeholder=t('emotion_comment_placeholder');
+    newTa.setAttribute('aria-label',newTa.placeholder);
     const newSendBtn=document.createElement('button');
     newSendBtn.type='button';newSendBtn.className='emotion-from-entry-send-btn';
     newSendBtn.setAttribute('aria-label',getLang()==='en'?'Send':'Відправити');
@@ -5665,7 +5854,7 @@ document.getElementById('elvl-neu').className='elvl sel-neu';
 
 document.getElementById('custom-emotion-save').addEventListener('click',()=>{
   const val=document.getElementById('custom-emotion-input').value.trim();
-  if(!val)return;
+  if(!val||emotionNameTooLong(val))return;
   const matches=customEmotionNameMatches(val);
   if(matches.length){
     const archivedOnly=matches.every(item=>item.archived===true);
@@ -7044,7 +7233,7 @@ function _voiceMime(){
 // ═══ UNIFIED DIALOGS & ERRORS ═══
 // One window (same look as the info slider, no picture) for errors, warnings, summaries and confirmations.
 // All text goes in via textContent, never as HTML.
-const APP_VERSION='79.3.1';
+const APP_VERSION='79.4';
 const _errLog=[];
 function _redact(s){
   return String(s==null?'':s).replace(/([?&]key=)[^&\s"']+/gi,'$1***').replace(/AIza[0-9A-Za-z_\-]{20,}/g,'AIza***');
@@ -13207,9 +13396,9 @@ function renderMemoryDay(p){
   const emotionChip=id=>{
     const def=allEmotions().find(emotion=>emotion.id===id);
     const color=emotionColor(id);
-    return `<span class="echip ${def?.color?'':def?.cls||'sel-custom'}"${def?.color?` style="background:${esc(color)}22;border-color:${esc(color)};color:${esc(color)}"`:''}>${esc(emotionLabel(id))}</span>`;
+    return `<span class="echip ${def?.color?'':def?.cls||'sel-custom'}"${def?.color?` style="background:${esc(color)}22;border-color:${esc(color)};color:var(--tx)"`:''}>${esc(emotionLabel(id))}</span>`;
   };
-  const entryEmotionChips=e=>(e.emotions||[]).map(link=>{const id=typeof link==='string'?link:link?.id;if(!id)return'';const color=emotionColor(id);return`<span class="se-emo-tag memory-emotion-tag" style="background:${esc(color)};border-color:${esc(color)};color:#fff">${esc(emotionLabel(id))}</span>`;}).join('');
+  const entryEmotionChips=e=>(e.emotions||[]).map(link=>{const id=typeof link==='string'?link:link?.id;if(!id)return'';const color=emotionColor(id);return`<span class="se-emo-tag memory-emotion-tag" data-emotion-fill="${esc(color)}" style="background:${esc(color)};border-color:${esc(color)};color:${emotionInkOnFill(color)}">${esc(emotionLabel(id))}</span>`;}).join('');
   const entries=p.entries.map((e,i)=>({e,i})).filter(({e})=>isVoiceEnabled()||e.type!=='voice').map(({e,i})=>`<article class="summary-entry${e.type==='voice'?' summary-entry-voice':''}">${e.type==='voice'?`<div data-memory-audio="${i}" class="memory-audio-slot"><div class="voice-msg"><span class="memory-loader">${esc(t('memory_loading'))}</span></div></div>`:`<div class="summary-entry-text">${escWithTags(e.text)}</div>`}<div class="summary-entry-head"><time class="summary-entry-time">${esc(e.time||'')}</time></div>${entryEmotionChips(e)?`<div class="se-emo-chips-row">${entryEmotionChips(e)}</div>`:''}</article>`).join('');
   const status=p.statusDef?`<div class="status-bar memory-status-bar"><div class="status-chip ${esc(p.statusDef.cls)}"${p.statusDef.color?` style="background:${esc(p.statusDef.color)}22;border-color:${esc(p.statusDef.color)};color:${esc(p.statusDef.color)}"`:''}>${esc(p.statusDef.icon)} <span>${esc(p.statusDef.label)}</span></div></div>${p.statusNote?`<div class="memory-readonly-field">${esc(p.statusNote)}</div>`:''}`:'';
   const memoryEmotions=p.profile.emotions.uniqueIds.map(id=>({id,comments:emotionComments(id)}));

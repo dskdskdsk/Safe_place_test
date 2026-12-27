@@ -80,6 +80,7 @@ def write_failure_and_streak(p, ctx):
         q('.emotion-new-comment-row button').click();
         if(fixture().days[TODAY].emotions[0].comments[0].text!=='Draft to retry')throw Error('Comment retry');
         q('.emotion-from-entry-del').click();
+        q('.emotion-from-entry-del').click();
         chip().click();
         if(badge()!==2||dot()||fixture().days[TODAY].emotions.length)throw Error('Removing the last mark should refresh projections');
       }finally{Storage.prototype.setItem=old;}
@@ -152,7 +153,7 @@ def pending_and_import(p, ctx):
       S.customEmotions.push({id,label:'A',level:'pos'});
       markNow();
       renderEmotions();
-      chip().click();chip().querySelector('span').click();
+      chip().click();document.querySelector('[data-archive-emotion="'+id+'"]').click();
       document.querySelector('#undo-btn').click();
       if(pendingEmotionTap||!chip()||day().emotions.length)throw Error('Archived tap survived the archive');
       chip().click();

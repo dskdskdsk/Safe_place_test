@@ -193,11 +193,11 @@ def summary_stage_b(p,c):
  }""",WAV)
  custom_id=archive['customId']
  chip=p.locator(f'#egrid [data-id="{custom_id}"]')
- chip.locator('span').evaluate('el => el.click()')
+ p.locator(f'[data-archive-emotion="{custom_id}"]').evaluate('el => el.click()')
  check(chip.count()==0 and p.locator('#emotion-archive').count()==1)
  p.locator('#undo-btn').evaluate('el => el.click()')
  check(chip.count()==1)
- chip.locator('span').evaluate('el => el.click()')
+ p.locator(f'[data-archive-emotion="{custom_id}"]').evaluate('el => el.click()')
  p.reload()
  check(p.locator('#emotion-archive').count()==1)
  check(ev(p,"id=>isArchivedEmotion(id)",custom_id))

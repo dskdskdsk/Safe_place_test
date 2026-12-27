@@ -180,17 +180,19 @@ def summary_stage_b(p,c):
   addVoiceSummaryEntry('stage_b_voice',0.5,voiceDay);
   const missing=addDaysKey(voiceDay,-3);
   addVoiceSummaryEntry('stage_b_missing',0.5,missing);
-  S.customEmotions.push({label:'QA Archive',level:'pos',color:'#227788'});
+  const customId='ce_'+crypto.randomUUID();
+  S.customEmotions.push({id:customId,label:'QA Archive',level:'pos',color:'#227788'});
   const historical=addDaysKey(voiceDay,-2);
   const archiveDay=addDaysKey(voiceDay,-4);
   for(const key of [historical,archiveDay]){
     const note=addSummaryEntry('Archive example',key);
-    addEntryEmotion(note.id,'c_QA Archive','Saved emotion comment',key);
+    addEntryEmotion(note.id,customId,'Saved emotion comment',key);
   }
   renderEmotions();renderSummaryEntries();
-  return {historical,archiveDay,missing};
+  return {historical,archiveDay,missing,customId};
  }""",WAV)
- chip=p.locator('#egrid [data-id="c_QA Archive"]')
+ custom_id=archive['customId']
+ chip=p.locator(f'#egrid [data-id="{custom_id}"]')
  chip.locator('span').evaluate('el => el.click()')
  check(chip.count()==0 and p.locator('#emotion-archive').count()==1)
  p.locator('#undo-btn').evaluate('el => el.click()')
@@ -198,7 +200,7 @@ def summary_stage_b(p,c):
  chip.locator('span').evaluate('el => el.click()')
  p.reload()
  check(p.locator('#emotion-archive').count()==1)
- check(ev(p,"isArchivedEmotion('c_QA Archive')"))
+ check(ev(p,"id=>isArchivedEmotion(id)",custom_id))
  payload=ev(p,"""async ({historical,archiveDay,missing})=>{
   const voiceDay=todayKey();
   renderNotesContent(); renderCal(); openDrawer(voiceDay);
@@ -217,23 +219,23 @@ def summary_stage_b(p,c):
   q.goto(URL)
   q.locator('#import-file').set_input_files({'name':'stage-b.zip','mimeType':'application/zip','buffer':bytes(payload)})
   q.locator('#err-dlg .ob-next').click()
-  q.wait_for_function("isArchivedEmotion('c_QA Archive') && !_importBusy")
+  q.wait_for_function("id=>isArchivedEmotion(id) && !_importBusy",arg=custom_id)
   q.reload()
-  res=ev(q,"""async ({historical,archiveDay,missing})=>{
+  res=ev(q,"""async ({historical,archiveDay,missing,customId})=>{
    const voiceDay=todayKey();
    const hasHistory=[historical,archiveDay].every(key=>{
      const journalDay=day(key);
      const entry=journalDay.summaryEntries[0];
-     return entry.emotions[0].id==='c_QA Archive'&&getEntryEmotionNote(journalDay,entry.id,'c_QA Archive')==='Saved emotion comment';
+     return entry.emotions[0].id===customId&&getEntryEmotionNote(journalDay,entry.id,customId)==='Saved emotion comment';
    });
-   return {hasHistory, archived:isArchivedEmotion('c_QA Archive'),color:emotionColor('c_QA Archive'),
+   return {hasHistory, archived:isArchivedEmotion(customId),color:emotionColor(customId),
      filled:hasRealContent(voiceDay),streak:calcStreakStats().current,missing:!await _voiceGet('stage_b_missing'),
      audio:Array.from(new Uint8Array(await (await _voiceGet(day(voiceDay).summaryEntries[0].audioId)).arrayBuffer()))};
   }""",archive)
   check(res=={'hasHistory':True,'archived':True,'color':'#227788','filled':True,'streak':5,'missing':True,'audio':WAV},res.keys())
   q.locator('#emotion-archive summary').evaluate('el => el.click()')
   q.locator('#emotion-archive button').evaluate('el => el.click()')
-  check(ev(q,"!isArchivedEmotion('c_QA Archive')"))
+  check(ev(q,"id=>!isArchivedEmotion(id)",custom_id))
  finally:
   qctx.close()
  return 'Voice-only day in list, calendar, streak and ZIP; missing audio; archived emotion history, undo and restoration; legacy manual mark'

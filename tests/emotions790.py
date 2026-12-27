@@ -116,9 +116,10 @@ def legacy_group(p, ctx):
       }}});
       renderToday();
       const model=readInsightDay(S,activeDay,activeDay).emotions;
-      const picker=document.querySelector('[data-emo-id="c_Стара"]');
-      return model.unknownIds.includes('c_Стара') && !model.knownLevels.length &&
-        !!document.querySelector('#egrid [data-id="c_Стара"]') &&
+      const id=S.customEmotions[0].id;
+      const picker=document.querySelector('[data-emo-id="'+id+'"]');
+      return model.unknownIds.includes(id) && !model.knownLevels.length &&
+        !!document.querySelector('#egrid [data-id="'+id+'"]') &&
         picker.closest('.se-emo-group').querySelector('.se-emo-group-lbl').textContent==='Без групи';
     }"""))
     return 'Unclassified emotion stays visible and has no invented level'

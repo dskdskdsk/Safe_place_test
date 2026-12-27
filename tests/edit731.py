@@ -14,7 +14,7 @@ def setup(p):
   S.customEmotions=[{label:'Натхнення 🚀',level:'pos',color:'#34a853'}];
   day().emotions=[{id:'c_Натхнення 🚀',isManual:true,comments:[{cid:'c1',text:'Коментар',time:'12:35'}]}];
   day().summaryEntries=[{id:'entry1',type:'text',text:'Запис',time:'12:35',emotions:[{id:'c_Натхнення 🚀',comment:'До запису'}]}];
-  markNow();renderToday();
+  S=validateJournal(S);markNow();renderToday();
   document.querySelectorAll('#page-today .today-module-collapsed>.ch,#page-today .emo-collapsed>.emo-ch,#page-today .media-collapsed>.media-ch,#page-today .rec-collapsed>.rec-ch,#page-today .grat-collapsed>.grat-ch').forEach(h=>h.click());
   window.editIdeaId=idea.id;
  }""")
@@ -48,20 +48,20 @@ def cancel_and_rollback(p,c):
 
 def emotion(p,c):
  setup(p)
- chip=p.locator('.echip[data-id="c_Натхнення 🚀"]')
+ emotion_id=ev(p,'S.customEmotions[0].id')
+ chip=p.locator(f'.echip[data-id="{emotion_id}"]')
  chip.dblclick();p.wait_for_selector('dialog.edit-text-dialog[open]');p.locator('dialog.edit-text-dialog input').fill('Творчий підйом ✨');p.locator('dialog.edit-text-dialog .save').click()
- result=ev(p,"""()=>({custom:S.customEmotions[0],day:day().emotions[0],link:day().summaryEntries[0].emotions[0],comment:day().emotions[0].comments[0]})""")
- check(result['custom']['label']=='Творчий підйом ✨' and result['day']['id']=='c_Творчий підйом ✨' and result['link']['id']=='c_Творчий підйом ✨',result)
- check(result['comment']['text']=='Коментар' and result['link']['comment']=='До запису',result)
- # A single tap still toggles selection after the double-tap recognizer delay.
- p.locator('.echip[data-id="c_Творчий підйом ✨"]').click();p.wait_for_timeout(350)
- check(ev(p,"day().emotions.find(e=>e.id==='c_Творчий підйом ✨').isManual===false"),'single tap toggles manual selection while linked comments remain')
- ev(p,"()=>{S.customEmotions.push({label:'Зайнята назва',level:'neu'});renderEmotions();}")
- p.locator('.echip[data-id="c_Зайнята назва"]').dblclick();p.locator('dialog.edit-text-dialog input').fill('Творчий підйом ✨');p.locator('dialog.edit-text-dialog .save').click()
+ result=ev(p,"""()=>({custom:S.customEmotions[0],day:day().emotions[0],link:day().summaryEntries[0].emotions[0]})""")
+ check(result['custom']['label']=='Творчий підйом ✨' and result['custom']['id']==emotion_id and result['day']['id']==emotion_id and result['link']['id']==emotion_id,result)
+ check(ev(p,"id=>day().emotions[0].comments.some(c=>c.text==='Коментар')&&getEntryEmotionNote(day(),'entry1',id)==='До запису'",emotion_id))
+ chip.click();p.wait_for_function('!pendingEmotionTap')
+ check(ev(p,"day().emotions[0].isManual===true"),'Linked notes keep the manual mark')
+ other=ev(p,"()=>{const id='ce_'+crypto.randomUUID();S.customEmotions.push({id,label:'Зайнята назва',level:'neu'});renderEmotions();return id;}")
+ p.locator(f'.echip[data-id="{other}"]').dblclick();p.locator('dialog.edit-text-dialog input').fill('Творчий підйом ✨');p.locator('dialog.edit-text-dialog .save').click()
  check(p.locator('dialog.edit-text-dialog[open]').count()==1,'duplicate keeps editor open')
  p.locator('dialog.edit-text-dialog button:not(.save)').click()
- p.reload();p.wait_for_function('_writeReady');check(ev(p,"S.customEmotions[0].label==='Творчий підйом ✨'"),'rename persists')
- return 'Double tap renames custom emotion globally; comments and entry links preserved; duplicate blocked; single tap still toggles'
+ p.reload();p.wait_for_function('_writeReady');check(ev(p,"id=>emotionLabel(id)==='Творчий підйом ✨'",emotion_id),'rename persists')
+ return 'Double tap renames a custom emotion and preserves its ID, comments and links'
 
 def responsive(p,c):
  setup(p)

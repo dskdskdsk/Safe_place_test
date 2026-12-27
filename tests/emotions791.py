@@ -10,12 +10,14 @@ def touch_input(p, ctx):
     p.wait_for_function('_writeReady')
     ev(p, """()=>{
       if(document.querySelector('.emo-collapsed'))document.querySelector('#emo-card .emo-ch').click();
-      S.customEmotions.push({label:'Calm',level:'pos'},{label:'Focus',level:'neu'});
+      S.customEmotions.push({id:'ce_'+crypto.randomUUID(),label:'Calm',level:'pos'},
+        {id:'ce_'+crypto.randomUUID(),label:'Focus',level:'neu'});
       markNow();
       renderEmotions();
     }""")
-    calm = p.locator('#egrid [data-id="c_Calm"]')
-    focus = p.locator('#egrid [data-id="c_Focus"]')
+    calm_id, focus_id = ev(p, 'S.customEmotions.map(definition=>definition.id)')
+    calm = p.locator(f'#egrid [data-id="{calm_id}"]')
+    focus = p.locator(f'#egrid [data-id="{focus_id}"]')
     calm.tap()
     focus.tap()
     p.wait_for_function("day().emotions.length===2 && !pendingEmotionTap")
@@ -33,11 +35,11 @@ def touch_input(p, ctx):
     p.locator('dialog.edit-text-dialog[open]').wait_for(state='detached')
     focus.tap()
     p.locator('#day-prev-btn').tap()
-    check(ev(p, """()=>{
+    check(ev(p, """calmId=>{
       const saved=JSON.parse(localStorage.getItem(SK));
       return activeDay!==TODAY && (saved.days[activeDay]?.emotions||[]).length===0 &&
-        saved.days[TODAY].emotions.map(e=>e.id).join()==='c_Calm';
-    }"""), 'The tap landed on the wrong day')
+        saved.days[TODAY].emotions.map(e=>e.id).join()===calmId;
+    }""", calm_id), 'The tap landed on the wrong day')
     return 'Touch taps on two custom chips, rename and immediate date navigation'
 
 
@@ -145,9 +147,9 @@ def pending_and_import(p, ctx):
     p.wait_for_function('_writeReady')
     return ev(p, """async()=>{
       const date=activeDay;
-      const id='c_A';
-      const chip=()=>document.querySelector('#egrid [data-id="c_A"]');
-      S.customEmotions.push({label:'A',level:'pos'});
+      const id='ce_'+crypto.randomUUID();
+      const chip=()=>document.querySelector('#egrid [data-id="'+id+'"]');
+      S.customEmotions.push({id,label:'A',level:'pos'});
       markNow();
       renderEmotions();
       chip().click();chip().querySelector('span').click();

@@ -73,26 +73,26 @@ def full_import(p,c):
 
 def rename(p,c):
  p.wait_for_function('_writeReady')
- ev(p,"""()=>{S.customEmotions=[{label:'Old',level:'pos'}];window.a=addSummaryEntry('Original');addEntryEmotion(a.id,'c_Old','Saved');pendingEmoSelectEntryId=a.id;pendingEmoSelectEmotionId='c_Old';pendingCommentByDay.set(activeDay,{entry:a.id,emotion:'c_Old'});renderToday()}""")
+ ev(p,"""()=>{window.emoId='ce_'+crypto.randomUUID();S.customEmotions=[{id:emoId,label:'Old',level:'pos'}];window.a=addSummaryEntry('Original');addEntryEmotion(a.id,emoId,'Saved');pendingEmoSelectEntryId=a.id;pendingEmoSelectEmotionId=emoId;pendingCommentByDay.set(activeDay,{entry:a.id,emotion:emoId});renderToday()}""")
  p.locator('[data-se-emo-comment]').fill('Unsent comment')
- ev(p,"""()=>{const other=addDaysKey(activeDay,-1);addSummaryEntry('Past',other);addManualEmotionComment('c_Old','Manual',other);
- summaryDrafts.set(summaryDraftKey(other,'manual-comment','','c_Old'),{text:'Past draft'});
- if(!renameCustomEmotion('Old','New'))throw Error('rename failed')}""")
+ ev(p,"""()=>{const other=addDaysKey(activeDay,-1);addSummaryEntry('Past',other);addManualEmotionComment(emoId,'Manual',other);
+ summaryDrafts.set(summaryDraftKey(other,'manual-comment','',emoId),{text:'Past draft'});
+ if(!renameCustomEmotion(emoId,'New'))throw Error('rename failed')}""")
  check(p.locator('[data-se-emo-comment]').input_value()=='Unsent comment')
- check(ev(p,"()=>[...summaryDrafts.keys()].every(k=>JSON.parse(k)[3]!=='c_Old')&&[...summaryDrafts].some(([k,v])=>JSON.parse(k)[3]==='c_New'&&v.text==='Past draft')"))
+ check(ev(p,"()=>[...summaryDrafts].some(([k,v])=>JSON.parse(k)[3]===emoId&&v.text==='Past draft')"))
  p.locator('[data-se-emo-save]').click()
- check(ev(p,"getEntryEmotionNote(day(),a.id,'c_New')==='Unsent comment'"))
+ check(ev(p,"getEntryEmotionNote(day(),a.id,emoId)==='Unsent comment'"))
  return 'Rename carries visible/past drafts and submits under new emotion'
 
 def rename_failure(p,c):
  p.wait_for_function('_writeReady')
  ev(p,"""()=>{
- S.customEmotions=[{label:'Old'},{label:'Taken'}];addSummaryEntry('Keep');renderToday();
- summaryDrafts.set(summaryDraftKey(activeDay,'manual-comment','','c_Old'),{text:'Keep draft'});
- const before=JSON.stringify([...summaryDrafts]);if(renameCustomEmotion('Old','Taken'))throw Error('duplicate');
+ const emoId='ce_'+crypto.randomUUID();S.customEmotions=[{id:emoId,label:'Old'},{id:'ce_'+crypto.randomUUID(),label:'Taken'}];addSummaryEntry('Keep');renderToday();
+ summaryDrafts.set(summaryDraftKey(activeDay,'manual-comment','',emoId),{text:'Keep draft'});
+ const before=JSON.stringify([...summaryDrafts]);if(renameCustomEmotion(emoId,'Taken'))throw Error('duplicate');
  const original=Storage.prototype.setItem;
  Storage.prototype.setItem=function(k,v){if(k===SK)throw new DOMException('full','QuotaExceededError');return original.call(this,k,v)};
- const ok=renameCustomEmotion('Old','New');Storage.prototype.setItem=original;
+ const ok=renameCustomEmotion(emoId,'New');Storage.prototype.setItem=original;
  if(ok||JSON.stringify([...summaryDrafts])!==before||!S.customEmotions.some(e=>e.label==='Old'))throw Error('rename rollback');
  }""")
  return 'Duplicate and failed storage retain name and draft keys'
@@ -114,27 +114,27 @@ def import_failure(p,c):
 def all_rename_states(p,c):
  p.wait_for_function('_writeReady')
  return ev(p,"""()=>{
- S.customEmotions=[{label:'Old'}];
+ const emoId='ce_'+crypto.randomUUID(),targetId='ce_'+crypto.randomUUID();S.customEmotions=[{id:emoId,label:'Old'},{id:targetId,label:'Target'}];
  const date=activeDay,other=addDaysKey(date,-1),a=addSummaryEntry('Today'),b=addSummaryEntry('Past',other);
- addEntryEmotion(a.id,'c_Old','Saved');addEntryEmotion(b.id,'c_Old','Past saved',other);
+ addEntryEmotion(a.id,emoId,'Saved');addEntryEmotion(b.id,emoId,'Past saved',other);
  for(const d of [date,other])for(const kind of ['post-comment','emotion-edit','manual-comment']){
   const id=kind==='manual-comment'?'':d===date?a.id:b.id;
-  summaryDrafts.set(summaryDraftKey(d,kind,id,'c_Old'),{text:d+kind,start:1,end:3,direction:'backward',scroll:7});
+  summaryDrafts.set(summaryDraftKey(d,kind,id,emoId),{text:d+kind,start:1,end:3,direction:'backward',scroll:7});
  }
- editingEntryCommentKey=summaryDraftKey(date,'emotion-edit',a.id,'c_Old');
- viewingCommentEntryId=a.id;viewingCommentEmotionId='c_Old';
+ editingEntryCommentKey=summaryDraftKey(date,'emotion-edit',a.id,emoId);
+ viewingCommentEntryId=a.id;viewingCommentEmotionId=emoId;
  const before=JSON.stringify([...summaryDrafts]);
- if(!renameCustomEmotion('Old','New'))throw Error('rename');
- if(viewingCommentEmotionId!=='c_New'||JSON.parse(editingEntryCommentKey)[3]!=='c_New')throw Error('state not remapped');
- if([...summaryDrafts.keys()].some(k=>JSON.parse(k)[3]==='c_Old'))throw Error('old keys');
- if(getEntryEmotionNote(S.days[other],b.id,'c_New')!=='Past saved')throw Error('past link');
- if(!renameCustomEmotion('New','Old'))throw Error('rename back');
- const post=summaryDrafts.get(summaryDraftKey(other,'post-comment',b.id,'c_Old'));
+ if(!renameCustomEmotion(emoId,'New'))throw Error('rename');
+ if(viewingCommentEmotionId!==emoId||JSON.parse(editingEntryCommentKey)[3]!==emoId)throw Error('state keys changed');
+ if([...summaryDrafts.keys()].some(k=>JSON.parse(k)[3]!==emoId))throw Error('draft keys changed');
+ if(getEntryEmotionNote(S.days[other],b.id,emoId)!=='Past saved')throw Error('past link');
+ if(!renameCustomEmotion(emoId,'Old'))throw Error('rename back');
+ const post=summaryDrafts.get(summaryDraftKey(other,'post-comment',b.id,emoId));
  if(!post||post.text!==other+'post-comment'||post.direction!=='backward')throw Error('draft changed');
- const source=summaryDraftKey(other,'manual-comment','','c_Old'),target=summaryDraftKey(other,'manual-comment','','c_Target');
+ const source=summaryDraftKey(other,'manual-comment','',emoId),target=summaryDraftKey(other,'manual-comment','',targetId);
  summaryDrafts.set(target,{text:'Conflict'});
  const disk=localStorage.getItem(SK),oldText=summaryDrafts.get(source).text;
- if(renameCustomEmotion('Old','Target')||localStorage.getItem(SK)!==disk||summaryDrafts.get(source).text!==oldText)throw Error('collision overwrite');
+ if(renameCustomEmotion(emoId,'Target')||localStorage.getItem(SK)!==disk||summaryDrafts.get(source).text!==oldText)throw Error('collision overwrite');
  return 'Three comment kinds on two dates, viewer/editor state, selection, rename back and collision';
  }""")
 

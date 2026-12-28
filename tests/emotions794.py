@@ -10,6 +10,7 @@ def open_emotions(p):
     p.wait_for_function('_writeReady')
     if ev(p, "!!document.querySelector('#emo-card.emo-collapsed')"):
         p.locator('#emo-card .emo-ch').click()
+        p.wait_for_function("document.querySelector('#emo-card .emo-body').style.maxHeight==='none'")
 
 
 def add_custom(p, label):
@@ -117,16 +118,10 @@ def layout_contrast(p, ctx):
                 for(const group of grid.querySelectorAll('.emotion-group-chips')){
                   const chips=[...group.children];
                   const bounds=group.getBoundingClientRect();
-                  const first=chips[0].getBoundingClientRect();
-                  layouts.push(chips.every((button,index)=>{
+                  layouts.push(getComputedStyle(group).flexWrap==='wrap'&&chips.every(button=>{
                     const rect=button.getBoundingClientRect();
-                    const expectedLeft=index%2?bounds.right-first.width:bounds.left;
-                    const previous=chips[index-1]?.getBoundingClientRect();
-                    const rowAligned=!previous||(index%2
-                      ?Math.abs(rect.top-previous.top)<1&&Math.abs(rect.height-previous.height)<1
-                      :rect.top>=previous.bottom);
-                    return Math.abs(rect.left-expectedLeft)<1&&Math.abs(rect.width-first.width)<1
-                      &&button.scrollWidth<=button.clientWidth+1&&rowAligned;
+                    return rect.left>=bounds.left-1&&rect.right<=bounds.right+1
+                      &&button.scrollWidth<=button.clientWidth+1;
                   }));
                 }
                 for(const badge of document.querySelectorAll('#page-today .se-emo-tag-wrap')){
@@ -148,7 +143,7 @@ def layout_contrast(p, ctx):
     ev(p, "document.getElementById('custom-emotion-input').value='x'.repeat(81)")
     p.locator('#custom-emotion-save').click()
     check(ev(p, "([id,label])=>S.customEmotions.length===1&&findCustomEmotion(id).label===label", [emotion_id,label]))
-    return 'Two equal columns per category and long labels fit at four widths. Solid badges meet 4.5:1 in both themes and languages.'
+    return 'Wrapping chips and long labels fit at four widths. Solid badges meet 4.5:1 in both themes and languages.'
 
 
 def archived_mark(p, ctx):
@@ -235,17 +230,84 @@ def language_cancel(p, ctx):
     return 'Cancelling language change keeps the draft. Saved comments survive switching to English.'
 
 
+def whole_row_pages(p, ctx):
+    open_emotions(p)
+    ev(p, """async()=>{
+      const customEmotions=Array.from({length:36},(_,i)=>({
+        label:i===8||i===9?'✨ '+i:i%6===0?'Дуже довга назва емоції '+i:'Стан '+i,level:null
+      }));
+      await safeImportJournal({days:{},customEmotions});
+      renderToday();
+    }""")
+    # Compare every page with one unpaginated flex layout, including partial last rows.
+    def verify():
+        result = ev(p, """()=>{
+          const group=document.querySelector('[data-emotion-group=other]');
+          const chips=group.querySelector('.emotion-group-chips');
+          const full=chips.cloneNode(false);
+          const items=allEmotions().filter(e=>e.level===null);
+          for(const item of items){
+            const button=chips.firstElementChild.cloneNode(false);
+            button.textContent=item.label;
+            full.append(button);
+          }
+          group.append(full);
+          const tops=[...full.children].map(el=>el.offsetTop);
+          full.remove();
+          const seen=[],counts=[];
+          do{
+            const ids=[...chips.children].map(el=>el.dataset.id);
+            counts.push(ids.length);
+            seen.push(...ids);
+            const next=group.querySelector('[data-step="1"]');
+            if(!next||next.disabled)break;
+            if(ids.length<10||tops[seen.length-1]===tops[seen.length]
+                ||tops[seen.length-1]!==tops[seen.length-ids.length+9])return {error:'split',counts,tops};
+            next.click();
+          }while(seen.length<=items.length);
+          for(let i=1;i<counts.length;i++)group.querySelector('[data-step="-1"]').click();
+          const ordered=JSON.stringify(seen)===JSON.stringify(items.map(e=>e.id));
+          return {ordered,counts,width:chips.clientWidth};
+        }""")
+        check(result.get('ordered') and len(result['counts']) >= 2 and result['counts'][-1] > 1, result)
+        return result
+
+    initial = verify()
+    group = p.locator('[data-emotion-group=other]')
+    group.locator('[data-step="1"]').click()
+    anchor = group.locator('[data-id]').first.get_attribute('data-id')
+    ev(p, "document.getElementById('egrid').style.width='210px'")
+    p.wait_for_timeout(100)
+    check(group.locator(f'[data-id="{anchor}"]').count() == 1)
+    ev(p, """()=>{
+      const group=document.querySelector('[data-emotion-group=other]');
+      while(group.querySelector('[data-step="-1"]:enabled'))group.querySelector('[data-step="-1"]').click();
+    }""")
+    narrow = verify()
+    check(narrow['width'] < initial['width'], (initial,narrow))
+    ev(p, "document.getElementById('egrid').style.width=''")
+    p.wait_for_timeout(100)
+    check(verify() == initial)
+    ev(p, '''()=>{
+      S.customEmotions=S.customEmotions.slice(0,11);
+      S.customEmotions[10].label='Одна дуже довга емоція в окремому рядку';
+      renderEmotions();
+    }''')
+    check(group.locator('[data-id]').count() == 11 and not group.locator('nav').count())
+    return f'Whole flex rows in order and stable resize anchor. {initial}, {narrow}'
+
+
 def category_pages_and_management(p, ctx):
     open_emotions(p)
     ev(p, """async()=>{
-      const levels=[['pos',18],['neu',9],['neg',8],[null,11]];
+      const levels=[['pos',18],['neu',9],['neg',8],[null,17]];
       const customEmotions=levels.flatMap(([level,length])=>
         Array.from({length},(_,i)=>({label:(level||'other')+' '+(i+1),level})));
       await safeImportJournal({days:{},customEmotions});
       renderToday();
     }""")
     groups = p.locator('[data-emotion-group]')
-    check(groups.count() == 4 and all(g.locator('[data-id]').count() == 10 for g in groups.all()))
+    check(groups.count() == 4 and all(g.locator('[data-id]').count() >= 10 for g in groups.all()))
     check(p.locator('[data-emotion-group=neg] [data-emotion-pages]').count() == 0)
     check(p.locator('[data-emotion-group=other] [role=status]').inner_text() == '1 / 2')
     manager = p.locator('#emotion-manage > summary')
@@ -266,8 +328,8 @@ def category_pages_and_management(p, ctx):
 
     manager.click()
     manage_pages = p.locator('[data-emotion-pages=manage]')
-    manage_pages.get_by_role('button', name='Наступна сторінка').click()
-    manage_pages.get_by_role('button', name='Наступна сторінка').click()
+    while not p.locator(f'[data-archive-emotion="{emotion_id}"]').count():
+        manage_pages.get_by_role('button', name='Наступна сторінка').click()
     p.locator(f'[data-archive-emotion="{emotion_id}"]').click()
     check(not p.locator(f'#egrid [data-id="{emotion_id}"]').count())
     archive = p.locator('#emotion-archive')
@@ -281,8 +343,8 @@ def category_pages_and_management(p, ctx):
     p.locator('#custom-emotion-input').fill('Нова радість')
     p.locator('#custom-emotion-save').click()
     check(positive.get_by_role('button', name='Нова радість').is_visible())
-    check(positive.locator('[role=status]').inner_text() == '3 / 3')
-    return 'Categories show ten emotions on a page. An eleventh triggers paging, other categories stay put, and archive restores the original ID.'
+    check(positive.locator('[data-step="1"]').is_disabled())
+    return 'Paging is independent, archive restores the original ID and new emotions open on the last page.'
 
 
 def comment_pages_keep_drafts(p, ctx):
@@ -363,8 +425,8 @@ with sync_playwright() as pw:
     else:
         browser = pw.chromium.launch(executable_path='/usr/bin/chromium', args=['--no-sandbox'])
     for case in [accessible_rename, comments_and_guard, layout_contrast, archived_mark, delete_archived_emotion, language_cancel,
-                 category_pages_and_management, comment_pages_keep_drafts, aligned_level_buttons]:
-        run(case.__name__, ['79.4.4'], case)
+                 whole_row_pages, category_pages_and_management, comment_pages_keep_drafts, aligned_level_buttons]:
+        run(case.__name__, ['79.4.5'], case)
     browser.close()
 server.shutdown()
 raise SystemExit(any(r['status']!='PASS' or r['pageErrors'] for r in results))

@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <!--
-  ЩОДЕННИК · ВЕРСІЯ 79.4.4
-  Файл: 79.4.4_emotions.html
+  ЩОДЕННИК · ВЕРСІЯ 79.4.5
+  Файл: 79.4.5_emotions.html
+  Зміни 79.4.5 — Природна ширина кнопок емоцій і пагінація за цілими рядками.
   Зміни 79.4.4 — Підказка для перейменування й видалення з архіву емоцій.
   Зміни 79.4.3 — Дві рівні колонки в кожній категорії емоцій.
   Зміни 79.4.2 — Менша підказка в коментарях і по 10 емоцій на сторінку кожної категорії.
@@ -600,7 +601,7 @@ if(remBtn)remBtn.addEventListener('click',()=>{requirePinVerification(()=>{const
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Щоденник">
-<title>Safe Place · 79.4.4</title>
+<title>Safe Place · 79.4.5</title>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="rgb(250 249 245)">
 <link rel="apple-touch-icon" href="/icon-192.png">
@@ -735,7 +736,7 @@ a,button,[role=button]{transition:color var(--tr),background var(--tr),border-co
 /* EMOTIONS */
 .egrid{display:grid;min-width:0;gap:var(--s2)}
 .emotion-group{min-width:0}
-.emotion-group-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2)}
+.emotion-group-chips{display:flex;flex-wrap:wrap;gap:var(--s2)}
 .emotion-group+.emotion-group{border-top:1px solid var(--bdr);padding-top:var(--s2)}
 .emotion-pages .summary-page-btn:disabled{opacity:.45;cursor:default}
 .emotion-tools{position:relative;padding-inline-end:40px}
@@ -2660,7 +2661,7 @@ import_cleanup:"Імпорт не збережено. Не вдалося при
   btn_back:'\u2190 Назад',btn_next:'Далі \u2192',btn_close:'\u2715 Закрити',
   no_data:'н/д',lbl_today:'Сьогодні',lbl_yesterday:'Вчора',
   today_note_ph:'Як пройшов день...',today_rec_ph:'Назва...',
-  settings_lang:'Мова',settings_show_ai:'✨ AI-функції',voice_finish_before_hiding:'Спершу надішли або скасуй незавершений запис.',settings_footer_local:'Записи зберігаються локально · Версія 79.4.4',settings_theme:'🌙 Темна тема',settings_show_streak:'🔥 Показувати стрік',settings_show_voice:'🎙️ Голосові повідомлення',
+  settings_lang:'Мова',settings_show_ai:'✨ AI-функції',voice_finish_before_hiding:'Спершу надішли або скасуй незавершений запис.',settings_footer_local:'Записи зберігаються локально · Версія 79.4.5',settings_theme:'🌙 Темна тема',settings_show_streak:'🔥 Показувати стрік',settings_show_voice:'🎙️ Голосові повідомлення',
       notes_empty:'Поки немає ідей',notesViewCal:'📅 Календар',notesViewList:'📋 Список',
   lbl_status_day:'📍 Статус дня',lbl_events:'📅 Події дня',lbl_note:'📝 Опис дня',
   lbl_ideas:'💡 Ідеї',lbl_emotions:'😘 Емоційний стан',lbl_habits:'✅ Звички & Хобі',
@@ -2679,7 +2680,7 @@ import_cleanup:"Імпорт не збережено. Не вдалося при
   editing_label:'✏️ Редагуєш:',back_today:'← Сьогодні',
   streak_current:'Поточний',streak_record:'Рекорд',streak_start:'Початок стріку',streak_total:'Всього днів',
   btn_save_cs:'✓ Зберегти',btn_cancel_cs:'✗ Скасувати',
-  habit_daily:'Щодня',habit_goal_weekly:'З ціллю на тиждень',habit_times_week:'Скільки разів на тиждень?',habit_edit_title:'Редагувати звичку',habit_new_title:'Нова звичка',habit_save:'Зберегти',settings_cover_btn:'🖼️ Обрати обкладинку',settings_cover_remove:'🗑️ Видалити обкладинку',settings_group_export:'📤 Експорт',settings_group_import:'📥 Імпорт записів',settings_group_danger:'Видалення даних',ai_history:'Історичні AI-підсумки',settings_export:'📤 Експорт всього щоденника',settings_export_period_lbl:'📆 Період',settings_export_period_btn:'📤 Експортувати цей період',settings_import:'📥 Імпорт записів',settings_export_voice:'🎙️ Експорт голосових',settings_import_voice:'📥 Імпорт голосових',settings_clear:'🗑️ Очистити всі дані',settings_gemini_sub:'AI працює через Google Gemini: текст надсилається лише після підтвердження. Потрібен інтернет.',settings_gemini_link:'Отримати ключ',settings_gemini_save:'Зберегти ключ',settings_footer:'Записи зберігаються локально · AI використовує зовнішній сервіс · Версія 79.4.4',habit_daily:'Щодня',habit_times:'× на тиждень',
+  habit_daily:'Щодня',habit_goal_weekly:'З ціллю на тиждень',habit_times_week:'Скільки разів на тиждень?',habit_edit_title:'Редагувати звичку',habit_new_title:'Нова звичка',habit_save:'Зберегти',settings_cover_btn:'🖼️ Обрати обкладинку',settings_cover_remove:'🗑️ Видалити обкладинку',settings_group_export:'📤 Експорт',settings_group_import:'📥 Імпорт записів',settings_group_danger:'Видалення даних',ai_history:'Історичні AI-підсумки',settings_export:'📤 Експорт всього щоденника',settings_export_period_lbl:'📆 Період',settings_export_period_btn:'📤 Експортувати цей період',settings_import:'📥 Імпорт записів',settings_export_voice:'🎙️ Експорт голосових',settings_import_voice:'📥 Імпорт голосових',settings_clear:'🗑️ Очистити всі дані',settings_gemini_sub:'AI працює через Google Gemini: текст надсилається лише після підтвердження. Потрібен інтернет.',settings_gemini_link:'Отримати ключ',settings_gemini_save:'Зберегти ключ',settings_footer:'Записи зберігаються локально · AI використовує зовнішній сервіс · Версія 79.4.5',habit_daily:'Щодня',habit_times:'× на тиждень',
   em_modal_title:'Додати свою емоцію',em_example_ph:'Наприклад: натхненний 🚀',
   em_type_lbl:'Група емоції',
   em_pos:'Позитивна',em_neu:'Нейтральна',em_neg:'Негативна',
@@ -2802,7 +2803,7 @@ import_cleanup:"Import was not saved. New unlinked media could not be removed an
   btn_back:'\u2190 Back',btn_next:'Next \u2192',btn_close:'\u2715 Close',
   no_data:'n/a',lbl_today:'Today',lbl_yesterday:'Yesterday',
   today_note_ph:'How was your day...',today_rec_ph:'Name...',
-  settings_lang:'Language',settings_show_ai:'✨ AI features',voice_finish_before_hiding:'Send or cancel the unfinished recording first.',settings_footer_local:'Entries stored locally · Version 79.4.4',settings_theme:'🌙 Dark theme',settings_show_streak:'🔥 Show streak',settings_show_voice:'🎙️ Voice messages',
+  settings_lang:'Language',settings_show_ai:'✨ AI features',voice_finish_before_hiding:'Send or cancel the unfinished recording first.',settings_footer_local:'Entries stored locally · Version 79.4.5',settings_theme:'🌙 Dark theme',settings_show_streak:'🔥 Show streak',settings_show_voice:'🎙️ Voice messages',
       notes_empty:'No ideas yet',notesViewCal:'📅 Calendar',notesViewList:'📋 List',
   lbl_status_day:'📍 Day status',lbl_events:'📅 Day events',lbl_note:'📝 Day note',
   lbl_ideas:'💡 Ideas',lbl_emotions:'😘 Emotional state',lbl_habits:'✅ Habits & Hobbies',
@@ -2821,7 +2822,7 @@ import_cleanup:"Import was not saved. New unlinked media could not be removed an
   editing_label:'✏️ Editing:',back_today:'← Today',
   streak_current:'Current',streak_record:'Record',streak_start:'Streak start',streak_total:'Total days',
   btn_save_cs:'✓ Save',btn_cancel_cs:'✗ Cancel',
-  habit_daily:'Daily',habit_goal_weekly:'Weekly goal',habit_times_week:'How many times per week?',habit_edit_title:'Edit habit',habit_new_title:'New habit',habit_save:'Save',settings_cover_btn:'🖼️ Choose cover',settings_cover_remove:'🗑️ Remove cover',settings_group_export:'📤 Export',settings_group_import:'📥 Import',settings_group_danger:'Delete data',ai_history:'Historical AI summaries',settings_export:'📤 Export entire journal',settings_export_period_lbl:'📆 Period',settings_export_period_btn:'📤 Export this period',settings_import:'📥 Import entries',settings_export_voice:'🎙️ Export voice notes',settings_import_voice:'📥 Import voice notes',settings_clear:'🗑️ Clear all data',settings_gemini_sub:'AI uses Google Gemini: text is sent only after confirmation. Internet required.',settings_gemini_link:'Get API key',settings_gemini_save:'Save key',settings_footer:'Entries stored locally · AI uses an external service · Version 79.4.4',habit_daily:'Daily',habit_times:'× per week',
+  habit_daily:'Daily',habit_goal_weekly:'Weekly goal',habit_times_week:'How many times per week?',habit_edit_title:'Edit habit',habit_new_title:'New habit',habit_save:'Save',settings_cover_btn:'🖼️ Choose cover',settings_cover_remove:'🗑️ Remove cover',settings_group_export:'📤 Export',settings_group_import:'📥 Import',settings_group_danger:'Delete data',ai_history:'Historical AI summaries',settings_export:'📤 Export entire journal',settings_export_period_lbl:'📆 Period',settings_export_period_btn:'📤 Export this period',settings_import:'📥 Import entries',settings_export_voice:'🎙️ Export voice notes',settings_import_voice:'📥 Import voice notes',settings_clear:'🗑️ Clear all data',settings_gemini_sub:'AI uses Google Gemini: text is sent only after confirmation. Internet required.',settings_gemini_link:'Get API key',settings_gemini_save:'Save key',settings_footer:'Entries stored locally · AI uses an external service · Version 79.4.5',habit_daily:'Daily',habit_times:'× per week',
   em_modal_title:'Add custom emotion',em_example_ph:'E.g.: inspired 🚀',
   em_type_lbl:'Emotion group',
   em_pos:'Positive',em_neu:'Neutral',em_neg:'Negative',
@@ -5417,7 +5418,7 @@ function setCustomEmotionArchived(id,archived){
   return true;
 }
 
-const EMOTION_GROUP_PAGE_SIZE=10,EMOTION_COMMENT_PAGE_SIZE=3,EMOTION_MANAGEMENT_PAGE_SIZE=4;
+const EMOTION_GROUP_PAGE_TARGET=10,EMOTION_COMMENT_PAGE_SIZE=3,EMOTION_MANAGEMENT_PAGE_SIZE=4;
 const emotionPages=new Map();
 let emotionNotesDate=null;
 
@@ -5426,7 +5427,15 @@ function paginateEmotions(items,key,pageSize,label){
   const page=Math.min(emotionPages.get(key)??0,pages-1);
   emotionPages.set(key,page);
   const visible=items.slice(page*pageSize,(page+1)*pageSize);
-  if(pages===1)return {visible};
+  const nav=emotionPageControls(key,label,page,pages,next=>{
+    emotionPages.set(key,next);
+    renderEmotions();
+  });
+  return {visible,nav};
+}
+
+function emotionPageControls(key,label,page,pages,onPage){
+  if(pages===1)return null;
   const nav=document.createElement('nav');
   nav.className='event-page-controls emotion-pages';
   nav.dataset.emotionPages=key;
@@ -5446,8 +5455,7 @@ function paginateEmotions(items,key,pageSize,label){
     button.disabled=page+delta<0||page+delta>=pages;
     button.setAttribute('aria-label',t(labelKey));
     button.addEventListener('click',()=>{
-      emotionPages.set(key,page+delta);
-      renderEmotions();
+      onPage(page+delta);
       const current=document.querySelector(`[data-emotion-pages="${key}"]`);
       (current?.querySelector(`button[data-step="${delta}"]:not(:disabled)`)
         ||current?.querySelector('button:not(:disabled)'))?.focus({preventScroll:true});
@@ -5455,7 +5463,64 @@ function paginateEmotions(items,key,pageSize,label){
     nav.append(button);
     if(delta===-1)nav.append(indicator);
   }
-  return {visible,nav};
+  return nav;
+}
+
+// Use a stable emotion ID to keep the reader's place when the row breaks change.
+const emotionGroupAnchors=new Map();
+function setupEmotionGroupPaging(grid){
+  grid._emotionResize?.disconnect();
+  grid._emotionResize=null;
+  const groups=[];
+  for(const chips of grid.querySelectorAll('.emotion-group-chips')){
+    const group=chips.parentElement,key=group.dataset.emotionGroup;
+    if(chips.childElementCount<=EMOTION_GROUP_PAGE_TARGET){
+      emotionGroupAnchors.delete(key);
+      continue;
+    }
+    groups.push({group,key,chips,buttons:[...chips.children]});
+  }
+  if(!groups.length)return;
+
+  let width=0;
+  function layout(){
+    const nextWidth=grid.getBoundingClientRect().width;
+    if(!nextWidth||nextWidth===width)return;
+    width=nextWidth;
+    // Measure the actual flex rows in one pass, including translated and custom labels.
+    for(const {chips,buttons} of groups){
+      if(chips.childElementCount!==buttons.length)chips.replaceChildren(...buttons);
+    }
+    const rows=groups.map(({buttons})=>buttons.map(button=>button.offsetTop));
+    groups.forEach(({group,key,chips,buttons},index)=>{
+      const tops=rows[index],starts=[0];
+      // A single trailing chip doesn't need a page of its own.
+      for(let i=EMOTION_GROUP_PAGE_TARGET;i<tops.length-1;i++){
+        if(tops[i]!==tops[i-1]&&i-starts.at(-1)>=EMOTION_GROUP_PAGE_TARGET)starts.push(i);
+      }
+      function show(page){
+        const start=starts[page];
+        chips.replaceChildren(...buttons.slice(start,starts[page+1]));
+        emotionGroupAnchors.set(key,{id:buttons[start].dataset.id,index:start});
+        group.querySelector('nav')?.remove();
+        const nav=emotionPageControls(key,group.getAttribute('aria-label'),page,starts.length,show);
+        if(nav)group.append(nav);
+      }
+      const anchor=emotionGroupAnchors.get(key);
+      const found=anchor?buttons.findIndex(b=>b.dataset.id===anchor.id):0;
+      const position=found<0?anchor.index:found;
+      show(starts.filter(start=>start<=position).length-1);
+    });
+  }
+  layout();
+  if(typeof ResizeObserver==='function'){
+    const observer=new ResizeObserver(([entry])=>{
+      if(!entry.contentRect.width||entry.contentRect.width===width)return;
+      requestAnimationFrame(()=>{if(grid._emotionResize===observer)layout();});
+    });
+    grid._emotionResize=observer;
+    observer.observe(grid);
+  }
 }
 
 function emotionCommentRows(d){
@@ -5747,8 +5812,7 @@ function renderEmotions(){
     group.setAttribute('aria-label',label);
     const chips=document.createElement('div');
     chips.className='emotion-group-chips';
-    const {visible,nav}=paginateEmotions(emotions,key,EMOTION_GROUP_PAGE_SIZE,label);
-    for(const em of visible){
+    for(const em of emotions){
       const active=d.emotions.find(x=>x.id===em.id);
       const btn=document.createElement('button');
       btn.type='button';
@@ -5769,9 +5833,9 @@ function renderEmotions(){
       chips.append(btn);
     }
     group.append(chips);
-    if(nav)group.append(nav);
     grid.append(group);
   }
+  setupEmotionGroupPaging(grid);
   const toolRow=document.createElement('div');
   toolRow.className='emotion-tools';
   const add=document.createElement('button');
@@ -6002,8 +6066,7 @@ document.getElementById('custom-emotion-save').addEventListener('click',()=>{
   if(!commitEmotionChange(()=>{
     S.customEmotions.push({id:'ce_'+crypto.randomUUID(),label:val,level:_selectedLevel,color});
   },false))return;
-  const total=allEmotions().filter(emotion=>emotion.level===_selectedLevel&&!emotion.archived).length;
-  emotionPages.set(_selectedLevel,Math.floor((total-1)/EMOTION_GROUP_PAGE_SIZE));
+  emotionGroupAnchors.set(_selectedLevel,{id:S.customEmotions.at(-1).id,index:0});
   document.getElementById('custom-emotion-input').value='';
   selectCustomEmotionLevel('neu');
   closeEmotionSheet();renderEmotions();renderSummaryEntries();
@@ -7369,7 +7432,7 @@ function _voiceMime(){
 // ═══ UNIFIED DIALOGS & ERRORS ═══
 // One window (same look as the info slider, no picture) for errors, warnings, summaries and confirmations.
 // All text goes in via textContent, never as HTML.
-const APP_VERSION='79.4.4';
+const APP_VERSION='79.4.5';
 const _errLog=[];
 function _redact(s){
   return String(s==null?'':s).replace(/([?&]key=)[^&\s"']+/gi,'$1***').replace(/AIza[0-9A-Za-z_\-]{20,}/g,'AIza***');

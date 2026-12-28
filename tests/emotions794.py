@@ -90,7 +90,7 @@ def layout_contrast(p, ctx):
     label = 'НезвичнаЕмоція' * 9
     emotion_id = ev(p, """async label=>{
       const date=activeDay;
-      await safeImportJournal({days:{[date]:{}},customEmotions:[{label,level:'neu',color:'#facc15'}]});
+      await safeImportJournal({days:{[date]:{}},customEmotions:[{label,level:'pos',color:'#facc15'}]});
       const custom=S.customEmotions[0].id;
       const post=addSummaryEntry('Layout',date);
       for(const id of ['great','good','ok','meh','bad','anxious','tired',custom])addEntryEmotion(post.id,id,'',date);
@@ -111,8 +111,24 @@ def layout_contrast(p, ctx):
                 return .2126*r+.7152*g+.0722*b;
               };
               const contrasts=[];
+              const layouts=[];
               for(const dark of [false,true]){
                 applyTheme(dark);
+                for(const group of grid.querySelectorAll('.emotion-group-chips')){
+                  const chips=[...group.children];
+                  const bounds=group.getBoundingClientRect();
+                  const first=chips[0].getBoundingClientRect();
+                  layouts.push(chips.every((button,index)=>{
+                    const rect=button.getBoundingClientRect();
+                    const expectedLeft=index%2?bounds.right-first.width:bounds.left;
+                    const previous=chips[index-1]?.getBoundingClientRect();
+                    const rowAligned=!previous||(index%2
+                      ?Math.abs(rect.top-previous.top)<1&&Math.abs(rect.height-previous.height)<1
+                      :rect.top>=previous.bottom);
+                    return Math.abs(rect.left-expectedLeft)<1&&Math.abs(rect.width-first.width)<1
+                      &&button.scrollWidth<=button.clientWidth+1&&rowAligned;
+                  }));
+                }
                 for(const badge of document.querySelectorAll('#page-today .se-emo-tag-wrap')){
                   const {color,backgroundColor}=getComputedStyle(badge);
                   const values=[luminance(color),luminance(backgroundColor)].sort((a,b)=>a-b);
@@ -120,17 +136,19 @@ def layout_contrast(p, ctx):
                 }
               }
               return {edge:edge(chip),grid:edge(grid),page:document.documentElement.scrollWidth,
-                chipHeight:chip.getBoundingClientRect().height,contrast:Math.min(...contrasts)};
+                chipHeight:chip.getBoundingClientRect().height,contrast:Math.min(...contrasts),
+                aligned:layouts.every(Boolean)};
             }""", lang)
             check(metrics['edge'] <= metrics['grid'] + 1 and metrics['page'] <= width
-                  and metrics['chipHeight'] > 36 and metrics['contrast'] >= 4.5, (width,lang,metrics))
+                  and metrics['chipHeight'] > 36 and metrics['contrast'] >= 4.5
+                  and metrics['aligned'], (width,lang,metrics))
     ev(p, "S.settings.lang='uk';applyTheme(false);renderToday()")
     p.locator('#egrid .add-emotion-btn').click()
     check(p.locator('#custom-emotion-input').get_attribute('maxlength') == '80')
     ev(p, "document.getElementById('custom-emotion-input').value='x'.repeat(81)")
     p.locator('#custom-emotion-save').click()
     check(ev(p, "([id,label])=>S.customEmotions.length===1&&findCustomEmotion(id).label===label", [emotion_id,label]))
-    return 'Long legacy label fits all four phone widths. Solid badges meet 4.5:1 in both themes and languages.'
+    return 'Two equal columns per category and long labels fit at four widths. Solid badges meet 4.5:1 in both themes and languages.'
 
 
 def archived_mark(p, ctx):
@@ -299,7 +317,7 @@ with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path='/usr/bin/chromium', args=['--no-sandbox'])
     for case in [accessible_rename, comments_and_guard, layout_contrast, archived_mark, language_cancel,
                  category_pages_and_management, comment_pages_keep_drafts, aligned_level_buttons]:
-        run(case.__name__, ['79.4.2'], case)
+        run(case.__name__, ['79.4.3'], case)
     browser.close()
 server.shutdown()
 raise SystemExit(any(r['status']!='PASS' or r['pageErrors'] for r in results))

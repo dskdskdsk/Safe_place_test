@@ -193,6 +193,7 @@ def summary_stage_b(p,c):
  }""",WAV)
  custom_id=archive['customId']
  chip=p.locator(f'#egrid [data-id="{custom_id}"]')
+ p.locator('#emotion-manage > summary').evaluate('el => el.click()')
  p.locator(f'[data-archive-emotion="{custom_id}"]').evaluate('el => el.click()')
  check(chip.count()==0 and p.locator('#emotion-archive').count()==1)
  p.locator('#undo-btn').evaluate('el => el.click()')
@@ -233,8 +234,9 @@ def summary_stage_b(p,c):
      audio:Array.from(new Uint8Array(await (await _voiceGet(day(voiceDay).summaryEntries[0].audioId)).arrayBuffer()))};
   }""",archive)
   check(res=={'hasHistory':True,'archived':True,'color':'#227788','filled':True,'streak':5,'missing':True,'audio':WAV},res.keys())
+  q.locator('#emotion-manage > summary').evaluate('el => el.click()')
   q.locator('#emotion-archive summary').evaluate('el => el.click()')
-  q.locator('#emotion-archive button').evaluate('el => el.click()')
+  q.locator('#emotion-archive button.echip').evaluate('el => el.click()')
   check(ev(q,"id=>!isArchivedEmotion(id)",custom_id))
  finally:
   qctx.close()

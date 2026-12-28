@@ -153,7 +153,9 @@ def pending_and_import(p, ctx):
       S.customEmotions.push({id,label:'A',level:'pos'});
       markNow();
       renderEmotions();
-      chip().click();document.querySelector('[data-archive-emotion="'+id+'"]').click();
+      chip().click();
+      document.querySelector('#emotion-manage > summary').click();
+      document.querySelector('[data-archive-emotion="'+id+'"]').click();
       document.querySelector('#undo-btn').click();
       if(pendingEmotionTap||!chip()||day().emotions.length)throw Error('Archived tap survived the archive');
       chip().click();

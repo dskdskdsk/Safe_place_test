@@ -27,6 +27,7 @@ def accessible_rename(p, ctx):
     chip = p.locator(selector)
     archive = p.locator(f'[data-archive-emotion="{emotion_id}"]')
     check(archive.evaluate('e=>e.tagName') == 'BUTTON' and not chip.locator('button').count())
+    check(not archive.is_visible())
     manager = p.locator('#emotion-manage summary')
     manager.focus()
     manager.press('Enter')
@@ -57,7 +58,9 @@ def comments_and_guard(p, ctx):
     delete = p.locator('.emotion-from-entry-del').first
     for control in (edit, delete):
         attrs = control.evaluate("e=>({tag:e.tagName,name:e.getAttribute('aria-label'),rect:e.getBoundingClientRect().toJSON()})")
-        check(attrs['tag'] == 'BUTTON' and attrs['name'] and attrs['rect']['width'] >= 34 and attrs['rect']['height'] >= 36, attrs)
+        check(attrs['tag'] == 'BUTTON' and attrs['name']
+              and 24 <= attrs['rect']['width'] <= 28 and 24 <= attrs['rect']['height'] <= 28, attrs)
+        check(control.locator('svg').bounding_box()['width'] == 12)
     edit.focus()
     edit.press('Enter')
     p.wait_for_function("document.activeElement.classList.contains('emotion-from-entry-edit-ta')")
@@ -96,8 +99,7 @@ def layout_contrast(p, ctx):
               S.settings.lang=lang;
               renderToday();
               const grid=document.querySelector('#egrid');
-              const chip=grid.querySelector('.custom-emotion-chip');
-              const cross=chip.querySelector('.emotion-archive-control');
+              const chip=grid.querySelector('.custom-emotion-select');
               const edge=x=>x.getBoundingClientRect().right;
               const luminance=rgb=>{
                 const [r,g,b]=rgb.match(/\\d+/g).slice(0,3).map(n=>Number(n)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);
@@ -112,7 +114,7 @@ def layout_contrast(p, ctx):
                   contrasts.push((values[1]+.05)/(values[0]+.05));
                 }
               }
-              return {edge:edge(cross),grid:edge(grid),page:document.documentElement.scrollWidth,
+              return {edge:edge(chip),grid:edge(grid),page:document.documentElement.scrollWidth,
                 chipHeight:chip.getBoundingClientRect().height,contrast:Math.min(...contrasts)};
             }""", lang)
             check(metrics['edge'] <= metrics['grid'] + 1 and metrics['page'] <= width
@@ -123,7 +125,7 @@ def layout_contrast(p, ctx):
     ev(p, "document.getElementById('custom-emotion-input').value='x'.repeat(81)")
     p.locator('#custom-emotion-save').click()
     check(ev(p, "([id,label])=>S.customEmotions.length===1&&findCustomEmotion(id).label===label", [emotion_id,label]))
-    return 'Long legacy label and archive action fit all four phone widths. Solid badges meet 4.5:1 in both themes and languages.'
+    return 'Long legacy label fits all four phone widths. Solid badges meet 4.5:1 in both themes and languages.'
 
 
 def archived_mark(p, ctx):
@@ -131,6 +133,7 @@ def archived_mark(p, ctx):
     emotion_id = add_custom(p, 'Вдячність')
     p.locator(f'#egrid [data-id="{emotion_id}"]').click()
     p.wait_for_function("day().emotions.length===1")
+    p.locator('#emotion-manage > summary').click()
     p.locator(f'[data-archive-emotion="{emotion_id}"]').click()
     remove = p.locator(f'[data-remove-emotion="{emotion_id}"]')
     check(remove.is_visible())
@@ -162,6 +165,113 @@ def language_cancel(p, ctx):
     return 'Cancelling language change keeps the draft. Saved comments survive switching to English.'
 
 
+def category_pages_and_management(p, ctx):
+    open_emotions(p)
+    ev(p, """async()=>{
+      const customEmotions=['pos','neu','neg',null].flatMap(level=>
+        Array.from({length:9},(_,i)=>({label:(level||'other')+' '+(i+1),level})));
+      await safeImportJournal({days:{},customEmotions});
+      renderToday();
+    }""")
+    groups = p.locator('[data-emotion-group]')
+    check(groups.count() == 4 and all(g.locator('[data-id]').count() == 4 for g in groups.all()))
+    manager = p.locator('#emotion-manage > summary')
+    check(manager.inner_text() == '⋯' and not p.locator('[data-archive-emotion]').first.is_visible())
+    positive = p.locator('[data-emotion-group=pos]')
+    neutral = p.locator('[data-emotion-group=neu]')
+    original_neutral = neutral.locator('[data-id]').all_text_contents()
+    positive.get_by_role('button', name='Наступна сторінка').focus()
+    positive.get_by_role('button', name='Наступна сторінка').press('Enter')
+    check(positive.locator('[role=status]').inner_text() == '2 / 3')
+    check(neutral.locator('[data-id]').all_text_contents() == original_neutral)
+    p.wait_for_function("document.activeElement?.dataset.step==='1'")
+    chosen = positive.locator('[data-id]').first
+    emotion_id = chosen.get_attribute('data-id')
+    chosen.click()
+    p.wait_for_function("id=>day().emotions.some(e=>e.id===id)", arg=emotion_id)
+    check(chosen.get_attribute('aria-pressed') == 'true')
+
+    manager.click()
+    p.locator(f'[data-archive-emotion="{emotion_id}"]').click()
+    check(not p.locator(f'#egrid [data-id="{emotion_id}"]').count())
+    archive = p.locator('#emotion-archive')
+    check(not archive.get_by_role('button', name='Відновити').is_visible())
+    archive.locator('summary').click()
+    archive.locator('button.echip').click()
+    check(ev(p, "id=>!isArchivedEmotion(id)&&day().emotions.some(e=>e.id===id)", emotion_id))
+    manager.click()
+    p.locator('#egrid .add-emotion-btn').click()
+    p.locator('#elvl-pos').click()
+    p.locator('#custom-emotion-input').fill('Нова радість')
+    p.locator('#custom-emotion-save').click()
+    check(positive.get_by_role('button', name='Нова радість').is_visible())
+    check(positive.locator('[role=status]').inner_text() == '3 / 3')
+    return 'Four independent category pagers, hidden management, archive restores the original ID, and a new emotion appears on its page'
+
+
+def comment_pages_keep_drafts(p, ctx):
+    open_emotions(p)
+    ev(p, """()=>{
+      for(let i=1;i<=5;i++)addManualEmotionComment('good','Коментар '+i);
+      const entry=addSummaryEntry('Допис');
+      addEntryEmotion(entry.id,'ok','Коментар з допису');
+      renderToday();
+    }""")
+    notes = p.locator('#emotion-notes-area')
+    nav = notes.locator('[data-emotion-pages=notes]')
+    texts = notes.locator('.emotion-from-entry-text')
+    check(texts.all_text_contents() == ['Коментар 1','Коментар 2','Коментар 3'])
+    notes.locator('.emotion-from-entry-edit').first.click()
+    editor = notes.locator('.emotion-from-entry-edit-ta')
+    editor.fill('Чернетка редакції')
+    notes.locator('.emotion-new-comment-ta').fill('Чернетка нового коментаря')
+    nav.get_by_role('button', name='Наступна сторінка').click()
+    check(texts.all_text_contents() == ['Коментар 4','Коментар 5','Коментар з допису'])
+    nav.get_by_role('button', name='Попередня сторінка').click()
+    check(editor.input_value() == 'Чернетка редакції')
+    check(notes.locator('.emotion-new-comment-ta').input_value() == 'Чернетка нового коментаря')
+    notes.locator('.emotion-from-entry-cancel-btn').click()
+    notes.locator('.emotion-new-comment-row button').click()
+    check(texts.all_text_contents() == ['Коментар 4','Коментар 5','Чернетка нового коментаря'])
+    nav.get_by_role('button', name='Наступна сторінка').click()
+    check(texts.all_text_contents() == ['Коментар з допису'])
+    delete = notes.locator('.emotion-from-entry-del')
+    delete.click()
+    check(texts.count() == 1)
+    delete.click()
+    check(nav.locator('[role=status]').inner_text() == '3 / 3')
+    check(texts.count() == 0 and notes.locator('.emotion-new-comment-ta').count() == 1)
+    check(ev(p, """()=>day().summaryEntries[0].emotions.some(link=>link.id==='ok')
+      && !day().emotions.find(emotion=>emotion.id==='ok').comments.length"""))
+    p.locator('[data-id=bad]').click()
+    check(notes.locator('.emotion-new-comment-ta').count() == 2 and texts.count() == 0)
+    return 'Three comment rows per page, both drafts survive paging, adding reveals the new comment, and a linked comment can be removed without detaching its emotion'
+
+
+def aligned_level_buttons(p, ctx):
+    open_emotions(p)
+    for locale in ['uk','en']:
+        ev(p,"locale=>{S.settings.lang=locale;renderToday()}",locale)
+        for width in [320,375,390,430]:
+            p.set_viewport_size({'width':width,'height':844})
+            p.locator('#egrid .add-emotion-btn').click()
+            p.locator('#emotion-sheet.open .elvl').first.wait_for()
+            layout = ev(p, """()=>[...document.querySelectorAll('#emotion-sheet .elvl')].map(button=>{
+              const [emoji,text]=button.children;
+              const btn=button.getBoundingClientRect(), symbol=emoji.getBoundingClientRect(), label=text.getBoundingClientRect();
+              return {top:btn.top,height:btn.height,below:symbol.bottom<=label.top,
+                fits:label.left>=btn.left-1&&label.right<=btn.right+1,wordWrap:getComputedStyle(text).whiteSpace};
+            })""")
+            check(all(item['below'] and item['fits'] and item['wordWrap'] == 'nowrap' for item in layout),layout)
+            check(max(item['top'] for item in layout)-min(item['top'] for item in layout)<1,layout)
+            check(max(item['height'] for item in layout)-min(item['height'] for item in layout)<1,layout)
+            p.locator('#elvl-neg').click()
+            check(p.locator('#elvl-neg').get_attribute('aria-pressed') == 'true')
+            check(p.locator('#custom-emotion-color').input_value() == '#f87171')
+            ev(p, 'closeEmotionSheet()')
+    return 'Three uniform sticker-over-label buttons at 320, 375, 390 and 430 px in Ukrainian and English'
+
+
 with sync_playwright() as pw:
     if '--webkit' in sys.argv:
         class WebKitProfiles:
@@ -176,8 +286,9 @@ with sync_playwright() as pw:
         browser = WebKitProfiles()
     else:
         browser = pw.chromium.launch(executable_path='/usr/bin/chromium', args=['--no-sandbox'])
-    for case in [accessible_rename, comments_and_guard, layout_contrast, archived_mark, language_cancel]:
-        run(case.__name__, ['79.4'], case)
+    for case in [accessible_rename, comments_and_guard, layout_contrast, archived_mark, language_cancel,
+                 category_pages_and_management, comment_pages_keep_drafts, aligned_level_buttons]:
+        run(case.__name__, ['79.4.1'], case)
     browser.close()
 server.shutdown()
 raise SystemExit(any(r['status']!='PASS' or r['pageErrors'] for r in results))

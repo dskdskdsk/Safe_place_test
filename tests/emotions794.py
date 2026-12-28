@@ -54,6 +54,11 @@ def comments_and_guard(p, ctx):
     p.locator('.emotion-new-comment-ta').fill('Другий')
     p.locator('.emotion-new-comment-row button').click()
     p.set_viewport_size({'width':320,'height':844})
+    check(ev(p, """()=>{
+      const field=document.querySelector('.emotion-new-comment-ta');
+      const comment=document.querySelector('.emotion-from-entry-text');
+      return getComputedStyle(field,'::placeholder').fontSize===getComputedStyle(comment).fontSize;
+    }"""), 'The comment placeholder must match the saved text size')
     edit = p.locator('.emotion-from-entry-edit').first
     delete = p.locator('.emotion-from-entry-del').first
     for control in (edit, delete):
@@ -168,13 +173,16 @@ def language_cancel(p, ctx):
 def category_pages_and_management(p, ctx):
     open_emotions(p)
     ev(p, """async()=>{
-      const customEmotions=['pos','neu','neg',null].flatMap(level=>
-        Array.from({length:9},(_,i)=>({label:(level||'other')+' '+(i+1),level})));
+      const levels=[['pos',18],['neu',9],['neg',8],[null,11]];
+      const customEmotions=levels.flatMap(([level,length])=>
+        Array.from({length},(_,i)=>({label:(level||'other')+' '+(i+1),level})));
       await safeImportJournal({days:{},customEmotions});
       renderToday();
     }""")
     groups = p.locator('[data-emotion-group]')
-    check(groups.count() == 4 and all(g.locator('[data-id]').count() == 4 for g in groups.all()))
+    check(groups.count() == 4 and all(g.locator('[data-id]').count() == 10 for g in groups.all()))
+    check(p.locator('[data-emotion-group=neg] [data-emotion-pages]').count() == 0)
+    check(p.locator('[data-emotion-group=other] [role=status]').inner_text() == '1 / 2')
     manager = p.locator('#emotion-manage > summary')
     check(manager.inner_text() == '⋯' and not p.locator('[data-archive-emotion]').first.is_visible())
     positive = p.locator('[data-emotion-group=pos]')
@@ -182,9 +190,9 @@ def category_pages_and_management(p, ctx):
     original_neutral = neutral.locator('[data-id]').all_text_contents()
     positive.get_by_role('button', name='Наступна сторінка').focus()
     positive.get_by_role('button', name='Наступна сторінка').press('Enter')
-    check(positive.locator('[role=status]').inner_text() == '2 / 3')
+    check(positive.locator('[role=status]').inner_text() == '2 / 2')
     check(neutral.locator('[data-id]').all_text_contents() == original_neutral)
-    p.wait_for_function("document.activeElement?.dataset.step==='1'")
+    p.wait_for_function("document.activeElement?.dataset.step==='-1'")
     chosen = positive.locator('[data-id]').first
     emotion_id = chosen.get_attribute('data-id')
     chosen.click()
@@ -192,6 +200,9 @@ def category_pages_and_management(p, ctx):
     check(chosen.get_attribute('aria-pressed') == 'true')
 
     manager.click()
+    manage_pages = p.locator('[data-emotion-pages=manage]')
+    manage_pages.get_by_role('button', name='Наступна сторінка').click()
+    manage_pages.get_by_role('button', name='Наступна сторінка').click()
     p.locator(f'[data-archive-emotion="{emotion_id}"]').click()
     check(not p.locator(f'#egrid [data-id="{emotion_id}"]').count())
     archive = p.locator('#emotion-archive')
@@ -206,7 +217,7 @@ def category_pages_and_management(p, ctx):
     p.locator('#custom-emotion-save').click()
     check(positive.get_by_role('button', name='Нова радість').is_visible())
     check(positive.locator('[role=status]').inner_text() == '3 / 3')
-    return 'Four independent category pagers, hidden management, archive restores the original ID, and a new emotion appears on its page'
+    return 'Categories show ten emotions on a page. An eleventh triggers paging, other categories stay put, and archive restores the original ID.'
 
 
 def comment_pages_keep_drafts(p, ctx):
@@ -288,7 +299,7 @@ with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path='/usr/bin/chromium', args=['--no-sandbox'])
     for case in [accessible_rename, comments_and_guard, layout_contrast, archived_mark, language_cancel,
                  category_pages_and_management, comment_pages_keep_drafts, aligned_level_buttons]:
-        run(case.__name__, ['79.4.1'], case)
+        run(case.__name__, ['79.4.2'], case)
     browser.close()
 server.shutdown()
 raise SystemExit(any(r['status']!='PASS' or r['pageErrors'] for r in results))

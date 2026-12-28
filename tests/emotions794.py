@@ -165,6 +165,53 @@ def archived_mark(p, ctx):
     return 'Archived emotion remains archived when its independent day mark is removed'
 
 
+def delete_archived_emotion(p, ctx):
+    open_emotions(p)
+    emotion_id = add_custom(p, 'Вдячність')
+    ev(p, """id=>{
+      const post=addSummaryEntry('Збережений допис');
+      addEntryEmotion(post.id,id,'Збережений коментар');
+      window.olderEmotionBackup=JSON.parse(JSON.stringify(S));
+      renderToday();
+    }""", emotion_id)
+    p.locator('#emotion-manage > summary').click()
+    hint = p.locator('.emotion-rename-hint')
+    check(hint.inner_text() == 'Натисни, щоб перейменувати')
+    ev(p, "{S.settings.lang='en';renderEmotions()}")
+    check(hint.inner_text() == 'Tap to rename')
+    ev(p, "{S.settings.lang='uk';renderEmotions()}")
+    p.locator(f'[data-archive-emotion="{emotion_id}"]').click()
+    p.locator('#emotion-archive > summary').click()
+    remove = p.locator(f'[data-delete-archived-emotion="{emotion_id}"]')
+    remove.click()
+    dialog = p.locator('#err-dlg')
+    dialog.get_by_role('button', name='Скасувати', exact=True).click()
+    check(remove.is_visible())
+    remove.click()
+    check('Старі записи та коментарі' in dialog.inner_text())
+    dialog.get_by_role('button', name='Видалити з архіву', exact=True).click()
+    p.wait_for_function('id=>findCustomEmotion(id).deleted===true',arg=emotion_id)
+    check(p.locator('#emotion-archive').count() == 0)
+    check(p.locator(f'[data-emo-id="{emotion_id}"]').count() == 0)
+    check(p.locator(f'[data-tag-emo-id="{emotion_id}"]').inner_text() == 'Вдячність')
+    check(p.locator('.emotion-from-entry-text').inner_text() == 'Збережений коментар')
+
+    check(ev(p, """async id=>{
+      // Even a later archive edit in another copy must not restore a deleted definition.
+      olderEmotionBackup.customEmotions[0].archiveRevision=100;
+      const current=await buildFullExportObj();
+      await safeImportJournal(olderEmotionBackup);
+      const old=validateJournal(structuredClone(olderEmotionBackup));
+      mergeImportedEmotions(old,validateJournal(current));
+      return findCustomEmotion(id).deleted && isArchivedEmotion(id) && !setCustomEmotionArchived(id,false)
+        && old.customEmotions.find(e=>e.id===id).deleted && old.customEmotions.find(e=>e.id===id).archived;
+    }""", emotion_id))
+    p.reload(wait_until='domcontentloaded', timeout=15000)
+    p.wait_for_function('_writeReady')
+    check(ev(p, """id=>findCustomEmotion(id).deleted&&getEntryEmotionNote(day(),day().summaryEntries[0].id,id)==='Збережений коментар'""", emotion_id))
+    return 'Rename hint in both languages, deletion with confirmation, preserved linked history, and old backups cannot restore the emotion'
+
+
 def language_cancel(p, ctx):
     open_emotions(p)
     p.locator('#egrid [data-id="good"]').click()
@@ -315,9 +362,9 @@ with sync_playwright() as pw:
         browser = WebKitProfiles()
     else:
         browser = pw.chromium.launch(executable_path='/usr/bin/chromium', args=['--no-sandbox'])
-    for case in [accessible_rename, comments_and_guard, layout_contrast, archived_mark, language_cancel,
+    for case in [accessible_rename, comments_and_guard, layout_contrast, archived_mark, delete_archived_emotion, language_cancel,
                  category_pages_and_management, comment_pages_keep_drafts, aligned_level_buttons]:
-        run(case.__name__, ['79.4.3'], case)
+        run(case.__name__, ['79.4.4'], case)
     browser.close()
 server.shutdown()
 raise SystemExit(any(r['status']!='PASS' or r['pageErrors'] for r in results))

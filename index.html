@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <!--
-  ЩОДЕННИК · ВЕРСІЯ 79.4.3
-  Файл: 79.4.3_emotions.html
+  ЩОДЕННИК · ВЕРСІЯ 79.4.4
+  Файл: 79.4.4_emotions.html
+  Зміни 79.4.4 — Підказка для перейменування й видалення з архіву емоцій.
   Зміни 79.4.3 — Дві рівні колонки в кожній категорії емоцій.
   Зміни 79.4.2 — Менша підказка в коментарях і по 10 емоцій на сторінку кожної категорії.
   Зміни 79.4.1 — Компактний модуль емоцій
@@ -599,7 +600,7 @@ if(remBtn)remBtn.addEventListener('click',()=>{requirePinVerification(()=>{const
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Щоденник">
-<title>Safe Place · 79.4.3</title>
+<title>Safe Place · 79.4.4</title>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="rgb(250 249 245)">
 <link rel="apple-touch-icon" href="/icon-192.png">
@@ -741,6 +742,8 @@ a,button,[role=button]{transition:color var(--tr),background var(--tr),border-co
 #emotion-archive{margin-top:var(--s2);font-size:var(--xs);color:var(--txm)}
 #emotion-archive summary{cursor:pointer;padding:var(--s2) 0}
 .emotion-archive-row{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);padding:var(--s1) 0;overflow-wrap:anywhere}
+.emotion-archive-actions{display:flex;align-items:center;gap:var(--s1);flex:none}
+.emotion-rename-hint{display:table;margin-bottom:var(--s1)}
 .echip{padding:var(--s1) var(--s3);border-radius:var(--rf);font-size:var(--xs);font-weight:500;border:1.5px solid transparent;cursor:pointer;transition:all var(--tr);user-select:none}
 .echip:active{opacity:.8}
 .echip.unsel{background:var(--off);border-color:var(--bdr);color:var(--txm)}
@@ -1765,7 +1768,7 @@ body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none
 .summary-entry-btn{width:30px!important;height:30px!important;min-width:30px!important;min-height:30px!important;font-size:10px}
 #ibank-dash-card>.ibank-dash-head{display:flex;align-items:center;flex-wrap:nowrap;gap:6px}
 .ibank-dash-title{min-width:0;white-space:nowrap;flex-shrink:1}
-.ibank-dash-hint,.idea-child-limit{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;text-align:center;font-size:10px;color:var(--pri);padding:2px 7px;border-radius:var(--rf);background:oklch(from var(--pri) l c h/.08);border:1px solid oklch(from var(--pri) l c h/.16)}
+.ibank-dash-hint,.idea-child-limit,.emotion-rename-hint{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;text-align:center;font-size:10px;color:var(--pri);padding:2px 7px;border-radius:var(--rf);background:oklch(from var(--pri) l c h/.08);border:1px solid oklch(from var(--pri) l c h/.16)}
 #ibank-dash-card>.ibank-dash-head>.mood-coll-btn{flex:0 0 30px;width:30px;height:30px}
 .ibank-actions .ibank-act{min-height:22px;height:22px;width:auto;padding:0 9px;border-radius:var(--rf);line-height:1}
 .ibank-actions :is(.idea-add-child-btn,.ibank-del){min-width:32px;width:32px;padding:0}
@@ -2657,7 +2660,7 @@ import_cleanup:"Імпорт не збережено. Не вдалося при
   btn_back:'\u2190 Назад',btn_next:'Далі \u2192',btn_close:'\u2715 Закрити',
   no_data:'н/д',lbl_today:'Сьогодні',lbl_yesterday:'Вчора',
   today_note_ph:'Як пройшов день...',today_rec_ph:'Назва...',
-  settings_lang:'Мова',settings_show_ai:'✨ AI-функції',voice_finish_before_hiding:'Спершу надішли або скасуй незавершений запис.',settings_footer_local:'Записи зберігаються локально · Версія 79.4.3',settings_theme:'🌙 Темна тема',settings_show_streak:'🔥 Показувати стрік',settings_show_voice:'🎙️ Голосові повідомлення',
+  settings_lang:'Мова',settings_show_ai:'✨ AI-функції',voice_finish_before_hiding:'Спершу надішли або скасуй незавершений запис.',settings_footer_local:'Записи зберігаються локально · Версія 79.4.4',settings_theme:'🌙 Темна тема',settings_show_streak:'🔥 Показувати стрік',settings_show_voice:'🎙️ Голосові повідомлення',
       notes_empty:'Поки немає ідей',notesViewCal:'📅 Календар',notesViewList:'📋 Список',
   lbl_status_day:'📍 Статус дня',lbl_events:'📅 Події дня',lbl_note:'📝 Опис дня',
   lbl_ideas:'💡 Ідеї',lbl_emotions:'😘 Емоційний стан',lbl_habits:'✅ Звички & Хобі',
@@ -2676,7 +2679,7 @@ import_cleanup:"Імпорт не збережено. Не вдалося при
   editing_label:'✏️ Редагуєш:',back_today:'← Сьогодні',
   streak_current:'Поточний',streak_record:'Рекорд',streak_start:'Початок стріку',streak_total:'Всього днів',
   btn_save_cs:'✓ Зберегти',btn_cancel_cs:'✗ Скасувати',
-  habit_daily:'Щодня',habit_goal_weekly:'З ціллю на тиждень',habit_times_week:'Скільки разів на тиждень?',habit_edit_title:'Редагувати звичку',habit_new_title:'Нова звичка',habit_save:'Зберегти',settings_cover_btn:'🖼️ Обрати обкладинку',settings_cover_remove:'🗑️ Видалити обкладинку',settings_group_export:'📤 Експорт',settings_group_import:'📥 Імпорт записів',settings_group_danger:'Видалення даних',ai_history:'Історичні AI-підсумки',settings_export:'📤 Експорт всього щоденника',settings_export_period_lbl:'📆 Період',settings_export_period_btn:'📤 Експортувати цей період',settings_import:'📥 Імпорт записів',settings_export_voice:'🎙️ Експорт голосових',settings_import_voice:'📥 Імпорт голосових',settings_clear:'🗑️ Очистити всі дані',settings_gemini_sub:'AI працює через Google Gemini: текст надсилається лише після підтвердження. Потрібен інтернет.',settings_gemini_link:'Отримати ключ',settings_gemini_save:'Зберегти ключ',settings_footer:'Записи зберігаються локально · AI використовує зовнішній сервіс · Версія 79.4.3',habit_daily:'Щодня',habit_times:'× на тиждень',
+  habit_daily:'Щодня',habit_goal_weekly:'З ціллю на тиждень',habit_times_week:'Скільки разів на тиждень?',habit_edit_title:'Редагувати звичку',habit_new_title:'Нова звичка',habit_save:'Зберегти',settings_cover_btn:'🖼️ Обрати обкладинку',settings_cover_remove:'🗑️ Видалити обкладинку',settings_group_export:'📤 Експорт',settings_group_import:'📥 Імпорт записів',settings_group_danger:'Видалення даних',ai_history:'Історичні AI-підсумки',settings_export:'📤 Експорт всього щоденника',settings_export_period_lbl:'📆 Період',settings_export_period_btn:'📤 Експортувати цей період',settings_import:'📥 Імпорт записів',settings_export_voice:'🎙️ Експорт голосових',settings_import_voice:'📥 Імпорт голосових',settings_clear:'🗑️ Очистити всі дані',settings_gemini_sub:'AI працює через Google Gemini: текст надсилається лише після підтвердження. Потрібен інтернет.',settings_gemini_link:'Отримати ключ',settings_gemini_save:'Зберегти ключ',settings_footer:'Записи зберігаються локально · AI використовує зовнішній сервіс · Версія 79.4.4',habit_daily:'Щодня',habit_times:'× на тиждень',
   em_modal_title:'Додати свою емоцію',em_example_ph:'Наприклад: натхненний 🚀',
   em_type_lbl:'Група емоції',
   em_pos:'Позитивна',em_neu:'Нейтральна',em_neg:'Негативна',
@@ -2692,6 +2695,9 @@ import_cleanup:"Імпорт не збережено. Не вдалося при
   rating_8:'8 — Добре',rating_9:'9 — Чудово',rating_10:'10 — Ідеальний день',
   emotion_name:'Назва емоції',emotion_comment_placeholder:'Додати коментар…',
   emotion_manage:'Керування емоціями',emotion_remove_mark:'Зняти з цього дня',
+  emotion_rename_hint:'Натисни, щоб перейменувати',
+  emotion_delete_archived:'Видалити з архіву',emotion_delete_archived_title:'Видалити емоцію з архіву?',
+  emotion_delete_archived_text:'Емоція зникне з архіву. Старі записи та коментарі з нею збережуться.',
   emotion_group_pos:'Позитивні емоції',emotion_group_neu:'Нейтральні емоції',
   emotion_group_neg:'Негативні емоції',emotion_group_other:'Емоції без групи',emotion_comment_pages:'Коментарі до емоцій',
   emotion_page_previous:'Попередня сторінка',emotion_page_next:'Наступна сторінка',
@@ -2796,7 +2802,7 @@ import_cleanup:"Import was not saved. New unlinked media could not be removed an
   btn_back:'\u2190 Back',btn_next:'Next \u2192',btn_close:'\u2715 Close',
   no_data:'n/a',lbl_today:'Today',lbl_yesterday:'Yesterday',
   today_note_ph:'How was your day...',today_rec_ph:'Name...',
-  settings_lang:'Language',settings_show_ai:'✨ AI features',voice_finish_before_hiding:'Send or cancel the unfinished recording first.',settings_footer_local:'Entries stored locally · Version 79.4.3',settings_theme:'🌙 Dark theme',settings_show_streak:'🔥 Show streak',settings_show_voice:'🎙️ Voice messages',
+  settings_lang:'Language',settings_show_ai:'✨ AI features',voice_finish_before_hiding:'Send or cancel the unfinished recording first.',settings_footer_local:'Entries stored locally · Version 79.4.4',settings_theme:'🌙 Dark theme',settings_show_streak:'🔥 Show streak',settings_show_voice:'🎙️ Voice messages',
       notes_empty:'No ideas yet',notesViewCal:'📅 Calendar',notesViewList:'📋 List',
   lbl_status_day:'📍 Day status',lbl_events:'📅 Day events',lbl_note:'📝 Day note',
   lbl_ideas:'💡 Ideas',lbl_emotions:'😘 Emotional state',lbl_habits:'✅ Habits & Hobbies',
@@ -2815,7 +2821,7 @@ import_cleanup:"Import was not saved. New unlinked media could not be removed an
   editing_label:'✏️ Editing:',back_today:'← Today',
   streak_current:'Current',streak_record:'Record',streak_start:'Streak start',streak_total:'Total days',
   btn_save_cs:'✓ Save',btn_cancel_cs:'✗ Cancel',
-  habit_daily:'Daily',habit_goal_weekly:'Weekly goal',habit_times_week:'How many times per week?',habit_edit_title:'Edit habit',habit_new_title:'New habit',habit_save:'Save',settings_cover_btn:'🖼️ Choose cover',settings_cover_remove:'🗑️ Remove cover',settings_group_export:'📤 Export',settings_group_import:'📥 Import',settings_group_danger:'Delete data',ai_history:'Historical AI summaries',settings_export:'📤 Export entire journal',settings_export_period_lbl:'📆 Period',settings_export_period_btn:'📤 Export this period',settings_import:'📥 Import entries',settings_export_voice:'🎙️ Export voice notes',settings_import_voice:'📥 Import voice notes',settings_clear:'🗑️ Clear all data',settings_gemini_sub:'AI uses Google Gemini: text is sent only after confirmation. Internet required.',settings_gemini_link:'Get API key',settings_gemini_save:'Save key',settings_footer:'Entries stored locally · AI uses an external service · Version 79.4.3',habit_daily:'Daily',habit_times:'× per week',
+  habit_daily:'Daily',habit_goal_weekly:'Weekly goal',habit_times_week:'How many times per week?',habit_edit_title:'Edit habit',habit_new_title:'New habit',habit_save:'Save',settings_cover_btn:'🖼️ Choose cover',settings_cover_remove:'🗑️ Remove cover',settings_group_export:'📤 Export',settings_group_import:'📥 Import',settings_group_danger:'Delete data',ai_history:'Historical AI summaries',settings_export:'📤 Export entire journal',settings_export_period_lbl:'📆 Period',settings_export_period_btn:'📤 Export this period',settings_import:'📥 Import entries',settings_export_voice:'🎙️ Export voice notes',settings_import_voice:'📥 Import voice notes',settings_clear:'🗑️ Clear all data',settings_gemini_sub:'AI uses Google Gemini: text is sent only after confirmation. Internet required.',settings_gemini_link:'Get API key',settings_gemini_save:'Save key',settings_footer:'Entries stored locally · AI uses an external service · Version 79.4.4',habit_daily:'Daily',habit_times:'× per week',
   em_modal_title:'Add custom emotion',em_example_ph:'E.g.: inspired 🚀',
   em_type_lbl:'Emotion group',
   em_pos:'Positive',em_neu:'Neutral',em_neg:'Negative',
@@ -2831,6 +2837,9 @@ import_cleanup:"Import was not saved. New unlinked media could not be removed an
   rating_8:'8 — Good',rating_9:'9 — Great',rating_10:'10 — Perfect day',
   emotion_name:'Emotion name',emotion_comment_placeholder:'Add a comment…',
   emotion_manage:'Manage emotions',emotion_remove_mark:'Remove from this day',
+  emotion_rename_hint:'Tap to rename',
+  emotion_delete_archived:'Delete from archive',emotion_delete_archived_title:'Delete this emotion from the archive?',
+  emotion_delete_archived_text:'The emotion will disappear from the archive. Existing entries and comments will be kept.',
   emotion_group_pos:'Positive emotions',emotion_group_neu:'Neutral emotions',
   emotion_group_neg:'Negative emotions',emotion_group_other:'Ungrouped emotions',emotion_comment_pages:'Emotion comments',
   emotion_page_previous:'Previous page',emotion_page_next:'Next page',
@@ -3148,6 +3157,7 @@ function normalizeEmotionDefinitions(items){
        (definition.level!=null&&!['pos','neu','neg'].includes(definition.level))||
        (definition.color!=null&&(typeof definition.color!=='string'||!/^#[0-9a-f]{6}$/i.test(definition.color)))||
        (definition.archived!==undefined&&typeof definition.archived!=='boolean')||
+       (definition.deleted!==undefined&&typeof definition.deleted!=='boolean')||
        ['labelRevision','archiveRevision'].some(key=>definition[key]!==undefined&&(!Number.isSafeInteger(definition[key])||definition[key]<0))||
        (definition.unresolved!==undefined&&(typeof definition.unresolved!=='boolean'||!definition.id))){
       throw new Error('Invalid custom emotion');
@@ -3162,13 +3172,13 @@ function normalizeEmotionDefinitions(items){
     const source='c_'+definition.label;
     const id=definition.id??derivedEmotionId('legacy',[source,...emotionProfile(definition)]);
     const previous=definitions.get(id);
-    const signature=e=>JSON.stringify([e.label,...emotionProfile(e),e.archived===true,e.unresolved===true,e.originId,e.labelRevision??0,e.archiveRevision??0]);
+    const signature=e=>JSON.stringify([e.label,...emotionProfile(e),e.archived===true,e.deleted===true,e.unresolved===true,e.originId,e.labelRevision??0,e.archiveRevision??0]);
     if(previous&&signature(previous)!==signature(definition))throw new Error('Conflicting custom emotion definitions');
     if(!definition.id){
       if(legacy.has(source)&&legacy.get(source)!==id)throw new Error('Conflicting legacy emotion definitions');
       legacy.set(source,id);
     }
-    definitions.set(id,{...definition,id});
+    definitions.set(id,definition.deleted?{...definition,id,archived:true}:{...definition,id});
   }
   return {definitions,legacy};
 }
@@ -5376,7 +5386,7 @@ function findCustomEmotion(id){
 function customEmotionNameMatches(name,exceptId=null){
   const key=emotionNameKey(name);
   return (S.customEmotions||[]).filter(definition=>
-    emotionDefinitionId(definition)!==exceptId&&emotionNameKey(customEmotionBaseLabel(definition))===key);
+    !definition.deleted&&emotionDefinitionId(definition)!==exceptId&&emotionNameKey(customEmotionBaseLabel(definition))===key);
 }
 function customEmotionBaseLabel(definition){
   if(typeof definition==='string')return definition;
@@ -5387,7 +5397,7 @@ function allEmotions(){
   return [...BUILT_IN,...(S.customEmotions||[]).filter(definition=>!definition.unresolved).map(definition=>{
     const id=emotionDefinitionId(definition);
     return {id,label:emotionLabel(id),level:definition.level??null,color:definition.color??null,
-      cls:'sel-custom',custom:true,archived:definition.archived===true};
+      cls:'sel-custom',custom:true,archived:definition.archived===true,deleted:definition.deleted===true};
   })];
 }
 function isArchivedEmotion(id){
@@ -5395,7 +5405,7 @@ function isArchivedEmotion(id){
 }
 function setCustomEmotionArchived(id,archived){
   const definition=findCustomEmotion(id);
-  if(!definition||definition.unresolved||isArchivedEmotion(id)===archived)return false;
+  if(!definition||definition.unresolved||definition.deleted||isArchivedEmotion(id)===archived)return false;
   if(!commitEmotionChange(()=>{
     const current=findCustomEmotion(id);
     current.archived=archived;
@@ -5481,7 +5491,34 @@ function renderArchivedEmotions(archived,open){
         document.querySelector('#emotion-manage > summary')?.focus({preventScroll:true});
       }
     });
-    row.append(emotionRenameButton(emotion),restore);
+    const remove=document.createElement('button');
+    remove.type='button';
+    remove.className='emotion-archive-control';
+    remove.dataset.deleteArchivedEmotion=emotion.id;
+    remove.textContent='×';
+    remove.setAttribute('aria-label',t('emotion_delete_archived')+' · '+emotion.label);
+    remove.addEventListener('click',async()=>{
+      const confirmed=await appConfirm({title:t('emotion_delete_archived_title'),
+        text:emotion.label+'\n\n'+t('emotion_delete_archived_text'),
+        confirmLabel:t('emotion_delete_archived'),danger:true});
+      if(!confirmed)return;
+      const definition=findCustomEmotion(emotion.id);
+      if(!definition?.archived||definition.deleted)return;
+      // Keep the definition for saved references and for merging older backups.
+      if(!commitEmotionChange(()=>{
+        definition.deleted=true;
+        definition.archiveRevision=Math.min((definition.archiveRevision??0)+1,Number.MAX_SAFE_INTEGER);
+      },false))return;
+      renderEmotions();
+      renderSummaryEntries();
+      (document.querySelector('#emotion-archive > summary')
+        ||document.querySelector('#emotion-manage > summary')
+        ||document.querySelector('#egrid .add-emotion-btn'))?.focus({preventScroll:true});
+    });
+    const actions=document.createElement('div');
+    actions.className='emotion-archive-actions';
+    actions.append(restore,remove);
+    row.append(emotionRenameButton(emotion),actions);
     details.append(row);
   }
   if(nav)details.append(nav);
@@ -5534,7 +5571,7 @@ function emotionNameTooLong(value){
 }
 function renameCustomEmotion(id,newLabel){
   const definition=findCustomEmotion(id);
-  if(!definition||definition.unresolved)return false;
+  if(!definition||definition.unresolved||definition.deleted)return false;
   const value=String(newLabel||'').trim();
   if(!value)return false;
   if(value===definition.label)return true;
@@ -5556,7 +5593,7 @@ function renameCustomEmotion(id,newLabel){
 
 function openEmotionRename(id,fromMenu=false){
   const definition=findCustomEmotion(id);
-  if(!definition||definition.unresolved)return;
+  if(!definition||definition.unresolved||definition.deleted)return;
   openTextEditDialog(t('edit_emotion'),definition.label,value=>{
     if(!renameCustomEmotion(id,value))return false;
     if(fromMenu)requestAnimationFrame(()=>{
@@ -5587,6 +5624,10 @@ function renderEmotionManagement(custom,open,archiveOpen){
   heading.setAttribute('aria-label',t('emotion_manage'));
   heading.title=t('emotion_manage');
   details.append(heading);
+  const hint=document.createElement('p');
+  hint.className='emotion-rename-hint';
+  hint.textContent=t('emotion_rename_hint');
+  details.append(hint);
   const active=custom.filter(emotion=>!emotion.archived);
   const {visible,nav}=paginateEmotions(active,'manage',EMOTION_MANAGEMENT_PAGE_SIZE,t('emotion_manage'));
   for(const emotion of visible){
@@ -5740,7 +5781,7 @@ function renderEmotions(){
     openEmotionSheet();
   });
   toolRow.append(add);
-  const custom=all.filter(emotion=>emotion.custom);
+  const custom=all.filter(emotion=>emotion.custom&&!emotion.deleted);
   if(custom.length)toolRow.append(renderEmotionManagement(custom,manageOpen,archiveOpen));
   grid.append(toolRow);
 
@@ -7328,7 +7369,7 @@ function _voiceMime(){
 // ═══ UNIFIED DIALOGS & ERRORS ═══
 // One window (same look as the info slider, no picture) for errors, warnings, summaries and confirmations.
 // All text goes in via textContent, never as HTML.
-const APP_VERSION='79.4.3';
+const APP_VERSION='79.4.4';
 const _errLog=[];
 function _redact(s){
   return String(s==null?'':s).replace(/([?&]key=)[^&\s"']+/gi,'$1***').replace(/AIza[0-9A-Za-z_\-]{20,}/g,'AIza***');
@@ -11765,6 +11806,10 @@ function mergeImportedEmotions(local,incoming){
       if((definition.archiveRevision??0)>(target.archiveRevision??0)){
         target.archived=definition.archived===true;
         target.archiveRevision=definition.archiveRevision;
+      }
+      if(target.deleted||definition.deleted){
+        target.deleted=true;
+        target.archived=true;
       }
       remap.set(originalId,targetId);
       continue;

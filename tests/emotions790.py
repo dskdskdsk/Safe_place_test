@@ -73,7 +73,10 @@ def privacy(p, ctx):
     p.reload()
     p.wait_for_function('_writeReady')
     check(ev(p, """()=>{
-      const visible=document.querySelector('#emotion-notes-area').textContent;
+      const notes=document.querySelector('#emotion-notes-area');
+      let visible=notes.textContent;
+      const next=notes.querySelector('[data-emotion-pages=notes] [data-step="1"]');
+      if(next&&!next.disabled){next.click();visible+=notes.textContent;}
       const ai=JSON.stringify(buildDigestPrompt(day(),activeDay));
       return ['MISMATCH','LOCAL_EDIT','UNCERTAIN','HIDDEN_LINK'].every(t=>visible.includes(t)&&!ai.includes(t)) &&
         ai.includes('MANUAL') && ai.includes('PERMITTED');
@@ -143,7 +146,7 @@ def cached(p, ctx):
       S.days['2025-02-01'].digest==='safe digest' && S.rollups['2025-02']==='safe' && markNow()"""))
     p.reload()
     p.wait_for_function('_writeReady')
-    check(ev(p,"S.aiRulesVersion===3 && !S.days['2025-01-01'].digest && S.rollups['2025-02']==='safe'"))
+    check(ev(p,"S.aiRulesVersion===4 && !S.days['2025-01-01'].digest && S.rollups['2025-02']==='safe'"))
     return 'Only affected old digests and dependent rollups moved to history'
 
 

@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <!--
-  ЩОДЕННИК · ВЕРСІЯ 80.2
-  Файл: 80.2_habits.html
+  ЩОДЕННИК · ВЕРСІЯ 80.3
+  Файл: 80.3_habits.html
+  Зміни 80.3 — Звички в інсайтах і ШІ. Порівняння оцінок і кількість відміток без приватних назв.
   Зміни 80.2 — Звички в календарі, пошуку та спогадах. Узгоджені підрахунки й серії за датою.
   Зміни 80.1.1 — Ціль діє одразу, тижневі відмітки показано крапками у кольорах теми.
   Зміни 80.1 — Habits & Hobbies. Перевірка копій, відмітки за період і вибір при конфліктах імпорту.
@@ -605,7 +606,7 @@ if(remBtn)remBtn.addEventListener('click',()=>{requirePinVerification(()=>{const
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Щоденник">
-<title>Safe Place · 80.2</title>
+<title>Safe Place · 80.3</title>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="rgb(250 249 245)">
 <link rel="apple-touch-icon" href="/icon-192.png">
@@ -2683,7 +2684,7 @@ import_cleanup:"Імпорт не збережено. Не вдалося при
   btn_back:'\u2190 Назад',btn_next:'Далі \u2192',btn_close:'\u2715 Закрити',
   no_data:'н/д',lbl_today:'Сьогодні',lbl_yesterday:'Вчора',
   today_note_ph:'Як пройшов день...',today_rec_ph:'Назва...',
-  settings_lang:'Мова',settings_show_ai:'✨ AI-функції',voice_finish_before_hiding:'Спершу надішли або скасуй незавершений запис.',settings_footer_local:'Записи зберігаються локально · Версія 80.2',settings_theme:'🌙 Темна тема',settings_show_streak:'🔥 Показувати стрік',settings_show_voice:'🎙️ Голосові повідомлення',
+  settings_lang:'Мова',settings_show_ai:'✨ AI-функції',voice_finish_before_hiding:'Спершу надішли або скасуй незавершений запис.',settings_footer_local:'Записи зберігаються локально · Версія 80.3',settings_theme:'🌙 Темна тема',settings_show_streak:'🔥 Показувати стрік',settings_show_voice:'🎙️ Голосові повідомлення',
       notes_empty:'Поки немає ідей',notesViewCal:'📅 Календар',notesViewList:'📋 Список',
   lbl_status_day:'📍 Статус дня',lbl_events:'📅 Події дня',lbl_note:'📝 Опис дня',
   lbl_ideas:'💡 Ідеї',lbl_emotions:'😘 Емоційний стан',lbl_habits:'✅ Звички & Хобі',
@@ -2707,7 +2708,7 @@ import_cleanup:"Імпорт не збережено. Не вдалося при
   habit_no_marks:'За цей період немає відміток',habit_no_goal:'Без цілі',habit_from:'З {date}',habit_name_ph:'Назва, наприклад 🏋️ Тренування',
   habit_archive:'В архів',habit_archived:'В архіві',habit_archive_title:'Архів',habit_restore:'Повернути',habit_erase:'Видалити назавжди',
   habit_erase_title:'Видалити назавжди?',habit_erase_text:'«{name}» і всі відмітки буде видалено. Днів із відмітками — {count}. Скасувати цю дію неможливо.',
-  habit_daily:'Щодня',habit_goal_weekly:'З ціллю на тиждень',habit_times_week:'Скільки разів на тиждень?',habit_edit_title:'Редагувати звичку',habit_new_title:'Нова звичка',habit_save:'Зберегти',settings_cover_btn:'🖼️ Обрати обкладинку',settings_cover_remove:'🗑️ Видалити обкладинку',settings_group_export:'📤 Експорт',settings_group_import:'📥 Імпорт записів',settings_group_danger:'Видалення даних',ai_history:'Історичні AI-підсумки',settings_export:'📤 Експорт всього щоденника',settings_export_period_lbl:'📆 Період',settings_export_period_btn:'📤 Експортувати цей період',settings_import:'📥 Імпорт записів',settings_export_voice:'🎙️ Експорт голосових',settings_import_voice:'📥 Імпорт голосових',settings_clear:'🗑️ Очистити всі дані',settings_gemini_sub:'AI працює через Google Gemini: текст надсилається лише після підтвердження. Потрібен інтернет.',settings_gemini_link:'Отримати ключ',settings_gemini_save:'Зберегти ключ',settings_footer:'Записи зберігаються локально · AI використовує зовнішній сервіс · Версія 80.2',habit_daily:'Щодня',habit_times:'× на тиждень',
+  habit_daily:'Щодня',habit_goal_weekly:'З ціллю на тиждень',habit_times_week:'Скільки разів на тиждень?',habit_edit_title:'Редагувати звичку',habit_new_title:'Нова звичка',habit_save:'Зберегти',settings_cover_btn:'🖼️ Обрати обкладинку',settings_cover_remove:'🗑️ Видалити обкладинку',settings_group_export:'📤 Експорт',settings_group_import:'📥 Імпорт записів',settings_group_danger:'Видалення даних',ai_history:'Історичні AI-підсумки',settings_export:'📤 Експорт всього щоденника',settings_export_period_lbl:'📆 Період',settings_export_period_btn:'📤 Експортувати цей період',settings_import:'📥 Імпорт записів',settings_export_voice:'🎙️ Експорт голосових',settings_import_voice:'📥 Імпорт голосових',settings_clear:'🗑️ Очистити всі дані',settings_gemini_sub:'AI працює через Google Gemini: текст надсилається лише після підтвердження. Потрібен інтернет.',settings_gemini_link:'Отримати ключ',settings_gemini_save:'Зберегти ключ',settings_footer:'Записи зберігаються локально · AI використовує зовнішній сервіс · Версія 80.3',habit_daily:'Щодня',habit_times:'× на тиждень',
   em_modal_title:'Додати свою емоцію',em_example_ph:'Наприклад: натхненний 🚀',
   em_type_lbl:'Група емоції',
   em_pos:'Позитивна',em_neu:'Нейтральна',em_neg:'Негативна',
@@ -2830,7 +2831,7 @@ import_cleanup:"Import was not saved. New unlinked media could not be removed an
   btn_back:'\u2190 Back',btn_next:'Next \u2192',btn_close:'\u2715 Close',
   no_data:'n/a',lbl_today:'Today',lbl_yesterday:'Yesterday',
   today_note_ph:'How was your day...',today_rec_ph:'Name...',
-  settings_lang:'Language',settings_show_ai:'✨ AI features',voice_finish_before_hiding:'Send or cancel the unfinished recording first.',settings_footer_local:'Entries stored locally · Version 80.2',settings_theme:'🌙 Dark theme',settings_show_streak:'🔥 Show streak',settings_show_voice:'🎙️ Voice messages',
+  settings_lang:'Language',settings_show_ai:'✨ AI features',voice_finish_before_hiding:'Send or cancel the unfinished recording first.',settings_footer_local:'Entries stored locally · Version 80.3',settings_theme:'🌙 Dark theme',settings_show_streak:'🔥 Show streak',settings_show_voice:'🎙️ Voice messages',
       notes_empty:'No ideas yet',notesViewCal:'📅 Calendar',notesViewList:'📋 List',
   lbl_status_day:'📍 Day status',lbl_events:'📅 Day events',lbl_note:'📝 Day note',
   lbl_ideas:'💡 Ideas',lbl_emotions:'😘 Emotional state',lbl_habits:'✅ Habits & Hobbies',
@@ -2854,7 +2855,7 @@ import_cleanup:"Import was not saved. New unlinked media could not be removed an
   habit_no_marks:'No marks in this period',habit_no_goal:'No goal',habit_from:'From {date}',habit_name_ph:'Name, e.g. 🏋️ Workout',
   habit_archive:'Archive',habit_archived:'Archived',habit_archive_title:'Archive',habit_restore:'Restore',habit_erase:'Delete permanently',
   habit_erase_title:'Delete permanently?',habit_erase_text:'“{name}” and all its marks will be deleted. Days marked — {count}. This cannot be undone.',
-  habit_daily:'Daily',habit_goal_weekly:'Weekly goal',habit_times_week:'How many times per week?',habit_edit_title:'Edit habit',habit_new_title:'New habit',habit_save:'Save',settings_cover_btn:'🖼️ Choose cover',settings_cover_remove:'🗑️ Remove cover',settings_group_export:'📤 Export',settings_group_import:'📥 Import',settings_group_danger:'Delete data',ai_history:'Historical AI summaries',settings_export:'📤 Export entire journal',settings_export_period_lbl:'📆 Period',settings_export_period_btn:'📤 Export this period',settings_import:'📥 Import entries',settings_export_voice:'🎙️ Export voice notes',settings_import_voice:'📥 Import voice notes',settings_clear:'🗑️ Clear all data',settings_gemini_sub:'AI uses Google Gemini: text is sent only after confirmation. Internet required.',settings_gemini_link:'Get API key',settings_gemini_save:'Save key',settings_footer:'Entries stored locally · AI uses an external service · Version 80.2',habit_daily:'Daily',habit_times:'× per week',
+  habit_daily:'Daily',habit_goal_weekly:'Weekly goal',habit_times_week:'How many times per week?',habit_edit_title:'Edit habit',habit_new_title:'New habit',habit_save:'Save',settings_cover_btn:'🖼️ Choose cover',settings_cover_remove:'🗑️ Remove cover',settings_group_export:'📤 Export',settings_group_import:'📥 Import',settings_group_danger:'Delete data',ai_history:'Historical AI summaries',settings_export:'📤 Export entire journal',settings_export_period_lbl:'📆 Period',settings_export_period_btn:'📤 Export this period',settings_import:'📥 Import entries',settings_export_voice:'🎙️ Export voice notes',settings_import_voice:'📥 Import voice notes',settings_clear:'🗑️ Clear all data',settings_gemini_sub:'AI uses Google Gemini: text is sent only after confirmation. Internet required.',settings_gemini_link:'Get API key',settings_gemini_save:'Save key',settings_footer:'Entries stored locally · AI uses an external service · Version 80.3',habit_daily:'Daily',habit_times:'× per week',
   em_modal_title:'Add custom emotion',em_example_ph:'E.g.: inspired 🚀',
   em_type_lbl:'Emotion group',
   em_pos:'Positive',em_neu:'Neutral',em_neg:'Negative',
@@ -2903,18 +2904,6 @@ function getAiDayPrompt(dateLabel,parts){
     return 'You are a psychologically informed personal journal assistant. Analyze this day DEEPLY - find hidden connections, patterns and insights. Respond ONLY in English.\n\nStructure (follow strictly):\n**Essence** - one metaphor capturing the character of the day (feelings, not facts)\n\n**Observation** - the most interesting pattern in the data. Be specific.\n\n**Reflection question** - one deep question to better understand yourself\n\nRules: Do NOT retell what happened. Analyze WHY. Max 5-6 sentences. Tone: warm but honest.\n\nDay data (' + dateLabel + '):\n' + parts.join('\n');
   }
   return 'Ти - психологічно грамотний асистент щоденника. Проаналізуй цей день ГЛИБОКО - знаходь приховані зв\'язки, паттерни та інсайти. Відповідай ЛИШЕ українською.\n\nСтруктура:\n**Суть дня** - одна метафора що передає характер дня\n\n**Спостереження** - найцікавіший зв\'язок у даних. Будь конкретним.\n\n**Питання для рефлексії** - одне глибоке запитання\n\nПравила: НЕ переказуй. Аналізуй ЧОМУ. Максимум 5-6 речень. Тон: тепло і чесно.\n\nДані дня (' + dateLabel + '):\n' + parts.join('\n');
-}
-function getAiInsPrompt(periodLabel,daysLen,avg,bestDay,worstDay,topEmotions,topTags,topHabits,dayDigests,rollupCtx){
-  const digestBlock = dayDigests && dayDigests.length
-    ? (getLang()==='en' ? '\nDay digests (summaries):\n' : '\nДайджести днів:\n') + dayDigests.join('\n')
-    : '';
-  const rollupBlock = rollupCtx
-    ? (getLang()==='en' ? '\nPeriod summary from previous analysis:\n' : '\nВижимка з попереднього аналізу:\n') + rollupCtx
-    : '';
-  if(getLang()==='en'){
-    return 'You are a personal development coach. Analyze journal data for ' + periodLabel + ' and provide a deep personal analysis in English.\n\nStats:\n- Entries: ' + daysLen + '\n- Avg rating: ' + avg + '/10\n- Best day: ' + bestDay + '\n- Worst day: ' + worstDay + '\n- Top emotions: ' + (topEmotions||'no data') + '\n- Top tags: ' + (topTags||'no data') + '\n- Top habits: ' + (topHabits||'no data') + digestBlock + rollupBlock + '\n\nWrite structured analysis:\n1. Overall picture (2-3 sentences)\n2. Key patterns (2-3 observations)\n3. What helps (data-based)\n4. Recommendations (2-3 specific tips)\n\nBe specific, warm and motivating. Reply in maximum 200 words.';
-  }
-  return 'Ти - психолог і коуч. Проаналізуй дані щоденника за ' + periodLabel + ' та надай глибокий аналіз українською.\n\nСтатистика:\n- Записів: ' + daysLen + '\n- Середня оцінка: ' + avg + '/10\n- Кращий день: ' + bestDay + '\n- Найгірший: ' + worstDay + '\n- Топ емоції: ' + (topEmotions||'немає даних') + '\n- Топ теги: ' + (topTags||'немає даних') + '\n- Топ звички: ' + (topHabits||'немає даних') + digestBlock + rollupBlock + '\n\n1. Загальна картина\n2. Ключові патерни\n3. Що допомагає\n4. Рекомендації\n\nБудь конкретним і мотивуючим. Максимум 200 слів у відповіді.';
 }
 
 // ═══ STATE ═══
@@ -3855,7 +3844,8 @@ let aiPrivacyPurge=false;
 function aiSources(summaryDate=undefined){
   const scopedDay=typeof summaryDate==='string';
   const byDate=scopedDay?null:ideaTextsByDate(S);
-  const dates=scopedDay?[summaryDate]:journalDates(S,byDate,null);
+  const marks=aiHabitCounts(S);
+  const dates=scopedDay?[summaryDate]:journalDates(S,byDate,marks);
   const days={};
   for(const key of dates){
     const d=S.days[key]||{}, entries=(d.summaryEntries||[]).map(e=>({
@@ -3866,14 +3856,13 @@ function aiSources(summaryDate=undefined){
     // Archive flags, comment timestamps and private links do not change that input.
     const value={entries,summary:entries.length?'':(d.summary||''),emotions:readAiEmotions(d),
       status:d.status||'',statusNote:d.statusNote||'',rating:d.dayRatings||[],dayRating:d.dayRating||0,
-      events:d.events||[],gratitude:(d.gratitude||[]).filter(Boolean),media:d.media||[],habits:d.habits||{}};
+      events:d.events||[],gratitude:(d.gratitude||[]).filter(Boolean),media:d.media||[],habitMarks:marks.get(key)||0};
     if(byDate?.has(key)||entries.length||Object.values(value).some(v=>typeof v==='string'?!!v:Array.isArray(v)?!!v.length:typeof v==='number'?!!v:Object.keys(v).length))days[key]=value;
   }
   const eligible=summaryDate===null?null:summaryIdeaTextsByDate(S);
   const ideaTexts=summaryDate===undefined?Object.fromEntries(eligible):eligible?.get(summaryDate);
-  const habitLog=S.habitLog||{},statuses=S.settings?.customStatuses||[];
-  return JSON.stringify({days,ideaTexts,habits:S.habits||[],
-    habitLog:scopedDay?Object.fromEntries(Object.entries(habitLog).filter(([key])=>key.endsWith('_'+summaryDate))):habitLog,
+  const statuses=S.settings?.customStatuses||[];
+  return JSON.stringify({days,ideaTexts,
     statuses:scopedDay?statuses.filter(status=>status.id===S.days[summaryDate]?.status):statuses});
 }
 function commitAiDerived(apply){
@@ -3926,7 +3915,7 @@ function clearAiDerived(preserveLegacy=false,changedDates=null,dependencies={}){
   }
   aiPrivacyPurge=false;
   S.aiSourceRevision=crypto.randomUUID();
-  S.aiRulesVersion=3;
+  S.aiRulesVersion=4;
   aiInsightCache=null;aiInsightPeriod=null;
   const summary=document.getElementById('ai-day-result');
   if(summary&&(!changedDates||changedDates.has(activeDay)||dayIdeasChanged))summary.style.display='none';
@@ -3944,20 +3933,42 @@ function aiDigestDaySource(value){
   return Object.values(facts).some(v=>typeof v==='string'?!!v:Array.isArray(v)?!!v.length:
     typeof v==='number'?!!v:v&&typeof v==='object'?!!Object.keys(v).length:!!v)?facts:null;
 }
+// Only rewrite the generated field immediately before the media section.
+// The user's messages after Msg: may themselves contain lines like "Habits: 1/2".
+function migrateHabitDigests(){
+  const marks=aiHabitCounts(S),affected=new Set(marks.keys()),retire=new Set();
+  for(const [date,d] of Object.entries(S.days)){
+    if(S.aiRulesVersion===2&&d.emotions?.some(em=>em.comments.some(c=>c.localOnly))){
+      affected.add(date);retire.add(date);
+      continue;
+    }
+    if(typeof d.digest!=='string')continue;
+    const split=d.digest.indexOf('\nMsg:\n'),head=split<0?d.digest:d.digest.slice(0,split);
+    if(!/^Habits: \d+\/\d+$/m.test(head)&&!marks.has(date))continue;
+    affected.add(date);
+    const media=head.indexOf('📖:');
+    if(split<0||media<0||(media>0&&head[media-1]!=='\n')){
+      retire.add(date);
+      continue;
+    }
+    const before=head.slice(0,media).replace(/(^|\n)Habits: \d+\/\d+\n$/,'$1');
+    if(/^Habits: \d+\/\d+$/m.test(before)){retire.add(date);continue;}
+    const field=marks.has(date)?'Habit marks: '+marks.get(date)+'\n':'';
+    d.digest=before+field+d.digest.slice(media);
+  }
+  if(affected.size)clearAiDerived(false,affected,{digestDates:retire});
+  S.aiRulesVersion=4;
+}
 function syncAiSources(){
   const current=aiSources();
   if(aiSourceSnapshot===null){
-    if(![2,3].includes(S.aiRulesVersion)||!S.aiSourceRevision){
+    if(![2,3,4].includes(S.aiRulesVersion)||!S.aiSourceRevision){
       // 76.8 derivatives lack panorama provenance. Keep them available as local history.
       clearAiDerived(true);
-    }else if(S.aiRulesVersion===2){
-      // Earlier digests may quote an unverified comment. Keep them only in local history.
-      const affected=new Set(Object.keys(S.days).filter(date=>
-        S.days[date].emotions?.some(em=>em.comments.some(c=>c.localOnly))));
-      if(affected.size)clearAiDerived(false,affected);
-      S.aiRulesVersion=3;
+    }else if(S.aiRulesVersion<4){
+      migrateHabitDigests();
     }
-   }else if(current!==aiSourceSnapshot){
+  }else if(current!==aiSourceSnapshot){
     const before=JSON.parse(aiSourceSnapshot),after=JSON.parse(current);
     const oldDays=before.days,newDays=after.days;delete before.days;delete after.days;
     const dayIdeasChanged=JSON.stringify(before.ideaTexts[activeDay])!==JSON.stringify(after.ideaTexts[activeDay]);
@@ -5321,6 +5332,16 @@ function insightContextCheck(a,b,kind,delta){
   const sign=Math.sign(delta||0),contradiction=sign!==0&&strata.some(s=>Math.sign(s.delta)===-sign);
   return {kind,strata,subgroupCount:strata.length,adjustedDelta,coverage:{A:coverage('A'),B:coverage('B')},state:!strata.length?'unavailable':contradiction?'contradiction':sign!==0&&Math.sign(adjustedDelta)===sign?'consistent':'inconclusive',scope:'included-contexts-only'};
 }
+function habitEvidenceGroups(days,habit,id,start){
+  const a=[],b=[];
+  for(const d of days){
+    if(d.dateKey<start)continue;
+    if(d.habits.markedIds.includes(id))a.push(d);
+    else if(d.flags.hasSubmittedData&&(!habit||
+      ((!habit.createdOn||d.dateKey>=habit.createdOn)&&!habitArchiveAt(habit,d.dateKey))))b.push(d);
+  }
+  return {a,b};
+}
 function readInsightCandidates(snapshot,period,anchor,asOf){
   if(!insightDateKey(anchor)||!insightDateKey(asOf)||!['week','month','year','all'].includes(period))throw new TypeError('Expected calendar period, anchor and asOf');
   // All-time association policy is deliberately unspecified in the agreed plan.
@@ -5336,10 +5357,9 @@ function readInsightCandidates(snapshot,period,anchor,asOf){
   definitions.push(...[...new Set(days.flatMap(d=>d.emotions.uniqueIds))].sort().map(id=>({type:'emotion',id})));
   const candidates=definitions.map(({type,id})=>{
     const firstMark=type==='habit'?firstMarks.get(id):null,start=firstMark&&firstMark>from?firstMark:from;
-    const eligibleDays=days.filter(d=>d.dateKey>=start),a=[],b=[];
-    for(const d of eligibleDays){
-      if(type==='habit'){if(d.habits.markedIds.includes(id))a.push(d);else if(d.flags.hasSubmittedData)b.push(d);}
-      else if(type==='status'){if(d.status.known)(d.status.id===id?a:b).push(d);}
+    const {a,b}=type==='habit'?habitEvidenceGroups(days,getHabitById(snapshot,id),id,start):{a:[],b:[]};
+    if(type!=='habit')for(const d of days){
+      if(type==='status'){if(d.status.known)(d.status.id===id?a:b).push(d);}
       else if(d.emotions.uniqueIds.length)(d.emotions.uniqueIds.includes(id)?a:b).push(d);
     }
     const contrast=insightContrast(a,b),weekKeys=[...new Set([...a,...b].map(d=>insightWeekStart(d.dateKey)))].sort();
@@ -6759,12 +6779,25 @@ function updateSummarySendBtn(){
   if(sb){sb.disabled=_voiceSending||_voiceStarting||(_voiceSession?.state==='stopping')||!!(_voiceMediaRecorder&&_voiceMediaRecorder.state!=='inactive')||(!_voicePreviewBlob&&!summaryEl.value.trim());sb.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>'; }
 }
 
-function calcHabitsDoneForDay(dateKey){
-  const habits=(S.habits||[]).filter(h=>!h.archived||isHabitDone(h.id,dateKey));
-  if(!habits.length) return null;
-  let done=0;
-  habits.forEach(h=>{ if(isHabitDone(h.id,dateKey)) done++; });
-  return {done, total:habits.length};
+// Only mark counts are AI inputs. A missing mark says nothing about completion.
+function aiHabitCounts(snapshot,asOf=todayKey()){
+  const counts=new Map();
+  for(const [date,ids] of readHabitIndex(snapshot))if(date<=asOf)counts.set(date,ids.length);
+  return counts;
+}
+function aiHabitTotals(counts,from,to){
+  let marks=0,days=0;
+  for(const [date,n] of counts){
+    if(date<from||date>to)continue;
+    marks+=n;days++;
+  }
+  return {marks,days};
+}
+function aiHabitNote(facts,lang){
+  if(!facts?.marks)return '';
+  return lang==='en'
+    ?`Habit marks: ${facts.marks}. Days with marks: ${facts.days}. Do not infer missed goals or effects on mood.`
+    :`Відміток звичок — ${facts.marks}. Днів з відмітками — ${facts.days}. Не роби висновків про пропущені цілі або вплив на настрій.`;
 }
 
 function readAiEmotions(d){
@@ -6802,8 +6835,8 @@ function buildDigestFacts(d, dateKey){
   }
   // raw emotions kept as-is here; each comment gets AI-compressed individually later in buildDigestPrompt/applyDigestAiResults
   facts.emotions = readAiEmotions(d);
-  const hb = calcHabitsDoneForDay(dateKey);
-  if(hb) facts.habits = hb.done+'/'+hb.total;
+  const marks=aiHabitCounts(S).get(dateKey);
+  if(marks)facts.habitMarks=marks;
   const media = d.media || [];
   // raw titles kept as-is here; translated/corrected later in buildDigestPrompt/applyDigestAiResults
   facts.mediaByCat = {
@@ -6822,7 +6855,7 @@ function buildDigestFieldsBlock(facts){
     const mood = facts.emotions.map(e=> (e.comments&&e.comments.length) ? `${e.label} (${e.comments.join(' / ')})` : e.label).join(', ');
     if(mood) lines.push('Mood: '+mood);
   }
-  if(facts.habits) lines.push('Habits: '+facts.habits);
+  if(facts.habitMarks) lines.push('Habit marks: '+facts.habitMarks);
   if(facts.mediaByCat){
     const {read,watch,play} = facts.mediaByCat;
     lines.push('📖:'+(read.length ? read.join('; ') : 'N'));
@@ -7741,7 +7774,7 @@ function _voiceMime(){
 // ═══ UNIFIED DIALOGS & ERRORS ═══
 // One window (same look as the info slider, no picture) for errors, warnings, summaries and confirmations.
 // All text goes in via textContent, never as HTML.
-const APP_VERSION='80.2';
+const APP_VERSION='80.3';
 const _errLog=[];
 function _redact(s){
   return String(s==null?'':s).replace(/([?&]key=)[^&\s"']+/gi,'$1***').replace(/AIza[0-9A-Za-z_\-]{20,}/g,'AIza***');
@@ -8831,6 +8864,8 @@ function selectMoodCards(model,evidence){
 function renderMoodCards(model,snapshot,lang){
   const tr=(uk,en)=>lang==='en'?en:uk,fmt=n=>Number(n.toFixed(1)).toLocaleString(lang==='en'?'en-GB':'uk-UA');
   const evidence=readInsightCandidates(snapshot,model.period,model.selectedRange.from||model.asOf,model.asOf);
+  // Orphan marks count as activity but cannot identify a habit for a comparison.
+  evidence.candidates=evidence.candidates.filter(c=>c.type!=='habit'||getHabitById(snapshot,c.id));
   const cards=selectMoodCards(model,evidence);
   const periodWord={week:tr('тиждень','week'),month:tr('місяць','month'),year:tr('рік','year'),all:tr('весь час','all time')}[model.period];
   const statusName=id=>getStatusDefinition(id,snapshot)?.label||id;
@@ -8898,7 +8933,7 @@ function renderReadableEvidence(model,lang){
   html+=section(tr('Що показують оцінки','What the ratings show'),p.ratings.count?tr(`Середня оцінка — ${num(p.ratings.mean)} із 10. Спочатку рахуємо середню кожного дня, потім — періоду. День із десятьма оцінками не переважує день з однією.`,`The average rating is ${num(p.ratings.mean)} out of 10. We average each day first, then the period. A day with ten ratings does not outweigh a day with one.`):tr('У цьому періоді ще немає оцінок.','There are no ratings in this period yet.'));
   if(c?.available)html+=section(tr('Що ми порівняли','What we compared'),tr(`Спільні календарні відрізки: ${c.current.range.from} — ${c.current.range.to} та ${c.previous.range.from} — ${c.previous.range.to}. Середні оцінки: ${num(c.current.ratings.mean)} і ${num(c.previous.ratings.mean)}. У порівнянні ${c.current.ratings.count} та ${c.previous.ratings.count} оцінених днів.`,`Matching calendar intervals: ${c.current.range.from} — ${c.current.range.to} and ${c.previous.range.from} — ${c.previous.range.to}. Average ratings: ${num(c.current.ratings.mean)} and ${num(c.previous.ratings.mean)}, based on ${c.current.ratings.count} and ${c.previous.ratings.count} rated days.`));
   html+=section(tr('Що означають перепади','What day-to-day swings mean'),tr(`Беремо лише сусідні календарні дні з оцінками — у вибраному періоді таких пар ${p.ratings.adjacentPairCount}. Середня різниця між ними: ${num(p.ratings.meanAdjacentAbsoluteDifference)} бала. Через пропуски не перестрибуємо. Це зміни записаних оцінок, а не висновок про емоційну стабільність.`,`We use only consecutive calendar days with ratings — ${p.ratings.adjacentPairCount} pairs in this period. Their average absolute difference is ${num(p.ratings.meanAdjacentAbsoluteDifference)} points. We do not bridge missing days. This describes recorded ratings, not emotional stability.`));
-  html+=section(tr('Межі висновків','Limits of these observations'),tr('Підсумок спирається на оцінені дні. Для порівняння потрібно хоча б п’ять оцінених днів і половина календарного відрізка з обох боків. Для перепадів додатково потрібно п’ять сусідніх пар у кожному періоді. Зв’язки зі звичками й статусами описують записи, але не встановлюють причину.','Summaries use rated days. Comparisons need at least five rated days and half of each calendar interval. Swing comparisons also need five consecutive-day pairs per period. Habit and status associations describe records but do not establish causation.'));
+  html+=section(tr('Межі висновків','Limits of these observations'),tr('Підсумок спирається на оцінені дні. Для порівняння потрібно хоча б п’ять оцінених днів і половина календарного відрізка з обох боків. Для перепадів додатково потрібно п’ять сусідніх пар у кожному періоді. Звички порівнюємо від першої відмітки, коли є хоча б по п’ять оцінених днів з відміткою і без неї. Зв’язки зі звичками й статусами не встановлюють причину.','Summaries use rated days. Comparisons need at least five rated days and half of each calendar interval. Swing comparisons also need five consecutive-day pairs per period. Habit comparisons start at the first mark and need at least five rated days with a mark and five without. Habit and status associations do not establish causation.'));
   return html;
 }
 function renderInsightPeriodFacts(model,lang){
@@ -11628,6 +11663,7 @@ function refreshHabitDashboard(){
   if(container)renderHabitDash(container);
   const insights=document.getElementById('ins-body');
   if(insights&&insTab==='habits')renderInsHabits(insights);
+  if(insights&&insTab==='analysis')renderInsAnalysis(insights);
   const days=document.querySelector('#stat-days .statnum');
   const streak=document.querySelector('#stat-streak .statnum');
   if(days)days.textContent=journalDayStats(S).total;
@@ -13026,7 +13062,8 @@ async function generateMonthPanorama(mo){
   const lang = getLang();
   const [yy, mm] = mo.split('-').map(Number);
   const daysInMonth = new Date(yy, mm, 0).getDate();
-  const moDays = journalDates(S,ideaTextsByDate(S),null).filter(k => k.startsWith(mo));
+  const marks=aiHabitCounts(S);
+  const moDays = journalDates(S,ideaTextsByDate(S),marks).filter(k => k.startsWith(mo)&&k<=todayKey());
   const moDaysWithDigest = moDays.filter(k => S.days[k]?.digest);
 
   if(moDaysWithDigest.length < MIN_DAYS_FOR_PANORAMA){
@@ -13040,9 +13077,7 @@ async function generateMonthPanorama(mo){
 
   const topEmos = formatAiEmotionFrequencies(moDays);
 
-  const habitCounts = {};
-  moDays.forEach(k=>{ Object.entries(S.days[k]?.habits||{}).forEach(([h,v])=>{ if(v) habitCounts[h]=(habitCounts[h]||0)+1; }); });
-  const topHabits = Object.entries(habitCounts).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([h,c])=>`${h}: ${c}/${moDays.length}`).join(', ');
+  const habitFacts=aiHabitTotals(marks,mo+'-01',mo+'-'+pad(daysInMonth));
 
   const mediaCounts = {read:0, watch:0, play:0};
   moDays.forEach(k=>{ (S.days[k]?.media||[]).forEach(m=>{ if(mediaCounts[m.cat]!==undefined) mediaCounts[m.cat]++; }); });
@@ -13068,7 +13103,7 @@ Data coverage: ${moDaysWithDigest.length} of ${daysInMonth} days have digests ($
 Average rating: ${avg!==null?avg.toFixed(1):'n/a'}/10. Ratings by day: ${ratings.join(', ')||'none'}.
 Best day: ${bestDay||'n/a'}. Worst day: ${worstDay||'n/a'}.
 Top emotions: ${topEmos||'none'}.
-Habit frequency this month: ${topHabits||'none'}.
+${aiHabitNote(habitFacts,'en')}
 Media activity this month: ${mediaSummary||'none'}.
 Previous month average: ${prevAvg!==null?prevAvg.toFixed(1):'n/a'}/10. ${prevRollup?('Previous month panorama: '+prevRollup):''}
 
@@ -13078,8 +13113,8 @@ ${digests.join('\\n')}
 Write the panorama with this structure, as flowing prose (no bullet points, no headers):
 1. One short headline (3-6 words) capturing the character of the month, on its own first line, no quotation marks.
 2. Paragraph 1: the overall rhythm and mood of the month — was it steady, wavy, or did it have a clear turning point? Base this only on the ratings and digests given.
-3. Paragraph 2: what appears to have actually influenced the mood — habits, media, events, or status changes — but ONLY if the connection is visible in the data provided. If no clear influence is visible, say the month felt mixed/varied without a dominant driver, don't invent one.
-4. Paragraph 3 (short): one specific, concrete detail that distinguished this month (a recurring theme, a notable event, a habit that stuck or broke) — not a generic statement. End with a brief, gentle forward-looking observation (not advice, not a coaching tip) — just a soft note of what might be worth noticing next month.
+3. Paragraph 2: describe what coincided with changes in ratings, only where supported by the data. Avoid causal claims. Missing habit marks tell you nothing about what the person did.
+4. Paragraph 3 (short): one specific, concrete detail that distinguished this month (a recurring theme, a notable event, a detail from a journal entry) — not a generic statement. End with a brief, gentle forward-looking observation (not advice, not a coaching tip) — just a soft note of what might be worth noticing next month.
 
 Integrity rules (strict):
 - Do not invent facts, causes, or events not present in the digests or stats above.
@@ -13099,7 +13134,7 @@ Output: the headline on its own line, then a blank line, then the prose paragrap
 Середня оцінка: ${avg!==null?avg.toFixed(1):'н/д'}/10. Оцінки по днях: ${ratings.join(', ')||'немає'}.
 Найкращий день: ${bestDay||'н/д'}. Найважчий день: ${worstDay||'н/д'}.
 Топ емоції: ${topEmos||'немає'}.
-Частота звичок за місяць: ${topHabits||'немає'}.
+${aiHabitNote(habitFacts,'uk')}
 Медіа-активність за місяць: ${mediaSummary||'немає'}.
 Середня оцінка попереднього місяця: ${prevAvg!==null?prevAvg.toFixed(1):'н/д'}/10. ${prevRollup?('Панорама попереднього місяця: '+prevRollup):''}
 
@@ -13109,8 +13144,8 @@ ${digests.join('\\n')}
 Напиши панораму за такою структурою, вільним текстом (без списків, без заголовків):
 1. Один короткий заголовок (3-6 слів), що вловлює характер місяця, окремим першим рядком, без лапок.
 2. Абзац 1: загальний ритм і настрій місяця — рівний, хвилями, чи був чіткий перелом. Спирайся лише на подані оцінки й дайджести.
-3. Абзац 2: що реально впливало на настрій — звички, медіа, події чи зміни статусу — але ЛИШЕ якщо звʼязок видно в поданих даних. Якщо чіткого впливу не видно, скажи, що місяць був змішаним/різноманітним без домінантного фактора, не вигадуй його.
-4. Абзац 3 (короткий): одна конкретна деталь, що вирізняла саме цей місяць (повторюваний мотив, помітна подія, звичка, що закріпилась або зірвалась) — не загальна фраза. Заверши коротким, м'яким спостереженням на майбутнє (не порада, не коучинговий заклик) — просто легка нотка того, на що варто звернути увагу наступного місяця.
+3. Абзац 2: опиши, що збігалося зі змінами оцінок, лише якщо це видно з даних. Не приписуй причин. Якщо немає відмітки звички, невідомо, чи людина її виконала.
+4. Абзац 3 (короткий): одна конкретна деталь, що вирізняла саме цей місяць (повторюваний мотив, помітна подія, деталь із запису) — не загальна фраза. Заверши коротким, м'яким спостереженням на майбутнє (не порада, не коучинговий заклик) — просто легка нотка того, на що варто звернути увагу наступного місяця.
 
 Правила цілісності (суворо):
 - Не вигадуй факти, причини чи події, яких немає в дайджестах або статистиці вище.
@@ -13195,7 +13230,7 @@ ${monthBlocksEn}
 Write the year panorama with this structure, as flowing prose (no bullet points, no headers):
 1. One short headline (3-6 words) capturing the character of the year, on its own first line, no quotation marks.
 2. Paragraph 1: the overall arc of the year — was there a clear turning point, a slow drift, distinct chapters, or a stable baseline? Reference specific months by name where useful.
-3. Paragraph 2: the 2-3 strongest patterns that repeat or connect across multiple months (not just one month's story) — habits, recurring emotional cycles, seasonal effects, or life events with lasting impact. Only state what is visible in the month panoramas above.
+3. Paragraph 2: the 2-3 strongest patterns that repeat or connect across multiple months (not just one month's story) — habits, recurring emotional cycles, seasonal effects, or life events with lasting impact. Only state what is visible in the month panoramas above. Do not infer missed habits or their effects on mood.
 4. Paragraph 3 (short): one specific detail that made this year distinct, plus a brief, gentle forward-looking note — not advice, just an observation worth carrying into next year.
 
 Integrity rules (strict):
@@ -13226,7 +13261,7 @@ ${monthBlocksUk}
 Напиши панораму року за такою структурою, вільним текстом (без списків, без заголовків):
 1. Один короткий заголовок (3-6 слів), що вловлює характер року, окремим першим рядком, без лапок.
 2. Абзац 1: загальна дуга року — був чіткий перелом, повільний дрейф, окремі розділи чи стабільна база? Згадуй конкретні місяці за назвою, де це корисно.
-3. Абзац 2: 2-3 найсильніші патерни, що повторюються або зв'язують кілька місяців (не історія одного місяця) — звички, повторювані емоційні цикли, сезонні ефекти чи події з тривалим впливом. Пиши лише те, що видно в панорамах місяців вище.
+3. Абзац 2: 2-3 найсильніші патерни, що повторюються або зв'язують кілька місяців (не історія одного місяця) — звички, повторювані емоційні цикли, сезонні ефекти чи події з тривалим впливом. Пиши лише те, що видно в панорамах місяців вище. Не роби висновків про пропуски звичок чи їхній вплив на настрій.
 4. Абзац 3 (короткий): одна конкретна деталь, що вирізняла саме цей рік, плюс коротка, м'яка нотка на майбутнє — не порада, просто спостереження, варте уваги в наступному році.
 
 Правила цілісності (суворо):
@@ -13492,9 +13527,9 @@ function getAiPeriodPrompt(periodLabel, fromKey, toKey, stats, blocks, lengthSpe
     ? `You are summarizing a sparse journal period. Use ONLY the facts visible in the blocks below. Do NOT infer causes, motives, timelines, or hidden connections unless a block says them directly. If two blocks are separated by gaps, do NOT connect them into a story. If there is not enough evidence for a pattern, say so plainly.`
     : `Ти підсумовуєш розріджений період щоденника. Використовуй ЛИШЕ факти, які видно в блоках нижче. НЕ виводь причини, мотиви, часові лінії чи приховані зв'язки, якщо блок прямо цього не каже. Якщо між блоками є розриви, НЕ з'єднуй їх у сюжет. Якщо для патерну недостатньо доказів, так і скажи прямо.`;
   if(lang === 'en'){
-    return `${base}\n\nPeriod: ${periodLabel} (${fromKey} to ${toKey}, ${stats.totalDays} days).\n${coverageNote}\n${gapNote}\nStats: avg ${stats.avg}/10, best ${stats.bestDay}, worst ${stats.worstDay}. Top emotions: ${stats.topEmotions||'none'}. Top habits: ${stats.topHabits||'none'}.\n${stats.prevPeriodAvg!==null ? `Previous equivalent period average: ${stats.prevPeriodAvg}/10.` : ''}\n\nBlocks (chronological; treat each block as a separate factual note unless the text itself explicitly links them):\n${blockList}\n\nWrite:\n1. One short headline.\n2. One short paragraph about the period, but only if the blocks support a real shared pattern. Otherwise say the data is too sparse/fragmented.\n3. Up to 2 brief bullet points or short sentences with only literal facts or direct observations from the blocks.\n4. One sentence with a cautious note about what is unclear, if anything.\n\nHard rules:\n- No invented transitions.\n- No invented causality.\n- No invented emotional backstory.\n- Do not mention hidden or subtle patterns unless they are explicitly visible in the blocks.\n- Prefer omission over speculation.\n\nLength: ${MIN_CHARS}-${MAX_CHARS} characters. Be brief if the evidence is brief. Output only the text.`;
+    return `${base}\n\nPeriod: ${periodLabel} (${fromKey} to ${toKey}, ${stats.totalDays} days).\n${coverageNote}\n${gapNote}\nStats: avg ${stats.avg}/10, best ${stats.bestDay}, worst ${stats.worstDay}. Top emotions: ${stats.topEmotions||'none'}. ${aiHabitNote(stats.habitFacts,lang)}\n${stats.prevPeriodAvg!==null ? `Previous equivalent period average: ${stats.prevPeriodAvg}/10.` : ''}\n\nBlocks (chronological; treat each block as a separate factual note unless the text itself explicitly links them):\n${blockList}\n\nWrite:\n1. One short headline.\n2. One short paragraph about the period, but only if the blocks support a real shared pattern. Otherwise say the data is too sparse/fragmented.\n3. Up to 2 brief bullet points or short sentences with only literal facts or direct observations from the blocks.\n4. One sentence with a cautious note about what is unclear, if anything.\n\nHard rules:\n- No invented transitions.\n- No invented causality.\n- No invented emotional backstory.\n- Do not mention hidden or subtle patterns unless they are explicitly visible in the blocks.\n- Prefer omission over speculation.\n\nLength: ${MIN_CHARS}-${MAX_CHARS} characters. Be brief if the evidence is brief. Output only the text.`;
   }
-  return `${base}\n\nПеріод: ${periodLabel} (${fromKey} — ${toKey}, ${stats.totalDays} днів).\n${coverageNote}\n${gapNote}\nСтатистика: середня ${stats.avg}/10, найкращий день ${stats.bestDay}, найважчий день ${stats.worstDay}. Топ емоції: ${stats.topEmotions||'немає'}. Топ звички: ${stats.topHabits||'немає'}.\n${stats.prevPeriodAvg!==null ? `Середня попереднього аналогічного періоду: ${stats.prevPeriodAvg}/10.` : ''}\n\nБлоки (у хронологічному порядку; вважай кожен окремою фактичною нотаткою, якщо текст сам прямо не зв'язує їх):\n${blockList}\n\nНапиши:\n1. Один короткий заголовок.\n2. Один короткий абзац про період, але лише якщо блоки реально підтверджують спільний патерн. Інакше скажи, що дані занадто розріджені/фрагментовані.\n3. До 2 коротких пунктів або речень лише з буквальними фактами чи прямими спостереженнями з блоків.\n4. Одне речення з обережною ноткою про те, що лишається незрозумілим, якщо таке є.\n\nЖорсткі правила:\n- Жодних вигаданих переходів.\n- Жодної вигаданої причинності.\n- Жодної вигаданої емоційної передісторії.\n- Не згадуй приховані чи тонкі патерни, якщо вони прямо не видимі в блоках.\n- Краще пропусти, ніж спекулювати.\n\nДовжина: ${MIN_CHARS}-${MAX_CHARS} символів. Якщо доказів мало — пиши коротко. Виводь лише текст.`;
+  return `${base}\n\nПеріод: ${periodLabel} (${fromKey} — ${toKey}, ${stats.totalDays} днів).\n${coverageNote}\n${gapNote}\nСтатистика: середня ${stats.avg}/10, найкращий день ${stats.bestDay}, найважчий день ${stats.worstDay}. Топ емоції: ${stats.topEmotions||'немає'}. ${aiHabitNote(stats.habitFacts,lang)}\n${stats.prevPeriodAvg!==null ? `Середня попереднього аналогічного періоду: ${stats.prevPeriodAvg}/10.` : ''}\n\nБлоки (у хронологічному порядку; вважай кожен окремою фактичною нотаткою, якщо текст сам прямо не зв'язує їх):\n${blockList}\n\nНапиши:\n1. Один короткий заголовок.\n2. Один короткий абзац про період, але лише якщо блоки реально підтверджують спільний патерн. Інакше скажи, що дані занадто розріджені/фрагментовані.\n3. До 2 коротких пунктів або речень лише з буквальними фактами чи прямими спостереженнями з блоків.\n4. Одне речення з обережною ноткою про те, що лишається незрозумілим, якщо таке є.\n\nЖорсткі правила:\n- Жодних вигаданих переходів.\n- Жодної вигаданої причинності.\n- Жодної вигаданої емоційної передісторії.\n- Не згадуй приховані чи тонкі патерни, якщо вони прямо не видимі в блоках.\n- Краще пропусти, ніж спекулювати.\n\nДовжина: ${MIN_CHARS}-${MAX_CHARS} символів. Якщо доказів мало — пиши коротко. Виводь лише текст.`;
 }
 
 
@@ -13510,9 +13545,7 @@ function buildPeriodStats(fromKey, toKey, tier){
   const rated = days.filter(k=>dayScore(S.days[k])>0);
   const avg = rated.length ? (rated.reduce((s,k)=>s+dayScore(S.days[k]),0)/rated.length).toFixed(1) : (getLang()==='en'?'n/a':'н/д');
   const topEmotions = formatAiEmotionFrequencies(days);
-  const habitStats = {};
-  days.forEach(k=>{ Object.entries(S.days[k]?.habits||{}).forEach(([h,v])=>{if(v){habitStats[h]=(habitStats[h]||0)+1;}}); });
-  const topHabits = Object.entries(habitStats).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([h,c])=>`${h}(${c})`).join(', ');
+  const habitFacts=aiHabitTotals(aiHabitCounts(S),fromKey,toKey);
   const sortedRated = [...rated].sort((a,b)=>dayScore(S.days[b])-dayScore(S.days[a]));
   const bestDay = sortedRated[0] ? `${fmtBig(sortedRated[0])} (${fmtScore(dayScore(S.days[sortedRated[0]]))}/10)` : (getLang()==='en'?'n/a':'н/д');
   const worstDay = sortedRated[sortedRated.length-1] ? `${fmtBig(sortedRated[sortedRated.length-1])} (${fmtScore(dayScore(S.days[sortedRated[sortedRated.length-1]]))}/10)` : (getLang()==='en'?'n/a':'н/д');
@@ -13523,7 +13556,7 @@ function buildPeriodStats(fromKey, toKey, tier){
   const prevToKey = prevTo.getFullYear()+'-'+String(prevTo.getMonth()+1).padStart(2,'0')+'-'+String(prevTo.getDate()).padStart(2,'0');
   const prevRated = Object.keys(S.days).filter(k=>k>=prevFromKey && k<=prevToKey && dayScore(S.days[k])>0);
   const prevPeriodAvg = prevRated.length ? (prevRated.reduce((s,k)=>s+dayScore(S.days[k]),0)/prevRated.length).toFixed(1) : null;
-  return {totalDays, tier, avg, bestDay, worstDay, topEmotions, topHabits, prevPeriodAvg};
+  return {totalDays, tier, avg, bestDay, worstDay, topEmotions, habitFacts, prevPeriodAvg};
 }
 
 const GAP_THRESHOLD_DAYS = 10;
@@ -13602,7 +13635,7 @@ function getInsightRange(){
     return {fromKey, toKey: todayStr, label: lang==='en' ? 'this calendar month' : 'поточний календарний місяць'};
   }
   if(insCustomAll){
-    const allKeys = Object.keys(S.days).sort();
+    const allKeys = journalDates(S).filter(k=>k<=todayStr);
     const fromKey = allKeys[0] || todayStr;
     return {fromKey, toKey: todayStr, label: lang==='en' ? 'the whole history' : 'всю історію'};
   }
@@ -13721,20 +13754,12 @@ function renderInsHabits(body){
   const t = getLang()==='en' ? {
     noHabits:'No habits',
     addHabit:'Add a habit in Settings',
-    whenDo:'When you do it —',
-    avgDay:'Average day:',
-    moodHi:'mood is higher 😊',
-    moodLo:'mood is lower 😔',
-    points:'points',
+    avgDay:'Average rating on marked days',
     notEnough:'Not enough data'
   } : {
     noHabits:'Немає хобі',
     addHabit:'Додай хобі в Налаштуваннях',
-    whenDo:'Коли виконуєш —',
-    avgDay:'Середній день:',
-    moodHi:'настрій вищий 😊',
-    moodLo:'настрій нижчий 😔',
-    points:'бали',
+    avgDay:'Середня оцінка у дні з відміткою',
     notEnough:'Недостатньо даних'
   };
   const habits=S.habits||[];
@@ -13743,7 +13768,6 @@ function renderInsHabits(body){
   const period=insPeriod==='custom'&&insCustomAll?'all':insPeriod;
   const anchor=period==='custom'?{from:dates.fromKey,to:dates.toKey}:today;
   const range=habitPeriodRange(period,anchor,today);
-  const ratedDays=getInsightDays().filter(k=>dayScore(S.days[k])>0);
 
   let html='';
   for(const h of habits){
@@ -13751,21 +13775,8 @@ function renderInsHabits(body){
     if(!range||h.archived&&!count)continue;
     const goal=habitArchiveAt(h,range.to)?null:habitGoalAt(h,range.to);
     const progress=period==='week'?habitWeekProgress(count,goal):habitDayCountLabel(count);
-    const marked=new Set(doneDates);
-    const withRating=ratedDays.filter(k=>marked.has(k));
-    const withoutRating=ratedDays.filter(k=>!marked.has(k));
-    const avgWith=avgRating(withRating);
-    const avgWithout=avgRating(withoutRating);
-    const diff=(avgWith!==null&&avgWithout!==null)?avgWith-avgWithout:null;
-
-    let insight='';
-    if(diff!==null&&Math.abs(diff)>=0.5){
-      const sign=diff>0?'+':'';
-      const mood = diff>0 ? t.moodHi : t.moodLo;
-      insight=`<div style="font-size:var(--xs);color:var(--txm);margin-top:var(--s2)">${t.whenDo} ${mood} <strong style="color:${diff>0?'var(--suc)':'var(--err)'}">${sign}${diff.toFixed(1)} ${t.points}</strong></div>`;
-    } else if(avgWith!==null){
-      insight=`<div style="font-size:var(--xs);color:var(--txm);margin-top:var(--s2)">${t.avgDay} <strong>${avgWith.toFixed(1)}/10</strong></div>`;
-    }
+    const avg=avgRating(doneDates);
+    const insight=avg===null?'':`<div style="font-size:var(--xs);color:var(--txm);margin-top:var(--s2)">${t.avgDay} · <strong>${avg.toFixed(1)}/10</strong></div>`;
 
     html+=`<div class="ins-insight" style="padding:var(--s3) var(--s4);margin-bottom:var(--s2)">
       <div class="hbar-row habit-total-row">
@@ -13865,53 +13876,67 @@ function renderInsTags(body){
   });
   body.innerHTML=html;
 }
+// Analysis uses the exact selected interval. Mood has its own wider evidence window.
+// Only rated dates can contribute to the two means or their context checks.
+function selectedHabitComparison(rated){
+  if(rated.length<10||insPeriod==='custom'&&insCustomAll)return null;
+  const {toKey}=getInsightRange(),today=todayKey(),context=insightReadContext(S);
+  const index=habitDatesById(context.habitIds);
+  const days=rated.map(k=>readInsightDay(S,k,today,context));
+  let best=null;
+  for(const h of S.habits||[]){
+    const first=habitStats(index,h.id,{to:toKey}).dates[0];
+    if(!first)continue;
+    const {a,b}=habitEvidenceGroups(days,h,h.id,first);
+    const {A,B,delta}=insightContrast(a,b);
+    if(A.count<5||B.count<5||!insightAtLeast(Math.abs(delta),0.5))continue;
+    if(['status','dayType','joint'].some(kind=>insightContextCheck(a,b,kind,delta).state==='contradiction'))continue;
+    const support=Math.min(A.count,B.count);
+    if(!best||support>best.support||support===best.support&&Math.abs(delta)>Math.abs(best.delta)){
+      best={label:h.name,A,B,delta,support};
+    }
+  }
+  return best;
+}
 function renderInsAnalysis(body){
   const t = getLang()==='en' ? {
     need:'Need at least 7 rated days',
     continue:'Keep logging your days 📝',
     noPatterns:'No meaningful patterns yet',
     improve:'The analysis gets better with each day',
-    habit:'Habit',
     status:'Status',
     day:'Day of week',
     tag:'Tag',
     best:'Best',
     worst:'Worst',
-    higher:'raises mood by',
     linked:'is linked to the best days',
-    points:'points',
     daysShort:'days'
   } : {
     need:'Потрібно мінімум 7 днів з оцінкою',
     continue:'Продовжуй вести щоденник 📝',
     noPatterns:'Поки немає значущих паттернів',
     improve:'Аналіз покращується з кожним днем',
-    habit:'Звичка',
     status:'Статус',
     day:'День тижня',
     tag:'Тег',
     best:'Найкращий',
     worst:'Найгірший',
-    higher:'підвищує настрій на',
     linked:'пов’язаний з найкращими днями',
-    points:'бала',
     daysShort:'дн'
   };
   const days=getInsightDays();
   const rated=days.filter(k=>dayScore(S.days[k])>0);
   if(rated.length<7){body.innerHTML=`<div class="ins-empty">${t.need}<br><span style="font-size:var(--xs)">${t.continue}</span></div>`;return;}
   const insights=[];
-  const habits=S.habits||[];
-  let bestHabit=null,bestDiff=-Infinity;
-  habits.forEach(h=>{
-    const hid=typeof h==='string'?h:h.id||h;
-    const hlabel=typeof h==='string'?h:h.name||h.label||h.id||h;
-    const withH=rated.filter(k=>{const habs=S.days[k].habits||{};return habs[hid];});
-    const withoutH=rated.filter(k=>{const habs=S.days[k].habits||{};return !habs[hid];});
-    const aw=avgRating(withH), awo=avgRating(withoutH);
-    if(aw!==null&&awo!==null){const d=aw-awo;if(d>bestDiff){bestDiff=d;bestHabit={label:hlabel,diff:d,avg:aw};}}
-  });
-  if(bestHabit&&bestHabit.diff>0.5) insights.push({icon:'💡',text:`${t.habit} <b>${esc(bestHabit.label)}</b> ${t.higher} <b>+${bestHabit.diff.toFixed(1)} ${t.points}</b>`,cls:'green'});
+  const comparison=selectedHabitComparison(rated);
+  if(comparison){
+    const {label,A,B}=comparison;
+    const withMark=`<b>${A.mean.toFixed(1)}/10</b> (${habitDayCountLabel(A.count)})`,other=`<b>${B.mean.toFixed(1)}/10</b> (${habitDayCountLabel(B.count)})`;
+    const text=getLang()==='en'
+      ?`Average rating on days marked “${esc(label)}” — ${withMark}, on other rated days — ${other}.`
+      :`Середня оцінка в дні з відміткою «${esc(label)}» — ${withMark}, в інші оцінені дні — ${other}.`;
+    insights.push({icon:'💡',text,cls:''});
+  }
   const statuses=[...new Set(['work','home','travel','other',...(S.settings.customStatuses||[]).map(s=>s.id).filter(Boolean)])];
   const statusLabels=Object.fromEntries(statuses.map(s=>{const def=getStatusDefinition(s);return[s,def?(def.icon+' '+def.label):s];}));
   const savgs=statuses.map(s=>({s,avg:avgRating(rated.filter(k=>S.days[k].status===s))})).filter(x=>x.avg!==null);
@@ -15326,10 +15351,8 @@ document.getElementById('ai-day-btn').addEventListener('click', async () => {
     if(ideas.length) parts.push(`Ідеї: ${ideas.join('; ')}`);
     if(d.gratitude?.some(x=>x?.trim())) parts.push(`Вдячний за: ${d.gratitude.filter(x=>x?.trim()).join('; ')}`);
     if(d.media?.length) parts.push(`Медіа: ${d.media.map(m=>m.name).join(', ')}`);
-    if(d.habits) {
-      const doneH = Object.entries(d.habits).filter(([,v])=>v).map(([k])=>k);
-      if(doneH.length) parts.push(`Виконані звички: ${doneH.join(', ')}`);
-    }
+    const marks=aiHabitCounts(S).get(activeDay);
+    if(marks)parts.push(aiHabitNote({marks,days:1},getLang()));
 
     const dateLabel = new Date(activeDay + 'T12:00:00').toLocaleDateString(getLang()==='en'?'en-US':'uk-UA', {weekday:'long', day:'numeric', month:'long'});
     const prompt = getAiDayPrompt(dateLabel, parts);

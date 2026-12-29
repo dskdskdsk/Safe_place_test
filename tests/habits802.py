@@ -47,7 +47,7 @@ def records(p):
     row().click();
     assert(isHabitDone('run_park',TODAY)&&journalDayStats(S).active===1&&calcStreakStats().current===1,'first check-in');
     assert(!S.days[TODAY]&&journalDates(S).includes(TODAY),'no day record created');
-    assert(JSON.stringify(beforeAi)===JSON.stringify(JSON.parse(aiSources()).days),'AI day set untouched');
+    assert(!beforeAi[TODAY]&&JSON.parse(aiSources()).days[TODAY].habitMarks===1&&!S.days[TODAY],'count only, no synthetic entry');
     renderCal();q('.cal-day.today').click();
     assert(q('#drawer-content').textContent.includes('Ранкова пробіжка')&&!q('.drawer-empty'),'calendar drawer');
     assert(!q('#drawer-content').textContent.includes('Фортепіано'),'marked only');
@@ -140,6 +140,7 @@ with sync_playwright() as pw:
         ctx.route('**/*',lambda r:r.continue_() if r.request.url.startswith(URL) else r.abort())
         p = ctx.new_page()
         p.set_default_timeout(5500)
+        p.set_default_navigation_timeout(20000)
         errors = []
         p.on('pageerror',lambda e: errors.append(str(e)))
         p.clock.install(time=datetime.datetime.fromisoformat('2024-04-01T10:00:00+03:00'))

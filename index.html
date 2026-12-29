@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <!--
-  ЩОДЕННИК · ВЕРСІЯ 79.4.5
-  Файл: 79.4.5_emotions.html
+  ЩОДЕННИК · ВЕРСІЯ 80.0
+  Файл: 80.0_habits.html
+  Зміни 80.0 — Habits & Hobbies. Надійний запис, архів, історія цілей і точне видалення.
   Зміни 79.4.5 — Природна ширина кнопок емоцій і пагінація за цілими рядками.
   Зміни 79.4.4 — Підказка для перейменування й видалення з архіву емоцій.
   Зміни 79.4.3 — Дві рівні колонки в кожній категорії емоцій.
@@ -601,7 +602,7 @@ if(remBtn)remBtn.addEventListener('click',()=>{requirePinVerification(()=>{const
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Щоденник">
-<title>Safe Place · 79.4.5</title>
+<title>Safe Place · 80.0</title>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="rgb(250 249 245)">
 <link rel="apple-touch-icon" href="/icon-192.png">
@@ -1265,7 +1266,13 @@ a,button,[role=button]{transition:color var(--tr),background var(--tr),border-co
 .habit-cb.checked{background:var(--suc);border-color:var(--suc)}
 .habit-cb.checked::after{content:'✓';color:#fff;font-size:13px;font-weight:700}
 .habit-info{flex:1;min-width:0}
-.habit-name{font-size:var(--sm);font-weight:500}
+.habit-name{font-size:var(--sm);font-weight:500;overflow-wrap:anywhere}
+.habit-row[aria-disabled] .habit-cb{cursor:default}
+#habit-settings-list .srow{gap:var(--s1);padding:var(--s2) 0}
+#habit-settings-list .srlbl{overflow-wrap:anywhere}
+#habit-settings-list summary{cursor:pointer;color:var(--txm);font-size:var(--sm);padding:var(--s3) 0}
+#habit-settings-list [data-del]{color:var(--err)}
+#habit-goal-note{margin-bottom:var(--s3)}
 .habit-freq{font-size:10px;color:var(--txm);margin-top:1px}
 .habit-streak{font-size:10px;color:var(--org);font-weight:600;flex-shrink:0}
 /* Habit settings */
@@ -2293,7 +2300,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
             <div class="sh-coll-btn settings-module-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg></div>
           </div>
         </div>
-        <div class="sh-body" style="overflow:hidden;transition:max-height .35s cubic-bezier(.16,1,.3,1);max-height:2000px;"><div style="padding:0 var(--s4) var(--s3)">
+        <div class="sh-body" style="overflow:hidden;transition:max-height .35s cubic-bezier(.16,1,.3,1);max-height:none;"><div style="padding:0 var(--s4) var(--s3)">
           <div id="habit-settings-list"></div>
         </div></div>
       </div>
@@ -2431,9 +2438,10 @@ https://github.com/nodeca/pako/blob/main/LICENSE
         <button class="elvl" data-f="4">4×</button>
         <button class="elvl" data-f="5">5×</button>
         <button class="elvl" data-f="6">6×</button>
-        <button class="elvl sel-pos" data-f="7">Щодня</button>
+        <button class="elvl sel-pos" data-f="7" data-i18n="habit_daily">Щодня</button>
       </div>
     </div>
+    <div id="habit-goal-note" class="srsub" hidden></div>
     <button class="add-btn" id="habit-save-btn" style="width:100%;border-radius:var(--r2);height:44px;font-size:var(--sm);font-weight:600" data-i18n="habit_save">Зберегти</button>
   </div>
 </div>
@@ -2661,7 +2669,7 @@ import_cleanup:"Імпорт не збережено. Не вдалося при
   btn_back:'\u2190 Назад',btn_next:'Далі \u2192',btn_close:'\u2715 Закрити',
   no_data:'н/д',lbl_today:'Сьогодні',lbl_yesterday:'Вчора',
   today_note_ph:'Як пройшов день...',today_rec_ph:'Назва...',
-  settings_lang:'Мова',settings_show_ai:'✨ AI-функції',voice_finish_before_hiding:'Спершу надішли або скасуй незавершений запис.',settings_footer_local:'Записи зберігаються локально · Версія 79.4.5',settings_theme:'🌙 Темна тема',settings_show_streak:'🔥 Показувати стрік',settings_show_voice:'🎙️ Голосові повідомлення',
+  settings_lang:'Мова',settings_show_ai:'✨ AI-функції',voice_finish_before_hiding:'Спершу надішли або скасуй незавершений запис.',settings_footer_local:'Записи зберігаються локально · Версія 80.0',settings_theme:'🌙 Темна тема',settings_show_streak:'🔥 Показувати стрік',settings_show_voice:'🎙️ Голосові повідомлення',
       notes_empty:'Поки немає ідей',notesViewCal:'📅 Календар',notesViewList:'📋 Список',
   lbl_status_day:'📍 Статус дня',lbl_events:'📅 Події дня',lbl_note:'📝 Опис дня',
   lbl_ideas:'💡 Ідеї',lbl_emotions:'😘 Емоційний стан',lbl_habits:'✅ Звички & Хобі',
@@ -2680,7 +2688,10 @@ import_cleanup:"Імпорт не збережено. Не вдалося при
   editing_label:'✏️ Редагуєш:',back_today:'← Сьогодні',
   streak_current:'Поточний',streak_record:'Рекорд',streak_start:'Початок стріку',streak_total:'Всього днів',
   btn_save_cs:'✓ Зберегти',btn_cancel_cs:'✗ Скасувати',
-  habit_daily:'Щодня',habit_goal_weekly:'З ціллю на тиждень',habit_times_week:'Скільки разів на тиждень?',habit_edit_title:'Редагувати звичку',habit_new_title:'Нова звичка',habit_save:'Зберегти',settings_cover_btn:'🖼️ Обрати обкладинку',settings_cover_remove:'🗑️ Видалити обкладинку',settings_group_export:'📤 Експорт',settings_group_import:'📥 Імпорт записів',settings_group_danger:'Видалення даних',ai_history:'Історичні AI-підсумки',settings_export:'📤 Експорт всього щоденника',settings_export_period_lbl:'📆 Період',settings_export_period_btn:'📤 Експортувати цей період',settings_import:'📥 Імпорт записів',settings_export_voice:'🎙️ Експорт голосових',settings_import_voice:'📥 Імпорт голосових',settings_clear:'🗑️ Очистити всі дані',settings_gemini_sub:'AI працює через Google Gemini: текст надсилається лише після підтвердження. Потрібен інтернет.',settings_gemini_link:'Отримати ключ',settings_gemini_save:'Зберегти ключ',settings_footer:'Записи зберігаються локально · AI використовує зовнішній сервіс · Версія 79.4.5',habit_daily:'Щодня',habit_times:'× на тиждень',
+  habit_no_marks:'За цей період немає відміток',habit_no_goal:'Без цілі',habit_from:'З {date}',habit_name_ph:'Назва, наприклад 🏋️ Тренування',
+  habit_archive:'В архів',habit_archived:'В архіві',habit_archive_title:'Архів',habit_restore:'Повернути',habit_erase:'Видалити назавжди',
+  habit_erase_title:'Видалити назавжди?',habit_erase_text:'«{name}» і всі відмітки буде видалено. Днів із відмітками — {count}. Скасувати цю дію неможливо.',
+  habit_daily:'Щодня',habit_goal_weekly:'З ціллю на тиждень',habit_times_week:'Скільки разів на тиждень?',habit_edit_title:'Редагувати звичку',habit_new_title:'Нова звичка',habit_save:'Зберегти',settings_cover_btn:'🖼️ Обрати обкладинку',settings_cover_remove:'🗑️ Видалити обкладинку',settings_group_export:'📤 Експорт',settings_group_import:'📥 Імпорт записів',settings_group_danger:'Видалення даних',ai_history:'Історичні AI-підсумки',settings_export:'📤 Експорт всього щоденника',settings_export_period_lbl:'📆 Період',settings_export_period_btn:'📤 Експортувати цей період',settings_import:'📥 Імпорт записів',settings_export_voice:'🎙️ Експорт голосових',settings_import_voice:'📥 Імпорт голосових',settings_clear:'🗑️ Очистити всі дані',settings_gemini_sub:'AI працює через Google Gemini: текст надсилається лише після підтвердження. Потрібен інтернет.',settings_gemini_link:'Отримати ключ',settings_gemini_save:'Зберегти ключ',settings_footer:'Записи зберігаються локально · AI використовує зовнішній сервіс · Версія 80.0',habit_daily:'Щодня',habit_times:'× на тиждень',
   em_modal_title:'Додати свою емоцію',em_example_ph:'Наприклад: натхненний 🚀',
   em_type_lbl:'Група емоції',
   em_pos:'Позитивна',em_neu:'Нейтральна',em_neg:'Негативна',
@@ -2803,7 +2814,7 @@ import_cleanup:"Import was not saved. New unlinked media could not be removed an
   btn_back:'\u2190 Back',btn_next:'Next \u2192',btn_close:'\u2715 Close',
   no_data:'n/a',lbl_today:'Today',lbl_yesterday:'Yesterday',
   today_note_ph:'How was your day...',today_rec_ph:'Name...',
-  settings_lang:'Language',settings_show_ai:'✨ AI features',voice_finish_before_hiding:'Send or cancel the unfinished recording first.',settings_footer_local:'Entries stored locally · Version 79.4.5',settings_theme:'🌙 Dark theme',settings_show_streak:'🔥 Show streak',settings_show_voice:'🎙️ Voice messages',
+  settings_lang:'Language',settings_show_ai:'✨ AI features',voice_finish_before_hiding:'Send or cancel the unfinished recording first.',settings_footer_local:'Entries stored locally · Version 80.0',settings_theme:'🌙 Dark theme',settings_show_streak:'🔥 Show streak',settings_show_voice:'🎙️ Voice messages',
       notes_empty:'No ideas yet',notesViewCal:'📅 Calendar',notesViewList:'📋 List',
   lbl_status_day:'📍 Day status',lbl_events:'📅 Day events',lbl_note:'📝 Day note',
   lbl_ideas:'💡 Ideas',lbl_emotions:'😘 Emotional state',lbl_habits:'✅ Habits & Hobbies',
@@ -2822,7 +2833,10 @@ import_cleanup:"Import was not saved. New unlinked media could not be removed an
   editing_label:'✏️ Editing:',back_today:'← Today',
   streak_current:'Current',streak_record:'Record',streak_start:'Streak start',streak_total:'Total days',
   btn_save_cs:'✓ Save',btn_cancel_cs:'✗ Cancel',
-  habit_daily:'Daily',habit_goal_weekly:'Weekly goal',habit_times_week:'How many times per week?',habit_edit_title:'Edit habit',habit_new_title:'New habit',habit_save:'Save',settings_cover_btn:'🖼️ Choose cover',settings_cover_remove:'🗑️ Remove cover',settings_group_export:'📤 Export',settings_group_import:'📥 Import',settings_group_danger:'Delete data',ai_history:'Historical AI summaries',settings_export:'📤 Export entire journal',settings_export_period_lbl:'📆 Period',settings_export_period_btn:'📤 Export this period',settings_import:'📥 Import entries',settings_export_voice:'🎙️ Export voice notes',settings_import_voice:'📥 Import voice notes',settings_clear:'🗑️ Clear all data',settings_gemini_sub:'AI uses Google Gemini: text is sent only after confirmation. Internet required.',settings_gemini_link:'Get API key',settings_gemini_save:'Save key',settings_footer:'Entries stored locally · AI uses an external service · Version 79.4.5',habit_daily:'Daily',habit_times:'× per week',
+  habit_no_marks:'No marks in this period',habit_no_goal:'No goal',habit_from:'From {date}',habit_name_ph:'Name, e.g. 🏋️ Workout',
+  habit_archive:'Archive',habit_archived:'Archived',habit_archive_title:'Archive',habit_restore:'Restore',habit_erase:'Delete permanently',
+  habit_erase_title:'Delete permanently?',habit_erase_text:'“{name}” and all its marks will be deleted. Days marked — {count}. This cannot be undone.',
+  habit_daily:'Daily',habit_goal_weekly:'Weekly goal',habit_times_week:'How many times per week?',habit_edit_title:'Edit habit',habit_new_title:'New habit',habit_save:'Save',settings_cover_btn:'🖼️ Choose cover',settings_cover_remove:'🗑️ Remove cover',settings_group_export:'📤 Export',settings_group_import:'📥 Import',settings_group_danger:'Delete data',ai_history:'Historical AI summaries',settings_export:'📤 Export entire journal',settings_export_period_lbl:'📆 Period',settings_export_period_btn:'📤 Export this period',settings_import:'📥 Import entries',settings_export_voice:'🎙️ Export voice notes',settings_import_voice:'📥 Import voice notes',settings_clear:'🗑️ Clear all data',settings_gemini_sub:'AI uses Google Gemini: text is sent only after confirmation. Internet required.',settings_gemini_link:'Get API key',settings_gemini_save:'Save key',settings_footer:'Entries stored locally · AI uses an external service · Version 80.0',habit_daily:'Daily',habit_times:'× per week',
   em_modal_title:'Add custom emotion',em_example_ph:'E.g.: inspired 🚀',
   em_type_lbl:'Emotion group',
   em_pos:'Positive',em_neu:'Neutral',em_neg:'Negative',
@@ -4768,15 +4782,8 @@ function insightMedian(values){
 function insightTimestamp(v){return typeof v==='number'&&Number.isFinite(v)&&v>0&&v<=8640000000000000;}
 // Local indexes contain new collections and primitives; never persisted or globally cached.
 function insightReadContext(snapshot){
-  const habitIds=new Map(),ideaSources=new Map(),historyKeys=new Set(Object.keys(snapshot?.days||{}));
-  for(const key of Object.keys(snapshot?.habitLog||{})){
-    const date=key.slice(-10);if(!insightDateKey(date))continue;
-    historyKeys.add(date);
-    if(key.length>11&&key.slice(-11,-10)==='_'&&snapshot.habitLog[key]){
-      if(!habitIds.has(date))habitIds.set(date,[]);habitIds.get(date).push(key.slice(0,-11));
-    }
-  }
-  for(const ids of habitIds.values())ids.sort();
+  const habitIds=readHabitIndex(snapshot),ideaSources=new Map(),historyKeys=new Set(Object.keys(snapshot?.days||{}));
+  for(const date of habitIds.keys())historyKeys.add(date);
   function visit(nodes){
     if(!Array.isArray(nodes))return;
     nodes.forEach((n,i)=>{
@@ -4852,8 +4859,7 @@ function readInsightDay(snapshot,dateKey,asOf,context=null){
   const statusId=text(d.status)?d.status:null;
   const statusKnown=statusId!==null&&(Object.hasOwn(STATUS_DATA,statusId)||list(snapshot?.settings?.customStatuses).some(s=>s?.id===statusId));
   // Read existing marks, including marks whose habit definition is no longer available.
-  const suffix='_'+dateKey;
-  const markedIds=context?(context.habitIds.get(dateKey)||[]).slice():Object.keys(snapshot?.habitLog||{}).filter(k=>k.endsWith(suffix)&&k.length>suffix.length&&snapshot.habitLog[k]).map(k=>k.slice(0,-suffix.length)).sort();
+  const markedIds=((context?.habitIds||readHabitIndex(snapshot)).get(dateKey)||[]).slice();
   const savedFields=['ideas','events','photos','photoIds','gratitude','media'];
   const hasSavedValue=x=>text(x)||(object(x)&&Object.values(x).some(v=>text(v)));
   let hasOtherSavedData=savedFields.some(k=>list(d[k]).some(hasSavedValue));
@@ -6451,7 +6457,7 @@ function updateSummarySendBtn(){
 }
 
 function calcHabitsDoneForDay(dateKey){
-  const habits = S.habits||[];
+  const habits=(S.habits||[]).filter(h=>!h.archived||isHabitDone(h.id,dateKey));
   if(!habits.length) return null;
   let done=0;
   habits.forEach(h=>{ if(isHabitDone(h.id,dateKey)) done++; });
@@ -7432,7 +7438,7 @@ function _voiceMime(){
 // ═══ UNIFIED DIALOGS & ERRORS ═══
 // One window (same look as the info slider, no picture) for errors, warnings, summaries and confirmations.
 // All text goes in via textContent, never as HTML.
-const APP_VERSION='79.4.5';
+const APP_VERSION='80.0';
 const _errLog=[];
 function _redact(s){
   return String(s==null?'':s).replace(/([?&]key=)[^&\s"']+/gi,'$1***').replace(/AIza[0-9A-Za-z_\-]{20,}/g,'AIza***');
@@ -8411,7 +8417,8 @@ function customMoodH(id){
 function selectMoodCards(model,evidence){
   const p=model.summary,cards=[];
   if(p.ratings.count)cards.push({type:'summary',mean:p.ratings.mean,count:p.ratings.count,total:p.calendarDayCount,comparison:model.comparison,baseline:model.baseline});
-  const ranked=evidence.candidates.filter(c=>c.level>=2).sort((a,b)=>Number(b.context.contradiction)-Number(a.context.contradiction)||b.level-a.level||Math.min(b.A.count,b.B.count)-Math.min(a.A.count,a.B.count)||a.type.localeCompare(b.type)||a.id.localeCompare(b.id));
+  // A tie cannot support either directional sentence. Keep looking for a usable card.
+  const ranked=evidence.candidates.filter(c=>c.level>=2&&Number.isFinite(c.delta)&&Math.abs(c.delta)>1e-12).sort((a,b)=>Number(b.context.contradiction)-Number(a.context.contradiction)||b.level-a.level||Math.min(b.A.count,b.B.count)-Math.min(a.A.count,a.B.count)||a.type.localeCompare(b.type)||a.id.localeCompare(b.id));
   const link=ranked.find(c=>c.type!=='emotion');if(link)cards.push({type:'association',evidence:link});
   const leaders=leadingEmotionFrequencies(p.emotions.frequencies);
   if(leaders.length)cards.push({type:'emotion',leaders});
@@ -10968,16 +10975,120 @@ let _habitHasGoal=true;
 let _editHabitId=null;
 
 function habitDoneKey(habitId,dateKey){return habitId+'_'+dateKey;}
-
+function parseHabitLogKey(key){
+  if(typeof key!=='string')return null;
+  const i=key.lastIndexOf('_'),dateKey=key.slice(i+1);
+  if(i<1||!key.slice(0,i).trim()||!insightDateKey(dateKey))return null;
+  return {id:key.slice(0,i),dateKey};
+}
+function habitMarked(value){return value===1||value===true;}
+function readHabitIndex(snapshot){
+  const byDay=new Map();
+  for(const [key,value] of Object.entries(snapshot?.habitLog||{})){
+    if(!habitMarked(value))continue;
+    const mark=parseHabitLogKey(key);
+    if(!mark)continue;
+    if(!byDay.has(mark.dateKey))byDay.set(mark.dateKey,[]);
+    byDay.get(mark.dateKey).push(mark.id);
+  }
+  for(const ids of byDay.values())ids.sort();
+  return byDay;
+}
+function getHabitById(snapshot,id){
+  const matches=(snapshot?.habits||[]).filter(h=>h.id===id);
+  return matches.length===1?matches[0]:null;
+}
 function isHabitDone(habitId,dateKey){
-  return !!(S.habitLog||{})[habitDoneKey(habitId,dateKey)];
+  return habitMarked(S.habitLog?.[habitDoneKey(habitId,dateKey)]);
 }
 
-function setHabitDone(habitId,dateKey,val){
-  if(!S.habitLog)S.habitLog={};
-  if(val)S.habitLog[habitDoneKey(habitId,dateKey)]=1;
-  else delete S.habitLog[habitDoneKey(habitId,dateKey)];
-  save();
+// A legacy baseline has no known start. Keep the latest choice in the old fields.
+function habitGoalAt(h,dateKey){
+  const history=Array.isArray(h.goalHistory)?h.goalHistory:[];
+  const goal=history.findLast(g=>g&&(g.from===null||g.from<=dateKey))||history[0]||h;
+  return {freq:goal.freq,hasGoal:goal.hasGoal!==false};
+}
+function sameHabitGoal(a,b){
+  return a.hasGoal===b.hasGoal&&(!a.hasGoal||a.freq===b.freq);
+}
+function habitNextMonday(){return insightShiftDays(insightWeekStart(todayKey()),7);}
+function habitGoalLabel(goal){
+  return !goal.hasGoal?t('habit_no_goal'):goal.freq===7?t('habit_daily'):goal.freq+t('habit_times');
+}
+function habitGoalNote(goal){
+  const date=new Date(habitNextMonday()+'T12:00:00Z').toLocaleDateString(getLang()==='en'?'en-GB':'uk-UA',{timeZone:'UTC',day:'numeric',month:'long'});
+  return t('habit_from').replace('{date}',date)+' · '+habitGoalLabel(goal);
+}
+function habitRevision(previous){
+  return {rev:(Number.isSafeInteger(previous?.rev)?previous.rev:0)+1,updatedAt:Date.now()};
+}
+function habitLogKeysFor(id,log){
+  return Object.keys(log||{}).filter(key=>parseHabitLogKey(key)?.id===id);
+}
+// No UI changes until persist succeeds. edit73Commit flushes other drafts and rolls
+// back S on failure, so listeners keep only scalar IDs, never live definitions.
+function commitHabitChange(action,id,options={}){
+  if(_importBusy){showToast(t('import_busy'));return false;}
+  if(_storageBlocked||!_writeReady||_writeBlocked){
+    showToast(t(_storageBlocked?'storage_blocked':'tab_text'));return false;
+  }
+  const today=todayKey(),{dateKey,done,name,freq,hasGoal}=options;
+  const creating=action==='create',marking=action==='mark';
+  if(!['create','edit','mark','archive','restore','erase'].includes(action))return false;
+  if(typeof id!=='string'||!id.trim()||S.habitChanges?.deleted?.some(d=>d.id===id))return false;
+  const h=getHabitById(S,id);
+  if(creating){
+    if((S.habits||[]).some(x=>x.id===id))return false;
+  }else{
+    const requiresArchive=action==='restore'||action==='erase';
+    if(!h||(h.archived===true)!==requiresArchive)return false;
+  }
+  if(marking&&(!insightDateKey(dateKey)||dateKey>today||typeof done!=='boolean'||(options.visible&&dateKey!==activeDay)))return false;
+  if((creating||action==='edit')&&(!name?.trim()||!Number.isInteger(freq)||freq<1||freq>7||typeof hasGoal!=='boolean'))return false;
+  if(action==='erase'&&options.confirmed!==JSON.stringify([h,habitLogKeysFor(id,S.habitLog)]))return false;
+  if(!edit73Commit(()=>{
+    const changes=S.habitChanges??={version:1,marks:{},deleted:[]};
+    if(marking){
+      const key=habitDoneKey(id,dateKey);
+      S.habitLog??={};
+      if(done)S.habitLog[key]=1;
+      else delete S.habitLog[key];
+      changes.marks[key]={...habitRevision(changes.marks[key]),removed:!done};
+      return;
+    }
+    if(action==='erase'){
+      for(const log of [S.habitLog,changes.marks]){
+        for(const key of habitLogKeysFor(id,log))delete log[key];
+      }
+      S.habits=S.habits.filter(x=>x.id!==id);
+      changes.deleted.push({id,...habitRevision(h)});
+      return;
+    }
+    if(creating){
+      S.habits??=[];
+      S.habits.push({id,name:name.trim(),freq,hasGoal,createdOn:today,archived:false,
+        goalHistory:[{from:today,freq,hasGoal}],...habitRevision()});
+      return;
+    }
+    h.createdOn??=null;
+    h.goalHistory??=[{from:h.createdOn,freq:h.freq,hasGoal:h.hasGoal!==false}];
+    if(action==='edit'){
+      const current=habitGoalAt(h,today);
+      // Repeated edits before Monday replace the pending choice. Reverting cancels it.
+      h.goalHistory=h.goalHistory.filter(g=>g.from===null||g.from<=today);
+      if(!sameHabitGoal(current,{freq,hasGoal}))h.goalHistory.push({from:habitNextMonday(),freq,hasGoal});
+      Object.assign(h,{name:name.trim(),freq,hasGoal,archived:false});
+    }else{
+      h.archived=action==='archive';
+      (h.archiveHistory??=[]).push({on:today,archived:h.archived});
+    }
+    Object.assign(h,habitRevision(h));
+  }))return false;
+  refreshHabitViews({marking});
+  return true;
+}
+function setHabitDone(id,dateKey,done,visible=false){
+  return commitHabitChange('mark',id,{dateKey,done,visible});
 }
 
 function habitStreakCount(habitId){
@@ -10994,81 +11105,111 @@ function habitStreakCount(habitId){
 }
 
 function renderHabitsToday(){
-  const habits=S.habits||[];
+  const dateKey=activeDay;
+  const habits=(S.habits||[]).filter(h=>!h.archived||(dateKey<TODAY&&isHabitDone(h.id,dateKey)));
   const card=document.getElementById('habits-card');
   const list=document.getElementById('habit-list-today');
-  if(!habits.length){card.style.display='none';return;}
-  card.style.display='';
-  list.innerHTML='';
+  list.replaceChildren();
+  card.style.display=habits.length?'':'none';
   habits.forEach(h=>{
-    const done=isHabitDone(h.id,activeDay);
-    const streak=activeDay===TODAY?habitStreakCount(h.id):(isHabitDone(h.id,TODAY)?habitStreakCount(h.id):Math.max(habitStreakCount(h.id)-1,0));
+    const {id}=h,done=isHabitDone(id,dateKey);
+    const streak=dateKey===TODAY?habitStreakCount(id):0;
     const row=document.createElement('div');row.className='habit-row';
+    const label=h.archived?t('habit_archived'):habitGoalLabel(habitGoalAt(h,dateKey));
     row.innerHTML=`
-      <div class="habit-cb ${done?'checked':''}" data-hid="${esc(h.id)}"></div>
+      <div class="habit-cb ${done?'checked':''}" data-hid="${esc(id)}"></div>
       <div class="habit-info">
         <div class="habit-name">${esc(h.name)}</div>
-        <div class="habit-freq">${esc(h.freq===7?t('habit_daily'):h.freq+t('habit_times'))}</div>
+        <div class="habit-freq">${esc(label)}</div>
       </div>
       ${streak>1?`<div class="habit-streak">🔥${streak}</div>`:''}`;
-    row.style.cursor='pointer';
-    row.addEventListener('click',()=>{
-      const cb=row.querySelector('.habit-cb');
-      const nowDone=!cb.classList.contains('checked');
-      setHabitDone(h.id,activeDay,nowDone);
-      cb.classList.toggle('checked',nowDone);
-      const s=row.querySelector('.habit-streak');
-      if(nowDone&&habitStreakCount(h.id)>1){
-        if(s)s.textContent='🔥'+habitStreakCount(h.id);
-        else row.insertAdjacentHTML('beforeend',`<div class="habit-streak">🔥${habitStreakCount(h.id)}</div>`);
-      } else if(!nowDone && s){
-        s.remove();
-      }
-    });
+    if(!h.archived){
+      row.style.cursor='pointer';
+      row.addEventListener('click',()=>{
+        if(row.isConnected)setHabitDone(id,dateKey,!done,true);
+      });
+    }else row.setAttribute('aria-disabled','true');
     list.appendChild(row);
   });
+}
+
+function refreshHabitViews({reset=false,marking=false}={}){
+  if(reset){
+    closeHabitSheet();
+    document.querySelector('#habit-settings-list details')?.removeAttribute('open');
+    document.querySelector('#habits-card').classList.toggle('habits-collapsed',S.habitsCollapsed!==false);
+    document.querySelector('.habits-body').style.maxHeight=S.habitsCollapsed!==false?'0px':'none';
+    document.querySelector('.sh-body').style.maxHeight=S.shCollapsed!==false?'0px':'none';
+    document.querySelector('.sh-coll-btn').style.transform=S.shCollapsed!==false?'rotate(180deg)':'';
+  }
+  if(!marking)renderHabitSettings();
+  if(reset)return; // Import and wipe call renderToday and refresh all dependent pages.
+  renderHabitsToday();
+  renderStats();
+  if(document.querySelector('#page-notes.active')){renderCal();renderNotesList();}
+  if(document.querySelector('#page-dash.active'))renderDash();
+}
+
+async function confirmHabitErase(id){
+  const h=getHabitById(S,id);
+  if(!h?.archived)return;
+  const keys=habitLogKeysFor(id,S.habitLog);
+  const count=keys.filter(k=>habitMarked(S.habitLog[k])).length;
+  const confirmed=JSON.stringify([h,keys]);
+  const yes=await appConfirm({title:t('habit_erase_title'),
+    text:t('habit_erase_text').replace('{count}',count).replace('{name}',()=>h.name),
+    confirmLabel:t('habit_erase'),danger:true});
+  if(yes)commitHabitChange('erase',id,{confirmed});
 }
 
 function renderHabitSettings(){
-  const habits=S.habits||[];
+  const habits=S.habits||[],archive=habits.filter(h=>h.archived);
   const list=document.getElementById('habit-settings-list');
-  list.innerHTML='';
-  habits.forEach(h=>{
+  const open=!!list.querySelector('details[open]');
+  list.replaceChildren();
+  function addRow(h,parent){
+    const {id}=h,goal=habitGoalAt(h,todayKey()),next=habitGoalAt(h,habitNextMonday());
     const row=document.createElement('div');row.className='srow';
-    row.innerHTML=`<div><div class="srlbl">${esc(h.name)}</div><div class="srsub">${esc(h.freq===7?t('habit_daily'):h.freq+t('habit_times'))}</div></div>
-      <div style="display:flex;gap:var(--s2)">
-        <button class="icon-btn" data-edit="${esc(h.id)}" aria-label="edit"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
-        <button class="icon-btn" data-del="${esc(h.id)}" aria-label="del" style="color:var(--err)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg></button>
-      </div>`;
-    row.querySelector('[data-del]').addEventListener('click',(e)=>{e.stopPropagation();
-      const btn=e.currentTarget;
-      const now=Date.now();
-      if(btn.dataset.delArmed==='1' && now-Number(btn.dataset.delTs||0) < 1800){
-        S.habits = S.habits.filter(x=>x.id!==h.id);
-        if(S.habitLog){ Object.keys(S.habitLog).forEach(k=>{ if(k.startsWith(h.id+'_')) delete S.habitLog[k]; }); }
-        save();renderHabitSettings();renderHabitsToday();
-        return;
-      }
-      btn.dataset.delArmed='1';
-      btn.dataset.delTs=String(now);
-      const oldHtml=btn.innerHTML;
-      btn.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>';
-      btn.style.color='var(--err)';
-      btn.title = getLang()==='en' ? 'Click again to delete' : 'Натисни ще раз, щоб видалити';
-      setTimeout(()=>{
-        if(btn.dataset.delArmed==='1'){
-          btn.dataset.delArmed='';
-          btn.dataset.delTs='';
-          btn.title='del';
-        }
-      },1800);
-    });
-    row.querySelector('[data-edit]').addEventListener('click',(e)=>{e.stopPropagation();openHabitSheet(h);});
-    list.appendChild(row);
-  });
+    row.innerHTML=`<div class="habit-info"><div class="srlbl">${esc(h.name)}</div>
+      <div class="srsub">${esc(habitGoalLabel(goal))}</div>
+      ${!h.archived&&!sameHabitGoal(goal,next)?`<div class="srsub">${esc(habitGoalNote(next))}</div>`:''}</div>`;
+    function button(action,label,svg,handler){
+      const b=document.createElement('button');
+      b.type='button';b.className='icon-btn';b.dataset[action]=id;
+      b.title=label;b.setAttribute('aria-label',label+' · '+h.name);
+      b.innerHTML=`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${svg}</svg>`;
+      b.addEventListener('click',handler);row.appendChild(b);
+    }
+    if(h.archived){
+      button('restore',t('habit_restore'),'<path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/>',()=>commitHabitChange('restore',id));
+      button('del',t('habit_erase'),'<path d="M3 6h18M9 6V3h6v3m-10 0 1 15h12l1-15M10 10v7m4-7v7"/>',()=>confirmHabitErase(id));
+    }else{
+      button('edit',t('edit_item'),'<path d="M12 4H4v16h16v-8M17 3l4 4-10 10H7v-4z"/>',()=>openHabitSheet(id));
+      button('archive',t('habit_archive'),'<path d="M3 4h18v4H3zM5 8v12h14V8M10 12h4"/>',()=>commitHabitChange('archive',id));
+    }
+    parent.appendChild(row);
+  }
+  habits.filter(h=>!h.archived).forEach(h=>addRow(h,list));
+  if(!archive.length)return;
+  const details=document.createElement('details'),summary=document.createElement('summary');
+  summary.textContent=t('habit_archive_title')+' ('+archive.length+')';
+  details.open=open;details.appendChild(summary);
+  archive.forEach(h=>addRow(h,details));
+  list.appendChild(details);
 }
 
-function openHabitSheet(habit=null){
+function updateHabitGoalNote(){
+  const note=document.getElementById('habit-goal-note');
+  const h=_editHabitId===null?null:getHabitById(S,_editHabitId);
+  const selected={freq:_habitFreq,hasGoal:_habitHasGoal};
+  note.hidden=!h||sameHabitGoal(habitGoalAt(h,todayKey()),selected);
+  note.textContent=note.hidden?'':habitGoalNote(selected);
+}
+
+function openHabitSheet(id=null){
+  const habit=id===null?null:getHabitById(S,id);
+  if(id!==null&&(!habit||habit.archived))return;
+  document.getElementById('habit-name-input').placeholder=t('habit_name_ph');
   window.safePlaceUI?.remember('habit-sheet');
   _editHabitId=habit?habit.id:null;
   _habitFreq=habit?habit.freq:7;
@@ -11082,12 +11223,16 @@ function openHabitSheet(habit=null){
   tog.classList.toggle('on',_habitHasGoal);
   tog.setAttribute('aria-checked',_habitHasGoal);
   document.getElementById('habit-freq-wrap').style.display=_habitHasGoal?'':'none';
+  updateHabitGoalNote();
   document.getElementById('habit-ov').classList.add('open');
   document.getElementById('habit-sheet').classList.add('open');
   document.getElementById('habit-name-input').focus({preventScroll:true});
 }
 
 function closeHabitSheet(){
+  _editHabitId=null;
+  document.getElementById('habit-name-input').value='';
+  updateHabitGoalNote();
   document.getElementById('habit-ov').classList.remove('open');
   document.getElementById('habit-sheet').classList.remove('open');
 }
@@ -11096,6 +11241,7 @@ document.getElementById('habit-ov').addEventListener('click',closeHabitSheet);
 
 document.getElementById('habit-goal-tog').addEventListener('click',function(){
   _habitHasGoal=!_habitHasGoal;
+  updateHabitGoalNote();
   this.classList.toggle('on',_habitHasGoal);
   this.setAttribute('aria-checked',_habitHasGoal);
   document.getElementById('habit-freq-wrap').style.display=_habitHasGoal?'':'none';
@@ -11104,6 +11250,7 @@ document.getElementById('habit-goal-tog').addEventListener('click',function(){
 document.querySelectorAll('#freq-btns .elvl').forEach(b=>{
   b.addEventListener('click',()=>{
     _habitFreq=parseInt(b.dataset.f);
+    updateHabitGoalNote();
     document.querySelectorAll('#freq-btns .elvl').forEach(x=>x.className='elvl');
     b.className='elvl sel-pos';
   });
@@ -11114,14 +11261,9 @@ document.getElementById('habit-add-btn').addEventListener('click',()=>openHabitS
 document.getElementById('habit-save-btn').addEventListener('click',()=>{
   const name=document.getElementById('habit-name-input').value.trim();
   if(!name)return;
-  if(!S.habits)S.habits=[];
-  if(_editHabitId){
-    const h=S.habits.find(x=>x.id===_editHabitId);
-    if(h){h.name=name;h.freq=_habitFreq;h.hasGoal=_habitHasGoal;}
-  } else {
-    S.habits.push({id:'h_'+Date.now(),name,freq:_habitFreq,hasGoal:_habitHasGoal});
-  }
-  save();closeHabitSheet();renderHabitSettings();renderHabitsToday();
+  const action=_editHabitId===null?'create':'edit';
+  const id=_editHabitId??crypto.randomUUID();
+  if(commitHabitChange(action,id,{name,freq:_habitFreq,hasGoal:_habitHasGoal}))closeHabitSheet();
 });
 
 // Habit dashboard widget
@@ -11175,7 +11317,9 @@ function renderHabitDash(container){
     const wdShort=getLang()==='en' ? ['Su','Mo','Tu','We','Th','Fr','Sa'] : ['Нд','Пн','Вт','Ср','Чт','Пт','Сб'];
     habits.forEach(h=>{
       const doneDays=days.filter(k=>isHabitDone(h.id,k)).length;
-      const flexible=h.hasGoal===false;
+      if(h.archived&&!doneDays)return;
+      const goal=habitGoalAt(h,todayKey());
+      const flexible=h.archived||!goal.hasGoal;
       const dots=days.map((k,i)=>{
         const d=new Date(now);d.setDate(d.getDate()-(6-i));
         const done=isHabitDone(h.id,k);
@@ -11190,7 +11334,7 @@ function renderHabitDash(container){
           <div class="habit-week-dots">${dots}</div>
         </div></div>`;
       } else {
-        const target=Math.min(h.freq,7);
+        const target=Math.min(goal.freq,7);
         const pct=Math.round(doneDays/target*100);
         const color=pct>=100?'var(--suc)':pct>=50?'var(--gold)':'var(--err)';
         html+=`<div class="hbar-row"><div class="hbar-info" style="flex:1;min-width:0">
@@ -11219,6 +11363,7 @@ function renderHabitDash(container){
     const totalDays=days.length;
     habits.forEach(h=>{
       const done=days.filter(k=>isHabitDone(h.id,k)).length;
+      if(h.archived&&!done)return;
       const pct=totalDays>0?Math.round(done/totalDays*100):0;
       const color=pct>=70?'var(--suc)':pct>=40?'var(--gold)':'var(--err)';
       html+=`<div class="hbar-row"><div class="hbar-info" style="flex:1;min-width:0">
@@ -11231,6 +11376,7 @@ function renderHabitDash(container){
     });
   }
 
+  if(!html.includes('hbar-row'))html+='<div class="srsub">'+esc(t('habit_no_marks'))+'</div>';
   container.innerHTML=html;
   container.querySelectorAll('[data-hp]').forEach(t=>{
     t.addEventListener('click',()=>{container._habitPeriod=t.dataset.hp;renderHabitDash(container);});
@@ -11356,9 +11502,10 @@ async function buildPeriodExportObj(fromKey,toKey){
   });
   const habitLog={};
   for(const [key,value] of Object.entries(S.habitLog||{})){
-    if(key.length>11&&key.at(-11)==='_'&&inRange(key.slice(-10))){
+    const mark=parseHabitLogKey(key);
+    if(mark&&inRange(mark.dateKey)){
       habitLog[key]=value;
-      habitIds.add(key.slice(0,-11));
+      habitIds.add(mark.id);
     }
   }
   const ideaIds=new Set();
@@ -11387,7 +11534,7 @@ async function buildPeriodExportObj(fromKey,toKey){
     // Generated monthly and annual summaries can quote previous periods.
     rollups:{},
     settings:{customStatuses:(S.settings?.customStatuses||[]).filter(status=>statusIds.has(status.id))},
-    habits:(S.habits||[]).filter(habit=>habitIds.has(habit.id)),
+    habits:(S.habits||[]).filter(habit=>habitIds.has(habit.id)).map(h=>({id:h.id,name:h.name,...habitGoalAt(h,toKey)})),
     habitLog,
     _periodExport:true,
     _periodFrom:fromKey,
@@ -11976,6 +12123,7 @@ document.getElementById('import-file').addEventListener('change',async e=>{
       imp=JSON.parse(await zip.files[names[0]].async('string'));
     }else imp=JSON.parse(await f.text());
     const res=await safeImportJournal(imp,zip,false,true);
+    refreshHabitViews({reset:true});
     renderToday();renderCal();renderNotesList();renderStats();
     if(typeof renderDash==='function')renderDash();
     await showImportSummary(getLang()==='en',res,res);
@@ -12225,6 +12373,7 @@ function renderAfterWipe(){
   try{
     refreshGeminiSettingsUi();
     activeDay=TODAY;
+    refreshHabitViews({reset:true});
     renderToday();
     if(typeof updateDayNavBtns==='function')updateDayNavBtns();
     renderStats();
@@ -13568,7 +13717,7 @@ function readMemoryDay(snapshot,dateKey){
     ideas.push(value);ideaDepths.push(0);
   });
   const statusDef=getStatusDefinition(profile.status.id,snapshot);
-  return copy({dateKey,profile,entries,emotions:list(d.emotions),statusNote:readStatusNote(d),gratitude:list(d.gratitude),events:list(d.events),ideas,ideaDepths,media:list(d.media),photoIds:list(d.photoIds),photos:list(d.photos),habits:profile.habits.markedIds.map(id=>{const h=list(snapshot.habits).find(x=>x.id===id);return{id,name:h?.name||id,freq:h?.freq||null};}),statusDef});
+  return copy({dateKey,profile,entries,emotions:list(d.emotions),statusNote:readStatusNote(d),gratitude:list(d.gratitude),events:list(d.events),ideas,ideaDepths,media:list(d.media),photoIds:list(d.photoIds),photos:list(d.photos),habits:profile.habits.markedIds.map(id=>{const h=getHabitById(snapshot,id),goal=h&&habitGoalAt(h,dateKey);return{id,name:h?.name||id,freq:goal?.hasGoal?goal.freq:null};}),statusDef});
 }
 function hasMemoryContent(snapshot,key){return readInsightDay(snapshot,key,key).flags.hasSubmittedData;}
 function getMemoryTargets(snapshot,anchor){return ['month','year'].map(kind=>({kind,dateKey:getExactMemoryDate(anchor,kind)})).filter(x=>x.dateKey&&hasMemoryContent(snapshot,x.dateKey));}
@@ -14015,11 +14164,11 @@ window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!_dlgCtl)closeIdeaDet
       const body = hc.querySelector('.habits-body');
       if(typeof S.habitsCollapsed!=='boolean') S.habitsCollapsed = true;
       if(S.habitsCollapsed){ hc.classList.add('habits-collapsed'); body.style.maxHeight='0px'; }
-      else { body.style.maxHeight='2000px'; }
+      else { body.style.maxHeight='none'; }
       hc.querySelector('.habits-ch').addEventListener('click', ()=>{
         const c = hc.classList.toggle('habits-collapsed');
         S.habitsCollapsed = c;
-        body.style.maxHeight = c ? '0px' : (body.scrollHeight+300)+'px';
+        _setCollapse(body,c);
         save();
       });
     })();
@@ -14049,7 +14198,7 @@ window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!_dlgCtl)closeIdeaDet
       if(S.shCollapsed){ body.style.maxHeight='0px'; btn.style.transform='rotate(180deg)'; }
       grp.querySelector('.sh-ch').addEventListener('click', ()=>{
         S.shCollapsed = !S.shCollapsed;
-        body.style.maxHeight = S.shCollapsed ? '0px' : (body.scrollHeight+300)+'px';
+        _setCollapse(body,S.shCollapsed);
         btn.style.transform = S.shCollapsed ? 'rotate(180deg)' : '';
         save();
       });
@@ -15425,6 +15574,8 @@ function checkDayRollover(){
   if(activeDay===old){stopVoicePlayback();activeDay=TODAY;}       // only follow if the user was looking at "today"
   try{
     renderToday();
+    renderHabitSettings();
+    updateHabitGoalNote();
     if(typeof updateDayNavBtns==='function')updateDayNavBtns();
     renderStats();
     if(typeof renderCal==='function')renderCal();

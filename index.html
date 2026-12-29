@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <!--
-  ЩОДЕННИК · ВЕРСІЯ 80.1.1
-  Файл: 80.1.1_habits.html
+  ЩОДЕННИК · ВЕРСІЯ 80.2
+  Файл: 80.2_habits.html
+  Зміни 80.2 — Звички в календарі, пошуку та спогадах. Узгоджені підрахунки й серії за датою.
   Зміни 80.1.1 — Ціль діє одразу, тижневі відмітки показано крапками у кольорах теми.
   Зміни 80.1 — Habits & Hobbies. Перевірка копій, відмітки за період і вибір при конфліктах імпорту.
   Зміни 80.0 — Habits & Hobbies. Надійний запис, архів, історія цілей і точне видалення.
@@ -604,7 +605,7 @@ if(remBtn)remBtn.addEventListener('click',()=>{requirePinVerification(()=>{const
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Щоденник">
-<title>Safe Place · 80.1.1</title>
+<title>Safe Place · 80.2</title>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="rgb(250 249 245)">
 <link rel="apple-touch-icon" href="/icon-192.png">
@@ -1285,8 +1286,6 @@ a,button,[role=button]{transition:color var(--tr),background var(--tr),border-co
 .hbar-row{display:flex;align-items:center;gap:var(--s2);margin-bottom:var(--s2)}
 .hbar-icon{font-size:1.1rem;flex-shrink:0;width:24px;text-align:center}
 .hbar-name{font-size:var(--xs);color:var(--tx);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hbar-track{flex:2;height:8px;background:var(--off);border-radius:var(--rf);overflow:hidden}
-.hbar-fill{height:100%;border-radius:var(--rf);transition:width .4s ease}
 .hbar-pct{font-size:10px;color:var(--txm);flex-shrink:0;width:32px;text-align:right}
 .habit-week-head,.habit-week-row{display:grid;grid-template-columns:minmax(0,1fr) repeat(7,minmax(14px,1.35rem));align-items:center;text-align:center}
 .habit-week-head{font-size:10px;color:var(--txm);margin:var(--s3) 0 var(--s1)}
@@ -1297,6 +1296,7 @@ a,button,[role=button]{transition:color var(--tr),background var(--tr),border-co
 .habit-week-row .hbar-name{white-space:normal;overflow-wrap:anywhere}
 .habit-week-count .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .habit-week-count{font-size:11px;color:var(--txm);margin-top:2px}
+.habit-total-row .habit-week-count{flex-shrink:0}
 .hwdot{width:9px;height:9px;border-radius:50%;justify-self:center;background:var(--bdr)}
 .hwdot.done{background:var(--pri)}
 .hwdot.future{background:transparent;border:1px solid var(--bdr);opacity:.55}
@@ -2683,7 +2683,7 @@ import_cleanup:"Імпорт не збережено. Не вдалося при
   btn_back:'\u2190 Назад',btn_next:'Далі \u2192',btn_close:'\u2715 Закрити',
   no_data:'н/д',lbl_today:'Сьогодні',lbl_yesterday:'Вчора',
   today_note_ph:'Як пройшов день...',today_rec_ph:'Назва...',
-  settings_lang:'Мова',settings_show_ai:'✨ AI-функції',voice_finish_before_hiding:'Спершу надішли або скасуй незавершений запис.',settings_footer_local:'Записи зберігаються локально · Версія 80.1.1',settings_theme:'🌙 Темна тема',settings_show_streak:'🔥 Показувати стрік',settings_show_voice:'🎙️ Голосові повідомлення',
+  settings_lang:'Мова',settings_show_ai:'✨ AI-функції',voice_finish_before_hiding:'Спершу надішли або скасуй незавершений запис.',settings_footer_local:'Записи зберігаються локально · Версія 80.2',settings_theme:'🌙 Темна тема',settings_show_streak:'🔥 Показувати стрік',settings_show_voice:'🎙️ Голосові повідомлення',
       notes_empty:'Поки немає ідей',notesViewCal:'📅 Календар',notesViewList:'📋 Список',
   lbl_status_day:'📍 Статус дня',lbl_events:'📅 Події дня',lbl_note:'📝 Опис дня',
   lbl_ideas:'💡 Ідеї',lbl_emotions:'😘 Емоційний стан',lbl_habits:'✅ Звички & Хобі',
@@ -2702,11 +2702,12 @@ import_cleanup:"Імпорт не збережено. Не вдалося при
   editing_label:'✏️ Редагуєш:',back_today:'← Сьогодні',
   streak_current:'Поточний',streak_record:'Рекорд',streak_start:'Початок стріку',streak_total:'Всього днів',
   btn_save_cs:'✓ Зберегти',btn_cancel_cs:'✗ Скасувати',
+  habit_target:'ціль',habit_days_of:' з {target} днів',
   habit_unnamed:'Звичка без назви',habit_missing:'Збережено відмітки без назви заняття',
   habit_no_marks:'За цей період немає відміток',habit_no_goal:'Без цілі',habit_from:'З {date}',habit_name_ph:'Назва, наприклад 🏋️ Тренування',
   habit_archive:'В архів',habit_archived:'В архіві',habit_archive_title:'Архів',habit_restore:'Повернути',habit_erase:'Видалити назавжди',
   habit_erase_title:'Видалити назавжди?',habit_erase_text:'«{name}» і всі відмітки буде видалено. Днів із відмітками — {count}. Скасувати цю дію неможливо.',
-  habit_daily:'Щодня',habit_goal_weekly:'З ціллю на тиждень',habit_times_week:'Скільки разів на тиждень?',habit_edit_title:'Редагувати звичку',habit_new_title:'Нова звичка',habit_save:'Зберегти',settings_cover_btn:'🖼️ Обрати обкладинку',settings_cover_remove:'🗑️ Видалити обкладинку',settings_group_export:'📤 Експорт',settings_group_import:'📥 Імпорт записів',settings_group_danger:'Видалення даних',ai_history:'Історичні AI-підсумки',settings_export:'📤 Експорт всього щоденника',settings_export_period_lbl:'📆 Період',settings_export_period_btn:'📤 Експортувати цей період',settings_import:'📥 Імпорт записів',settings_export_voice:'🎙️ Експорт голосових',settings_import_voice:'📥 Імпорт голосових',settings_clear:'🗑️ Очистити всі дані',settings_gemini_sub:'AI працює через Google Gemini: текст надсилається лише після підтвердження. Потрібен інтернет.',settings_gemini_link:'Отримати ключ',settings_gemini_save:'Зберегти ключ',settings_footer:'Записи зберігаються локально · AI використовує зовнішній сервіс · Версія 80.1.1',habit_daily:'Щодня',habit_times:'× на тиждень',
+  habit_daily:'Щодня',habit_goal_weekly:'З ціллю на тиждень',habit_times_week:'Скільки разів на тиждень?',habit_edit_title:'Редагувати звичку',habit_new_title:'Нова звичка',habit_save:'Зберегти',settings_cover_btn:'🖼️ Обрати обкладинку',settings_cover_remove:'🗑️ Видалити обкладинку',settings_group_export:'📤 Експорт',settings_group_import:'📥 Імпорт записів',settings_group_danger:'Видалення даних',ai_history:'Історичні AI-підсумки',settings_export:'📤 Експорт всього щоденника',settings_export_period_lbl:'📆 Період',settings_export_period_btn:'📤 Експортувати цей період',settings_import:'📥 Імпорт записів',settings_export_voice:'🎙️ Експорт голосових',settings_import_voice:'📥 Імпорт голосових',settings_clear:'🗑️ Очистити всі дані',settings_gemini_sub:'AI працює через Google Gemini: текст надсилається лише після підтвердження. Потрібен інтернет.',settings_gemini_link:'Отримати ключ',settings_gemini_save:'Зберегти ключ',settings_footer:'Записи зберігаються локально · AI використовує зовнішній сервіс · Версія 80.2',habit_daily:'Щодня',habit_times:'× на тиждень',
   em_modal_title:'Додати свою емоцію',em_example_ph:'Наприклад: натхненний 🚀',
   em_type_lbl:'Група емоції',
   em_pos:'Позитивна',em_neu:'Нейтральна',em_neg:'Негативна',
@@ -2829,7 +2830,7 @@ import_cleanup:"Import was not saved. New unlinked media could not be removed an
   btn_back:'\u2190 Back',btn_next:'Next \u2192',btn_close:'\u2715 Close',
   no_data:'n/a',lbl_today:'Today',lbl_yesterday:'Yesterday',
   today_note_ph:'How was your day...',today_rec_ph:'Name...',
-  settings_lang:'Language',settings_show_ai:'✨ AI features',voice_finish_before_hiding:'Send or cancel the unfinished recording first.',settings_footer_local:'Entries stored locally · Version 80.1.1',settings_theme:'🌙 Dark theme',settings_show_streak:'🔥 Show streak',settings_show_voice:'🎙️ Voice messages',
+  settings_lang:'Language',settings_show_ai:'✨ AI features',voice_finish_before_hiding:'Send or cancel the unfinished recording first.',settings_footer_local:'Entries stored locally · Version 80.2',settings_theme:'🌙 Dark theme',settings_show_streak:'🔥 Show streak',settings_show_voice:'🎙️ Voice messages',
       notes_empty:'No ideas yet',notesViewCal:'📅 Calendar',notesViewList:'📋 List',
   lbl_status_day:'📍 Day status',lbl_events:'📅 Day events',lbl_note:'📝 Day note',
   lbl_ideas:'💡 Ideas',lbl_emotions:'😘 Emotional state',lbl_habits:'✅ Habits & Hobbies',
@@ -2848,11 +2849,12 @@ import_cleanup:"Import was not saved. New unlinked media could not be removed an
   editing_label:'✏️ Editing:',back_today:'← Today',
   streak_current:'Current',streak_record:'Record',streak_start:'Streak start',streak_total:'Total days',
   btn_save_cs:'✓ Save',btn_cancel_cs:'✗ Cancel',
+  habit_target:'goal',habit_days_of:' of {target} days',
   habit_unnamed:'Unnamed habit',habit_missing:'Marks without a habit name were kept',
   habit_no_marks:'No marks in this period',habit_no_goal:'No goal',habit_from:'From {date}',habit_name_ph:'Name, e.g. 🏋️ Workout',
   habit_archive:'Archive',habit_archived:'Archived',habit_archive_title:'Archive',habit_restore:'Restore',habit_erase:'Delete permanently',
   habit_erase_title:'Delete permanently?',habit_erase_text:'“{name}” and all its marks will be deleted. Days marked — {count}. This cannot be undone.',
-  habit_daily:'Daily',habit_goal_weekly:'Weekly goal',habit_times_week:'How many times per week?',habit_edit_title:'Edit habit',habit_new_title:'New habit',habit_save:'Save',settings_cover_btn:'🖼️ Choose cover',settings_cover_remove:'🗑️ Remove cover',settings_group_export:'📤 Export',settings_group_import:'📥 Import',settings_group_danger:'Delete data',ai_history:'Historical AI summaries',settings_export:'📤 Export entire journal',settings_export_period_lbl:'📆 Period',settings_export_period_btn:'📤 Export this period',settings_import:'📥 Import entries',settings_export_voice:'🎙️ Export voice notes',settings_import_voice:'📥 Import voice notes',settings_clear:'🗑️ Clear all data',settings_gemini_sub:'AI uses Google Gemini: text is sent only after confirmation. Internet required.',settings_gemini_link:'Get API key',settings_gemini_save:'Save key',settings_footer:'Entries stored locally · AI uses an external service · Version 80.1.1',habit_daily:'Daily',habit_times:'× per week',
+  habit_daily:'Daily',habit_goal_weekly:'Weekly goal',habit_times_week:'How many times per week?',habit_edit_title:'Edit habit',habit_new_title:'New habit',habit_save:'Save',settings_cover_btn:'🖼️ Choose cover',settings_cover_remove:'🗑️ Remove cover',settings_group_export:'📤 Export',settings_group_import:'📥 Import',settings_group_danger:'Delete data',ai_history:'Historical AI summaries',settings_export:'📤 Export entire journal',settings_export_period_lbl:'📆 Period',settings_export_period_btn:'📤 Export this period',settings_import:'📥 Import entries',settings_export_voice:'🎙️ Export voice notes',settings_import_voice:'📥 Import voice notes',settings_clear:'🗑️ Clear all data',settings_gemini_sub:'AI uses Google Gemini: text is sent only after confirmation. Internet required.',settings_gemini_link:'Get API key',settings_gemini_save:'Save key',settings_footer:'Entries stored locally · AI uses an external service · Version 80.2',habit_daily:'Daily',habit_times:'× per week',
   em_modal_title:'Add custom emotion',em_example_ph:'E.g.: inspired 🚀',
   em_type_lbl:'Emotion group',
   em_pos:'Positive',em_neu:'Neutral',em_neg:'Negative',
@@ -3853,7 +3855,7 @@ let aiPrivacyPurge=false;
 function aiSources(summaryDate=undefined){
   const scopedDay=typeof summaryDate==='string';
   const byDate=scopedDay?null:ideaTextsByDate(S);
-  const dates=scopedDay?[summaryDate]:journalDates(S,byDate);
+  const dates=scopedDay?[summaryDate]:journalDates(S,byDate,null);
   const days={};
   for(const key of dates){
     const d=S.days[key]||{}, entries=(d.summaryEntries||[]).map(e=>({
@@ -7739,7 +7741,7 @@ function _voiceMime(){
 // ═══ UNIFIED DIALOGS & ERRORS ═══
 // One window (same look as the info slider, no picture) for errors, warnings, summaries and confirmations.
 // All text goes in via textContent, never as HTML.
-const APP_VERSION='80.1.1';
+const APP_VERSION='80.2';
 const _errLog=[];
 function _redact(s){
   return String(s==null?'':s).replace(/([?&]key=)[^&\s"']+/gi,'$1***').replace(/AIza[0-9A-Za-z_\-]{20,}/g,'AIza***');
@@ -8582,7 +8584,8 @@ function countDayVoiceEntries(d){
   return (d?.summaryEntries||[]).filter(entry=>entry?.type==='voice'&&entry.audioId).length;
 }
 
-function hasRealContent(k,hasIdeas,snapshot=S){
+function hasRealContent(k,hasIdeas,snapshot=S,habitIndex=readHabitIndex(snapshot)){
+  if(habitIndex.has(k))return true;
   if(hasIdeas??(dayIdeaNodes(k,snapshot).length>0))return true;
   const d=snapshot.days[k];
   if(!d)return false;
@@ -8598,15 +8601,16 @@ function hasRealContent(k,hasIdeas,snapshot=S){
     (d.status&&d.status.trim())
   );
 }
-function calcStreakStats(){
+function calcStreakStats(habitIndex=readHabitIndex(S)){
   const nowKey=todayKey();
   const ideaDates=ideaTextsByDate(S);
+  const filled=k=>hasRealContent(k,ideaDates.has(k),S,habitIndex);
   let current=0,startDate=null;
   for(let i=0;i<365;i++){
     const k=addDaysKey(nowKey,-i);
-    if(hasRealContent(k,ideaDates.has(k))){current++;startDate=k;}else if(i>0)break;
+    if(filled(k)){current++;startDate=k;}else if(i>0)break;
   }
-  const allKeys=journalDates(S,ideaDates).filter(k=>hasRealContent(k,ideaDates.has(k)));
+  const allKeys=journalDates(S,ideaDates,habitIndex).filter(k=>k<=nowKey&&insightDateKey(k)&&filled(k));
   let best=0,cur=0,prev=0;
   allKeys.forEach(k=>{
     const d=Date.UTC(+k.slice(0,4),+k.slice(5,7)-1,+k.slice(8,10));
@@ -8640,7 +8644,7 @@ function prepareStreak(){
   return {streak,milestone,changed:previous!==next};
 }
 
-function renderStats(prepared){
+function renderStats(prepared,{celebrate}={}){
   applyStreakVisibility();
   const {streak,milestone,changed}=prepared||prepareStreak();
   const badge=document.getElementById('streak-count').parentElement;
@@ -8662,7 +8666,8 @@ function renderStats(prepared){
   else badge.classList.add('streak-s');
 
   if(changed&&!prepared)save();
-  if(changed&&milestone){
+  // Only an explicit check-in can celebrate a milestone introduced by habit-only dates.
+  if(changed&&milestone&&(celebrate??calcStreakStats(new Map()).current===streak)){
     const msgs={
       3:'🔥 3 дні! Вогонь запалився!',
       7:'💥 Тиждень! Ти вибухаєш!',
@@ -9086,6 +9091,7 @@ function buildMoodChart(container){
 async function renderDash(){
   captureIdeaBankDrafts();
   const cont=document.getElementById('dash-content');
+  const previousHabits=cont.querySelector('#habit-dash-inner');
   cont.innerHTML='';
   if(!S.dashCollapsed||typeof S.dashCollapsed!=='object'||Array.isArray(S.dashCollapsed))S.dashCollapsed={};
   ['mood','habits','insights','ibank','timeline','recs'].forEach(key=>{if(typeof S.dashCollapsed[key]!=='boolean')S.dashCollapsed[key]=true;});
@@ -9213,7 +9219,11 @@ async function renderDash(){
   const hCard=document.createElement('div');hCard.className='card';
   hCard.innerHTML='<div class="ch mood-ch" style="display:flex;align-items:center;justify-content:space-between"><span class="clabel">'+t('lbl_habits')+'</span><div class="mood-coll-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 15l-6-6-6 6"/></svg></div></div><div class="mood-body"><div class="cb" id="habit-dash-inner"></div></div>';
   cont.appendChild(hCard);
-  renderHabitDash(hCard.querySelector('#habit-dash-inner'));
+  const habitContainer=hCard.querySelector('#habit-dash-inner');
+  if(previousHabits){
+    for(const key of ['_habitPeriod','_habitMonthOffset','_habitYearOffset'])habitContainer[key]=previousHabits[key];
+  }
+  renderHabitDash(habitContainer);
   (function(){
     if(!S.dashCollapsed)S.dashCollapsed={};
     const body=hCard.querySelector('.mood-body');
@@ -9982,10 +9992,13 @@ function renderNotesContent(){
   const searchTag=isCompleteTag(searchQuery)?toCanonicalTag(searchQuery):null;
   const ideasByDay=ideaTextsByDate(S);
   const excerpts=new Map();
-  const allDays=journalDates(S,ideasByDay).reverse().filter(k=>{
-    if(!hasRealContent(k,ideasByDay.has(k)))return false;
+  const habitIndex=readHabitIndex(S),today=todayKey();
+  const habitNamesById=new Map((S.habits||[]).map(h=>[h.id,h.name]));
+  const namesFor=k=>habitDayNames(habitNamesById,habitIndex.get(k));
+  const allDays=journalDates(S,ideasByDay,habitIndex).reverse().filter(k=>{
+    if(k>today||!hasRealContent(k,ideasByDay.has(k),S,habitIndex))return false;
     const d=S.days[k]||{};
-    const text=[d.summary||'',getStatusDefinition(d.status)?.label||'',readStatusNote(d),readDayEvents(d).map(e=>e.text).join(' '),(ideasByDay.get(k)||[]).join(' '),(d.emotions||[]).map(e=>emotionLabel(e.id)).join(' '),(d.media||[]).map(m=>m.name+' '+(m.note||'')).join(' '),(d.gratitude||[]).filter(x=>x&&x.trim()).join(' '),(d.photoIds||[]).length?('photos '+(d.photoIds||[]).length):''].join(' ').toLowerCase();
+    const text=[d.summary||'',getStatusDefinition(d.status)?.label||'',readStatusNote(d),readDayEvents(d).map(e=>e.text).join(' '),(ideasByDay.get(k)||[]).join(' '),(d.emotions||[]).map(e=>emotionLabel(e.id)).join(' '),(d.media||[]).map(m=>m.name+' '+(m.note||'')).join(' '),(d.gratitude||[]).filter(x=>x&&x.trim()).join(' '),(d.photoIds||[]).length?('photos '+(d.photoIds||[]).length):'',...namesFor(k)].join(' ').toLowerCase();
     if(searchQuery&&!searchTag){
       const excerpt=findEmotionCommentExcerpt(d.emotions||[],searchQuery);
       if(excerpt)excerpts.set(k,excerpt);
@@ -10014,6 +10027,8 @@ function renderNotesContent(){
     const icons=[d.dayRating?'⭐':'',(d.emotions&&d.emotions.length)?'😘':'',(d.summary&&d.summary.trim())?'📝':'',voiceCount?'🎙️':'',(d.media&&d.media.length)?'🎬':'',((ideasByDay.get(k)||[]).length)?'💡':'',(d.events&&d.events.length)?'📅':'',(d.photoIds&&d.photoIds.length)?'📷':''].filter(Boolean).join(' ');
     const sd=getStatusDefinition(d.status);const si=sd?esc(sd.icon+' '+sd.label):'';
     let b='';
+    const marked=namesFor(k);
+    if(marked.length)b+=`<div class="nsm"><div class="nsml">${esc(t('lbl_habits'))}</div><div class="nsmb">${marked.map(name=>'✓ '+esc(name)).join('<br>')}</div></div>`;
     if(voiceCount)b+=`<div class="nsm">🎙️ ${esc(t('day_voice_entries'))} · ${voiceCount}</div>`;
     if(readStatusNote(d))b+='<div class="nsm">'+esc(readStatusNote(d))+'</div>';
     if(d.dayRating){const _ca=calcDayRating(d);const _cntA=(d.dayRatings||[]).length;const _da=_cntA>1?_ca.toFixed(1):d.dayRating;b+='<div class="nsm"><span>⭐ '+_da+'/10'+(_cntA>1?' ('+_cntA+')':'')+' </span></div>';}
@@ -11105,14 +11120,15 @@ function summaryIdeaTextsByDate(snapshot){
   return ideaTextsByDate(snapshot,node=>!node.detachedFromParent);
 }
 
-function journalDates(snapshot,byDate=ideaTextsByDate(snapshot)){
-  return [...new Set([...Object.keys(snapshot.days||{}),...byDate.keys()])].sort();
+function journalDates(snapshot,byDate=ideaTextsByDate(snapshot),habitIndex=readHabitIndex(snapshot)){
+  return [...new Set([...Object.keys(snapshot.days||{}),...byDate.keys(),...(habitIndex?.keys()||[])])].sort();
 }
 
 function journalDayStats(snapshot){
-  const byDate=ideaTextsByDate(snapshot),dates=journalDates(snapshot,byDate);
-  const total=dates.length?daysBetweenKeys(dates[0],TODAY):0;
-  const active=dates.filter(k=>hasRealContent(k,byDate.has(k),snapshot)).length;
+  const byDate=ideaTextsByDate(snapshot),habitIndex=readHabitIndex(snapshot),today=todayKey();
+  const dates=journalDates(snapshot,byDate,habitIndex).filter(k=>k<=today&&insightDateKey(k));
+  const total=dates.length?daysBetweenKeys(dates[0],today):0;
+  const active=dates.filter(k=>hasRealContent(k,byDate.has(k),snapshot,habitIndex)).length;
   return {total,active};
 }
 
@@ -11440,6 +11456,7 @@ function commitHabitChange(action,id,options={}){
   if(marking&&(!insightDateKey(dateKey)||dateKey>today||typeof done!=='boolean'||(options.visible&&dateKey!==activeDay)))return false;
   if((creating||action==='edit')&&(!name?.trim()||!Number.isInteger(freq)||freq<1||freq>7||typeof hasGoal!=='boolean'))return false;
   if(action==='erase'&&options.confirmed!==JSON.stringify([h,habitLogKeysFor(id,S.habitLog)]))return false;
+  let streak;
   if(!edit73Commit(()=>{
     const changes=S.habitChanges??={version:1,marks:{},deleted:[]};
     if(marking){
@@ -11448,6 +11465,7 @@ function commitHabitChange(action,id,options={}){
       if(done)S.habitLog[key]=1;
       else delete S.habitLog[key];
       changes.marks[key]={...habitRevision(changes.marks[key]),removed:!done};
+      streak=prepareStreak();
       return;
     }
     if(action==='erase'){
@@ -11481,28 +11499,84 @@ function commitHabitChange(action,id,options={}){
     }
     Object.assign(h,habitRevision(h));
   }))return false;
-  refreshHabitViews({marking});
+  refreshHabitViews({marking,streak,celebrate:marking&&done&&dateKey===today});
   return true;
 }
 function setHabitDone(id,dateKey,done,visible=false){
   return commitHabitChange('mark',id,{dateKey,done,visible});
 }
 
-function habitStreakCount(habitId){
-  let streak=0;const now=new Date();
-  const todayDone=isHabitDone(habitId,TODAY);
-  const startOffset=todayDone?0:1;
-  for(let i=startOffset;i<365;i++){
-    const d=new Date(now);d.setDate(d.getDate()-i);
-    const k=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
-    if(isHabitDone(habitId,k))streak++;
-    else break;
+function habitPeriodRange(period,anchor,asOf=todayKey()){
+  if(!insightDateKey(asOf))return null;
+  if(period==='all')return {from:null,to:asOf};
+  if(period==='custom'){
+    const {from,to}=anchor||{};
+    if(!insightDateKey(from)||!insightDateKey(to)||from>to||from>asOf)return null;
+    return {from,to:to<asOf?to:asOf};
   }
-  return streak;
+  if(!insightDateKey(anchor)||!['week','month','year'].includes(period))return null;
+  const {from,to}=insightCalendarRange(period,anchor);
+  return from>asOf?null:{from,to:to<asOf?to:asOf};
+}
+
+function habitDatesById(byDay){
+  const byId=new Map();
+  for(const [date,ids] of byDay){
+    for(const id of ids){
+      if(!byId.has(id))byId.set(id,new Set());
+      byId.get(id).add(date);
+    }
+  }
+  return byId;
+}
+
+function habitStats(index,id,range){
+  if(!range)return {dates:[],count:0};
+  const dates=[...(index.get(id)||[])].filter(date=>(!range.from||date>=range.from)&&date<=range.to).sort();
+  return {dates,count:dates.length};
+}
+
+function habitStreakAt(index,habit,anchor,asOf=todayKey()){
+  if(!habit||!insightDateKey(anchor)||!insightDateKey(asOf)||anchor>asOf)return 0;
+  const marks=index.get(habit.id);
+  if(!marks?.size)return 0;
+  const daily=date=>{
+    if((habit.createdOn&&date<habit.createdOn)||habitArchiveAt(habit,date))return false;
+    const goal=habitGoalAt(habit,date);
+    return goal.hasGoal&&goal.freq===7;
+  };
+  if(!daily(anchor))return 0;
+  let date=anchor;
+  if(anchor===asOf&&!marks.has(anchor))date=addDaysKey(anchor,-1);
+  let length=0;
+  while(marks.has(date)&&daily(date)){
+    length++;
+    date=addDaysKey(date,-1);
+  }
+  return length;
+}
+
+function habitDayNames(names,ids){
+  return (ids||[]).map(id=>names.get(id)||t('habit_unnamed'));
+}
+
+function habitDayCountLabel(count){
+  const lang=getLang();
+  const word=lang==='en'?(count===1?'day':'days'):
+    {one:'день',few:'дні',many:'днів',other:'дня'}[new Intl.PluralRules('uk').select(count)];
+  return count+' '+word;
+}
+
+function habitWeekProgress(count,goal){
+  if(!goal?.hasGoal)return habitDayCountLabel(count);
+  if(count>goal.freq)return habitDayCountLabel(count)+' · '+t('habit_target')+' '+goal.freq+' ✓';
+  if(goal.freq===7)return count+'/7';
+  return count+t('habit_days_of').replace('{target}',goal.freq);
 }
 
 function renderHabitsToday(){
-  const dateKey=activeDay;
+  const dateKey=activeDay,today=todayKey();
+  const index=habitDatesById(readHabitIndex(S));
   const habits=(S.habits||[]).filter(h=>!h.archived||(dateKey<TODAY&&isHabitDone(h.id,dateKey)));
   const card=document.getElementById('habits-card');
   const list=document.getElementById('habit-list-today');
@@ -11511,9 +11585,9 @@ function renderHabitsToday(){
   habits.forEach(h=>{
     const {id}=h,done=isHabitDone(id,dateKey);
     const goal=habitGoalAt(h,dateKey);
-    const streak=dateKey===TODAY&&goal.hasGoal&&goal.freq===7?habitStreakCount(id):0;
+    const streak=habitStreakAt(index,h,dateKey,today);
     const row=document.createElement('div');row.className='habit-row';
-    const label=h.archived?t('habit_archived'):habitGoalLabel(goal);
+    const label=habitArchiveAt(h,dateKey)?t('habit_archived'):habitGoalLabel(goal);
     row.innerHTML=`
       <div class="habit-cb ${done?'checked':''}" data-hid="${esc(id)}"></div>
       <div class="habit-info">
@@ -11531,7 +11605,7 @@ function renderHabitsToday(){
   });
 }
 
-function refreshHabitViews({reset=false,marking=false}={}){
+function refreshHabitViews({reset=false,marking=false,streak,celebrate=false}={}){
   if(reset){
     closeHabitSheet();
     document.querySelector('#habit-settings-list details')?.removeAttribute('open');
@@ -11543,9 +11617,21 @@ function refreshHabitViews({reset=false,marking=false}={}){
   if(!marking)renderHabitSettings();
   if(reset)return; // Import and wipe call renderToday and refresh all dependent pages.
   renderHabitsToday();
-  renderStats();
+  renderStats(streak,{celebrate});
   if(document.querySelector('#page-notes.active')){renderCal();renderNotesList();}
-  if(document.querySelector('#page-dash.active'))renderDash();
+  refreshHabitDashboard();
+}
+
+function refreshHabitDashboard(){
+  if(!document.querySelector('#page-dash.active'))return;
+  const container=document.getElementById('habit-dash-inner');
+  if(container)renderHabitDash(container);
+  const insights=document.getElementById('ins-body');
+  if(insights&&insTab==='habits')renderInsHabits(insights);
+  const days=document.querySelector('#stat-days .statnum');
+  const streak=document.querySelector('#stat-streak .statnum');
+  if(days)days.textContent=journalDayStats(S).total;
+  if(streak)streak.textContent=calcStreakStats().current;
 }
 
 async function confirmHabitErase(id){
@@ -11666,8 +11752,12 @@ function renderHabitDash(container){
   if(!container._habitPeriod)container._habitPeriod='week';
   if(!container._habitMonthOffset)container._habitMonthOffset=0;
   if(!container._habitYearOffset)container._habitYearOffset=0;
-  const period=container._habitPeriod;
-  const now=new Date();
+  const period=container._habitPeriod,today=todayKey();
+  const dayIndex=readHabitIndex(S),index=habitDatesById(dayIndex);
+  let anchor=today;
+  if(period==='month')anchor=insightMonthStart(today,container._habitMonthOffset);
+  if(period==='year')anchor=(Number(today.slice(0,4))+container._habitYearOffset)+'-01-01';
+  const range=habitPeriodRange(period,anchor,today);
 
   // Period tabs
   let html=`<div class="mood-tabs" style="margin-bottom:var(--s3)">
@@ -11680,8 +11770,8 @@ function renderHabitDash(container){
   // Навігація по місяцю
   if(period==='month'){
     const mo=container._habitMonthOffset;
-    const d=new Date(now.getFullYear(),now.getMonth()+mo,1);
-    const label=d.toLocaleDateString(getLang()==='en'?'en-US':'uk',{month:'long',year:'numeric'});
+    const d=new Date(anchor+'T12:00:00Z');
+    const label=d.toLocaleDateString(getLang()==='en'?'en-US':'uk',{month:'long',year:'numeric',timeZone:'UTC'});
     html+=`<div class="month-picker" style="margin-bottom:var(--s3)">
       <button class="mpbtn" data-hmo="${esc(mo-1)}">‹</button>
       <span class="month-picker-label">${label}</span>
@@ -11692,7 +11782,7 @@ function renderHabitDash(container){
   // Навігація по року
   if(period==='year'){
     const yo=container._habitYearOffset;
-    const y=now.getFullYear()+yo;
+    const y=anchor.slice(0,4);
     html+=`<div class="month-picker" style="margin-bottom:var(--s3)">
       <button class="mpbtn" data-hyo="${esc(yo-1)}">‹</button>
       <span class="month-picker-label">${y}</span>
@@ -11701,22 +11791,21 @@ function renderHabitDash(container){
   }
 
   if(period==='week'){
-    const today=todayKey(),start=insightWeekStart(today);
+    const start=range.from;
     const days=Array.from({length:7},(_,i)=>insightShiftDays(start,i));
     const labels=getLang()==='en'?['Mo','Tu','We','Th','Fr','Sa','Su']:['Пн','Вт','Ср','Чт','Пт','Сб','Нд'];
     let rows='';
     for(const h of habits){
-      const marked=[];
+      const {dates,count}=habitStats(index,h.id,range);
+      const marked=[],doneDates=new Set(dates);
       const dots=days.map((k,i)=>{
-        const done=k<=today&&isHabitDone(h.id,k);
+        const done=doneDates.has(k);
         if(done)marked.push(labels[i]);
         const state=k>today?'future':done?'done':'';
         return `<span class="hwdot ${state}${k===today?' current':''}" title="${k}" aria-hidden="true"></span>`;
       }).join('');
-      const count=marked.length;
       if(h.archived&&!count)continue;
-      const goal=habitGoalAt(h,today);
-      const progress=!h.archived&&goal.hasGoal?`${count}/${goal.freq}`:`${count} ${t('habit_days_short')}`;
+      const progress=habitWeekProgress(count,h.archived?null:habitGoalAt(h,today));
       rows+=`<div class="hbar-row habit-week-row">
         <div class="hbar-info"><div class="hbar-name">${esc(h.name)}</div>
           <div class="habit-week-count">${esc(progress)}<span class="sr-only"> ${marked.join(', ')}</span></div>
@@ -11725,33 +11814,14 @@ function renderHabitDash(container){
     if(rows)html+='<div class="habit-week-head" aria-hidden="true"><span></span>'+
       days.map((k,i)=>`<span class="${k===today?'current':''}">${labels[i]}</span>`).join('')+'</div>'+rows;
   } else {
-    // Bar chart view for month/year/all
-    let days=[];
-    if(period==='month'){
-      const base=new Date(now.getFullYear(),now.getMonth()+(container._habitMonthOffset||0),1);
-      const y=base.getFullYear(),m=base.getMonth();
-      const dim=new Date(y,m+1,0).getDate();
-      for(let d=1;d<=dim;d++)days.push(`${y}-${pad(m+1)}-${pad(d)}`);
-    } else if(period==='year'){
-      const y=now.getFullYear()+(container._habitYearOffset||0);
-      for(let m=0;m<12;m++){const dim=new Date(y,m+1,0).getDate();for(let d=1;d<=dim;d++)days.push(`${y}-${pad(m+1)}-${pad(d)}`);}
-    } else {
-      days=Object.keys(S.days).sort();
+    for(const h of habits){
+      const {count}=habitStats(index,h.id,range);
+      if(h.archived&&!count)continue;
+      html+=`<div class="hbar-row habit-total-row">
+        <span class="hbar-name">${esc(h.name)}</span>
+        <span class="habit-week-count">${esc(habitDayCountLabel(count))}</span>
+      </div>`;
     }
-    const totalDays=days.length;
-    habits.forEach(h=>{
-      const done=days.filter(k=>isHabitDone(h.id,k)).length;
-      if(h.archived&&!done)return;
-      const pct=totalDays>0?Math.round(done/totalDays*100):0;
-      const color='var(--pri)';
-      html+=`<div class="hbar-row"><div class="hbar-info" style="flex:1;min-width:0">
-        <div style="display:flex;align-items:center;gap:var(--s2);margin-bottom:3px">
-          <span class="hbar-name">${esc(h.name)}</span>
-          <span style="font-size:10px;color:${esc(color)};font-weight:600;flex-shrink:0">${done} ${t('habit_days_short')} · ${pct}%</span>
-        </div>
-        <div class="hbar-track"><div class="hbar-fill" style="width:${esc(pct)}%;background:${esc(color)}"></div></div>
-      </div></div>`;
-    });
   }
 
   if(!html.includes('hbar-row'))html+='<div class="srsub">'+esc(t('habit_no_marks'))+'</div>';
@@ -12956,7 +13026,7 @@ async function generateMonthPanorama(mo){
   const lang = getLang();
   const [yy, mm] = mo.split('-').map(Number);
   const daysInMonth = new Date(yy, mm, 0).getDate();
-  const moDays = journalDates(S).filter(k => k.startsWith(mo));
+  const moDays = journalDates(S,ideaTextsByDate(S),null).filter(k => k.startsWith(mo));
   const moDaysWithDigest = moDays.filter(k => S.days[k]?.digest);
 
   if(moDaysWithDigest.length < MIN_DAYS_FOR_PANORAMA){
@@ -13651,44 +13721,39 @@ function renderInsHabits(body){
   const t = getLang()==='en' ? {
     noHabits:'No habits',
     addHabit:'Add a habit in Settings',
-    noData:'No data for this period',
     whenDo:'When you do it —',
     avgDay:'Average day:',
     moodHi:'mood is higher 😊',
     moodLo:'mood is lower 😔',
     points:'points',
-    outOf:'of',
-    days:'days',
     notEnough:'Not enough data'
   } : {
     noHabits:'Немає хобі',
     addHabit:'Додай хобі в Налаштуваннях',
-    noData:'Немає даних за цей період',
     whenDo:'Коли виконуєш —',
     avgDay:'Середній день:',
     moodHi:'настрій вищий 😊',
     moodLo:'настрій нижчий 😔',
     points:'бали',
-    outOf:'з',
-    days:'днів',
     notEnough:'Недостатньо даних'
   };
   const habits=S.habits||[];
   if(!habits.length){body.innerHTML='<div class="ins-empty">'+t.noHabits+'<br><span style="font-size:var(--xs)">'+t.addHabit+'</span></div>';return;}
-  const days=getInsightDays();
-  if(!days.length){body.innerHTML='<div class="ins-empty">'+t.noData+'</div>';return;}
+  const today=todayKey(),index=habitDatesById(readHabitIndex(S)),dates=getInsightRange();
+  const period=insPeriod==='custom'&&insCustomAll?'all':insPeriod;
+  const anchor=period==='custom'?{from:dates.fromKey,to:dates.toKey}:today;
+  const range=habitPeriodRange(period,anchor,today);
+  const ratedDays=getInsightDays().filter(k=>dayScore(S.days[k])>0);
 
   let html='';
-  habits.forEach(h=>{
-    const hid=typeof h==='string'?h:h.id||h;
-    const hlabel=typeof h==='string'?h:h.name||h.label||h.id||h;
-    const doneDays=days.filter(k=>isHabitDone(hid,k));
-    const totalDays=days.length;
-    const pct=totalDays>0?Math.round(doneDays.length/totalDays*100):0;
-    const color='var(--pri)';
-    const streak=habitStreakCount(hid);
-    const withRating=doneDays.filter(k=>dayScore(S.days[k])>0);
-    const withoutRating=days.filter(k=>!isHabitDone(hid,k)&&dayScore(S.days[k])>0);
+  for(const h of habits){
+    const {count,dates:doneDates}=habitStats(index,h.id,range);
+    if(!range||h.archived&&!count)continue;
+    const goal=habitArchiveAt(h,range.to)?null:habitGoalAt(h,range.to);
+    const progress=period==='week'?habitWeekProgress(count,goal):habitDayCountLabel(count);
+    const marked=new Set(doneDates);
+    const withRating=ratedDays.filter(k=>marked.has(k));
+    const withoutRating=ratedDays.filter(k=>!marked.has(k));
     const avgWith=avgRating(withRating);
     const avgWithout=avgRating(withoutRating);
     const diff=(avgWith!==null&&avgWithout!==null)?avgWith-avgWithout:null;
@@ -13702,19 +13767,13 @@ function renderInsHabits(body){
       insight=`<div style="font-size:var(--xs);color:var(--txm);margin-top:var(--s2)">${t.avgDay} <strong>${avgWith.toFixed(1)}/10</strong></div>`;
     }
 
-    html+=`<div class="ins-insight" style="display:flex;flex-direction:column;gap:0;padding:var(--s3) var(--s4);margin-bottom:var(--s2)">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:var(--s3)">
-        <div style="font-size:var(--sm);font-weight:600;color:var(--tx);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(hlabel)}</div>
-        <div style="display:flex;align-items:center;gap:var(--s3);flex-shrink:0">
-          ${streak>1?`<span style="font-size:var(--xs);color:var(--org);font-weight:600">🔥${streak}</span>`:''}
-          <span style="font-size:var(--lg);font-weight:700;color:${esc(color)};line-height:1">${pct}%</span>
-        </div>
+    html+=`<div class="ins-insight" style="padding:var(--s3) var(--s4);margin-bottom:var(--s2)">
+      <div class="hbar-row habit-total-row">
+        <span class="hbar-name">${esc(h.name)}</span><span class="habit-week-count">${esc(progress)}</span>
       </div>
-      <div style="margin-top:var(--s2)"><div class="hbar-track"><div class="hbar-fill" style="width:${esc(pct)}%;background:${esc(color)}"></div></div></div>
-      <div style="font-size:var(--xs);color:var(--txm);margin-top:var(--s1}">${doneDays.length} ${t.outOf} ${totalDays} ${t.days}</div>
       ${insight}
     </div>`;
-  });
+  }
 
   body.innerHTML=html||'<div class="ins-empty">'+t.notEnough+'</div>';
 }
@@ -14096,7 +14155,7 @@ function readMemoryDay(snapshot,dateKey){
     ideas.push(value);ideaDepths.push(0);
   });
   const statusDef=getStatusDefinition(profile.status.id,snapshot);
-  return copy({dateKey,profile,entries,emotions:list(d.emotions),statusNote:readStatusNote(d),gratitude:list(d.gratitude),events:list(d.events),ideas,ideaDepths,media:list(d.media),photoIds:list(d.photoIds),photos:list(d.photos),habits:profile.habits.markedIds.map(id=>{const h=getHabitById(snapshot,id),goal=h&&habitGoalAt(h,dateKey);return{id,name:h?.name||t('habit_unnamed'),freq:goal?.hasGoal?goal.freq:null};}),statusDef});
+  return copy({dateKey,profile,entries,emotions:list(d.emotions),statusNote:readStatusNote(d),gratitude:list(d.gratitude),events:list(d.events),ideas,ideaDepths,media:list(d.media),photoIds:list(d.photoIds),photos:list(d.photos),habits:profile.habits.markedIds.map(id=>{const h=getHabitById(snapshot,id),goal=h&&habitGoalAt(h,dateKey);return{id,name:h?.name||t('habit_unnamed'),freq:goal?.hasGoal?goal.freq:null,hasGoal:goal?.hasGoal??null};}),statusDef});
 }
 function hasMemoryContent(snapshot,key){return readInsightDay(snapshot,key,key).flags.hasSubmittedData;}
 function getMemoryTargets(snapshot,anchor){return ['month','year'].map(kind=>({kind,dateKey:getExactMemoryDate(anchor,kind)})).filter(x=>x.dateKey&&hasMemoryContent(snapshot,x.dateKey));}
@@ -14142,7 +14201,7 @@ function renderMemoryDay(p){
   const emotions=memoryEmotionRows?`<div class="memory-emotion-grid">${memoryEmotionRows}</div>`:'';
   const ratings=p.profile.ratings.entries.length?(()=>{const mean=p.profile.ratings.mean,rounded=Math.round(mean);const scale=Array.from({length:10},(_,i)=>{const n=i+1,color=RATING_COLORS[n];return`<span class="rating-value${n<=rounded?' is-lit':''}" style="--rating-tone:${color}">${n}</span>`;}).join('');const chips=p.profile.ratings.entries.map(r=>{const color=RATING_COLORS[Math.round(r.v)]||'var(--pri)';return`<span class="memory-rating-wrap"><span class="memory-rating-chip" style="background:oklch(from ${color} l c h/.15);border-color:${color};color:${color}">${esc(r.v)}</span>${r.t?`<small>${esc(r.t)}</small>`:''}</span>`;}).join('');return`<div class="memory-rating-scale">${scale}</div><div class="rating-label" style="color:${RATING_COLORS[rounded]}">${esc(getRatingLabel(rounded))}</div><div class="memory-rating-chips">${chips}</div>`;})():'';
   const ratingAverage=p.profile.ratings.entries.length>1?`<span class="memory-rating-average">∅ ${p.profile.ratings.mean.toFixed(1)}</span>`:'';
-  const habits=p.habits.length?`<div class="habit-list">${p.habits.map(h=>`<div class="habit-row memory-habit-row"><span class="habit-cb checked" aria-hidden="true"></span><div class="habit-info"><div class="habit-name">${esc(h.name)}</div>${h.freq?`<div class="habit-freq">${esc(h.freq===7?t('habit_daily'):h.freq+t('habit_times'))}</div>`:''}</div></div>`).join('')}</div>`:'';
+  const habits=p.habits.length?`<div class="habit-list">${p.habits.map(h=>`<div class="habit-row memory-habit-row"><span class="habit-cb checked" aria-hidden="true"></span><div class="habit-info"><div class="habit-name">${esc(h.name)}</div>${h.hasGoal!==null?`<div class="habit-freq">${esc(habitGoalLabel(h))}</div>`:''}</div></div>`).join('')}</div>`:'';
   const gratitude=p.gratitude.map((item,i)=>({value:text(item),number:i+1})).filter(x=>x.value.trim()).map((x,i,a)=>`<div class="grat-item${i===a.length-1?' memory-last':''}"><span class="grat-num">${x.number}</span><div class="memory-readonly-field">${esc(x.value)}</div></div>`).join('');
   const media=p.media.length?p.media.map(m=>{const icon=MCAT[m.cat]?.icon||'🎬',status=({active:t('media_progress'),progress:t('media_progress'),pause:t('media_pause'),done:t('media_done'),planned:t('media_planned')})[m.status]||m.status||'';return`<div class="media-item memory-media-item"><span class="media-item-icon">${icon}</span><div class="memory-media-copy"><div class="media-item-name">${esc(m.name||m.title||'')}</div>${status?`<div class="media-item-status">${esc(status)}</div>`:''}${m.rating?`<div class="media-stars">${'⭐'.repeat(Math.max(0,Math.min(5,m.rating)))}</div>`:''}${m.note?`<div class="memory-media-note">${esc(m.note)}</div>`:''}</div></div>`;}).join(''):'';
   let html=card('📍','memory_status',status,'memory-status-card');
@@ -14672,13 +14731,13 @@ window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!_dlgCtl)closeIdeaDet
       // Empty cells before first day
       for(let i=0;i<startDow;i++) html += `<div class="cal-day other-month"><span class="cal-num"></span></div>`;
 
-      const ideaDates=ideaTextsByDate(S);
+      const ideaDates=ideaTextsByDate(S),habitIndex=readHabitIndex(S);
       for(let d=1; d<=lastDay.getDate(); d++){
         const k = `${calYear}-${pad(calMonth+1)}-${pad(d)}`;
         const isToday = k === todayKey_;
         const isFuture = k > todayKey_;
         const dayData = S.days[k]||{};
-        const hasData = hasRealContent(k,ideaDates.has(k));
+        const hasData = !isFuture&&hasRealContent(k,ideaDates.has(k),S,habitIndex);
         const dotColor = hasData
           ? (dayData.dayRating ? DOT_COLORS[dayData.dayRating] : NO_RATING_COLOR)
           : null;
@@ -14740,10 +14799,13 @@ window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!_dlgCtl)closeIdeaDet
       let h = `<div class="drawer-date">${dateLabel} ${statusIcon}</div>`;
       if(readStatusNote(d))h+=`<div class="drawer-row"><div class="drawer-row-text">${esc(readStatusNote(d))}</div></div>`;
 
-      if(!hasRealContent(k)){
+      const habitIndex=readHabitIndex(S);
+      const marked=habitDayNames(new Map((S.habits||[]).map(h=>[h.id,h.name])),habitIndex.get(k));
+      if(!hasRealContent(k,undefined,S,habitIndex)){
         h += `<div class="drawer-empty">${getLang()==='en'?'This day is not filled yet':'Цей день ще не заповнений'}</div>
           <button class="drawer-btn" data-gk="${esc(k)}" onclick="goEditDay(this.dataset.gk)">${getLang()==='en'?'✏️ Fill in':'✏️ Заповнити'}</button>`;
       } else {
+        if(marked.length)h+=`<div class="drawer-row"><div class="drawer-row-label">${esc(t('lbl_habits'))}</div><div class="drawer-row-text">${marked.map(name=>'✓ '+esc(name)).join('<br>')}</div></div>`;
         if(d.dayRating){
           const _cnt2=(d.dayRatings||[]).length;const _avg2=calcDayRating(d);
           const _disp2=_cnt2>1?_avg2.toFixed(1):d.dayRating;
@@ -14819,14 +14881,6 @@ window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!_dlgCtl)closeIdeaDet
       updateDayNavBtns();
     }
 
-    // Hook cal day click to open drawer
-    const _origRenderCal = renderCal;
-    renderCal = function(){
-      _origRenderCal();
-      document.querySelectorAll('.cal-day[data-k]').forEach(el => {
-        el.addEventListener('click', () => openDrawer(el.dataset.k));
-      });
-    };
     renderCal();
   </script>
   <script>
@@ -15954,6 +16008,7 @@ function checkDayRollover(){
   try{
     renderToday();
     renderHabitSettings();
+    refreshHabitDashboard();
     if(typeof updateDayNavBtns==='function')updateDayNavBtns();
     renderStats();
     if(typeof renderCal==='function')renderCal();

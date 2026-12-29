@@ -120,7 +120,55 @@ def keyboard_and_widths(p):
     expect(previous).to_be_focused()
 
 
-cases=[settings,restore_and_wipe,keyboard_and_widths]
+def period_bars(p):
+    js(p, """
+    const longName='ДужеДовгаНазваЩоМаєПереноситися'.repeat(3);
+    await safeImportJournal({days:{},habits:[
+      {id:'a',name:longName,freq:7},
+      {id:'b',name:'Хобі без цілі',freq:3,hasGoal:false},
+      {id:'z',name:'Без відміток',freq:1},
+      {id:'old',name:'Архів',freq:3,archived:true},
+      {id:'empty_archive',name:'Порожній архів',freq:3,archived:true}
+    ],habitLog:{
+      'a_2023-12-30':1,'a_2024-02-29':1,'a_2024-03-01':1,
+      'a_2024-03-31':1,'a_2024-04-01':1,'a_2024-04-02':1,'b_2024-03-31':1,'old_2024-04-01':1
+    }});
+    """)
+    p.locator('[data-page=dash]').press('Enter')
+    card=p.locator('#habit-dash-card')
+    card.locator('.mood-ch').press('Enter')
+    expect(card.locator('.habit-week-row').first.locator('.hwdot')).to_have_count(7)
+    expect(card.locator('.habit-bar-track')).to_have_count(0)
+    card.locator('[data-hp=month]').press('Enter')
+    expect(card.locator('.habit-period-scale')).to_have_text('Дні з відмітками · 0–1')
+    expect(card.locator('.habit-bar-fill')).to_have_count(4)
+    check(card.locator('.habit-bar-fill').evaluate_all('(nodes)=>nodes.map(x=>x.style.width)') ==
+          ['100%', '0%', '0%', '100%'], 'current month excludes future, archived mark counts')
+    card.locator('[data-habit-nav=prev]').press('Enter')
+    expect(card.locator('.habit-period-scale')).to_have_text('Дні з відмітками · 0–2')
+    check(card.locator('.habit-bar-fill').evaluate_all('(nodes)=>nodes.map(x=>x.style.width)') ==
+          ['100%', '50%', '0%'], 'shared scale and absent archived habit')
+    card.locator('[data-hp=year]').press('Enter')
+    expect(card.locator('.habit-period-scale')).to_have_text('Дні з відмітками · 0–4')
+    card.locator('[data-hp=all]').press('Enter')
+    expect(card.locator('.habit-period-scale')).to_have_text('Дні з відмітками · 0–5')
+    expect(card.locator('.habit-week-count').first).to_have_text('5 днів')
+    p.set_viewport_size({'width':320,'height':750})
+    js(p, """
+    const bars=q('.habit-period-bars');
+    assert(bars.scrollWidth<=bars.clientWidth+1,'long name wraps on narrow screen');
+    applyTheme(false);
+    const track=q('.habit-bar-track'),count=q('.habit-period-bar .habit-week-count');
+    const light=getComputedStyle(track).backgroundColor,lightCount=getComputedStyle(count).color;
+    applyTheme(true);
+    assert(light!==getComputedStyle(track).backgroundColor&&lightCount!==getComputedStyle(count).color,'theme-aware track and accent');
+    S.settings.lang='en';S.habitLog={};renderHabitDash(q('#habit-dash-inner'));
+    assert(!q('.habit-period-scale')&&[...document.querySelectorAll('.habit-bar-fill')].every(x=>x.style.width==='0%'),'empty periods');
+    """)
+    expect(card.locator('.habit-week-count').first).to_have_text('0 days')
+
+
+cases=[settings,restore_and_wipe,keyboard_and_widths,period_bars]
 runner=Path(__file__).with_name('habits802.py').read_text()
 runner=runner[runner.index('with sync_playwright() as pw:'):]
 exec(runner.replace('p.clock.install(time=', 'p.clock.set_fixed_time('),globals())

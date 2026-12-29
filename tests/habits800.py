@@ -9,7 +9,7 @@ engine = 'webkit' if '--webkit' in sys.argv else 'chromium'
 
 def ready(p):
     p.wait_for_function('_writeReady')
-    check(p.evaluate("APP_VERSION==='80.0'"))
+    check(p.evaluate("['80.0','80.1'].includes(APP_VERSION)"))
 
 
 def js(p, code):
@@ -292,7 +292,7 @@ def offline(p):
     js(p, """
     S.habits=[{id:'a',name:'Offline',freq:7}];S.habitLog={};markNow();setHabitDone('a',TODAY,true);
     await navigator.serviceWorker.ready;
-    assert((await caches.keys()).includes('journal-pwa-v80.0'),'cache');
+    assert((await caches.keys()).includes('journal-pwa-v'+APP_VERSION),'cache');
     """)
     p.wait_for_function('!!navigator.serviceWorker.controller')
     ctx=p.context

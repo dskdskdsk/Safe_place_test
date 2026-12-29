@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <!--
-  ЩОДЕННИК · ВЕРСІЯ 80.0
-  Файл: 80.0_habits.html
+  ЩОДЕННИК · ВЕРСІЯ 80.1
+  Файл: 80.1_habits.html
+  Зміни 80.1 — Habits & Hobbies. Перевірка копій, відмітки за період і вибір при конфліктах імпорту.
   Зміни 80.0 — Habits & Hobbies. Надійний запис, архів, історія цілей і точне видалення.
   Зміни 79.4.5 — Природна ширина кнопок емоцій і пагінація за цілими рядками.
   Зміни 79.4.4 — Підказка для перейменування й видалення з архіву емоцій.
@@ -602,7 +603,7 @@ if(remBtn)remBtn.addEventListener('click',()=>{requirePinVerification(()=>{const
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Щоденник">
-<title>Safe Place · 80.0</title>
+<title>Safe Place · 80.1</title>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="rgb(250 249 245)">
 <link rel="apple-touch-icon" href="/icon-192.png">
@@ -1529,7 +1530,9 @@ a,button,[role=button]{transition:color var(--tr),background var(--tr),border-co
 .err-card .ob-next{padding:10px 24px;font-size:14px;}
 .err-card .ob-skip{padding:10px 18px;font-size:14px;}
 .err-card .ob-foot{gap:8px;flex-wrap:wrap;}
-.err-ov[data-kind="idea-conflict"] .ob-foot button{width:100%}
+.err-ov[data-kind="idea-conflict"] .ob-foot button,.err-ov[data-kind="habit-conflict"] .ob-foot button{width:100%}
+.err-ov[data-kind="habit-conflict"] .ob-foot{max-height:50dvh;overflow-y:auto}
+.err-ov[data-kind="habit-conflict"] .ob-text{overflow-wrap:anywhere}
 .err-ov[data-kind="idea-conflict"] .ob-text{white-space:pre-wrap}
 .err-card .ob-next.err-danger{background:var(--err);box-shadow:0 3px 10px oklch(from var(--err) l c h/.35);}
 .err-more{display:block;margin-top:12px;padding:2px 0;background:none;border:none;color:var(--txm);font-size:12.5px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer;}
@@ -2669,7 +2672,7 @@ import_cleanup:"Імпорт не збережено. Не вдалося при
   btn_back:'\u2190 Назад',btn_next:'Далі \u2192',btn_close:'\u2715 Закрити',
   no_data:'н/д',lbl_today:'Сьогодні',lbl_yesterday:'Вчора',
   today_note_ph:'Як пройшов день...',today_rec_ph:'Назва...',
-  settings_lang:'Мова',settings_show_ai:'✨ AI-функції',voice_finish_before_hiding:'Спершу надішли або скасуй незавершений запис.',settings_footer_local:'Записи зберігаються локально · Версія 80.0',settings_theme:'🌙 Темна тема',settings_show_streak:'🔥 Показувати стрік',settings_show_voice:'🎙️ Голосові повідомлення',
+  settings_lang:'Мова',settings_show_ai:'✨ AI-функції',voice_finish_before_hiding:'Спершу надішли або скасуй незавершений запис.',settings_footer_local:'Записи зберігаються локально · Версія 80.1',settings_theme:'🌙 Темна тема',settings_show_streak:'🔥 Показувати стрік',settings_show_voice:'🎙️ Голосові повідомлення',
       notes_empty:'Поки немає ідей',notesViewCal:'📅 Календар',notesViewList:'📋 Список',
   lbl_status_day:'📍 Статус дня',lbl_events:'📅 Події дня',lbl_note:'📝 Опис дня',
   lbl_ideas:'💡 Ідеї',lbl_emotions:'😘 Емоційний стан',lbl_habits:'✅ Звички & Хобі',
@@ -2688,10 +2691,11 @@ import_cleanup:"Імпорт не збережено. Не вдалося при
   editing_label:'✏️ Редагуєш:',back_today:'← Сьогодні',
   streak_current:'Поточний',streak_record:'Рекорд',streak_start:'Початок стріку',streak_total:'Всього днів',
   btn_save_cs:'✓ Зберегти',btn_cancel_cs:'✗ Скасувати',
+  habit_unnamed:'Звичка без назви',habit_missing:'Збережено відмітки без назви заняття',
   habit_no_marks:'За цей період немає відміток',habit_no_goal:'Без цілі',habit_from:'З {date}',habit_name_ph:'Назва, наприклад 🏋️ Тренування',
   habit_archive:'В архів',habit_archived:'В архіві',habit_archive_title:'Архів',habit_restore:'Повернути',habit_erase:'Видалити назавжди',
   habit_erase_title:'Видалити назавжди?',habit_erase_text:'«{name}» і всі відмітки буде видалено. Днів із відмітками — {count}. Скасувати цю дію неможливо.',
-  habit_daily:'Щодня',habit_goal_weekly:'З ціллю на тиждень',habit_times_week:'Скільки разів на тиждень?',habit_edit_title:'Редагувати звичку',habit_new_title:'Нова звичка',habit_save:'Зберегти',settings_cover_btn:'🖼️ Обрати обкладинку',settings_cover_remove:'🗑️ Видалити обкладинку',settings_group_export:'📤 Експорт',settings_group_import:'📥 Імпорт записів',settings_group_danger:'Видалення даних',ai_history:'Історичні AI-підсумки',settings_export:'📤 Експорт всього щоденника',settings_export_period_lbl:'📆 Період',settings_export_period_btn:'📤 Експортувати цей період',settings_import:'📥 Імпорт записів',settings_export_voice:'🎙️ Експорт голосових',settings_import_voice:'📥 Імпорт голосових',settings_clear:'🗑️ Очистити всі дані',settings_gemini_sub:'AI працює через Google Gemini: текст надсилається лише після підтвердження. Потрібен інтернет.',settings_gemini_link:'Отримати ключ',settings_gemini_save:'Зберегти ключ',settings_footer:'Записи зберігаються локально · AI використовує зовнішній сервіс · Версія 80.0',habit_daily:'Щодня',habit_times:'× на тиждень',
+  habit_daily:'Щодня',habit_goal_weekly:'З ціллю на тиждень',habit_times_week:'Скільки разів на тиждень?',habit_edit_title:'Редагувати звичку',habit_new_title:'Нова звичка',habit_save:'Зберегти',settings_cover_btn:'🖼️ Обрати обкладинку',settings_cover_remove:'🗑️ Видалити обкладинку',settings_group_export:'📤 Експорт',settings_group_import:'📥 Імпорт записів',settings_group_danger:'Видалення даних',ai_history:'Історичні AI-підсумки',settings_export:'📤 Експорт всього щоденника',settings_export_period_lbl:'📆 Період',settings_export_period_btn:'📤 Експортувати цей період',settings_import:'📥 Імпорт записів',settings_export_voice:'🎙️ Експорт голосових',settings_import_voice:'📥 Імпорт голосових',settings_clear:'🗑️ Очистити всі дані',settings_gemini_sub:'AI працює через Google Gemini: текст надсилається лише після підтвердження. Потрібен інтернет.',settings_gemini_link:'Отримати ключ',settings_gemini_save:'Зберегти ключ',settings_footer:'Записи зберігаються локально · AI використовує зовнішній сервіс · Версія 80.1',habit_daily:'Щодня',habit_times:'× на тиждень',
   em_modal_title:'Додати свою емоцію',em_example_ph:'Наприклад: натхненний 🚀',
   em_type_lbl:'Група емоції',
   em_pos:'Позитивна',em_neu:'Нейтральна',em_neg:'Негативна',
@@ -2814,7 +2818,7 @@ import_cleanup:"Import was not saved. New unlinked media could not be removed an
   btn_back:'\u2190 Back',btn_next:'Next \u2192',btn_close:'\u2715 Close',
   no_data:'n/a',lbl_today:'Today',lbl_yesterday:'Yesterday',
   today_note_ph:'How was your day...',today_rec_ph:'Name...',
-  settings_lang:'Language',settings_show_ai:'✨ AI features',voice_finish_before_hiding:'Send or cancel the unfinished recording first.',settings_footer_local:'Entries stored locally · Version 80.0',settings_theme:'🌙 Dark theme',settings_show_streak:'🔥 Show streak',settings_show_voice:'🎙️ Voice messages',
+  settings_lang:'Language',settings_show_ai:'✨ AI features',voice_finish_before_hiding:'Send or cancel the unfinished recording first.',settings_footer_local:'Entries stored locally · Version 80.1',settings_theme:'🌙 Dark theme',settings_show_streak:'🔥 Show streak',settings_show_voice:'🎙️ Voice messages',
       notes_empty:'No ideas yet',notesViewCal:'📅 Calendar',notesViewList:'📋 List',
   lbl_status_day:'📍 Day status',lbl_events:'📅 Day events',lbl_note:'📝 Day note',
   lbl_ideas:'💡 Ideas',lbl_emotions:'😘 Emotional state',lbl_habits:'✅ Habits & Hobbies',
@@ -2833,10 +2837,11 @@ import_cleanup:"Import was not saved. New unlinked media could not be removed an
   editing_label:'✏️ Editing:',back_today:'← Today',
   streak_current:'Current',streak_record:'Record',streak_start:'Streak start',streak_total:'Total days',
   btn_save_cs:'✓ Save',btn_cancel_cs:'✗ Cancel',
+  habit_unnamed:'Unnamed habit',habit_missing:'Marks without a habit name were kept',
   habit_no_marks:'No marks in this period',habit_no_goal:'No goal',habit_from:'From {date}',habit_name_ph:'Name, e.g. 🏋️ Workout',
   habit_archive:'Archive',habit_archived:'Archived',habit_archive_title:'Archive',habit_restore:'Restore',habit_erase:'Delete permanently',
   habit_erase_title:'Delete permanently?',habit_erase_text:'“{name}” and all its marks will be deleted. Days marked — {count}. This cannot be undone.',
-  habit_daily:'Daily',habit_goal_weekly:'Weekly goal',habit_times_week:'How many times per week?',habit_edit_title:'Edit habit',habit_new_title:'New habit',habit_save:'Save',settings_cover_btn:'🖼️ Choose cover',settings_cover_remove:'🗑️ Remove cover',settings_group_export:'📤 Export',settings_group_import:'📥 Import',settings_group_danger:'Delete data',ai_history:'Historical AI summaries',settings_export:'📤 Export entire journal',settings_export_period_lbl:'📆 Period',settings_export_period_btn:'📤 Export this period',settings_import:'📥 Import entries',settings_export_voice:'🎙️ Export voice notes',settings_import_voice:'📥 Import voice notes',settings_clear:'🗑️ Clear all data',settings_gemini_sub:'AI uses Google Gemini: text is sent only after confirmation. Internet required.',settings_gemini_link:'Get API key',settings_gemini_save:'Save key',settings_footer:'Entries stored locally · AI uses an external service · Version 80.0',habit_daily:'Daily',habit_times:'× per week',
+  habit_daily:'Daily',habit_goal_weekly:'Weekly goal',habit_times_week:'How many times per week?',habit_edit_title:'Edit habit',habit_new_title:'New habit',habit_save:'Save',settings_cover_btn:'🖼️ Choose cover',settings_cover_remove:'🗑️ Remove cover',settings_group_export:'📤 Export',settings_group_import:'📥 Import',settings_group_danger:'Delete data',ai_history:'Historical AI summaries',settings_export:'📤 Export entire journal',settings_export_period_lbl:'📆 Period',settings_export_period_btn:'📤 Export this period',settings_import:'📥 Import entries',settings_export_voice:'🎙️ Export voice notes',settings_import_voice:'📥 Import voice notes',settings_clear:'🗑️ Clear all data',settings_gemini_sub:'AI uses Google Gemini: text is sent only after confirmation. Internet required.',settings_gemini_link:'Get API key',settings_gemini_save:'Save key',settings_footer:'Entries stored locally · AI uses an external service · Version 80.1',habit_daily:'Daily',habit_times:'× per week',
   em_modal_title:'Add custom emotion',em_example_ph:'E.g.: inspired 🚀',
   em_type_lbl:'Emotion group',
   em_pos:'Positive',em_neu:'Neutral',em_neg:'Negative',
@@ -3337,7 +3342,285 @@ function normalizeDayEmotions(d,date){
   }
 }
 
-function validateJournal(input){
+// Habit backup format. Only project the habit slice, never mutate an import or a
+// stored journal while validating it. Missing revision data stays unknown.
+function normalizeHabitData(input,{stored=false}={}){
+  const valid=condition=>{if(!condition)throw new Error('Invalid habit data');};
+  const obj=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
+  const idOk=id=>typeof id==='string'&&id.trim()!==''&&!/[\x00-\x1f]/.test(id);
+  const freqOk=n=>Number.isInteger(n)&&n>=1&&n<=7;
+  const uuid=v=>typeof v==='string'&&/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(v);
+  const revision=(v,optional=false)=>{
+    if(optional&&['rev','updatedAt','changeId','ancestors'].every(k=>v[k]===undefined))return;
+    valid(Number.isSafeInteger(v.rev)&&v.rev>0&&v.rev<Number.MAX_SAFE_INTEGER);
+    valid(insightTimestamp(v.updatedAt)&&Number.isInteger(v.updatedAt));
+    if(v.changeId!==undefined||v.ancestors!==undefined){
+      valid(uuid(v.changeId)&&Array.isArray(v.ancestors)&&v.ancestors.length<v.rev&&v.ancestors.length<=16);
+      valid(v.ancestors.every(uuid)&&new Set([...v.ancestors,v.changeId]).size===v.ancestors.length+1);
+    }
+  };
+  const partial=input._periodExport===true,from=input._periodFrom,to=input._periodTo;
+  if(partial)valid(insightDateKey(from)&&insightDateKey(to)&&from<=to);
+  const date=d=>insightDateKey(d)&&(!partial||(from<=d&&d<=to));
+  const {habits=[],habitLog={},habitChanges}=structuredClone({
+    habits:input.habits,habitLog:input.habitLog,habitChanges:input.habitChanges});
+  valid(Array.isArray(habits)&&obj(habitLog));
+  const ids=new Set(),deleted=new Set();
+  for(const h of habits){
+    valid(obj(h)&&idOk(h.id)&&!ids.has(h.id)&&typeof h.name==='string'&&h.name.trim());
+    ids.add(h.id);
+    // Installed pre-goal records can lack both fields. Never invent a weekly target.
+    if(stored&&h.freq===undefined&&h.hasGoal===undefined){h.freq=7;h.hasGoal=false;}
+    valid(freqOk(h.freq));
+    if(h.hasGoal===undefined)h.hasGoal=true;
+    valid(typeof h.hasGoal==='boolean'&&(h.archived===undefined||typeof h.archived==='boolean'));
+    valid(h.createdOn==null||date(h.createdOn));
+    revision(h,true);
+    if(h.goalHistory!==undefined){
+      valid(Array.isArray(h.goalHistory)&&h.goalHistory.length);
+      let prev=null;
+      for(const [i,g] of h.goalHistory.entries()){
+        valid(obj(g)&&freqOk(g.freq)&&typeof g.hasGoal==='boolean');
+        valid((!i&&g.from===null)||(date(g.from)&&(!prev||prev<g.from)));
+        prev=g.from;
+      }
+      valid(sameHabitGoal(h,h.goalHistory.at(-1)));
+    }
+    valid(h.archiveInitial===undefined||typeof h.archiveInitial==='boolean');
+    if(h.archiveHistory!==undefined){
+      valid(Array.isArray(h.archiveHistory));
+      let prev=null;
+      for(const step of h.archiveHistory){
+        valid(obj(step)&&date(step.on)&&(!prev||prev<=step.on)&&typeof step.archived==='boolean');
+        prev=step.on;
+      }
+      if(prev)valid(h.archiveHistory.at(-1).archived===h.archived);
+    }
+  }
+  if(habitChanges!==undefined){
+    valid(obj(habitChanges)&&habitChanges.version===1&&obj(habitChanges.marks)&&Array.isArray(habitChanges.deleted));
+    valid(!partial||!habitChanges.deleted.length);
+    for(const d of habitChanges.deleted){
+      valid(obj(d)&&idOk(d.id)&&!ids.has(d.id)&&!deleted.has(d.id));
+      valid(Object.keys(d).every(k=>['id','rev','updatedAt','changeId','ancestors'].includes(k)));
+      revision(d);deleted.add(d.id);
+    }
+  }
+  const keyOk=key=>{
+    const mark=parseHabitLogKey(key);
+    valid(mark&&idOk(mark.id)&&date(mark.dateKey)&&!deleted.has(mark.id));
+  };
+  for(const [key,value] of Object.entries(habitLog)){
+    keyOk(key);
+    valid(value===1||value===0||typeof value==='boolean');
+    habitLog[key]=habitMarked(value)?1:0;
+  }
+  for(const [key,v] of Object.entries(habitChanges?.marks||{})){
+    keyOk(key);
+    valid(obj(v)&&typeof v.removed==='boolean'&&v.removed!==habitMarked(habitLog[key]));
+    valid(Object.keys(v).every(k=>['removed','rev','updatedAt','changeId','ancestors'].includes(k)));
+    revision(v);
+    if(v.removed)delete habitLog[key];
+  }
+  return {habits,habitLog,...(habitChanges?{habitChanges}:{})};
+}
+
+function habitArchiveAt(h,date){
+  if(!h.archiveHistory?.length)return !!h.archived;
+  return h.archiveHistory.findLast(step=>step.on<=date)?.archived??h.archiveInitial??false;
+}
+function habitPeriodDefinition(h,from,to){
+  const createdOn=h.createdOn>=from&&h.createdOn<=to?h.createdOn:null;
+  const goalHistory=[{from:createdOn,...habitGoalAt(h,createdOn||from)}];
+  for(const g of h.goalHistory||[]){
+    if(g.from>(createdOn||from)&&g.from<=to)goalHistory.push({from:g.from,freq:g.freq,hasGoal:g.hasGoal});
+  }
+  // Keep the initial state separate from actual events, including same-day restores.
+  const archiveInitial=h.archiveHistory?.length?
+    h.archiveHistory.findLast(a=>a.on<from)?.archived??h.archiveInitial??false:!!h.archived;
+  const archiveHistory=(h.archiveHistory||[]).filter(a=>a.on>=from&&a.on<=to)
+    .map(a=>({on:a.on,archived:a.archived}));
+  return {id:h.id,name:h.name,createdOn,...habitGoalAt(h,to),goalHistory,
+    archived:habitArchiveAt(h,to),archiveInitial,archiveHistory};
+}
+function habitPeriodData(snapshot,from,to){
+  const ids=new Set(),habitLog={},marks={};
+  const include=key=>{
+    const mark=parseHabitLogKey(key);
+    if(!mark||mark.dateKey<from||mark.dateKey>to)return false;
+    ids.add(mark.id);return true;
+  };
+  for(const [key,value] of Object.entries(snapshot.habitLog||{})){
+    if(habitMarked(value)&&include(key))habitLog[key]=1;
+  }
+  for(const [key,meta] of Object.entries(snapshot.habitChanges?.marks||{})){
+    if(include(key))marks[key]=structuredClone(meta);
+  }
+  const habits=(snapshot.habits||[]).filter(h=>ids.has(h.id)).map(h=>habitPeriodDefinition(h,from,to));
+  return {habits,habitLog,habitChanges:{version:1,marks,deleted:[]}};
+}
+
+
+// Merge definitions separately from individual days. IDs may contain underscores.
+// No missing entry (including a missing day in a period) is a deletion.
+function habitUnits(data){
+  const units=new Map();
+  function unit(id){
+    if(!units.has(id))units.set(id,{id,habit:null,deleted:null,dates:new Map()});
+    return units.get(id);
+  }
+  for(const h of data.habits)unit(h.id).habit=h;
+  for(const d of data.habitChanges?.deleted||[])unit(d.id).deleted=d;
+  const marks=data.habitChanges?.marks||{};
+  for(const key of new Set([...Object.keys(data.habitLog),...Object.keys(marks)])){
+    const {id,dateKey}=parseHabitLogKey(key);
+    unit(id).dates.set(dateKey,{done:habitMarked(data.habitLog[key]),meta:marks[key]});
+  }
+  return units;
+}
+function habitRevisionOrder(a,b){
+  if(!a?.changeId||!b?.changeId||a.rev===b.rev)return 0;
+  const gap=Math.abs(a.rev-b.rev);
+  if(a.rev>b.rev&&a.ancestors.at(-gap)===b.changeId)return -1;
+  if(b.rev>a.rev&&b.ancestors.at(-gap)===a.changeId)return 1;
+  return 0;
+}
+function habitDefinitionValue(h){
+  const goals=h.goalHistory||[{from:h.createdOn??null,freq:h.freq,hasGoal:h.hasGoal}];
+  return JSON.stringify([h.name,h.createdOn??null,goals.map(g=>[g.from,g.freq,g.hasGoal]),
+    !!h.archived,!!h.archiveInitial,(h.archiveHistory||[]).map(a=>[a.on,a.archived])]);
+}
+// Compare effective values, not the artificial boundary rows added when slicing.
+function sameHabitWindow(a,b,from,to){
+  if(a.name!==b.name)return false;
+  const dates=new Set([from]);
+  for(const h of [a,b]){
+    for(const g of h.goalHistory||[])if(g.from>from&&g.from<=to)dates.add(g.from);
+    for(const step of h.archiveHistory||[])if(step.on>from&&step.on<=to)dates.add(step.on);
+  }
+  for(const date of dates){
+    if(!sameHabitGoal(habitGoalAt(a,date),habitGoalAt(b,date))||
+       habitArchiveAt(a,date)!==habitArchiveAt(b,date))return false;
+  }
+  return true;
+}
+// A confirmed period correction changes only that interval. Re-establish the
+// local state on the first day after the interval unless a local step does so.
+function spliceHabitPeriod(old,h,from,to){
+  const result={...old,name:h.name,archived:!!old.archived};
+  const after=insightShiftDays(to,1);
+  function splice(history,key,at,equal){
+    const steps=history.filter(step=>step[key]===null||step[key]<from);
+    const add=(date,v)=>{
+      if(!steps.length||!equal(steps.at(-1),v))steps.push({[key]:date,...v});
+    };
+    if(key==='on'&&h.archiveHistory?.length){
+      if(h.archiveHistory[0].on>from)add(from,at(h,from));
+      steps.push(...h.archiveHistory);
+    }else{
+      add(from,at(h,from));
+      for(const step of h.goalHistory||[])if(key==='from'&&step.from>from&&step.from<=to)steps.push(step);
+    }
+    const later=history.filter(step=>step[key]>to);
+    if(later[0]?.[key]!==after)add(after,at(old,after));
+    return steps.concat(later);
+  }
+  const goals=old.goalHistory||[{from:old.createdOn??null,freq:old.freq,hasGoal:old.hasGoal}];
+  result.goalHistory=splice(goals,'from',habitGoalAt,sameHabitGoal);
+  const archives=old.archiveHistory?.length?old.archiveHistory:[{on:null,archived:!!old.archived}];
+  const states=splice(archives,'on',(def,k)=>({archived:habitArchiveAt(def,k)}),(a,b)=>a.archived===b.archived);
+  result.archiveHistory=states.filter(step=>step.on!==null);
+  if(states[0]?.on===null)result.archiveInitial=states[0].archived;
+  // A merged interval is not the unchanged full revision of either source.
+  for(const field of ['rev','updatedAt','ancestors','changeId'])delete result[field];
+  return result;
+}
+
+function planHabitImport(local,incoming,choices=new Map()){
+  const source=habitUnits(normalizeHabitData(incoming));
+  if(!source.size)return null;
+  const units=habitUnits(normalizeHabitData(local,{stored:true}));
+  const conflicts=[],counts={added:0,updated:0,deleted:0,marked:0,removed:0,kept:0,unnamed:0};
+  const partial=incoming._periodExport===true,from=incoming._periodFrom,to=incoming._periodTo;
+  for(const [id,b] of source){
+    const a=units.get(id),choice=choices.get(id);
+    if(choice?.action==='skip')continue;
+    const ask=(kind,dates=[])=>conflicts.push({id,kind,dates,a,b});
+    if(b.deleted){
+      if(a&&!a.deleted){
+        if(!choice){ask('delete');continue;}
+        if(choice.action!=='incoming'){counts.kept++;continue;}
+        counts.deleted++;
+      }
+      if(!a?.deleted||habitRevisionOrder(a.deleted,b.deleted)>0)units.set(id,b);
+      continue;
+    }
+    const before=a?.habit,next=b.habit;
+    const defOrder=partial?0:habitRevisionOrder(before,next);
+    const differs=before&&next&&(partial?!sameHabitWindow(before,next,from,to):
+      habitDefinitionValue(before)!==habitDefinitionValue(next));
+    const orphanCollision=a&&!a.deleted&&!!before!==!!next;
+    const conflict=a?.deleted?'restore':orphanCollision?'unknown':differs&&!defOrder?'definition':null;
+    if(conflict&&!choice){ask(conflict);continue;}
+    if(choice?.action==='both'){
+      const target=choice.target;
+      if(!target||!next||!before||source.has(target)||units.has(target))throw new Error('Invalid habit remap');
+      units.set(target,{...b,id:target,habit:{...next,id:target}});
+      counts.added++;
+      for(const row of b.dates.values()){
+        if(row.done)counts.marked++;
+        else if(row.meta)counts.removed++;
+      }
+      continue;
+    }
+    if(conflict&&choice.action!=='incoming'){counts.kept++;continue;}
+    const merged=a&&!a.deleted?a:{id,habit:null,deleted:null,dates:new Map()};
+    if(next){
+      if(!before){merged.habit=next;counts.added++;}
+      else if(defOrder>0||differs&&choice?.action==='incoming'){
+        merged.habit=partial?spliceHabitPeriod(before,next,from,to):next;
+        if(differs)counts.updated++;
+      }
+    }
+    const disputed=[];
+    for(const [date,row] of b.dates){
+      const prev=merged.dates.get(date),order=habitRevisionOrder(prev?.meta,row.meta);
+      if(prev){
+        if(order<0)continue;
+        if(!order&&prev.done===row.done){
+          if(!prev.meta&&row.meta)merged.dates.set(date,row);
+          continue;
+        }
+        if(!order){
+          if(!choice){disputed.push(date);continue;}
+          if(choice.action!=='incoming'){counts.kept++;continue;}
+        }
+      }
+      if(row.done&&!prev?.done)counts.marked++;
+      if(!row.done&&(prev?.done||row.meta&&!prev))counts.removed++;
+      merged.dates.set(date,row);
+    }
+    if(disputed.length)ask('dates',disputed);
+    if(!merged.habit&&merged.dates.size)counts.unnamed++;
+    units.set(id,merged);
+  }
+  // An unresolved plan can never be applied by a synchronous import caller.
+  if(conflicts.length)return {conflicts,data:null,counts:null};
+  const habits=[],habitLog={},habitChanges={version:1,marks:{},deleted:[]};
+  for(const [id,unit] of units){
+    if(unit.deleted){habitChanges.deleted.push(unit.deleted);continue;}
+    if(unit.habit)habits.push(unit.habit);
+    for(const [date,row] of unit.dates){
+      const key=habitDoneKey(id,date);
+      if(row.done)habitLog[key]=1;
+      else if(!row.meta)habitLog[key]=0;
+      if(row.meta)habitChanges.marks[key]=row.meta;
+    }
+  }
+  return {conflicts,counts,data:{habits,habitLog,habitChanges}};
+}
+
+function validateJournal(input,{stored=false}={}){
   const obj=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
   const fail=()=>{throw new Error('Invalid journal structure');};
   if(!obj(input)||!obj(input.days))fail();
@@ -3352,7 +3635,14 @@ function validateJournal(input){
     if(s[k]===undefined)s[k]=[];else if(!Array.isArray(s[k]))fail();
   }
   const {definitions,legacy}=normalizeEmotionDefinitions(s.customEmotions);
-  if(s.habits.some(x=>!obj(x)||typeof x.id!=='string'))fail();
+  try{Object.assign(s,normalizeHabitData(s,{stored}));}
+  catch(error){
+    if(stored)throw error;
+    throw new AppError('habit_invalid');
+  }
+  if(!stored)delete s.habitImportChoices;
+  else if(s.habitImportChoices!==undefined&&(!Array.isArray(s.habitImportChoices)||
+    s.habitImportChoices.some(r=>!obj(r)||typeof r.target!=='string'||typeof r.source!=='string'||!/^[a-f0-9]{64}$/.test(r.fingerprint))))fail();
   if(s.settings.showVoice!==undefined&&typeof s.settings.showVoice!=='boolean')fail();
   if(s.settings.showAi!==undefined&&typeof s.settings.showAi!=='boolean')fail();
   if(s.settings.customStatuses!==undefined){
@@ -3423,7 +3713,7 @@ function readStoredJournal(raw){
     for(const root of roots)if(Array.isArray(root?.children))inspect(root.children);
     if(copies.size)stored.ideaTree.roots=roots.filter(root=>!copies.has(JSON.stringify(root)));
   }
-  return validateJournal(stored);
+  return validateJournal(stored,{stored:true});
 }
 function showStorageRecovery(){
   setJournalInert(true);
@@ -7438,7 +7728,7 @@ function _voiceMime(){
 // ═══ UNIFIED DIALOGS & ERRORS ═══
 // One window (same look as the info slider, no picture) for errors, warnings, summaries and confirmations.
 // All text goes in via textContent, never as HTML.
-const APP_VERSION='80.0';
+const APP_VERSION='80.1';
 const _errLog=[];
 function _redact(s){
   return String(s==null?'':s).replace(/([?&]key=)[^&\s"']+/gi,'$1***').replace(/AIza[0-9A-Za-z_\-]{20,}/g,'AIza***');
@@ -7549,7 +7839,7 @@ function showDialog(opts){
       if(a.primary&&a.danger)focusBtn=null;
     });
     if(!focusBtn)focusBtn=cancelBtn||foot.lastChild;
-    if(o.kind==='idea-conflict')focusBtn=x;
+    if(o.kind==='idea-conflict'||o.kind==='habit-conflict')focusBtn=x;
     if(o.locked)x.hidden=true;
     x.addEventListener('click',()=>close(o.dismissValue!==undefined?o.dismissValue:null));
     ov.addEventListener('click',e=>{ if(e.target===ov)close(o.dismissValue!==undefined?o.dismissValue:null); });
@@ -7595,6 +7885,7 @@ function _errTexts(kind,ctx,en){
     ai_other:[['AI повернув помилку','AI returned an error'],['Не вдалося отримати відповідь. Спробуйте ще раз. Якщо це повторюється, скопіюйте подробиці.','Could not get an answer. Try again. If it keeps happening, copy the details.']],
     zip_lib:[['Бібліотека ZIP не завантажилась','ZIP library did not load'],['Не вдалося завантажити компонент для роботи з ZIP. Перевірте інтернет і спробуйте ще раз.','The ZIP component could not be loaded. Check your internet and try again.']],
     idea_conflict:[['Не вдалося об’єднати ідеї','Could not merge ideas'],['У копії та в журналі різні зв’язки між ідеями. Імпорт скасовано. Спробуй іншу копію.','The backup and the journal have conflicting idea links. Import cancelled. Try another backup.']],
+    habit_invalid:[['Перевір звички в копії','Check the habits in this backup'],['У копії є пошкоджені чи повторні записи звичок. Імпорт скасовано. Дані на пристрої не змінено.','The backup contains invalid or duplicate habit records. Import was cancelled. Your journal is unchanged.']],
     bad_file:[['Файл не підходить','File not accepted'],['Файл пошкоджено або це не резервна копія «Щоденника».','The file is damaged or is not a Journal backup.']],
     storage_full:[['Не вистачає місця','Not enough space'],['Сховище браузера заповнене. Зробіть експорт і звільніть місце.','Browser storage is full. Export a backup and free some space.']],
     network:[['Немає зʼєднання','No connection'],['Перевірте інтернет і спробуйте ще раз.','Check your internet connection and try again.']],
@@ -7661,6 +7952,88 @@ function ideaImportSummary(counts,en,planned=false){
   const parts=labels.flatMap((label,i)=>numbers[i]?[label+' '+numbers[i]]:[]);
   return parts.length?(en?'Ideas · ':'Ідеї · ')+parts.join(' · '):'';
 }
+function habitImportSummary(counts,en,planned=false){
+  if(!counts)return '';
+  const labels=planned
+    ?(en?['add','update','delete','mark','unmark','keep local']:['додати','оновити','видалити','відмітити','зняти відмітки','залишити на пристрої'])
+    :(en?['added','updated','deleted','marked','unmarked','kept local']:['додано','оновлено','видалено','відмічено','знято відміток','залишено на пристрої']);
+  const parts=['added','updated','deleted','marked','removed','kept'].flatMap((key,i)=>counts[key]?[labels[i]+' '+counts[key]]:[]);
+  return parts.length?(en?'Habits · ':'Звички · ')+parts.join(' · '):'';
+}
+async function askHabitImport({kind,a,b,dates}){
+  const en=getLang()==='en',tr=(uk,enText)=>en?enText:uk;
+  const label=h=>h?'«'+h.name+'» · '+habitGoalLabel(h)+(h.archived?' · '+t('habit_archived'):''):t('habit_unnamed');
+  let title=tr('Яку звичку залишити?','Which habit should we keep?');
+  let text=tr('На пристрої — ','On this device — ')+label(a.habit)+'\n'+tr('У копії — ','In the backup — ')+label(b.habit);
+  let local=tr('Залишити свою','Keep mine'),incoming=tr('Взяти з копії','Use backup');
+  if(kind==='delete'){
+    title=tr('У копії звичку видалено','Habit deleted in the backup');
+    text=label(a.habit)+'\n'+tr('Видалити її та всі відмітки з цього пристрою?','Delete it and all its marks from this device?');
+    incoming=t('habit_erase');
+  }else if(kind==='restore'){
+    title=tr('Повернути видалену звичку?','Restore a deleted habit?');
+    text=label(b.habit)+'\n'+tr('Ти видалив це заняття на пристрої. У копії воно ще є.','You deleted this activity here. It is still in the backup.');
+    local=tr('Не відновлювати','Keep deleted');incoming=t('habit_restore');
+  }else if(kind==='dates'){
+    title=tr('Відмітки різняться','Different marks');
+    const fmt=new Intl.DateTimeFormat(en?'en-GB':'uk-UA',{dateStyle:'medium',timeZone:'UTC'});
+    const lines=dates.sort().map(date=>fmt.format(new Date(date+'T12:00:00Z'))+' · '+
+      (b.dates.get(date).done?tr('у копії є відмітка','marked in backup'):tr('у копії знято','unmarked in backup')));
+    text=label(b.habit)+'\n'+lines.join('\n')+'\n\n'+tr('Які відмітки залишити за ці дні?','Which marks should we keep for these dates?');
+    local=tr('Залишити свої','Keep mine');
+  }else{
+    text+='\n\n'+(kind==='unknown'?tr('В одній версії бракує назви. Об’єднати відмітки?','One version has no name. Combine their marks?'):
+      tr('Якщо це різні заняття, збережи обидва. Якщо вибереш копію, її дані доповнять місцеву історію та замінять спірні відмітки.',
+         'Keep both if these are different activities. Using the backup adds to local history and replaces disputed marks.'));
+    if(kind==='unknown')incoming=tr('Об’єднати','Combine');
+  }
+  const actions=[{label:local,value:'local'},{label:incoming,value:'incoming',primary:kind==='delete',danger:kind==='delete'}];
+  if(kind==='definition')actions.push({label:tr('Зберегти обидві','Keep both'),value:'both',primary:true});
+  actions.push({label:tr('Скасувати імпорт','Cancel import'),value:null});
+  return showDialog({kind:'habit-conflict',title,text,dismissValue:null,actions});
+}
+
+// Store only a local fingerprint of a previously declined or separated set.
+// Never trust decisions supplied by the file, or reapply them to changed input.
+async function habitImportFingerprint(unit,incoming){
+  const data=[unit.id,unit.habit&&habitDefinitionValue(unit.habit),unit.habit?.rev,
+    unit.habit?.changeId,unit.habit?.updatedAt,unit.deleted,
+    [...unit.dates].sort(([a],[b])=>a.localeCompare(b)),incoming._periodFrom,incoming._periodTo];
+  const bytes=new TextEncoder().encode(JSON.stringify(data));
+  const digest=await crypto.subtle.digest('SHA-256',bytes);
+  return Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('');
+}
+async function resolveHabitImport(local,incoming,unchanged){
+  const decisions=new Map(),receipts=[...(local.habitImportChoices||[])];
+  // Check exact repeats before matching IDs, even if the two names now coincide.
+  if(receipts.length){
+    const inputs=habitUnits(normalizeHabitData(incoming));
+    const seen=new Set(receipts.map(r=>r.fingerprint));
+    for(const id of new Set(receipts.map(r=>r.source))){
+      const unit=inputs.get(id);
+      if(unit&&seen.has(await habitImportFingerprint(unit,incoming)))decisions.set(id,{action:'skip'});
+    }
+    if(!unchanged())throw new Error(t('import_changed'));
+  }
+  let plan=planHabitImport(local,incoming,decisions);
+  if(!plan?.conflicts.length)return plan;
+  for(const conflict of plan.conflicts){
+    const fingerprint=await habitImportFingerprint(conflict.b,incoming);
+    if(!unchanged())throw new Error(t('import_changed'));
+    const action=await askHabitImport(conflict);
+    if(!action)throw new AppError('aborted');
+    if(!unchanged())throw new Error(t('import_changed'));
+    const target=action==='both'?crypto.randomUUID():conflict.id;
+    decisions.set(conflict.id,{action,target});
+    if(action!=='incoming')receipts.push({fingerprint,target,source:conflict.id});
+  }
+  plan=planHabitImport(local,incoming,decisions);
+  if(!plan.data)throw new AppError('habit_invalid');
+  if(receipts.length)plan.data.habitImportChoices=receipts;
+  return plan;
+}
+
+
 function importMediaWarning(photoCount,voiceCount,photoDays=[]){
   const lines=[];
   let disclosure;
@@ -7700,6 +8073,10 @@ function showImportSummary(en,res,x){
   if(res.updatedDays)L.push(en?`Updated days · ${res.updatedDays}`:`Оновлено днів · ${res.updatedDays}`);
   const ideas=ideaImportSummary(res.ideaCounts,en);
   if(ideas)L.push(ideas);
+  const habits=habitImportSummary(res.habitCounts,en)||(res.habitCounts?
+    (en?'Habits unchanged':'Звички без змін'):'');
+  if(habits)L.push(habits);
+  if(res.habitCounts?.unnamed)L.push(t('habit_missing'));
   if(res.separateEmotions)L.push(t('emotion_import_separate').replace('{count}',res.separateEmotions));
   if(res.skippedDays)L.push(en?`Skipped (invalid date): ${res.skippedDays}`:`Пропущено (некоректна дата): ${res.skippedDays}`);
   if(x.photos)L.push(en?`Photos restored: ${x.photos}`:`Відновлено фото: ${x.photos}`);
@@ -7714,9 +8091,13 @@ function showImportSummary(en,res,x){
     return showDialog({kind:'warning',title:en?'Imported with problems':'Імпортовано з проблемами',
       text,disclosure:media.disclosure});
   }
-  if(res.separateEmotions)return showDialog({kind:'info',title:en?'Import complete':'Імпорт завершено',text});
+  if(res.separateEmotions||res.habitCounts?.unnamed)return showDialog({kind:'info',title:en?'Import complete':'Імпорт завершено',text});
   const parts=[en?`New: ${res.addedDays}`:`Нових: ${res.addedDays}`,en?`updated: ${res.updatedDays}`:`оновлено: ${res.updatedDays}`];
   if(ideas)parts.push(ideas);
+  if(habits){
+    if(!res.addedDays&&!res.updatedDays)parts.splice(0,2);
+    parts.push(habits);
+  }
   if(x.photos)parts.push(en?`photos: ${x.photos}`:`фото: ${x.photos}`);
   if(isVoiceEnabled()&&x.voices)parts.push(en?`voice: ${x.voices}`:`голосових: ${x.voices}`);
   showToast((en?'Import complete · ':'Імпорт завершено · ')+parts.join(' · '),3500,'success');
@@ -8481,7 +8862,7 @@ function renderMoodCards(model,snapshot,lang){
     }
     if(card.type==='association'){
       const c=card.evidence;
-      const label=c.type==='habit'?(snapshot.habits||[]).find(h=>h.id===c.id)?.name||c.id:statusName(c.id);
+      const label=c.type==='habit'?(snapshot.habits||[]).find(h=>h.id===c.id)?.name||t('habit_unnamed'):statusName(c.id);
       const higher=c.delta>0;
       title=c.context.contradiction?tr('Контекст змінює картину','Context changes the picture'):c.generalInterpretationAllowed?tr('Цей зв’язок повторюється','This pattern keeps recurring'):tr('Є спостереження','There is an observation');
       if(c.type==='habit')text=c.context.contradiction?tr(`Для «${label}» немає одного напрямку: у різних контекстах оцінки змінювалися по-різному.`,`There is no single direction for “${label}”: ratings moved differently across contexts.`):tr(`У дні з відміткою «${label}» оцінка була ${higher?'вищою':'нижчою'}, ніж в інші записані дні. ${c.generalInterpretationAllowed?'Це повторилося в різних тижнях.':'Поки лише сигнал, а не залежність.'}`,`On days marked “${label}”, ratings were ${higher?'higher':'lower'} than on other recorded days. ${c.generalInterpretationAllowed?'This recurred across different weeks.':'For now, this is only a signal, not an established dependency.'}`);
@@ -11020,7 +11401,9 @@ function habitGoalNote(goal){
   return t('habit_from').replace('{date}',date)+' · '+habitGoalLabel(goal);
 }
 function habitRevision(previous){
-  return {rev:(Number.isSafeInteger(previous?.rev)?previous.rev:0)+1,updatedAt:Date.now()};
+  // A higher counter or a newer wall clock alone does not establish ancestry.
+  const ancestors=previous?.changeId?[...(previous.ancestors||[]),previous.changeId].slice(-16):[];
+  return {rev:(Number.isSafeInteger(previous?.rev)?previous.rev:0)+1,updatedAt:Date.now(),changeId:crypto.randomUUID(),ancestors};
 }
 function habitLogKeysFor(id,log){
   return Object.keys(log||{}).filter(key=>parseHabitLogKey(key)?.id===id);
@@ -11062,6 +11445,7 @@ function commitHabitChange(action,id,options={}){
       }
       S.habits=S.habits.filter(x=>x.id!==id);
       changes.deleted.push({id,...habitRevision(h)});
+      if(S.habitImportChoices)S.habitImportChoices=S.habitImportChoices.filter(r=>r.target!==id&&r.source!==id);
       return;
     }
     if(creating){
@@ -11190,6 +11574,10 @@ function renderHabitSettings(){
     parent.appendChild(row);
   }
   habits.filter(h=>!h.archived).forEach(h=>addRow(h,list));
+  const known=new Set(habits.map(h=>h.id));
+  if(Object.keys(S.habitLog||{}).some(key=>habitMarked(S.habitLog[key])&&!known.has(parseHabitLogKey(key)?.id))){
+    const notice=document.createElement('div');notice.className='srsub';notice.textContent=t('habit_missing');list.appendChild(notice);
+  }
   if(!archive.length)return;
   const details=document.createElement('details'),summary=document.createElement('summary');
   summary.textContent=t('habit_archive_title')+' ('+archive.length+')';
@@ -11464,8 +11852,11 @@ document.getElementById('cover-remove-btn').addEventListener('click',()=>{
 
 async function buildFullExportObj(){
   syncAiSources();
+  const snapshot=structuredClone(S);
+  Object.assign(snapshot,normalizeHabitData(snapshot,{stored:true}));
+  delete snapshot.habitImportChoices;
   const allIds=[];
-  Object.values(S.days).forEach(d=>{if(d.photoIds)allIds.push(...d.photoIds);});
+  Object.values(snapshot.days).forEach(d=>{if(d.photoIds)allIds.push(...d.photoIds);});
   const photoData={};
   if(allIds.length){
     try{
@@ -11474,16 +11865,16 @@ async function buildFullExportObj(){
     }catch(e){logError('export photos',e);}
   }
   _exportGaps.photos=new Set(allIds).size-Object.keys(photoData).length;
-  const ids=indexIdeas(rootIdeas());
-  return {...S,photoData,customTags:mergeCustomTags(S.customTags),
-    ideaMeta:ideaDataForIds(S.ideaMeta,ids),ideaStatus:ideaDataForIds(S.ideaStatus,ids)};
+  const ids=indexIdeas(rootIdeas(snapshot));
+  return {...snapshot,photoData,customTags:mergeCustomTags(snapshot.customTags),
+    ideaMeta:ideaDataForIds(snapshot.ideaMeta,ids),ideaStatus:ideaDataForIds(snapshot.ideaStatus,ids)};
 }
 async function buildPeriodExportObj(fromKey,toKey){
   syncAiSources();
   const inRange=key=>typeof key==='string'&&insightDateKey(key)&&key>=fromKey&&key<=toKey;
   const daysFiltered={};
   const photoIdsInRange=[];
-  const statusIds=new Set(), emotionIds=new Set(), habitIds=new Set();
+  const statusIds=new Set(), emotionIds=new Set();
   Object.keys(S.days).forEach(k=>{
     if(inRange(k)){
       const d=daysFiltered[k]=JSON.parse(JSON.stringify(S.days[k]));
@@ -11497,17 +11888,8 @@ async function buildPeriodExportObj(fromKey,toKey){
           for(const emotion of entry.emotions)emotionIds.add(emotion?.id);
         }
       }
-      for(const id of Object.keys(d.habits||{}))habitIds.add(id);
     }
   });
-  const habitLog={};
-  for(const [key,value] of Object.entries(S.habitLog||{})){
-    const mark=parseHabitLogKey(key);
-    if(mark&&inRange(mark.dateKey)){
-      habitLog[key]=value;
-      habitIds.add(mark.id);
-    }
-  }
   const ideaIds=new Set();
   function filterIdeaNodes(nodes,parentOmitted=false){
     return (nodes||[]).flatMap(node=>{
@@ -11523,7 +11905,7 @@ async function buildPeriodExportObj(fromKey,toKey){
   const ideaTree={roots:filterIdeaNodes(S.ideaTree?.roots),_migrated:true};
   const ideaDeletions=Object.fromEntries(Object.entries(S.ideaDeletions||{}).filter(([,entry])=>inRange(entry.date)));
   const usedTags=new Set(Object.values(daysFiltered).flatMap(d=>extractTags(readDayTagText(d))));
-  const exportObj={
+  const exportObj=structuredClone({
     days:daysFiltered,
     customTags:mergeCustomTags(S.customTags).filter(tag=>usedTags.has(toCanonicalTag(tag))),
     ideaTree,
@@ -11534,12 +11916,11 @@ async function buildPeriodExportObj(fromKey,toKey){
     // Generated monthly and annual summaries can quote previous periods.
     rollups:{},
     settings:{customStatuses:(S.settings?.customStatuses||[]).filter(status=>statusIds.has(status.id))},
-    habits:(S.habits||[]).filter(habit=>habitIds.has(habit.id)).map(h=>({id:h.id,name:h.name,...habitGoalAt(h,toKey)})),
-    habitLog,
+    ...habitPeriodData(normalizeHabitData(S,{stored:true}),fromKey,toKey),
     _periodExport:true,
     _periodFrom:fromKey,
     _periodTo:toKey
-  };
+  });
   const photoData={};
   if(photoIdsInRange.length){
     try{
@@ -11688,7 +12069,8 @@ document.getElementById('export-period-btn').addEventListener('click',async()=>{
   try{
     _exportGaps={photos:0,voices:0};const exportObj=await buildPeriodExportObj(fromKey,toKey);
     if(!Object.keys(exportObj.days).length&&!exportObj.ideaTree.roots.length&&
-       !Object.keys(exportObj.ideaDeletions).length){
+       !Object.keys(exportObj.ideaDeletions).length&&!Object.keys(exportObj.habitLog).length&&
+       !Object.keys(exportObj.habitChanges.marks).length){
       setPeriodError(_il==='en'?'No filled days found in this period':'У цьому періоді немає заповнених днів',[]);
       btn.disabled=false;btn.innerHTML=orig;
       return;
@@ -11795,10 +12177,13 @@ async function safeImportJournal(input,zip=null,voiceOnly=false,confirmReplaceme
       [...readIdeaBankDrafts()].map(([key,v])=>[key,v.text]).sort(([a],[b])=>a.localeCompare(b))
     ]);
     const draftsBefore=draftTexts();
-    const unchanged=()=>JSON.stringify(S)===before&&localStorage.getItem(SK)===diskBefore&&draftTexts()===draftsBefore;
+    const unchanged=()=>_writeReady&&!_writeBlocked&&!_storageBlocked&&JSON.stringify(S)===before&&
+      localStorage.getItem(SK)===diskBefore&&draftTexts()===draftsBefore;
     let imp;
-    try{imp=validateJournal(input);}catch{throw new AppError('bad_file');}
+    try{imp=validateJournal(input);}catch(e){if(e.code==='habit_invalid')throw e;throw new AppError('bad_file');}
     const ideaPlan=voiceOnly?null:planIdeaImport(S,imp);
+    const habitPlan=voiceOnly?null:await resolveHabitImport(S,imp,unchanged);
+    if(!unchanged())throw new Error(t('import_changed'));
     if(voiceOnly&&Object.keys(imp.days).length)throw mediaError('VOICE_IMPORT_DAYS_UNEXPECTED');
     db=await _openPDB();
     const get=(store,id)=>new Promise((resolve,reject)=>{
@@ -11906,18 +12291,23 @@ async function safeImportJournal(input,zip=null,voiceOnly=false,confirmReplaceme
     const media=importMediaWarning(missingPhotos,zip?missingVoices:0,missingPhotoDays);
     const ideaCounts=impact&&ideaPlan?.counts;
     const changingIdeas=ideaCounts&&(ideaCounts.updated||ideaCounts.deleted);
-    if(impact?.days||impact?.sessionEdits||changingIdeas||media.text){
+    const hc=habitPlan?.counts;
+    const changingHabits=confirmReplacement&&hc&&(hc.updated||hc.deleted||hc.removed||hc.unnamed);
+    if(impact?.days||impact?.sessionEdits||changingIdeas||changingHabits||media.text){
       const sections=[];
       if(media.text)sections.push(media.text,t('import_restore_available'));
       if(impact?.days)sections.push(importReplacementWarning(impact));
       if(impact?.sessionEdits)sections.push(t('import_session_edits').replace('{count}',impact.sessionEdits));
       if(changingIdeas)sections.push(ideaImportSummary(ideaCounts,getLang()==='en',true));
       else if(ideaCounts?.added)sections.push(t('import_ideas_added').replace('{count}',ideaCounts.added));
+      const habitText=habitImportSummary(hc,getLang()==='en',true);
+      if(habitText)sections.push(habitText);
+      if(hc?.unnamed)sections.push(getLang()==='en'?'Some marks have no habit name. They will be kept.':'Для деяких відміток немає назви заняття. Відмітки збережуться.');
       const replacingDays=impact?.days||impact?.sessionEdits;
-      const title=replacingDays?t('import_replace_title'):media.text?t('import_missing_title'):t('import_ideas_title');
+      const title=replacingDays?t('import_replace_title'):media.text?t('import_missing_title'):changingHabits?(getLang()==='en'?'Import habits?':'Імпортувати звички?'):t('import_ideas_title');
       const accepted=await showDialog({kind:'warning',title,text:sections.join('\n\n'),
         disclosure:media.disclosure,dismissValue:false,actions:[{label:t('import_cancel'),value:false},
-          {label:t((replacingDays||changingIdeas)?'import_replace_confirm':'import_available'),primary:true,value:true}]});
+          {label:changingHabits&&!replacingDays&&!changingIdeas&&!media.text?(getLang()==='en'?'Import':'Імпортувати'):t((replacingDays||changingIdeas)?'import_replace_confirm':'import_available'),primary:true,value:true}]});
       if(accepted!==true)throw new AppError('aborted','Import cancelled before media write');
     }
     for(const d of Object.values(imp.days)){
@@ -11934,7 +12324,7 @@ async function safeImportJournal(input,zip=null,voiceOnly=false,confirmReplaceme
     await importMediaTransaction(db,records);staged=true;
     if(!unchanged())throw new Error(t('import_changed'));
     // No await between final conflict check and the synchronous journal commit.
-    const result=importJournalJson(imp,getLang(),{voiceOnly,ideaPlan});
+    const result=importJournalJson(imp,getLang(),{voiceOnly,ideaPlan,habitPlan});
     if(result.error)throw new Error(result.error);
     committed=true;
     if(pending){try{localStorage.removeItem(PENDING_IMPORT_KEY);}catch(e){console.error('Import marker cleanup deferred',e);}}
@@ -11962,8 +12352,19 @@ function importJournalJson(imp,_il,options={}){
       Object.assign(S.aiLegacyHistory.days,history.days);Object.assign(S.aiLegacyHistory.rollups,history.rollups);
     }
     const {ideaPlan=options.voiceOnly?null:planIdeaImport(previous,validated)}=options;
+    const habitPlan=options.voiceOnly?null:
+      (Object.hasOwn(options,'habitPlan')?options.habitPlan:planHabitImport(previous,validated));
+    if(habitPlan&&!habitPlan.data)throw new AppError('habit_invalid');
     const retainedIdeaDrafts=options.voiceOnly?null:prepareIdeaImport(validated.days,ideaPlan);
     const result=mergeJournalJson(validated,_il);
+    if(habitPlan){
+      Object.assign(S,habitPlan.data);
+      result.habitCounts=habitPlan.counts;
+      if(S.habitImportChoices&&result.habitCounts.deleted){
+        const gone=new Set(S.habitChanges.deleted.map(d=>d.id));
+        S.habitImportChoices=S.habitImportChoices.filter(r=>!gone.has(r.target));
+      }
+    }
     if(ideaPlan){
       Object.assign(S,ideaPlan.data);
       result.ideaCounts=ideaPlan.counts;
@@ -12088,18 +12489,6 @@ function mergeJournalJson(imp,_il){
 
   if(imp.rollups)Object.assign(S.rollups=S.rollups||{},imp.rollups);
   S.customTags=mergeCustomTags(S.customTags,imp.customTags);
-
-  if(Array.isArray(imp.habits)){
-    if(!Array.isArray(S.habits))S.habits=[];
-    const curHabitIds=new Set(S.habits.map(h=>h.id));
-    imp.habits.forEach(h=>{
-      if(!curHabitIds.has(h.id)){S.habits.push(h);curHabitIds.add(h.id);}
-    });
-  }
-  if(imp.habitLog&&typeof imp.habitLog==='object'){
-    if(!S.habitLog)S.habitLog={};
-    Object.assign(S.habitLog,imp.habitLog);
-  }
 
   ['habitsCollapsed','dashCollapsed','mediaCollapsed','gratCollapsed','emoCollapsed','shCollapsed','expCollapsed','impCollapsed','gemCollapsed','ibankState','uiRecCats'].forEach(key=>{
     if(imp[key]!==undefined&&S[key]===undefined){
@@ -13717,7 +14106,7 @@ function readMemoryDay(snapshot,dateKey){
     ideas.push(value);ideaDepths.push(0);
   });
   const statusDef=getStatusDefinition(profile.status.id,snapshot);
-  return copy({dateKey,profile,entries,emotions:list(d.emotions),statusNote:readStatusNote(d),gratitude:list(d.gratitude),events:list(d.events),ideas,ideaDepths,media:list(d.media),photoIds:list(d.photoIds),photos:list(d.photos),habits:profile.habits.markedIds.map(id=>{const h=getHabitById(snapshot,id),goal=h&&habitGoalAt(h,dateKey);return{id,name:h?.name||id,freq:goal?.hasGoal?goal.freq:null};}),statusDef});
+  return copy({dateKey,profile,entries,emotions:list(d.emotions),statusNote:readStatusNote(d),gratitude:list(d.gratitude),events:list(d.events),ideas,ideaDepths,media:list(d.media),photoIds:list(d.photoIds),photos:list(d.photos),habits:profile.habits.markedIds.map(id=>{const h=getHabitById(snapshot,id),goal=h&&habitGoalAt(h,dateKey);return{id,name:h?.name||t('habit_unnamed'),freq:goal?.hasGoal?goal.freq:null};}),statusDef});
 }
 function hasMemoryContent(snapshot,key){return readInsightDay(snapshot,key,key).flags.hasSubmittedData;}
 function getMemoryTargets(snapshot,anchor){return ['month','year'].map(kind=>({kind,dateKey:getExactMemoryDate(anchor,kind)})).filter(x=>x.dateKey&&hasMemoryContent(snapshot,x.dateKey));}

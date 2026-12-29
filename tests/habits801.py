@@ -75,7 +75,7 @@ def validation(p):
     """)
     p.reload()
     ready(p)
-    check(p.evaluate("isHabitDone('secret_key',TODAY)&&document.querySelector('#habit-settings-list').textContent.includes(t('habit_missing'))"))
+    check(p.evaluate("isHabitDone('secret_key',TODAY)&&!document.querySelector('#habit-settings-notice').hidden&&document.querySelector('#habit-settings-notice').textContent.includes(t('habit_missing'))"))
     original=p.evaluate("""()=>{const raw=JSON.stringify({days:{},habits:[{name:'bad',id:'a',freq:9}]});localStorage.setItem(SK,raw);return raw}""")
     p.reload()
     p.wait_for_selector('#err-dlg')

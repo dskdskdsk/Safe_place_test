@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <!--
-  ЩОДЕННИК · ВЕРСІЯ 80.1
-  Файл: 80.1_habits.html
+  ЩОДЕННИК · ВЕРСІЯ 80.1.1
+  Файл: 80.1.1_habits.html
+  Зміни 80.1.1 — Ціль діє одразу, тижневі відмітки показано крапками у кольорах теми.
   Зміни 80.1 — Habits & Hobbies. Перевірка копій, відмітки за період і вибір при конфліктах імпорту.
   Зміни 80.0 — Habits & Hobbies. Надійний запис, архів, історія цілей і точне видалення.
   Зміни 79.4.5 — Природна ширина кнопок емоцій і пагінація за цілими рядками.
@@ -603,7 +604,7 @@ if(remBtn)remBtn.addEventListener('click',()=>{requirePinVerification(()=>{const
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Щоденник">
-<title>Safe Place · 80.1</title>
+<title>Safe Place · 80.1.1</title>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="rgb(250 249 245)">
 <link rel="apple-touch-icon" href="/icon-192.png">
@@ -1264,7 +1265,7 @@ a,button,[role=button]{transition:color var(--tr),background var(--tr),border-co
 .habit-list{display:flex;flex-direction:column;gap:var(--s2)}
 .habit-row{display:flex;align-items:center;gap:var(--s3);padding:var(--s2) var(--s3);background:var(--off);border-radius:var(--r3);border:1px solid oklch(from var(--tx) l c h/.06);transition:all var(--tr)}
 .habit-cb{width:24px;height:24px;border-radius:var(--r2);border:2px solid var(--bdr);flex-shrink:0;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all var(--tr)}
-.habit-cb.checked{background:var(--suc);border-color:var(--suc)}
+.habit-cb.checked{background:var(--fill);border-color:var(--fill)}
 .habit-cb.checked::after{content:'✓';color:#fff;font-size:13px;font-weight:700}
 .habit-info{flex:1;min-width:0}
 .habit-name{font-size:var(--sm);font-weight:500;overflow-wrap:anywhere}
@@ -1273,7 +1274,7 @@ a,button,[role=button]{transition:color var(--tr),background var(--tr),border-co
 #habit-settings-list .srlbl{overflow-wrap:anywhere}
 #habit-settings-list summary{cursor:pointer;color:var(--txm);font-size:var(--sm);padding:var(--s3) 0}
 #habit-settings-list [data-del]{color:var(--err)}
-#habit-goal-note{margin-bottom:var(--s3)}
+#freq-btns .elvl.sel-pos{background:var(--prilo);border-color:var(--pri);color:var(--pri)}
 .habit-freq{font-size:10px;color:var(--txm);margin-top:1px}
 .habit-streak{font-size:10px;color:var(--org);font-weight:600;flex-shrink:0}
 /* Habit settings */
@@ -1287,8 +1288,19 @@ a,button,[role=button]{transition:color var(--tr),background var(--tr),border-co
 .hbar-track{flex:2;height:8px;background:var(--off);border-radius:var(--rf);overflow:hidden}
 .hbar-fill{height:100%;border-radius:var(--rf);transition:width .4s ease}
 .hbar-pct{font-size:10px;color:var(--txm);flex-shrink:0;width:32px;text-align:right}
-.habit-week-dots{display:flex;gap:3px;margin-top:3px}
-.hwdot{width:8px;height:8px;border-radius:50%}
+.habit-week-head,.habit-week-row{display:grid;grid-template-columns:minmax(0,1fr) repeat(7,minmax(14px,1.35rem));align-items:center;text-align:center}
+.habit-week-head{font-size:10px;color:var(--txm);margin:var(--s3) 0 var(--s1)}
+.habit-week-head .current{color:var(--pri);font-weight:700}
+.habit-week-row{gap:0;margin-bottom:0;padding:var(--s2) 0}
+.habit-week-row+.habit-week-row{border-top:1px solid var(--div)}
+.habit-week-row .hbar-info{text-align:left;min-width:0;padding-right:var(--s1)}
+.habit-week-row .hbar-name{white-space:normal;overflow-wrap:anywhere}
+.habit-week-count .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.habit-week-count{font-size:11px;color:var(--txm);margin-top:2px}
+.hwdot{width:9px;height:9px;border-radius:50%;justify-self:center;background:var(--bdr)}
+.hwdot.done{background:var(--pri)}
+.hwdot.future{background:transparent;border:1px solid var(--bdr);opacity:.55}
+.hwdot.current{outline:1px solid var(--pri);outline-offset:2px}
 
 
 /* ALL-TIME MOOD VERDICT */
@@ -2444,7 +2456,6 @@ https://github.com/nodeca/pako/blob/main/LICENSE
         <button class="elvl sel-pos" data-f="7" data-i18n="habit_daily">Щодня</button>
       </div>
     </div>
-    <div id="habit-goal-note" class="srsub" hidden></div>
     <button class="add-btn" id="habit-save-btn" style="width:100%;border-radius:var(--r2);height:44px;font-size:var(--sm);font-weight:600" data-i18n="habit_save">Зберегти</button>
   </div>
 </div>
@@ -2672,7 +2683,7 @@ import_cleanup:"Імпорт не збережено. Не вдалося при
   btn_back:'\u2190 Назад',btn_next:'Далі \u2192',btn_close:'\u2715 Закрити',
   no_data:'н/д',lbl_today:'Сьогодні',lbl_yesterday:'Вчора',
   today_note_ph:'Як пройшов день...',today_rec_ph:'Назва...',
-  settings_lang:'Мова',settings_show_ai:'✨ AI-функції',voice_finish_before_hiding:'Спершу надішли або скасуй незавершений запис.',settings_footer_local:'Записи зберігаються локально · Версія 80.1',settings_theme:'🌙 Темна тема',settings_show_streak:'🔥 Показувати стрік',settings_show_voice:'🎙️ Голосові повідомлення',
+  settings_lang:'Мова',settings_show_ai:'✨ AI-функції',voice_finish_before_hiding:'Спершу надішли або скасуй незавершений запис.',settings_footer_local:'Записи зберігаються локально · Версія 80.1.1',settings_theme:'🌙 Темна тема',settings_show_streak:'🔥 Показувати стрік',settings_show_voice:'🎙️ Голосові повідомлення',
       notes_empty:'Поки немає ідей',notesViewCal:'📅 Календар',notesViewList:'📋 Список',
   lbl_status_day:'📍 Статус дня',lbl_events:'📅 Події дня',lbl_note:'📝 Опис дня',
   lbl_ideas:'💡 Ідеї',lbl_emotions:'😘 Емоційний стан',lbl_habits:'✅ Звички & Хобі',
@@ -2695,7 +2706,7 @@ import_cleanup:"Імпорт не збережено. Не вдалося при
   habit_no_marks:'За цей період немає відміток',habit_no_goal:'Без цілі',habit_from:'З {date}',habit_name_ph:'Назва, наприклад 🏋️ Тренування',
   habit_archive:'В архів',habit_archived:'В архіві',habit_archive_title:'Архів',habit_restore:'Повернути',habit_erase:'Видалити назавжди',
   habit_erase_title:'Видалити назавжди?',habit_erase_text:'«{name}» і всі відмітки буде видалено. Днів із відмітками — {count}. Скасувати цю дію неможливо.',
-  habit_daily:'Щодня',habit_goal_weekly:'З ціллю на тиждень',habit_times_week:'Скільки разів на тиждень?',habit_edit_title:'Редагувати звичку',habit_new_title:'Нова звичка',habit_save:'Зберегти',settings_cover_btn:'🖼️ Обрати обкладинку',settings_cover_remove:'🗑️ Видалити обкладинку',settings_group_export:'📤 Експорт',settings_group_import:'📥 Імпорт записів',settings_group_danger:'Видалення даних',ai_history:'Історичні AI-підсумки',settings_export:'📤 Експорт всього щоденника',settings_export_period_lbl:'📆 Період',settings_export_period_btn:'📤 Експортувати цей період',settings_import:'📥 Імпорт записів',settings_export_voice:'🎙️ Експорт голосових',settings_import_voice:'📥 Імпорт голосових',settings_clear:'🗑️ Очистити всі дані',settings_gemini_sub:'AI працює через Google Gemini: текст надсилається лише після підтвердження. Потрібен інтернет.',settings_gemini_link:'Отримати ключ',settings_gemini_save:'Зберегти ключ',settings_footer:'Записи зберігаються локально · AI використовує зовнішній сервіс · Версія 80.1',habit_daily:'Щодня',habit_times:'× на тиждень',
+  habit_daily:'Щодня',habit_goal_weekly:'З ціллю на тиждень',habit_times_week:'Скільки разів на тиждень?',habit_edit_title:'Редагувати звичку',habit_new_title:'Нова звичка',habit_save:'Зберегти',settings_cover_btn:'🖼️ Обрати обкладинку',settings_cover_remove:'🗑️ Видалити обкладинку',settings_group_export:'📤 Експорт',settings_group_import:'📥 Імпорт записів',settings_group_danger:'Видалення даних',ai_history:'Історичні AI-підсумки',settings_export:'📤 Експорт всього щоденника',settings_export_period_lbl:'📆 Період',settings_export_period_btn:'📤 Експортувати цей період',settings_import:'📥 Імпорт записів',settings_export_voice:'🎙️ Експорт голосових',settings_import_voice:'📥 Імпорт голосових',settings_clear:'🗑️ Очистити всі дані',settings_gemini_sub:'AI працює через Google Gemini: текст надсилається лише після підтвердження. Потрібен інтернет.',settings_gemini_link:'Отримати ключ',settings_gemini_save:'Зберегти ключ',settings_footer:'Записи зберігаються локально · AI використовує зовнішній сервіс · Версія 80.1.1',habit_daily:'Щодня',habit_times:'× на тиждень',
   em_modal_title:'Додати свою емоцію',em_example_ph:'Наприклад: натхненний 🚀',
   em_type_lbl:'Група емоції',
   em_pos:'Позитивна',em_neu:'Нейтральна',em_neg:'Негативна',
@@ -2818,7 +2829,7 @@ import_cleanup:"Import was not saved. New unlinked media could not be removed an
   btn_back:'\u2190 Back',btn_next:'Next \u2192',btn_close:'\u2715 Close',
   no_data:'n/a',lbl_today:'Today',lbl_yesterday:'Yesterday',
   today_note_ph:'How was your day...',today_rec_ph:'Name...',
-  settings_lang:'Language',settings_show_ai:'✨ AI features',voice_finish_before_hiding:'Send or cancel the unfinished recording first.',settings_footer_local:'Entries stored locally · Version 80.1',settings_theme:'🌙 Dark theme',settings_show_streak:'🔥 Show streak',settings_show_voice:'🎙️ Voice messages',
+  settings_lang:'Language',settings_show_ai:'✨ AI features',voice_finish_before_hiding:'Send or cancel the unfinished recording first.',settings_footer_local:'Entries stored locally · Version 80.1.1',settings_theme:'🌙 Dark theme',settings_show_streak:'🔥 Show streak',settings_show_voice:'🎙️ Voice messages',
       notes_empty:'No ideas yet',notesViewCal:'📅 Calendar',notesViewList:'📋 List',
   lbl_status_day:'📍 Day status',lbl_events:'📅 Day events',lbl_note:'📝 Day note',
   lbl_ideas:'💡 Ideas',lbl_emotions:'😘 Emotional state',lbl_habits:'✅ Habits & Hobbies',
@@ -2841,7 +2852,7 @@ import_cleanup:"Import was not saved. New unlinked media could not be removed an
   habit_no_marks:'No marks in this period',habit_no_goal:'No goal',habit_from:'From {date}',habit_name_ph:'Name, e.g. 🏋️ Workout',
   habit_archive:'Archive',habit_archived:'Archived',habit_archive_title:'Archive',habit_restore:'Restore',habit_erase:'Delete permanently',
   habit_erase_title:'Delete permanently?',habit_erase_text:'“{name}” and all its marks will be deleted. Days marked — {count}. This cannot be undone.',
-  habit_daily:'Daily',habit_goal_weekly:'Weekly goal',habit_times_week:'How many times per week?',habit_edit_title:'Edit habit',habit_new_title:'New habit',habit_save:'Save',settings_cover_btn:'🖼️ Choose cover',settings_cover_remove:'🗑️ Remove cover',settings_group_export:'📤 Export',settings_group_import:'📥 Import',settings_group_danger:'Delete data',ai_history:'Historical AI summaries',settings_export:'📤 Export entire journal',settings_export_period_lbl:'📆 Period',settings_export_period_btn:'📤 Export this period',settings_import:'📥 Import entries',settings_export_voice:'🎙️ Export voice notes',settings_import_voice:'📥 Import voice notes',settings_clear:'🗑️ Clear all data',settings_gemini_sub:'AI uses Google Gemini: text is sent only after confirmation. Internet required.',settings_gemini_link:'Get API key',settings_gemini_save:'Save key',settings_footer:'Entries stored locally · AI uses an external service · Version 80.1',habit_daily:'Daily',habit_times:'× per week',
+  habit_daily:'Daily',habit_goal_weekly:'Weekly goal',habit_times_week:'How many times per week?',habit_edit_title:'Edit habit',habit_new_title:'New habit',habit_save:'Save',settings_cover_btn:'🖼️ Choose cover',settings_cover_remove:'🗑️ Remove cover',settings_group_export:'📤 Export',settings_group_import:'📥 Import',settings_group_danger:'Delete data',ai_history:'Historical AI summaries',settings_export:'📤 Export entire journal',settings_export_period_lbl:'📆 Period',settings_export_period_btn:'📤 Export this period',settings_import:'📥 Import entries',settings_export_voice:'🎙️ Export voice notes',settings_import_voice:'📥 Import voice notes',settings_clear:'🗑️ Clear all data',settings_gemini_sub:'AI uses Google Gemini: text is sent only after confirmation. Internet required.',settings_gemini_link:'Get API key',settings_gemini_save:'Save key',settings_footer:'Entries stored locally · AI uses an external service · Version 80.1.1',habit_daily:'Daily',habit_times:'× per week',
   em_modal_title:'Add custom emotion',em_example_ph:'E.g.: inspired 🚀',
   em_type_lbl:'Emotion group',
   em_pos:'Positive',em_neu:'Neutral',em_neg:'Negative',
@@ -7728,7 +7739,7 @@ function _voiceMime(){
 // ═══ UNIFIED DIALOGS & ERRORS ═══
 // One window (same look as the info slider, no picture) for errors, warnings, summaries and confirmations.
 // All text goes in via textContent, never as HTML.
-const APP_VERSION='80.1';
+const APP_VERSION='80.1.1';
 const _errLog=[];
 function _redact(s){
   return String(s==null?'':s).replace(/([?&]key=)[^&\s"']+/gi,'$1***').replace(/AIza[0-9A-Za-z_\-]{20,}/g,'AIza***');
@@ -11457,10 +11468,12 @@ function commitHabitChange(action,id,options={}){
     h.createdOn??=null;
     h.goalHistory??=[{from:h.createdOn,freq:h.freq,hasGoal:h.hasGoal!==false}];
     if(action==='edit'){
-      const current=habitGoalAt(h,today);
-      // Repeated edits before Monday replace the pending choice. Reverting cancels it.
-      h.goalHistory=h.goalHistory.filter(g=>g.from===null||g.from<=today);
-      if(!sameHabitGoal(current,{freq,hasGoal}))h.goalHistory.push({from:habitNextMonday(),freq,hasGoal});
+      // Preserve earlier days. Saving also applies any pending 80.1 choice now.
+      const earlier=h.goalHistory.filter(g=>g.from===null||g.from<today);
+      if(!earlier.length||!sameHabitGoal(earlier.at(-1),{freq,hasGoal})){
+        earlier.push({from:today,freq,hasGoal});
+      }
+      h.goalHistory=earlier;
       Object.assign(h,{name:name.trim(),freq,hasGoal,archived:false});
     }else{
       h.archived=action==='archive';
@@ -11497,9 +11510,10 @@ function renderHabitsToday(){
   card.style.display=habits.length?'':'none';
   habits.forEach(h=>{
     const {id}=h,done=isHabitDone(id,dateKey);
-    const streak=dateKey===TODAY?habitStreakCount(id):0;
+    const goal=habitGoalAt(h,dateKey);
+    const streak=dateKey===TODAY&&goal.hasGoal&&goal.freq===7?habitStreakCount(id):0;
     const row=document.createElement('div');row.className='habit-row';
-    const label=h.archived?t('habit_archived'):habitGoalLabel(habitGoalAt(h,dateKey));
+    const label=h.archived?t('habit_archived'):habitGoalLabel(goal);
     row.innerHTML=`
       <div class="habit-cb ${done?'checked':''}" data-hid="${esc(id)}"></div>
       <div class="habit-info">
@@ -11586,14 +11600,6 @@ function renderHabitSettings(){
   list.appendChild(details);
 }
 
-function updateHabitGoalNote(){
-  const note=document.getElementById('habit-goal-note');
-  const h=_editHabitId===null?null:getHabitById(S,_editHabitId);
-  const selected={freq:_habitFreq,hasGoal:_habitHasGoal};
-  note.hidden=!h||sameHabitGoal(habitGoalAt(h,todayKey()),selected);
-  note.textContent=note.hidden?'':habitGoalNote(selected);
-}
-
 function openHabitSheet(id=null){
   const habit=id===null?null:getHabitById(S,id);
   if(id!==null&&(!habit||habit.archived))return;
@@ -11611,7 +11617,6 @@ function openHabitSheet(id=null){
   tog.classList.toggle('on',_habitHasGoal);
   tog.setAttribute('aria-checked',_habitHasGoal);
   document.getElementById('habit-freq-wrap').style.display=_habitHasGoal?'':'none';
-  updateHabitGoalNote();
   document.getElementById('habit-ov').classList.add('open');
   document.getElementById('habit-sheet').classList.add('open');
   document.getElementById('habit-name-input').focus({preventScroll:true});
@@ -11620,7 +11625,6 @@ function openHabitSheet(id=null){
 function closeHabitSheet(){
   _editHabitId=null;
   document.getElementById('habit-name-input').value='';
-  updateHabitGoalNote();
   document.getElementById('habit-ov').classList.remove('open');
   document.getElementById('habit-sheet').classList.remove('open');
 }
@@ -11629,7 +11633,6 @@ document.getElementById('habit-ov').addEventListener('click',closeHabitSheet);
 
 document.getElementById('habit-goal-tog').addEventListener('click',function(){
   _habitHasGoal=!_habitHasGoal;
-  updateHabitGoalNote();
   this.classList.toggle('on',_habitHasGoal);
   this.setAttribute('aria-checked',_habitHasGoal);
   document.getElementById('habit-freq-wrap').style.display=_habitHasGoal?'':'none';
@@ -11638,7 +11641,6 @@ document.getElementById('habit-goal-tog').addEventListener('click',function(){
 document.querySelectorAll('#freq-btns .elvl').forEach(b=>{
   b.addEventListener('click',()=>{
     _habitFreq=parseInt(b.dataset.f);
-    updateHabitGoalNote();
     document.querySelectorAll('#freq-btns .elvl').forEach(x=>x.className='elvl');
     b.className='elvl sel-pos';
   });
@@ -11699,41 +11701,29 @@ function renderHabitDash(container){
   }
 
   if(period==='week'){
-    // Original week view with dots
-    const days=[];
-    for(let i=6;i>=0;i--){const d=new Date(now);d.setDate(d.getDate()-i);days.push(d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()));}
-    const wdShort=getLang()==='en' ? ['Su','Mo','Tu','We','Th','Fr','Sa'] : ['Нд','Пн','Вт','Ср','Чт','Пт','Сб'];
-    habits.forEach(h=>{
-      const doneDays=days.filter(k=>isHabitDone(h.id,k)).length;
-      if(h.archived&&!doneDays)return;
-      const goal=habitGoalAt(h,todayKey());
-      const flexible=h.archived||!goal.hasGoal;
+    const today=todayKey(),start=insightWeekStart(today);
+    const days=Array.from({length:7},(_,i)=>insightShiftDays(start,i));
+    const labels=getLang()==='en'?['Mo','Tu','We','Th','Fr','Sa','Su']:['Пн','Вт','Ср','Чт','Пт','Сб','Нд'];
+    let rows='';
+    for(const h of habits){
+      const marked=[];
       const dots=days.map((k,i)=>{
-        const d=new Date(now);d.setDate(d.getDate()-(6-i));
-        const done=isHabitDone(h.id,k);
-        return `<div class="hwdot" style="background:${done?'var(--suc)':'var(--div)'}" title="${esc(wdShort[d.getDay()])}"></div>`;
+        const done=k<=today&&isHabitDone(h.id,k);
+        if(done)marked.push(labels[i]);
+        const state=k>today?'future':done?'done':'';
+        return `<span class="hwdot ${state}${k===today?' current':''}" title="${k}" aria-hidden="true"></span>`;
       }).join('');
-      if(flexible){
-        html+=`<div class="hbar-row"><div class="hbar-info" style="flex:1;min-width:0">
-          <div style="display:flex;align-items:center;gap:var(--s2);margin-bottom:5px">
-            <span class="hbar-name">${esc(h.name)}</span>
-            <span style="font-size:10px;color:var(--txm);flex-shrink:0">${doneDays}× ${t('period_this_week')}</span>
-          </div>
-          <div class="habit-week-dots">${dots}</div>
-        </div></div>`;
-      } else {
-        const target=Math.min(goal.freq,7);
-        const pct=Math.round(doneDays/target*100);
-        const color=pct>=100?'var(--suc)':pct>=50?'var(--gold)':'var(--err)';
-        html+=`<div class="hbar-row"><div class="hbar-info" style="flex:1;min-width:0">
-          <div style="display:flex;align-items:center;gap:var(--s2);margin-bottom:3px">
-            <span class="hbar-name">${esc(h.name)}</span>
-            <span style="font-size:10px;color:${esc(color)};font-weight:600;flex-shrink:0">${doneDays}/${target}</span>
-          </div>
-          <div class="hbar-track"><div class="hbar-fill" style="width:${Math.min(pct,100)}%;background:${esc(color)}"></div></div>
-        </div></div>`;
-      }
-    });
+      const count=marked.length;
+      if(h.archived&&!count)continue;
+      const goal=habitGoalAt(h,today);
+      const progress=!h.archived&&goal.hasGoal?`${count}/${goal.freq}`:`${count} ${t('habit_days_short')}`;
+      rows+=`<div class="hbar-row habit-week-row">
+        <div class="hbar-info"><div class="hbar-name">${esc(h.name)}</div>
+          <div class="habit-week-count">${esc(progress)}<span class="sr-only"> ${marked.join(', ')}</span></div>
+        </div>${dots}</div>`;
+    }
+    if(rows)html+='<div class="habit-week-head" aria-hidden="true"><span></span>'+
+      days.map((k,i)=>`<span class="${k===today?'current':''}">${labels[i]}</span>`).join('')+'</div>'+rows;
   } else {
     // Bar chart view for month/year/all
     let days=[];
@@ -11753,7 +11743,7 @@ function renderHabitDash(container){
       const done=days.filter(k=>isHabitDone(h.id,k)).length;
       if(h.archived&&!done)return;
       const pct=totalDays>0?Math.round(done/totalDays*100):0;
-      const color=pct>=70?'var(--suc)':pct>=40?'var(--gold)':'var(--err)';
+      const color='var(--pri)';
       html+=`<div class="hbar-row"><div class="hbar-info" style="flex:1;min-width:0">
         <div style="display:flex;align-items:center;gap:var(--s2);margin-bottom:3px">
           <span class="hbar-name">${esc(h.name)}</span>
@@ -13695,7 +13685,7 @@ function renderInsHabits(body){
     const doneDays=days.filter(k=>isHabitDone(hid,k));
     const totalDays=days.length;
     const pct=totalDays>0?Math.round(doneDays.length/totalDays*100):0;
-    const color=pct>=70?'var(--suc)':pct>=40?'var(--gold)':'var(--err)';
+    const color='var(--pri)';
     const streak=habitStreakCount(hid);
     const withRating=doneDays.filter(k=>dayScore(S.days[k])>0);
     const withoutRating=days.filter(k=>!isHabitDone(hid,k)&&dayScore(S.days[k])>0);
@@ -15964,7 +15954,6 @@ function checkDayRollover(){
   try{
     renderToday();
     renderHabitSettings();
-    updateHabitGoalNote();
     if(typeof updateDayNavBtns==='function')updateDayNavBtns();
     renderStats();
     if(typeof renderCal==='function')renderCal();

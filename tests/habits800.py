@@ -9,7 +9,7 @@ engine = 'webkit' if '--webkit' in sys.argv else 'chromium'
 
 def ready(p):
     p.wait_for_function('_writeReady')
-    check(p.evaluate("['80.0','80.1'].includes(APP_VERSION)"))
+    check(p.evaluate("APP_VERSION==='80.1.1'"))
 
 
 def js(p, code):
@@ -80,17 +80,15 @@ def create(p):
     """)
     p.fill('#habit-name-input','Малювання')
     p.click('[data-f="5"]')
-    check(p.locator('#habit-goal-note').is_visible())
     p.click('#habit-save-btn')
     p.reload()
     ready(p)
     js(p, """
-    const h=S.habits[0], monday='2024-04-08';
-    assert(h.name==='Малювання'&&habitGoalAt(h,TODAY).freq===3&&habitGoalAt(h,monday).freq===5,'scheduled');
-    assert(h.goalHistory.length===2&&h.goalHistory[1].from===monday,'calendar');
+    const h=S.habits[0];
+    assert(h.name==='Малювання'&&habitGoalAt(h,TODAY).freq===5,'effective immediately');
     const change=freq=>commitHabitChange('edit',h.id,{name:h.name,freq,hasGoal:true});
-    assert(change(4)&&h.goalHistory.length===2&&habitGoalAt(h,monday).freq===4,'replace');
-    assert(change(3)&&h.goalHistory.length===1,'cancel pending');
+    assert(change(4)&&h.goalHistory.length===1&&habitGoalAt(h,TODAY).freq===4,'replace same day');
+    assert(change(3)&&h.goalHistory.length===1,'same date once');
     """)
 
 
@@ -316,7 +314,40 @@ def offline(p):
     page.close()
 
 
-cases=[create,archive,failure,import_wipe,guards,equal,history,offline]
+def week(p):
+    p.clock.set_fixed_time(datetime.datetime.fromisoformat('2024-04-04T10:00:00+03:00'))
+    p.reload()
+    ready(p)
+    js(p, """
+    S.habits=[{id:'a',name:'Walk',freq:7,hasGoal:true},{id:'b',name:'Daily',freq:7,hasGoal:true},{id:'c',name:'Run',freq:3,hasGoal:true}];
+    S.habitLog={[key('a',-3)]:1,[key('a',-1)]:1,[key('a',-4)]:1,[key('b')]:1};
+    markNow();refreshHabitViews();
+    openHabitSheet('a');q('#habit-goal-tog').click();q('#habit-save-btn').click();
+    assert(q('.habit-freq').textContent==='Без цілі'&&q('#habit-settings-list .srsub').textContent==='Без цілі','immediate');
+    """)
+    p.reload()
+    ready(p)
+    for width in (320,390,430):
+        p.set_viewport_size({'width':width,'height':840})
+        js(p, """
+        assert(!habitGoalAt(S.habits[0],TODAY).hasGoal&&habitGoalAt(S.habits[0],dayKey(-1)).hasGoal,'history');
+        const el=document.createElement('div');document.body.append(el);el.style.width=(innerWidth-74)+'px';
+        for(const dark of [true,false]){
+          applyTheme(dark);S.settings.lang=dark?'en':'uk';renderHabitDash(el);
+          const rows=[...el.querySelectorAll('.habit-week-row')];
+          assert(rows.length===3&&rows.every(r=>r.querySelectorAll('.hwdot').length===7&&r.scrollWidth<=r.clientWidth),'row layout');
+          assert(rows[0].querySelectorAll('.done').length===2&&rows[1].querySelector('.current.done')&&rows[2].querySelectorAll('.future').length===3,'week');
+          const center=e=>e.getBoundingClientRect().x+e.getBoundingClientRect().width/2;
+          const header=el.querySelector('.habit-week-head');
+          assert([...rows[0].querySelectorAll('.hwdot')].every((dot,i)=>Math.abs(center(dot)-center(header.children[i+1]))<1),'day alignment');
+          const dot=rows[0].querySelector('.done');
+          assert(getComputedStyle(dot).backgroundColor===(dark?'rgb(79, 152, 163)':'rgb(163, 78, 51)'),'palette');
+        }
+        el.remove();
+        """)
+
+
+cases=[create,archive,failure,import_wipe,guards,equal,history,week,offline]
 
 
 with sync_playwright() as pw:

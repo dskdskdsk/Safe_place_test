@@ -87,6 +87,7 @@ def order(p):
     const id='same',k=key(id),y=key(id,-1);
     commitHabitChange('create',id,{name:'Old',freq:3,hasGoal:true});
     setHabitDone(id,TODAY,true);
+    S.habits[0].createdOn=S.habits[0].goalHistory[0].from=dayKey(-4);
     const a=await buildFullExportObj();
     commitHabitChange('edit',id,{name:'New',freq:4,hasGoal:true});
     commitHabitChange('archive',id);
@@ -254,7 +255,7 @@ def files(p):
         assert(S.habits.length===1&&isHabitDone(id,TODAY),'first');
         if(obj!==old){
           assert(S.habits[0].archived&&S.habitChanges.marks[key(id,-1)].removed,'removed');
-          assert(S.habits[0].goalHistory.length===(obj===part?1:2),'history');
+          assert(S.habits[0].goalHistory.length===1&&S.habits[0].goalHistory[0].freq===7,'history');
         }
         if(firstZip)await safeImportJournal(obj);else await safeImportJournal(unpacked,zip);
         assert(state()===once,'same copy twice');

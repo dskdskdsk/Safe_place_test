@@ -140,19 +140,43 @@ def period_bars(p):
     expect(card.locator('.habit-week-row').first.locator('.hwdot')).to_have_count(7)
     expect(card.locator('.habit-bar-track')).to_have_count(0)
     card.locator('[data-hp=month]').press('Enter')
-    expect(card.locator('.habit-period-scale')).to_have_text('Дні з відмітками · 0–1')
+    expect(card.locator('.habit-period-scale')).to_have_text('Дні з відмітками · з 30')
     expect(card.locator('.habit-bar-fill')).to_have_count(4)
-    check(card.locator('.habit-bar-fill').evaluate_all('(nodes)=>nodes.map(x=>x.style.width)') ==
-          ['100%', '0%', '0%', '100%'], 'current month excludes future, archived mark counts')
+
+    def widths(expected):
+        actual=card.locator('.habit-bar-fill').evaluate_all('(nodes)=>nodes.map(x=>parseFloat(x.style.width))')
+        check(len(actual)==len(expected) and all(abs(x-y)<0.001 for x,y in zip(actual,expected)), (actual,expected))
+
+    widths([100/30, 0, 0, 100/30])
     card.locator('[data-habit-nav=prev]').press('Enter')
-    expect(card.locator('.habit-period-scale')).to_have_text('Дні з відмітками · 0–2')
-    check(card.locator('.habit-bar-fill').evaluate_all('(nodes)=>nodes.map(x=>x.style.width)') ==
-          ['100%', '50%', '0%'], 'shared scale and absent archived habit')
+    expect(card.locator('.habit-period-scale')).to_have_text('Дні з відмітками · з 31')
+    widths([200/31, 100/31, 0])
+    check(p.evaluate("setHabitDone('a','2024-03-30',true)"))
+    widths([300/31, 100/31, 0])
+    check(p.evaluate("setHabitDone('a','2024-03-30',false)"))
+    widths([200/31, 100/31, 0])
+    card.locator('[data-habit-nav=prev]').press('Enter')
+    expect(card.locator('.habit-period-scale')).to_have_text('Дні з відмітками · з 29')
+    widths([100/29, 0, 0])
     card.locator('[data-hp=year]').press('Enter')
-    expect(card.locator('.habit-period-scale')).to_have_text('Дні з відмітками · 0–4')
+    expect(card.locator('.habit-period-scale')).to_have_text('Дні з відмітками · з 366')
+    widths([400/366, 100/366, 0, 100/366])
+    check(p.evaluate("setHabitDone('a','2024-01-01',true)"))
+    widths([500/366, 100/366, 0, 100/366])
     card.locator('[data-hp=all]').press('Enter')
-    expect(card.locator('.habit-period-scale')).to_have_text('Дні з відмітками · 0–5')
-    expect(card.locator('.habit-week-count').first).to_have_text('5 днів')
+    expect(card.locator('.habit-period-scale')).to_have_text('Усього днів із відмітками')
+    expect(card.locator('.habit-week-count').first).to_have_text('6 днів')
+    widths([600/96, 100/91, 0, 100/91])
+    js(p, """
+    S.habitLog={};
+    for(let i=1;i<=29;i++)S.habitLog[key('a',-i)]=1;
+    markNow();refreshHabitDashboard();
+    """)
+    widths([2900/119, 0, 0])
+    check(p.evaluate("setHabitDone('a',TODAY,true)"))
+    widths([25, 0, 0])
+    check(p.evaluate("setHabitDone('a',addDaysKey(TODAY,-30),true)"))
+    widths([3100/121, 0, 0])
     p.set_viewport_size({'width':320,'height':750})
     js(p, """
     const bars=q('.habit-period-bars');
@@ -163,7 +187,8 @@ def period_bars(p):
     applyTheme(true);
     assert(light!==getComputedStyle(track).backgroundColor&&lightCount!==getComputedStyle(count).color,'theme-aware track and accent');
     S.settings.lang='en';S.habitLog={};renderHabitDash(q('#habit-dash-inner'));
-    assert(!q('.habit-period-scale')&&[...document.querySelectorAll('.habit-bar-fill')].every(x=>x.style.width==='0%'),'empty periods');
+    assert(q('.habit-period-scale').textContent==='Total days with marks','English scale');
+    assert([...document.querySelectorAll('.habit-bar-fill')].every(x=>x.style.width==='0%'),'empty periods');
     """)
     expect(card.locator('.habit-week-count').first).to_have_text('0 days')
 

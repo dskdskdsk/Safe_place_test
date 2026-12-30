@@ -64,6 +64,7 @@ try:
           day().draftText='KEEP_DRAFT';
           await _voicePut('upgrade_voice',new Blob(['AUDIO_BYTES'],{type:'audio/webm'}));
           addVoiceSummaryEntry('upgrade_voice',3);
+          day().media=[{title:'KEEP_MEDIA',cat:'read',status:'progress',note:'KEEP_NOTE'}];
           day().events=['UPGRADE_EVENT_LEGACY',{text:'UPGRADE_EVENT_TIME',time:'09:15',metadata:'keep'}];
           const idea=addRootIdea('UPGRADE_IDEA',TODAY);
           const child=addChildIdea(idea.id,'UPGRADE_CHILD');
@@ -100,6 +101,8 @@ try:
             text.includeInDigest===false && getEntryEmotionNote(d,text.id,'good')==='KEEP_COMMENT' &&
             d.draftText==='KEEP_DRAFT' && voice.duration===3 &&
             await (await _voiceGet(voice.audioId)).text()==='AUDIO_BYTES' &&
+            d.media[0].title==='KEEP_MEDIA' && d.media[0].note==='KEEP_NOTE' &&
+            !!d.media[0].id && !!d.media[0].sessionId && readDayMedia(d)[0].status==='active' &&
             d.events.length===2 && d.events[0].text==='UPGRADE_EVENT_LEGACY' &&
             !d.events[0].time && d.events[1].time==='09:15' && d.events[1].metadata==='keep' &&
             typeof d.events[0].id==='string' && d.events[0].id!==d.events[1].id;
@@ -109,10 +112,12 @@ try:
           return child.text==='UPGRADE_CHILD' && getIdeaMeta(child.id).subtasks[0].done &&
             ideaStatus(child.id)==='pending' && setIdeaStatus(child.id,'done');
         }""")
+        media=page.evaluate("day().media")
         page.evaluate("addSummaryEntry('OFFLINE_AFTER_UPGRADE')")
         page.reload()
         page.wait_for_function('_writeReady')
         assert page.evaluate("day().summary.includes('OFFLINE_AFTER_UPGRADE')")
+        assert page.evaluate("day().media")==media
         page.close()
         page=context.new_page();page.goto(url);page.wait_for_function('_writeReady')
         assert page.evaluate('APP_VERSION') == CURRENT_VERSION
@@ -139,6 +144,8 @@ try:
           return text.text.includes('UPGRADE_MARKER') && text.includeInDigest===false &&
             getEntryEmotionNote(d,text.id,'good')==='KEEP_COMMENT' && d.draftText==='KEEP_DRAFT' &&
             await (await _voiceGet(voice.audioId)).text()==='AUDIO_BYTES' &&
+            d.media[0].title==='KEEP_MEDIA' && d.media[0].note==='KEEP_NOTE' &&
+            !!d.media[0].id && !!d.media[0].sessionId && readDayMedia(d)[0].status==='active' &&
             d.events.length===2 && d.events[0].text==='UPGRADE_EVENT_LEGACY' &&
             !d.events[0].time && d.events[1].time==='09:15' && d.events[1].metadata==='keep' &&
             typeof d.events[0].id==='string' && d.events[0].id!==d.events[1].id;

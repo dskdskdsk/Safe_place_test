@@ -1,4 +1,4 @@
-"""81.0 daily media. python tests/media810.py [--webkit] [case ...]"""
+"""81.0–81.2 daily media. python tests/media810.py [--webkit] [case ...]"""
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -75,7 +75,9 @@ def daily_use(p):
     p.tap('.mdash-cat-hdr')
     contents=p.inner_text('.mdash-cat-list')
     assert all(value.upper() in contents.upper() for value in ('Завершено','Місто','⭐⭐⭐⭐','Раджу 📚')),contents
-    assert p.evaluate("S.days[TODAY].media[0]")==dict(name='Місто',cat='read',status='done',rating=4,note='Раджу 📚')
+    saved=p.evaluate("S.days[TODAY].media[0]")
+    assert saved.pop('id') and saved.pop('sessionId')
+    assert saved==dict(name='Місто',cat='read',status='done',rating=4,note='Раджу 📚')
 
 
 def screens(p):
@@ -108,11 +110,13 @@ def screens(p):
 
 def chronology(p):
     js(p, """
-    day(offset(-2)).media=[record('Book'),record('Pause','pause'),record('Old','progress'),record('End')];
-    day(offset(-1)).media=[record('End','done')];
-    day().media=[record('Book','done'),record('New')];
-    day(offset(1)).media=[record('Future')];
-    markNow();goEditDay(offset(-1));
+    await safeImportJournal({days:{
+      [offset(-2)]:{media:[record('Book'),record('Pause','pause'),record('Old','progress'),record('End')]},
+      [offset(-1)]:{media:[record('End','done')]},
+      [TODAY]:{media:[record('Book','done'),record('New')]},
+      [offset(1)]:{media:[record('Future')]}
+    }});
+    goEditDay(offset(-1));
     const names=()=>all('[data-mcarry]').map(b=>b.dataset.mcarry).sort().join();
     assert(names()==='Book,Old,Pause','no later influence');
     const btn=q('[data-mcarry=Book]');assert(btn.textContent==='+ Цього дня','date label');btn.click();
@@ -190,16 +194,19 @@ def archives(p):
     js(p, """
     const rows=[{title:'Legacy',cat:'read',status:'progress'},record('A','pause'),
       {...record('A','done','play'),rating:5,note:'коментар 🎮',id:'abc',sessionId:'xyz'}];
-    day().media=rows;day(offset(-1)).media=[record('Other')];markNow();
+    await safeImportJournal({days:{[TODAY]:{media:rows},[offset(-1)]:{media:[record('Other')]}}});
+    const migrated=disk().days[TODAY].media;
+    assert(migrated.every(m=>m.id&&m.sessionId)&&equal(migrated[2],rows[2]),'new and existing ids');
+    assert(equal(migrated.slice(0,2).map(({id,sessionId,...fields})=>fields),rows.slice(0,2)),'legacy fields');
     const full=await buildFullExportObj(),part=await buildPeriodExportObj(TODAY,TODAY);
     for(const backup of [full,part]){
-      assert(equal(backup.days[TODAY].media,rows),'roundtrip fields');
+      assert(equal(backup.days[TODAY].media,migrated),'roundtrip fields');
       const zip=await buildCombinedZip(backup,'journal.json');
       const z=await JSZip.loadAsync(await zip.zipBlob.arrayBuffer());
       const parsed=JSON.parse(await z.file('journal.json').async('string'));
       day().media=[];markNow();
       await safeImportJournal(parsed,z);
-      assert(equal(disk().days[TODAY].media,rows),'ZIP restored');
+      assert(equal(disk().days[TODAY].media,migrated),'ZIP restored');
     }
     assert(!part.days[offset(-1)]&&disk().days[offset(-1)].media.length===1,'period boundaries');
     """)
@@ -340,7 +347,214 @@ def failed_write(p):
 
 
 
-cases=[reader,screens,chronology,invalid,recovery,archives,daily_use,drafts,pagination,failed_write]
+def sessions(p):
+    js(p, """
+    const saved=n=>disk().days[offset(n)].media[0];
+    const rename=name=>{
+      q('[data-media-edit]').click();
+      q('.entry-inline-edit input').value=name;q('.entry-inline-action.save').click();
+    };
+    goEditDay(offset(-4));q('.media-tab[data-mcat=read]').click();
+    q('#media-in').value='Dune';q('#media-add-btn').click();
+    const first=saved(-4);
+    goEditDay(offset(-3));q('[data-mcarry=Dune]').click();
+    const second=saved(-3);
+    rename('Dune 1');
+    q('#media-list [data-a=pause]').click();
+    assert(saved(-3).id===second.id&&saved(-3).name==='Dune 1'&&saved(-3).status==='pause','rename and pause');
+    assert(equal(first,saved(-4))&&first.id!==second.id&&first.sessionId===second.sessionId,'independent snapshots');
+    goEditDay(offset(-2));
+    assert(!q('[data-mcarry=Dune]')&&q('.mcph'),'no old name');
+    q('.mcph').click();q('[data-mcarry="Dune 1"]').click();
+    const third=saved(-2);
+    assert(third.id!==second.id&&third.sessionId===first.sessionId&&third.status==='active','resume');
+    q('#media-list [data-a=done]').click();
+    goEditDay(offset(-4));rename('First day only');
+    goEditDay(offset(-1));
+    assert(!q('[data-mcarry]')&&saved(-2).name==='Dune 1','older edits cannot reopen a finished session');
+    q('#media-in').value='Dune 1';q('#media-add-btn').click();
+    const restart=saved(-1);
+    assert(restart.sessionId!==first.sessionId,'new reading');
+    goEditDay(TODAY);
+    assert(all('[data-mcarry]').length===1&&q('[data-mcarry]').dataset.sourceId===restart.id,'only restart');
+    const before=JSON.stringify(S);
+    const history=readMediaSessions(S.days,{from:offset(-4),through:offset(-3),cat:'read'});
+    assert(history.length===1&&history[0].length===2&&history[0][0].status==='pause','latest within range');
+    history[0][0].name='changed';assert(JSON.stringify(S)===before,'detached history');
+    goEditDay(offset(-2));
+    q('#media-list [data-a=del]').click();q('#err-dlg .ob-next').click();
+    await new Promise(resolve=>setTimeout(resolve,0));
+    assert(q('.mcph')&&q('[data-mcarry]').dataset.sourceId===second.id,'fallback to paused');
+    goEditDay(TODAY);
+    assert(all('[data-mcarry]').length===2&&q('.mcph'),'restart independent of deletion');
+    """)
+    p.reload();ready(p)
+    js(p,"assert(readMediaSessions(S.days,{cat:'read'}).map(h=>h.length).join()==='1,2','reload')")
+
+
+def same_title(p):
+    js(p, """
+    const add=()=>{q('#media-in').value='Solaris';q('#media-add-btn').click();};
+    goEditDay(offset(-2));add();
+    const a=day(offset(-2)).media[0];
+    goEditDay(offset(-1));add();
+    const b=day(offset(-1)).media[0];
+    assert(a.sessionId!==b.sessionId,'same title different sessions');
+    goEditDay(TODAY);
+    const choices=all('[data-mcarry=Solaris]');
+    assert(choices.length===2&&choices[0].parentNode.textContent!==choices[1].parentNode.textContent,'dated choices');
+    const older=choices.find(btn=>btn.dataset.sourceId===a.id);
+    older.click();older.click();
+    assert(day().media.length===1&&day().media[0].sessionId===a.sessionId,'explicit selection and double tap');
+    assert(q('[data-mcarry=Solaris]').dataset.sourceId===b.id,'other suggestion remains');
+    q('[data-mcarry=Solaris]').click();
+    q('#media-list [data-ri="1"][data-a=done]').click();
+    assert(day().media[0].status==='active'&&day().media[1].status==='done'&&!q('[data-mcarry]'),'actions stay separate');
+    q('.media-tab[data-mcat=play]').click();add();
+    assert(new Set(disk().days[TODAY].media.map(row=>row.sessionId)).size===3,'category independent');
+    assert(readMediaSessions(S.days).length===3,'three distinct histories');
+    """)
+
+
+def legacy_history(p):
+    js(p, """
+    const legacy={cat:'watch',title:'Classic',status:'progress',more:{original:true}};
+    const input={days:{[offset(-4)]:{media:[legacy]},[offset(-3)]:{media:[legacy]},
+      [offset(-2)]:{media:[{name:'Unknown',cat:'play'}]}},aiRulesVersion:4,aiSourceRevision:'revision'};
+    assert(readMediaSessions(input.days).length===3&&!legacy.id,'raw reader isolation');
+    localStorage.setItem(SK,JSON.stringify(input));
+    """)
+    p.reload();ready(p)
+    ids=js(p, """
+    const old=offset(-4),recent=offset(-3),a=disk().days[old].media[0],b=disk().days[recent].media[0];
+    assert(a.id&&b.id&&a.id!==b.id&&a.sessionId!==b.sessionId,'no links by name');
+    assert(a.title==='Classic'&&a.status==='progress'&&a.more.original,'keep original fields');
+    assert(S.aiSourceRevision==='revision'&&!aiSources().includes(a.sessionId),'migration does not change AI input');
+    const {id,sessionId,...fields}=b;
+    await safeImportJournal({days:{[recent]:{media:[fields]}}});
+    assert(equal(b,disk().days[recent].media[0])&&!fields.id,'same legacy import');
+    return [a.id,b.id,b.sessionId];
+    """)
+    p.reload();ready(p)
+    assert ids==js(p, """
+    const a=day(offset(-4)).media[0],b=day(offset(-3)).media[0];
+    goEditDay(offset(-1));
+    assert(all('[data-mcarry=Classic]').length===1&&q('[data-mcarry]').dataset.sourceId===b.id,'one legacy hint');
+    q('[data-mcarry]').click();q('[data-media-edit]').click();
+    q('.entry-inline-edit input').value='New name';q('.entry-inline-action.save').click();
+    goEditDay(TODAY);
+    const choices=all('[data-mcarry]');
+    assert(choices.length===1&&choices[0].dataset.mcarry==='New name','only explicit continuation');
+    assert(day(offset(-1)).media[0].sessionId===b.sessionId&&readMediaSessions(S.days).length===3,'only latest linked');
+    return [a.id,b.id,b.sessionId];
+    """)
+
+
+def period_history(p):
+    data=js(p, """
+    const dates=[offset(-2),offset(-1),TODAY];
+    goEditDay(dates[0]);q('#media-in').value='PRIVATE_START';q('#media-add-btn').click();
+    goEditDay(dates[1]);q('[data-mcarry]').click();
+    q('[data-media-edit]').click();q('.entry-inline-edit input').value='Middle';q('.entry-inline-action.save').click();
+    q('#media-list [data-a=pause]').click();
+    goEditDay(TODAY);q('.mcph').click();q('[data-mcarry]').click();
+    q('#media-list [data-a=done]').click();q('[data-s="5"]').click();
+    q('.media-note-trigger').click();q('.media-note').value='PRIVATE_REVIEW';q('.media-note-save').click();
+    const snapshots=dates.map(k=>disk().days[k].media[0]);
+    const part=await buildPeriodExportObj(dates[1],dates[1]);
+    const {zipBlob}=await buildCombinedZip(part,'journal.json');
+    const z=await JSZip.loadAsync(await zipBlob.arrayBuffer());
+    const raw=await z.file('journal.json').async('string');
+    assert(!raw.includes('PRIVATE_')&&equal(JSON.parse(raw).days[dates[1]].media,[snapshots[1]]),'self-contained single date');
+    await safeImportJournal({days:{[dates[1]]:{media:[]}}});
+    await safeImportJournal(JSON.parse(raw),z);
+    assert(equal(dates.map(k=>disk().days[k].media[0]),snapshots),'outside dates unchanged');
+    assert(readMediaSessions(S.days).length===1,'reconnect both sides');
+    return {zip:Array.from(new Uint8Array(await zipBlob.arrayBuffer())),snapshots};
+    """)
+    js(p,"localStorage.removeItem(SK)")
+    p.reload();ready(p)
+    p.set_input_files('#import-file',{'name':'one-day.zip','mimeType':'application/zip','buffer':bytes(data['zip'])})
+    p.wait_for_function("!_importBusy && S.days[addDaysKey(TODAY,-1)]?.media?.length===1")
+    assert js(p,"return disk().days[offset(-1)].media[0]")==data['snapshots'][1]
+    js(p, """
+    goEditDay(TODAY);
+    assert(readMediaSessions(S.days).length===1&&q('.mcph'),'middle day works alone');
+    q('.mcph').click();q('[data-mcarry=Middle]').click();
+    assert(day().media[0].sessionId===day(offset(-1)).media[0].sessionId,'continue after partial restore');
+    """)
+
+
+def identity_conflicts(p):
+    js(p, """
+    const row={...record('Keep'),id:'snapshot',sessionId:'history'};
+    await safeImportJournal({days:{[offset(-3)]:{media:[row]}}});
+    const before=JSON.stringify(S),saved=localStorage.getItem(SK);
+    for(const entries of [
+      [[TODAY,[row]]],
+      [[offset(-3),[{...row,sessionId:'other'}]]],
+      [[TODAY,[{...row,id:'other',cat:'read'}]]],
+      [[TODAY,[{...row,id:'first'},{...row,id:'second'}]]],
+      [[offset(-2),[{...row,id:'again'}]],[TODAY,[{...row,id:'again'}]]],
+      ...[{id:123},{sessionId:''},{id:' bad '},{sessionId:null}].map(m=>[[TODAY,[{...row,...m}]]])
+    ]){
+      const days=Object.fromEntries(entries.map(([date,media])=>[date,{media}]));
+      let err;
+      try{await safeImportJournal({days})}catch(e){err=e;}
+      assert(err?.code==='daily_media_invalid'&&err.info.date===entries.at(-1)[0]&&err.info.position===entries.at(-1)[1].length,'conflict '+JSON.stringify(days));
+      assert(before===JSON.stringify(S)&&saved===localStorage.getItem(SK)&&!_importBusy,'atomic rejection');
+    }
+    const broken={...row,id:'conflict',cat:'play'};
+    localStorage.setItem(SK,JSON.stringify({days:{[offset(-3)]:{media:[row]},[TODAY]:{media:[broken,record('Good')]}}}));
+    """)
+    p.reload();ready(p)
+    js(p, """
+    assert(day().media.length===1&&day().media[0].name==='Good'&&day().mediaRecovery[0].value.id==='conflict','local isolation');
+    assert(day(offset(-3)).media[0].id==='snapshot'&&!_storageBlocked,'other date intact');
+    """)
+
+
+def failed_carry(p):
+    js(p, """
+    goEditDay(offset(-1));q('#media-in').value='Retry';q('#media-add-btn').click();
+    goEditDay(TODAY);
+    const saved=localStorage.getItem(SK),setItem=Storage.prototype.setItem;
+    Storage.prototype.setItem=function(key,value){
+      if(key===SK)throw new DOMException('Storage full','QuotaExceededError');
+      setItem.call(this,key,value);
+    };
+    q('[data-mcarry=Retry]').click();
+    assert(localStorage.getItem(SK)===saved&&!readDayMedia(S.days[TODAY]).length&&q('[data-mcarry=Retry]'),'carry rollback');
+    Storage.prototype.setItem=setItem;
+    q('#err-dlg .ob-next').click();q('[data-mcarry=Retry]').click();
+    assert(disk().days[TODAY].media.length===1&&day().media[0].sessionId===day(offset(-1)).media[0].sessionId,'retry');
+    """)
+
+
+def history_drafts(p):
+    js(p, """
+    const draft=text=>{
+      q('.media-note-trigger').click();
+      const input=q('.media-note');input.value=text;input.dispatchEvent(new Event('input'));
+    };
+    goEditDay(offset(-1));q('#media-in').value='One';q('#media-add-btn').click();
+    goEditDay(TODAY);q('[data-mcarry=One]').click();
+    q('#media-list [data-a=done]').click();draft('Today');
+    goEditDay(offset(-1));q('#media-list [data-a=done]').click();
+    assert(!q('.media-note'),'another day in the same session has its own draft');
+    draft('Yesterday');
+    const part=await buildPeriodExportObj(TODAY,TODAY);
+    assert(!JSON.stringify(part).includes('Yesterday')&&!part.days[TODAY].media[0].note,'no drafts in backup');
+    await safeImportJournal(part);
+    goEditDay(TODAY);assert(!q('.media-note'),'replace clears only the imported date');
+    goEditDay(offset(-1));assert(q('.media-note').value==='Yesterday','other draft survives import');
+    q('.media-note-save').click();
+    assert(disk().days[offset(-1)].media[0].note==='Yesterday'&&!disk().days[TODAY].media[0].note,'review isolation');
+    """)
+
+
+cases=[reader,screens,chronology,invalid,recovery,archives,daily_use,drafts,pagination,failed_write,
+       sessions,same_title,legacy_history,period_history,identity_conflicts,failed_carry,history_drafts]
 engine='webkit' if '--webkit' in sys.argv else 'chromium'
 selected=[v for v in sys.argv[1:] if v!='--webkit']
 root=Path(__file__).resolve().parents[1]

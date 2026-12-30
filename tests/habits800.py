@@ -9,7 +9,7 @@ engine = 'webkit' if '--webkit' in sys.argv else 'chromium'
 
 def ready(p):
     p.wait_for_function('_writeReady')
-    check(p.evaluate("['80.1.1','80.2','80.3','80.4','80.4.1','80.4.2','80.4.3'].includes(APP_VERSION)"))
+    check(p.evaluate("['80.1.1','80.2','80.3','80.4','80.4.1','80.4.2','80.4.3','80.4.4'].includes(APP_VERSION)"))
 
 
 def js(p, code):

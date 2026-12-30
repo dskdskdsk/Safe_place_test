@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <!--
-  ЩОДЕННИК · ВЕРСІЯ 80.4.3
-  Файл: 80.4.3_habits.html
+  ЩОДЕННИК · ВЕРСІЯ 80.4.4
+  Файл: 80.4.4_habits.html
+  Зміни 80.4.4 — Архів звичок після імпорту за період та зміни часового поясу. Відновлення локальної історії.
   Зміни 80.4.3 — Прибрано підписи над смугами хобі. Назви місяців починаються з великої літери.
   Зміни 80.4.2 — Прогрес звичок за календарними періодами й за весь час.
   Зміни 80.4.1 — Смуги відмічених днів на дашборді за місяць, рік і весь час.
@@ -610,7 +611,7 @@ if(remBtn)remBtn.addEventListener('click',()=>{requirePinVerification(()=>{const
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Щоденник">
-<title>Safe Place · 80.4.3</title>
+<title>Safe Place · 80.4.4</title>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="rgb(250 249 245)">
 <link rel="apple-touch-icon" href="/icon-192.png">
@@ -2698,6 +2699,7 @@ import_cleanup:"Імпорт не збережено. Не вдалося при
   storage_title:"Записи захищено від перезапису",
   storage_blocked:"Не вдалося безпечно прочитати щоденник. Редагування заблоковано. Якщо оригінал доступний, завантаж його для відновлення. Не очищай дані браузера.",
   storage_raw:"Завантажити оригінал",
+  habit_repaired:"Історію архівування звичок відновлено. Оригінал доступний до перезавантаження.",
   storage_retry:"Перезавантажити",
   import_invalid:"Імпорт відхилено: структура даних не підтримується. Поточні записи збережено.",
   import_unsaved:"Імпорт не збережено. Поточний щоденник залишено без змін. Перевір доступність сховища та вільне місце.",
@@ -2726,7 +2728,7 @@ import_cleanup:"Імпорт не збережено. Не вдалося при
   btn_back:'\u2190 Назад',btn_next:'Далі \u2192',btn_close:'\u2715 Закрити',
   no_data:'н/д',lbl_today:'Сьогодні',lbl_yesterday:'Вчора',
   today_note_ph:'Як пройшов день...',today_rec_ph:'Назва...',
-  settings_lang:'Мова',settings_show_ai:'✨ AI-функції',voice_finish_before_hiding:'Спершу надішли або скасуй незавершений запис.',settings_footer_local:'Записи зберігаються локально · Версія 80.4.3',settings_theme:'🌙 Темна тема',settings_show_streak:'🔥 Показувати стрік',settings_show_voice:'🎙️ Голосові повідомлення',
+  settings_lang:'Мова',settings_show_ai:'✨ AI-функції',voice_finish_before_hiding:'Спершу надішли або скасуй незавершений запис.',settings_footer_local:'Записи зберігаються локально · Версія 80.4.4',settings_theme:'🌙 Темна тема',settings_show_streak:'🔥 Показувати стрік',settings_show_voice:'🎙️ Голосові повідомлення',
       notes_empty:'Поки немає ідей',notesViewCal:'📅 Календар',notesViewList:'📋 Список',
   lbl_status_day:'📍 Статус дня',lbl_events:'📅 Події дня',lbl_note:'📝 Опис дня',
   lbl_ideas:'💡 Ідеї',lbl_emotions:'😘 Емоційний стан',lbl_habits:'✅ Звички & Хобі',
@@ -2752,7 +2754,7 @@ import_cleanup:"Імпорт не збережено. Не вдалося при
   habit_archive:'В архів',habit_archived:'В архіві',habit_archive_title:'Архів',habit_restore:'Повернути',habit_erase:'Видалити назавжди',
   habit_erase_title:'Видалити назавжди?',habit_erase_text:'«{name}» і всі відмітки буде видалено. Днів із відмітками — {count}. Скасувати цю дію неможливо.',
   habit_name:'Назва звички',habit_prev_month:'Попередній місяць',habit_next_month:'Наступний місяць',habit_prev_year:'Попередній рік',habit_next_year:'Наступний рік',
-  habit_daily:'Щодня',habit_goal_weekly:'З ціллю на тиждень',habit_times_week:'Скільки разів на тиждень?',habit_edit_title:'Редагувати звичку',habit_new_title:'Нова звичка',habit_save:'Зберегти',settings_cover_btn:'🖼️ Обрати обкладинку',settings_cover_remove:'🗑️ Видалити обкладинку',settings_group_export:'📤 Експорт',settings_group_import:'📥 Імпорт записів',settings_group_danger:'Видалення даних',ai_history:'Історичні AI-підсумки',settings_export:'📤 Експорт всього щоденника',settings_export_period_lbl:'📆 Період',settings_export_period_btn:'📤 Експортувати цей період',settings_import:'📥 Імпорт записів',settings_export_voice:'🎙️ Експорт голосових',settings_import_voice:'📥 Імпорт голосових',settings_clear:'🗑️ Очистити всі дані',settings_gemini_sub:'AI працює через Google Gemini: текст надсилається лише після підтвердження. Потрібен інтернет.',settings_gemini_link:'Отримати ключ',settings_gemini_save:'Зберегти ключ',settings_footer:'Записи зберігаються локально · AI використовує зовнішній сервіс · Версія 80.4.3',habit_daily:'Щодня',habit_times:'× на тиждень',
+  habit_daily:'Щодня',habit_goal_weekly:'З ціллю на тиждень',habit_times_week:'Скільки разів на тиждень?',habit_edit_title:'Редагувати звичку',habit_new_title:'Нова звичка',habit_save:'Зберегти',settings_cover_btn:'🖼️ Обрати обкладинку',settings_cover_remove:'🗑️ Видалити обкладинку',settings_group_export:'📤 Експорт',settings_group_import:'📥 Імпорт записів',settings_group_danger:'Видалення даних',ai_history:'Історичні AI-підсумки',settings_export:'📤 Експорт всього щоденника',settings_export_period_lbl:'📆 Період',settings_export_period_btn:'📤 Експортувати цей період',settings_import:'📥 Імпорт записів',settings_export_voice:'🎙️ Експорт голосових',settings_import_voice:'📥 Імпорт голосових',settings_clear:'🗑️ Очистити всі дані',settings_gemini_sub:'AI працює через Google Gemini: текст надсилається лише після підтвердження. Потрібен інтернет.',settings_gemini_link:'Отримати ключ',settings_gemini_save:'Зберегти ключ',settings_footer:'Записи зберігаються локально · AI використовує зовнішній сервіс · Версія 80.4.4',habit_daily:'Щодня',habit_times:'× на тиждень',
   em_modal_title:'Додати свою емоцію',em_example_ph:'Наприклад: натхненний 🚀',
   em_type_lbl:'Група емоції',
   em_pos:'Позитивна',em_neu:'Нейтральна',em_neg:'Негативна',
@@ -2847,6 +2849,7 @@ import_cleanup:"Import was not saved. New unlinked media could not be removed an
   storage_title:"Entries protected from overwriting",
   storage_blocked:"The journal could not be read safely. Editing is blocked. If available, download the original for recovery. Do not clear browser data.",
   storage_raw:"Download original",
+  habit_repaired:"Habit archive history restored. The original is available until you reload.",
   storage_retry:"Reload",
   import_invalid:"Import rejected: unsupported data structure. Existing entries were preserved.",
   import_unsaved:"Import was not saved. The current journal was left unchanged. Check storage access and available space.",
@@ -2875,7 +2878,7 @@ import_cleanup:"Import was not saved. New unlinked media could not be removed an
   btn_back:'\u2190 Back',btn_next:'Next \u2192',btn_close:'\u2715 Close',
   no_data:'n/a',lbl_today:'Today',lbl_yesterday:'Yesterday',
   today_note_ph:'How was your day...',today_rec_ph:'Name...',
-  settings_lang:'Language',settings_show_ai:'✨ AI features',voice_finish_before_hiding:'Send or cancel the unfinished recording first.',settings_footer_local:'Entries stored locally · Version 80.4.3',settings_theme:'🌙 Dark theme',settings_show_streak:'🔥 Show streak',settings_show_voice:'🎙️ Voice messages',
+  settings_lang:'Language',settings_show_ai:'✨ AI features',voice_finish_before_hiding:'Send or cancel the unfinished recording first.',settings_footer_local:'Entries stored locally · Version 80.4.4',settings_theme:'🌙 Dark theme',settings_show_streak:'🔥 Show streak',settings_show_voice:'🎙️ Voice messages',
       notes_empty:'No ideas yet',notesViewCal:'📅 Calendar',notesViewList:'📋 List',
   lbl_status_day:'📍 Day status',lbl_events:'📅 Day events',lbl_note:'📝 Day note',
   lbl_ideas:'💡 Ideas',lbl_emotions:'😘 Emotional state',lbl_habits:'✅ Habits & Hobbies',
@@ -2901,7 +2904,7 @@ import_cleanup:"Import was not saved. New unlinked media could not be removed an
   habit_archive:'Archive',habit_archived:'Archived',habit_archive_title:'Archive',habit_restore:'Restore',habit_erase:'Delete permanently',
   habit_erase_title:'Delete permanently?',habit_erase_text:'“{name}” and all its marks will be deleted. Days marked — {count}. This cannot be undone.',
   habit_name:'Habit name',habit_prev_month:'Previous month',habit_next_month:'Next month',habit_prev_year:'Previous year',habit_next_year:'Next year',
-  habit_daily:'Daily',habit_goal_weekly:'Weekly goal',habit_times_week:'How many times per week?',habit_edit_title:'Edit habit',habit_new_title:'New habit',habit_save:'Save',settings_cover_btn:'🖼️ Choose cover',settings_cover_remove:'🗑️ Remove cover',settings_group_export:'📤 Export',settings_group_import:'📥 Import',settings_group_danger:'Delete data',ai_history:'Historical AI summaries',settings_export:'📤 Export entire journal',settings_export_period_lbl:'📆 Period',settings_export_period_btn:'📤 Export this period',settings_import:'📥 Import entries',settings_export_voice:'🎙️ Export voice notes',settings_import_voice:'📥 Import voice notes',settings_clear:'🗑️ Clear all data',settings_gemini_sub:'AI uses Google Gemini: text is sent only after confirmation. Internet required.',settings_gemini_link:'Get API key',settings_gemini_save:'Save key',settings_footer:'Entries stored locally · AI uses an external service · Version 80.4.3',habit_daily:'Daily',habit_times:'× per week',
+  habit_daily:'Daily',habit_goal_weekly:'Weekly goal',habit_times_week:'How many times per week?',habit_edit_title:'Edit habit',habit_new_title:'New habit',habit_save:'Save',settings_cover_btn:'🖼️ Choose cover',settings_cover_remove:'🗑️ Remove cover',settings_group_export:'📤 Export',settings_group_import:'📥 Import',settings_group_danger:'Delete data',ai_history:'Historical AI summaries',settings_export:'📤 Export entire journal',settings_export_period_lbl:'📆 Period',settings_export_period_btn:'📤 Export this period',settings_import:'📥 Import entries',settings_export_voice:'🎙️ Export voice notes',settings_import_voice:'📥 Import voice notes',settings_clear:'🗑️ Clear all data',settings_gemini_sub:'AI uses Google Gemini: text is sent only after confirmation. Internet required.',settings_gemini_link:'Get API key',settings_gemini_save:'Save key',settings_footer:'Entries stored locally · AI uses an external service · Version 80.4.4',habit_daily:'Daily',habit_times:'× per week',
   em_modal_title:'Add custom emotion',em_example_ph:'E.g.: inspired 🚀',
   em_type_lbl:'Emotion group',
   em_pos:'Positive',em_neu:'Neutral',em_neg:'Negative',
@@ -3440,6 +3443,7 @@ function normalizeHabitData(input,{stored=false}={}){
       let prev=null;
       for(const step of h.archiveHistory){
         valid(obj(step)&&date(step.on)&&(!prev||prev<=step.on)&&typeof step.archived==='boolean');
+        valid(step.at===undefined||insightTimestamp(step.at));
         prev=step.on;
       }
       if(prev)valid(h.archiveHistory.at(-1).archived===h.archived);
@@ -3476,6 +3480,21 @@ function normalizeHabitData(input,{stored=false}={}){
 function habitArchiveAt(h,date){
   if(!h.archiveHistory?.length)return !!h.archived;
   return h.archiveHistory.findLast(step=>step.on<=date)?.archived??h.archiveInitial??false;
+}
+// A real tap can have tomorrow's calendar date after travelling west. Unlike
+// the synthetic end of an imported period, it has already taken effect.
+function habitArchiveNow(h,today){
+  const last=h.archiveHistory?.at(-1);
+  if(last?.on>today&&last.at<=Date.now())return last.archived;
+  return habitArchiveAt(h,today);
+}
+// An explicit choice replaces later transitions (period boundaries or a clock
+// moving backwards). Keep all earlier actions, including those on the same day.
+function recordHabitArchive(h,on,archived,at){
+  if(!h.archiveHistory?.length)h.archiveInitial=!!h.archived;
+  h.archiveHistory=(h.archiveHistory||[]).filter(step=>step.on<=on);
+  h.archiveHistory.push(at===undefined?{on,archived}:{on,archived,at});
+  h.archived=archived;
 }
 function habitPeriodDefinition(h,from,to){
   const createdOn=h.createdOn>=from&&h.createdOn<=to?h.createdOn:null;
@@ -3742,10 +3761,26 @@ function validateJournal(input,{stored=false}={}){
   return s;
 }
 
+// Older builds appended a manual action after a later calendar day. Recover
+// only the known local write pattern. Imported files still use strict validation.
+function repairLocalHabitArchive(h){
+  const steps=h?.archiveHistory;
+  if(!Array.isArray(steps)||!h.changeId||steps.length<2||steps.at(-1)?.archived!==h.archived)return false;
+  const i=steps.findIndex((step,j)=>j>0&&step?.on<steps[j-1]?.on);
+  if(i<1)return false;
+  if(!steps.every(step=>step&&insightDateKey(step.on)&&typeof step.archived==='boolean'&&Object.keys(step).length===2))return false;
+  for(let j=i;j<steps.length;j++){
+    const prev=steps[j-1],step=steps[j];
+    if(step.archived===prev.archived||keyToUTCDate(prev.on)-keyToUTCDate(step.on)>2*86400000)return false;
+  }
+  h.archiveHistory=steps.slice(0,i);
+  for(const step of steps.slice(i))recordHabitArchive(h,step.on,step.archived);
+  return true;
+}
 // 77.6 could persist an exact copy of a lifted period root alongside the
 // original child. Only repair that unambiguous case in local storage. Keep
 // imported files strict and let recovery offer the raw data for other conflicts.
-function readStoredJournal(raw){
+function readStoredJournal(raw,onRepair){
   if(raw===null)return validateJournal({days:{}});
   const stored=JSON.parse(raw);
   const roots=stored?.ideaTree?.roots;
@@ -3761,15 +3796,23 @@ function readStoredJournal(raw){
     for(const root of roots)if(Array.isArray(root?.children))inspect(root.children);
     if(copies.size)stored.ideaTree.roots=roots.filter(root=>!copies.has(JSON.stringify(root)));
   }
-  return validateJournal(stored,{stored:true});
+  let repaired=false;
+  if(Array.isArray(stored?.habits)){
+    for(const habit of stored.habits)if(repairLocalHabitArchive(habit))repaired=true;
+  }
+  const journal=validateJournal(stored,{stored:true});
+  if(repaired)onRepair?.();
+  return journal;
+}
+function downloadOriginalJournal(){
+  if(_storageOriginal===null)return;
+  const url=URL.createObjectURL(new Blob([_storageOriginal],{type:'application/octet-stream'}));
+  const a=document.createElement('a');a.href=url;a.download='journal-original.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
 }
 function showStorageRecovery(){
   setJournalInert(true);
   const actions=[];
-  if(_storageOriginal!==null)actions.push({label:t('storage_raw'),keepOpen:true,onClick:()=>{
-    const url=URL.createObjectURL(new Blob([_storageOriginal],{type:'application/octet-stream'}));
-    const a=document.createElement('a');a.href=url;a.download='journal-original.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
-  }});
+  if(_storageOriginal!==null)actions.push({label:t('storage_raw'),keepOpen:true,onClick:downloadOriginalJournal});
   actions.push({label:t('storage_retry'),primary:true,keepOpen:true,onClick:()=>location.reload()});
   showDialog({kind:'error',title:t('storage_title'),text:t('storage_blocked'),actions,locked:true});
 }
@@ -3840,13 +3883,13 @@ let _voiceMediaRecorder=null, _voiceStream=null, _voiceChunks=[];
 let _voiceRecStart=0, _voiceRecTimer=null;
 let _voicePreviewBlob=null, _voicePreviewDuration=0, _voicePreviewUrl=null;
 let _voiceStarting=false,_voiceSending=false,_voiceSession=null,_voicePreviewAudio=null;
-let emotionMigrationPending=false;
+let emotionMigrationPending=false,habitArchiveRepaired=false;
 let S=load();
 document.documentElement.dataset.aiFeatures=S.settings.showAi===true?'on':'off';
 document.documentElement.dataset.voiceFeatures=S.settings.showVoice===true?'on':'off';
 _lastPersisted=_storageOriginal;
 if(!readPrefs().t)writePrefs({lang:S.settings.lang||'uk',dark:!!S.settings.dark});
-let dirty=emotionMigrationPending;
+let dirty=emotionMigrationPending||habitArchiveRepaired;
 let TODAY=todayKey();
 let activeDay=TODAY;
 
@@ -3867,7 +3910,7 @@ function load(){
   let s;
   try{
     _storageOriginal=localStorage.getItem(SK);
-    s=readStoredJournal(_storageOriginal);
+    s=readStoredJournal(_storageOriginal,()=>{habitArchiveRepaired=true;});
     if(_storageOriginal!==null){
       const original=JSON.parse(_storageOriginal).customEmotions||[];
       emotionMigrationPending=JSON.stringify(original)!==JSON.stringify(s.customEmotions);
@@ -7820,7 +7863,7 @@ function _voiceMime(){
 // ═══ UNIFIED DIALOGS & ERRORS ═══
 // One window (same look as the info slider, no picture) for errors, warnings, summaries and confirmations.
 // All text goes in via textContent, never as HTML.
-const APP_VERSION='80.4.3';
+const APP_VERSION='80.4.4';
 const _errLog=[];
 function _redact(s){
   return String(s==null?'':s).replace(/([?&]key=)[^&\s"']+/gi,'$1***').replace(/AIza[0-9A-Za-z_\-]{20,}/g,'AIza***');
@@ -8054,7 +8097,7 @@ function habitImportSummary(counts,en,planned=false){
 }
 async function askHabitImport({kind,a,b,dates}){
   const en=getLang()==='en',tr=(uk,enText)=>en?enText:uk;
-  const label=h=>h?'«'+h.name+'» · '+habitGoalLabel(h)+(h.archived?' · '+t('habit_archived'):''):t('habit_unnamed');
+  const label=h=>h?'«'+h.name+'» · '+habitGoalLabel(h)+(habitArchiveNow(h,todayKey())?' · '+t('habit_archived'):''):t('habit_unnamed');
   let title=tr('Яку звичку залишити?','Which habit should we keep?');
   let text=tr('На пристрої — ','On this device — ')+label(a.habit)+'\n'+tr('У копії — ','In the backup — ')+label(b.habit);
   let local=tr('Залишити свою','Keep mine'),incoming=tr('Взяти з копії','Use backup');
@@ -11535,9 +11578,10 @@ function commitHabitChange(action,id,options={}){
     if((S.habits||[]).some(x=>x.id===id))return false;
   }else{
     const requiresArchive=action==='restore'||action==='erase';
-    if(!h||(h.archived===true)!==requiresArchive)return false;
+    if(!h||habitArchiveNow(h,today)!==requiresArchive)return false;
   }
-  if(marking&&(!insightDateKey(dateKey)||dateKey>today||typeof done!=='boolean'||(options.visible&&dateKey!==activeDay)))return false;
+  if(marking&&(!insightDateKey(dateKey)||dateKey>today||typeof done!=='boolean'||
+    (options.visible&&(dateKey!==activeDay||(dateKey!==today&&habitArchiveAt(h,dateKey))))))return false;
   if((creating||action==='edit')&&(!name?.trim()||!Number.isInteger(freq)||freq<1||freq>7||typeof hasGoal!=='boolean'))return false;
   if(action==='erase'&&options.confirmed!==JSON.stringify([h,habitLogKeysFor(id,S.habitLog)]))return false;
   let streak;
@@ -11576,12 +11620,13 @@ function commitHabitChange(action,id,options={}){
         earlier.push({from:today,freq,hasGoal});
       }
       h.goalHistory=earlier;
-      Object.assign(h,{name:name.trim(),freq,hasGoal,archived:false});
+      Object.assign(h,{name:name.trim(),freq,hasGoal});
     }else{
-      h.archived=action==='archive';
-      (h.archiveHistory??=[]).push({on:today,archived:h.archived});
+      recordHabitArchive(h,today,action==='archive',Date.now());
     }
     Object.assign(h,habitRevision(h));
+    // Validate the changed definition while edit73Commit can still roll back.
+    normalizeHabitData({habits:[h]},{stored:true});
   }))return false;
   refreshHabitViews({marking,streak,celebrate:marking&&done&&dateKey===today});
   return true;
@@ -11661,7 +11706,7 @@ function habitWeekProgress(count,goal){
 function renderHabitsToday(){
   const dateKey=activeDay,today=todayKey();
   const index=habitDatesById(readHabitIndex(S));
-  const habits=(S.habits||[]).filter(h=>!h.archived||(dateKey<TODAY&&isHabitDone(h.id,dateKey)));
+  const habits=(S.habits||[]).filter(h=>!habitArchiveNow(h,today)||(dateKey<today&&isHabitDone(h.id,dateKey)));
   const card=document.getElementById('habits-card');
   const list=document.getElementById('habit-list-today');
   const focusedId=document.activeElement?.closest('#habit-list-today button')?.dataset.habitId;
@@ -11671,9 +11716,11 @@ function renderHabitsToday(){
     const {id}=h,done=isHabitDone(id,dateKey);
     const goal=habitGoalAt(h,dateKey);
     const streak=habitStreakAt(index,h,dateKey,today);
-    const row=document.createElement(h.archived?'div':'button');
+    const dayArchived=dateKey===today?habitArchiveNow(h,today):habitArchiveAt(h,dateKey);
+    const readOnly=habitArchiveNow(h,today)||dayArchived;
+    const row=document.createElement(readOnly?'div':'button');
     row.className='habit-row';
-    const label=habitArchiveAt(h,dateKey)?t('habit_archived'):habitGoalLabel(goal);
+    const label=dayArchived?t('habit_archived'):habitGoalLabel(goal);
     row.innerHTML=`
       <span class="habit-cb ${done?'checked':''}" data-hid="${esc(id)}" aria-hidden="true"></span>
       <span class="habit-info">
@@ -11681,7 +11728,7 @@ function renderHabitsToday(){
         <span class="habit-freq" style="display:block">${esc(label)}</span>
       </span>
       ${streak>1?`<span class="habit-streak">🔥${streak}</span>`:''}`;
-    if(!h.archived){
+    if(!readOnly){
       row.type='button';
       row.dataset.habitId=id;
       row.setAttribute('role','checkbox');
@@ -11692,7 +11739,7 @@ function renderHabitsToday(){
       });
     }else row.setAttribute('aria-disabled','true');
     list.appendChild(row);
-    if(!h.archived&&id===focusedId)row.focus({preventScroll:true});
+    if(!readOnly&&id===focusedId)row.focus({preventScroll:true});
   });
 }
 
@@ -11750,7 +11797,7 @@ function refreshHabitDashboard(){
 
 async function confirmHabitErase(id){
   const h=getHabitById(S,id);
-  if(!h?.archived)return;
+  if(!h||!habitArchiveNow(h,todayKey()))return;
   const keys=habitLogKeysFor(id,S.habitLog);
   const count=keys.filter(k=>habitMarked(S.habitLog[k])).length;
   const confirmed=JSON.stringify([h,keys]);
@@ -11761,7 +11808,7 @@ async function confirmHabitErase(id){
 }
 
 function renderHabitSettings(){
-  const habits=S.habits||[],archive=habits.filter(h=>h.archived);
+  const today=todayKey(),habits=S.habits||[],archive=habits.filter(h=>habitArchiveNow(h,today));
   const list=document.getElementById('habit-settings-list');
   const add=document.getElementById('habit-add-btn');
   add.setAttribute('aria-label',t('habit_new_title'));
@@ -11769,11 +11816,11 @@ function renderHabitSettings(){
   const open=!!list.querySelector('details[open]');
   list.replaceChildren();
   function addRow(h,parent){
-    const {id}=h,goal=habitGoalAt(h,todayKey()),next=habitGoalAt(h,habitNextMonday());
+    const {id}=h,archived=habitArchiveNow(h,today),goal=habitGoalAt(h,today),next=habitGoalAt(h,habitNextMonday());
     const row=document.createElement('div');row.className='srow';
     row.innerHTML=`<div class="habit-info"><div class="srlbl">${esc(h.name)}</div>
       <div class="srsub">${esc(habitGoalLabel(goal))}</div>
-      ${!h.archived&&!sameHabitGoal(goal,next)?`<div class="srsub">${esc(habitGoalNote(next))}</div>`:''}</div>`;
+      ${!archived&&!sameHabitGoal(goal,next)?`<div class="srsub">${esc(habitGoalNote(next))}</div>`:''}</div>`;
     function button(action,label,svg,handler){
       const b=document.createElement('button');
       b.type='button';b.className='icon-btn';b.dataset[action]=id;
@@ -11781,7 +11828,7 @@ function renderHabitSettings(){
       b.innerHTML=`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${svg}</svg>`;
       b.addEventListener('click',handler);row.appendChild(b);
     }
-    if(h.archived){
+    if(archived){
       button('restore',t('habit_restore'),'<path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/>',()=>commitHabitChange('restore',id));
       button('del',t('habit_erase'),'<path d="M3 6h18M9 6V3h6v3m-10 0 1 15h12l1-15M10 10v7m4-7v7"/>',()=>confirmHabitErase(id));
     }else{
@@ -11790,11 +11837,18 @@ function renderHabitSettings(){
     }
     parent.appendChild(row);
   }
-  habits.filter(h=>!h.archived).forEach(h=>addRow(h,list));
+  habits.filter(h=>!habitArchiveNow(h,today)).forEach(h=>addRow(h,list));
   const known=new Set(habits.map(h=>h.id));
   const notice=document.getElementById('habit-settings-notice');
   notice.hidden=![...readHabitIndex(S).values()].some(ids=>ids.some(id=>!known.has(id)));
   notice.textContent=notice.hidden?'':t('habit_missing');
+  if(habitArchiveRepaired){
+    notice.hidden=false;
+    const link=document.createElement('button');
+    link.type='button';link.className='sbtn';link.textContent=t('storage_raw');
+    link.addEventListener('click',downloadOriginalJournal);
+    notice.append(' '+t('habit_repaired'),link);
+  }
   if(!archive.length)return;
   const details=document.createElement('details'),summary=document.createElement('summary');
   summary.textContent=t('habit_archive_title')+' ('+archive.length+')';
@@ -11805,7 +11859,7 @@ function renderHabitSettings(){
 
 function openHabitSheet(id=null,opener=document.activeElement){
   const habit=id===null?null:getHabitById(S,id);
-  if(id!==null&&(!habit||habit.archived))return;
+  if(id!==null&&(!habit||habitArchiveNow(habit,todayKey())))return;
   document.getElementById('habit-name-input').placeholder=t('habit_name_ph');
   window.safePlaceUI?.remember('habit-sheet',opener);
   _editHabitId=habit?habit.id:null;
@@ -11946,8 +12000,9 @@ function renderHabitDash(container){
         const state=k>today?'future':done?'done':'';
         return `<span class="hwdot ${state}${k===today?' current':''}" title="${k}" aria-hidden="true"></span>`;
       }).join('');
-      if(h.archived&&!count)continue;
-      const progress=habitWeekProgress(count,h.archived?null:habitGoalAt(h,today));
+      const archived=habitArchiveNow(h,today);
+      if(archived&&!count)continue;
+      const progress=habitWeekProgress(count,archived?null:habitGoalAt(h,today));
       rows+=`<div class="hbar-row habit-week-row">
         <div class="hbar-info"><div class="hbar-name">${esc(h.name)}</div>
           <div class="habit-week-count">${esc(progress)}<span class="sr-only"> ${marked.join(', ')}</span></div>
@@ -11957,7 +12012,7 @@ function renderHabitDash(container){
       days.map((k,i)=>`<span class="${k===today?'current':''}">${labels[i]}</span>`).join('')+'</div>'+rows;
   } else {
     const rows=habits.map(habit=>({habit,count:habitStats(index,habit.id,range).count}))
-      .filter(({habit,count})=>!habit.archived||count>0);
+      .filter(({habit,count})=>!habitArchiveNow(habit,today)||count>0);
     const calendar=period==='all'?null:insightCalendarRange(period,anchor);
     const total=calendar?(keyToUTCDate(calendar.to)-keyToUTCDate(calendar.from))/86400000+1:null;
     if(rows.length)html+=`${calendar?'':renderHabitHistoryScale()}<div class="habit-period-bars">${rows.map(({habit,count})=>`
@@ -12930,6 +12985,7 @@ const undoable=!!(opts&&opts.undoable);
   clearTimeout(_autosaveT);_autosaveT=null;_autosaveFirst=0;
   S=freshState(S);
   dirty=true;if(!persist()){S=previousState;_wipeFailures.push('journal');throw new Error(t('import_unsaved'));}
+  habitArchiveRepaired=false;_storageOriginal=null;
   stopVoicePlayback();
   dismissEntryEmotionUndo();
   resetIdeaSession();
@@ -13889,8 +13945,9 @@ function renderInsHabits(body){
   let html='';
   for(const h of habits){
     const {count,dates:doneDates}=habitStats(index,h.id,range);
-    if(!range||h.archived&&!count)continue;
-    const goal=habitArchiveAt(h,range.to)?null:habitGoalAt(h,range.to);
+    if(!range||habitArchiveNow(h,today)&&!count)continue;
+    const archived=range.to===today?habitArchiveNow(h,today):habitArchiveAt(h,range.to);
+    const goal=archived?null:habitGoalAt(h,range.to);
     const progress=period==='week'?habitWeekProgress(count,goal):habitDayCountLabel(count);
     const avg=avgRating(doneDates);
     const insight=avg===null?'':`<div style="font-size:var(--xs);color:var(--txm);margin-top:var(--s2)">${t.avgDay} · <strong>${avg.toFixed(1)}/10</strong></div>`;

@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <!--
-  ЩОДЕННИК · ВЕРСІЯ 81.0
-  Файл: 81.0_media.html
+  ЩОДЕННИК · ВЕРСІЯ 81.1
+  Файл: 81.1_media.html
+  Зміни 81.1 — Медіа дня. Чернетки, компактні коментарі, пагінація та захист дій.
   Зміни 81.0 — Медіа. Спільні статуси, сумісність зі старими записами, перевірка імпорту й відновлення локальних даних.
   Зміни 80.4.4 — Архів звичок після імпорту за період та зміни часового поясу. Відновлення локальної історії.
   Зміни 80.4.3 — Прибрано підписи над смугами хобі. Назви місяців починаються з великої літери.
@@ -612,7 +613,7 @@ if(remBtn)remBtn.addEventListener('click',()=>{requirePinVerification(()=>{const
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Щоденник">
-<title>Safe Place · 81.0</title>
+<title>Safe Place · 81.1</title>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="rgb(250 249 245)">
 <link rel="apple-touch-icon" href="/icon-192.png">
@@ -1436,7 +1437,27 @@ button.habit-row{width:100%;min-height:44px;text-align:left;cursor:pointer}
 
     /* ── MEDIA ── */
     .media-collapsed .media-coll-btn{transform:rotate(180deg);}
-    .media-body{overflow:hidden;transition:max-height .35s cubic-bezier(.16,1,.3,1);}
+    #media-card .media-ch{width:100%;border:0;background:transparent;text-align:start}
+    #media-card .media-body{display:grid;grid-template-rows:1fr;transition:grid-template-rows .3s ease}
+    #media-card.media-collapsed .media-body{grid-template-rows:0fr;visibility:hidden}
+    #media-card .media-reveal{min-height:0;overflow:hidden}
+    #media-card:not(.media-collapsed) .media-reveal{overflow:clip;display:flow-root}
+    #media-card .media-reveal>.cb{padding-inline:var(--s4)}
+    #media-card .media-item-header{display:flex;align-items:center;gap:var(--s3)}
+    #media-card .media-item-copy{flex:1;min-width:0}
+    #media-list .media-item{flex-direction:column;align-items:stretch}
+    #media-card .media-tab{padding-inline:clamp(8px,2.4vw,var(--s4))}
+    #media-list .media-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) 34px;gap:var(--s1)}
+    #media-list .media-actions.is-complete{grid-template-columns:minmax(0,1fr) 34px}
+    #media-list .media-actions>button{min-height:32px;padding:3px 4px;font-size:.85rem;overflow-wrap:anywhere}
+    #media-list .media-actions>.del{border-color:var(--bdr);border-radius:var(--r2)}
+    #media-page-controls[hidden]{display:none}
+    #media-list .media-note-trigger{text-align:start;align-self:start;max-width:100%;padding:0;border:0;background:transparent;color:var(--txm);font-size:var(--xs)}
+    #media-list .media-note-line{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.45}
+    #media-list .media-done-note{padding:var(--s2);border:1px solid var(--bdr);border-radius:var(--r2)}
+    #media-list .media-note{width:100%;min-height:4.5em;max-height:12em;font-size:var(--xs);line-height:1.5;resize:vertical;overflow-wrap:anywhere}
+    #media-list .media-note-actions{display:flex;justify-content:flex-end;gap:var(--s2);margin-top:var(--s2)}
+    @media(prefers-reduced-motion:reduce){#media-card .media-body{transition:none}}
     .media-coll-btn{width:26px;height:26px;border-radius:var(--r2);display:flex;align-items:center;justify-content:center;color:var(--txm);background:var(--off);flex-shrink:0;transition:transform .25s ease;}
 
     .media-item-right{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0;}
@@ -1448,7 +1469,7 @@ button.habit-row{width:100%;min-height:44px;text-align:left;cursor:pointer}
     .media-btn.del{border-color:transparent;color:var(--txf);padding:3px 4px;}
     .media-btn.del:hover{color:var(--err,#ef4444);}
     .media-stars{display:flex;gap:2px;margin-top:2px;}
-    .media-star{font-size:.85rem;cursor:pointer;opacity:.3;transition:opacity var(--tr);}
+    .media-star{font-size:.85rem;cursor:pointer;opacity:.42;transition:opacity var(--tr);width:32px;min-height:32px;padding:0;border:0;background:transparent}
     .media-star.on{opacity:1;}
 
     .media-item{display:flex;align-items:center;gap:var(--s3);padding:var(--s3);background:var(--off);border-radius:var(--r3);border:1px solid oklch(from var(--tx) l c h/.06);margin-bottom:var(--s2);}
@@ -1867,7 +1888,7 @@ body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none
 
 /* 75.3: restore control depth without changing the adaptive card system. */
 #page-today .status-bar{padding-inline:var(--s4)}
-#media-card>.media-body>.cb,#rec-card>.rec-body>.cb{padding-inline:var(--s4)}
+#rec-card>.rec-body>.cb{padding-inline:var(--s4)}
 .status-chip,.media-tab,.rec-cat-btn{min-height:40px}
 [data-theme="light"] :is(.media-tab,.rec-cat-btn){background:var(--off);border-color:var(--bdr);color:var(--txm)}
 [data-theme="light"] :is(.media-tab,.rec-cat-btn).active{background:var(--fill);border-color:var(--fill);color:#fff}
@@ -2178,24 +2199,25 @@ https://github.com/nodeca/pako/blob/main/LICENSE
 
     <!-- Media -->
     <div class="card" id="media-card" data-block="media">
-      <div class="ch media-ch" style="cursor:pointer;display:flex;align-items:center;justify-content:space-between;">
+      <button type="button" class="ch media-ch" aria-controls="media-body" aria-expanded="false" style="cursor:pointer;display:flex;align-items:center;justify-content:space-between;">
         <span class="clabel" data-i18n="lbl_media">🎬 Медіа дня</span>
-        <div class="media-coll-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg></div>
-      </div>
-      <div class="media-body"><div class="cb">
+        <span class="media-coll-btn" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg></span>
+      </button>
+      <div class="media-body" id="media-body"><div class="media-reveal"><div class="cb">
         <div class="media-tabs">
-          <div class="media-tab active" data-mcat="watch" data-i18n="media_cat_watch">📺 Дивлюсь</div>
-          <div class="media-tab" data-mcat="read" data-i18n="media_cat_read">📚 Читаю</div>
-          <div class="media-tab" data-mcat="play" data-i18n="media_cat_play">🎮 Граю</div>
+          <button type="button" aria-pressed="true" class="media-tab active" data-mcat="watch" data-i18n="media_cat_watch">📺 Дивлюсь</button>
+          <button type="button" aria-pressed="false" class="media-tab" data-mcat="read" data-i18n="media_cat_read">📚 Читаю</button>
+          <button type="button" aria-pressed="false" class="media-tab" data-mcat="play" data-i18n="media_cat_play">🎮 Граю</button>
         </div>
         <div class="row-input" style="margin-bottom:var(--s2)">
           <input class="txt-input" id="media-in" type="text" placeholder="Назва..." style="flex:1">
-          <button class="add-btn" id="media-add-btn" aria-label="Додати"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></button>
+          <button class="add-btn" id="media-add-btn" type="button" aria-label="Додати"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></button>
         </div>
         <div id="media-recovery" hidden></div>
         <div id="media-list"></div>
+        <nav class="event-page-controls" id="media-page-controls" hidden></nav>
         <div id="media-carry-wrap"></div>
-      </div></div>
+      </div></div></div>
     </div>
 
 
@@ -2730,7 +2752,7 @@ import_cleanup:"Імпорт не збережено. Не вдалося при
   btn_back:'\u2190 Назад',btn_next:'Далі \u2192',btn_close:'\u2715 Закрити',
   no_data:'н/д',lbl_today:'Сьогодні',lbl_yesterday:'Вчора',
   today_note_ph:'Як пройшов день...',today_rec_ph:'Назва...',
-  settings_lang:'Мова',settings_show_ai:'✨ AI-функції',voice_finish_before_hiding:'Спершу надішли або скасуй незавершений запис.',settings_footer_local:'Записи зберігаються локально · Версія 81.0',settings_theme:'🌙 Темна тема',settings_show_streak:'🔥 Показувати стрік',settings_show_voice:'🎙️ Голосові повідомлення',
+  settings_lang:'Мова',settings_show_ai:'✨ AI-функції',voice_finish_before_hiding:'Спершу надішли або скасуй незавершений запис.',settings_footer_local:'Записи зберігаються локально · Версія 81.1',settings_theme:'🌙 Темна тема',settings_show_streak:'🔥 Показувати стрік',settings_show_voice:'🎙️ Голосові повідомлення',
       notes_empty:'Поки немає ідей',notesViewCal:'📅 Календар',notesViewList:'📋 Список',
   lbl_status_day:'📍 Статус дня',lbl_events:'📅 Події дня',lbl_note:'📝 Опис дня',
   lbl_ideas:'💡 Ідеї',lbl_emotions:'😘 Емоційний стан',lbl_habits:'✅ Звички & Хобі',
@@ -2756,7 +2778,7 @@ import_cleanup:"Імпорт не збережено. Не вдалося при
   habit_archive:'В архів',habit_archived:'В архіві',habit_archive_title:'Архів',habit_restore:'Повернути',habit_erase:'Видалити назавжди',
   habit_erase_title:'Видалити назавжди?',habit_erase_text:'«{name}» і всі відмітки буде видалено. Днів із відмітками — {count}. Скасувати цю дію неможливо.',
   habit_name:'Назва звички',habit_prev_month:'Попередній місяць',habit_next_month:'Наступний місяць',habit_prev_year:'Попередній рік',habit_next_year:'Наступний рік',
-  habit_daily:'Щодня',habit_goal_weekly:'З ціллю на тиждень',habit_times_week:'Скільки разів на тиждень?',habit_edit_title:'Редагувати звичку',habit_new_title:'Нова звичка',habit_save:'Зберегти',settings_cover_btn:'🖼️ Обрати обкладинку',settings_cover_remove:'🗑️ Видалити обкладинку',settings_group_export:'📤 Експорт',settings_group_import:'📥 Імпорт записів',settings_group_danger:'Видалення даних',ai_history:'Історичні AI-підсумки',settings_export:'📤 Експорт всього щоденника',settings_export_period_lbl:'📆 Період',settings_export_period_btn:'📤 Експортувати цей період',settings_import:'📥 Імпорт записів',settings_export_voice:'🎙️ Експорт голосових',settings_import_voice:'📥 Імпорт голосових',settings_clear:'🗑️ Очистити всі дані',settings_gemini_sub:'AI працює через Google Gemini: текст надсилається лише після підтвердження. Потрібен інтернет.',settings_gemini_link:'Отримати ключ',settings_gemini_save:'Зберегти ключ',settings_footer:'Записи зберігаються локально · AI використовує зовнішній сервіс · Версія 81.0',habit_daily:'Щодня',habit_times:'× на тиждень',
+  habit_daily:'Щодня',habit_goal_weekly:'З ціллю на тиждень',habit_times_week:'Скільки разів на тиждень?',habit_edit_title:'Редагувати звичку',habit_new_title:'Нова звичка',habit_save:'Зберегти',settings_cover_btn:'🖼️ Обрати обкладинку',settings_cover_remove:'🗑️ Видалити обкладинку',settings_group_export:'📤 Експорт',settings_group_import:'📥 Імпорт записів',settings_group_danger:'Видалення даних',ai_history:'Історичні AI-підсумки',settings_export:'📤 Експорт всього щоденника',settings_export_period_lbl:'📆 Період',settings_export_period_btn:'📤 Експортувати цей період',settings_import:'📥 Імпорт записів',settings_export_voice:'🎙️ Експорт голосових',settings_import_voice:'📥 Імпорт голосових',settings_clear:'🗑️ Очистити всі дані',settings_gemini_sub:'AI працює через Google Gemini: текст надсилається лише після підтвердження. Потрібен інтернет.',settings_gemini_link:'Отримати ключ',settings_gemini_save:'Зберегти ключ',settings_footer:'Записи зберігаються локально · AI використовує зовнішній сервіс · Версія 81.1',habit_daily:'Щодня',habit_times:'× на тиждень',
   em_modal_title:'Додати свою емоцію',em_example_ph:'Наприклад: натхненний 🚀',
   em_type_lbl:'Група емоції',
   em_pos:'Позитивна',em_neu:'Нейтральна',em_neg:'Негативна',
@@ -2767,6 +2789,9 @@ import_cleanup:"Імпорт не збережено. Не вдалося при
   media_cat_watch:'Дивлюсь',media_cat_read:'Читаю',media_cat_play:'Граю',
   media_empty:'Поки порожньо 🎬',
   media_categories:{watch:'Перегляд',read:'Читання',play:'Ігри'},
+  media_note_add:'Додати коментар',media_note_edit:'Редагувати коментар',media_note_placeholder:'Короткий коментар…',
+  media_delete:'Видалити медіа',media_delete_title:'Видалити цей запис?',media_rating_label:'Оцінка медіа',
+  media_page_prev:'Попередня сторінка',media_page_next:'Наступна сторінка',media_duplicate:'У цій категорії вже є така назва.',
   media_start:'Почати',media_paused_label:'На паузі',media_add_day:'+ Цього дня',
   media_invalid_title:'Перевір «Медіа дня» у копії',
   media_invalid_text:'Імпорт скасовано. Дані на пристрої не змінено.',
@@ -2886,7 +2911,7 @@ import_cleanup:"Import was not saved. New unlinked media could not be removed an
   btn_back:'\u2190 Back',btn_next:'Next \u2192',btn_close:'\u2715 Close',
   no_data:'n/a',lbl_today:'Today',lbl_yesterday:'Yesterday',
   today_note_ph:'How was your day...',today_rec_ph:'Name...',
-  settings_lang:'Language',settings_show_ai:'✨ AI features',voice_finish_before_hiding:'Send or cancel the unfinished recording first.',settings_footer_local:'Entries stored locally · Version 81.0',settings_theme:'🌙 Dark theme',settings_show_streak:'🔥 Show streak',settings_show_voice:'🎙️ Voice messages',
+  settings_lang:'Language',settings_show_ai:'✨ AI features',voice_finish_before_hiding:'Send or cancel the unfinished recording first.',settings_footer_local:'Entries stored locally · Version 81.1',settings_theme:'🌙 Dark theme',settings_show_streak:'🔥 Show streak',settings_show_voice:'🎙️ Voice messages',
       notes_empty:'No ideas yet',notesViewCal:'📅 Calendar',notesViewList:'📋 List',
   lbl_status_day:'📍 Day status',lbl_events:'📅 Day events',lbl_note:'📝 Day note',
   lbl_ideas:'💡 Ideas',lbl_emotions:'😘 Emotional state',lbl_habits:'✅ Habits & Hobbies',
@@ -2912,7 +2937,7 @@ import_cleanup:"Import was not saved. New unlinked media could not be removed an
   habit_archive:'Archive',habit_archived:'Archived',habit_archive_title:'Archive',habit_restore:'Restore',habit_erase:'Delete permanently',
   habit_erase_title:'Delete permanently?',habit_erase_text:'“{name}” and all its marks will be deleted. Days marked — {count}. This cannot be undone.',
   habit_name:'Habit name',habit_prev_month:'Previous month',habit_next_month:'Next month',habit_prev_year:'Previous year',habit_next_year:'Next year',
-  habit_daily:'Daily',habit_goal_weekly:'Weekly goal',habit_times_week:'How many times per week?',habit_edit_title:'Edit habit',habit_new_title:'New habit',habit_save:'Save',settings_cover_btn:'🖼️ Choose cover',settings_cover_remove:'🗑️ Remove cover',settings_group_export:'📤 Export',settings_group_import:'📥 Import',settings_group_danger:'Delete data',ai_history:'Historical AI summaries',settings_export:'📤 Export entire journal',settings_export_period_lbl:'📆 Period',settings_export_period_btn:'📤 Export this period',settings_import:'📥 Import entries',settings_export_voice:'🎙️ Export voice notes',settings_import_voice:'📥 Import voice notes',settings_clear:'🗑️ Clear all data',settings_gemini_sub:'AI uses Google Gemini: text is sent only after confirmation. Internet required.',settings_gemini_link:'Get API key',settings_gemini_save:'Save key',settings_footer:'Entries stored locally · AI uses an external service · Version 81.0',habit_daily:'Daily',habit_times:'× per week',
+  habit_daily:'Daily',habit_goal_weekly:'Weekly goal',habit_times_week:'How many times per week?',habit_edit_title:'Edit habit',habit_new_title:'New habit',habit_save:'Save',settings_cover_btn:'🖼️ Choose cover',settings_cover_remove:'🗑️ Remove cover',settings_group_export:'📤 Export',settings_group_import:'📥 Import',settings_group_danger:'Delete data',ai_history:'Historical AI summaries',settings_export:'📤 Export entire journal',settings_export_period_lbl:'📆 Period',settings_export_period_btn:'📤 Export this period',settings_import:'📥 Import entries',settings_export_voice:'🎙️ Export voice notes',settings_import_voice:'📥 Import voice notes',settings_clear:'🗑️ Clear all data',settings_gemini_sub:'AI uses Google Gemini: text is sent only after confirmation. Internet required.',settings_gemini_link:'Get API key',settings_gemini_save:'Save key',settings_footer:'Entries stored locally · AI uses an external service · Version 81.1',habit_daily:'Daily',habit_times:'× per week',
   em_modal_title:'Add custom emotion',em_example_ph:'E.g.: inspired 🚀',
   em_type_lbl:'Emotion group',
   em_pos:'Positive',em_neu:'Neutral',em_neg:'Negative',
@@ -2923,6 +2948,9 @@ import_cleanup:"Import was not saved. New unlinked media could not be removed an
   media_cat_watch:'Watching',media_cat_read:'Reading',media_cat_play:'Playing',
   media_empty:'Nothing here yet 🎬',
   media_categories:{watch:'Watching',read:'Reading',play:'Gaming'},
+  media_note_add:'Add a comment',media_note_edit:'Edit comment',media_note_placeholder:'Short comment…',
+  media_delete:'Delete media entry',media_delete_title:'Delete this entry?',media_rating_label:'Media rating',
+  media_page_prev:'Previous page',media_page_next:'Next page',media_duplicate:'This title is already in this category.',
   media_start:'Start',media_paused_label:'On pause',media_add_day:'+ This day',
   media_invalid_title:'Check daily media in this backup',
   media_invalid_text:'Import cancelled. Your journal is unchanged.',
@@ -7922,7 +7950,7 @@ function _voiceMime(){
 // ═══ UNIFIED DIALOGS & ERRORS ═══
 // One window (same look as the info slider, no picture) for errors, warnings, summaries and confirmations.
 // All text goes in via textContent, never as HTML.
-const APP_VERSION='81.0';
+const APP_VERSION='81.1';
 const _errLog=[];
 function _redact(s){
   return String(s==null?'':s).replace(/([?&]key=)[^&\s"']+/gi,'$1***').replace(/AIza[0-9A-Za-z_\-]{20,}/g,'AIza***');
@@ -12491,7 +12519,8 @@ async function safeImportJournal(input,zip=null,voiceOnly=false,confirmReplaceme
       [...readSummaryDrafts()].map(([key,v])=>[key,v.text]).sort(([a],[b])=>a.localeCompare(b)),
       [...readEventDrafts()].map(([key,v])=>[key,v.text]).sort(([a],[b])=>a.localeCompare(b)),
       [...readIdeaDrafts()].map(([key,v])=>[key,v.text]).sort(([a],[b])=>a.localeCompare(b)),
-      [...readIdeaBankDrafts()].map(([key,v])=>[key,v.text]).sort(([a],[b])=>a.localeCompare(b))
+      [...readIdeaBankDrafts()].map(([key,v])=>[key,v.text]).sort(([a],[b])=>a.localeCompare(b)),
+      mediaDraftRevision
     ]);
     const draftsBefore=draftTexts();
     const unchanged=()=>_writeReady&&!_writeBlocked&&!_storageBlocked&&JSON.stringify(S)===before&&
@@ -12689,6 +12718,7 @@ function importJournalJson(imp,_il,options={}){
     if(result.error)throw new Error(result.error);
     validateJournal(S);
     if(!persist())throw new Error('Import commit failed');
+    retainMediaCommentDrafts(previous.days,validated.days);
     takePendingEmotionTap();
     dismissEntryEmotionUndo();
     if(savedVoicePlayback&&Object.hasOwn(validated.days,savedVoicePlayback.date))stopVoicePlayback();
@@ -12697,7 +12727,7 @@ function importJournalJson(imp,_il,options={}){
     }else{
       resetIdeaSession();
       restoreIdeaImportDrafts(retainedIdeaDrafts);
-      Object.keys(validated.days).forEach(date=>{clearSummaryDrafts(date);clearEventDrafts(date);});
+      Object.keys(validated.days).forEach(date=>{clearSummaryDrafts(date);clearEventDrafts(date);clearMediaDrafts(date);});
       if(Object.hasOwn(validated.days,activeDay))renderList(document.getElementById('event-list'),'events','var(--blu)',true);
       renderTodayIdeas(document.getElementById('idea-list'));
     }
@@ -13035,6 +13065,7 @@ const undoable=!!(opts&&opts.undoable);
   S=freshState(S);
   dirty=true;if(!persist()){S=previousState;_wipeFailures.push('journal');throw new Error(t('import_unsaved'));}
   habitArchiveRepaired=false;_storageOriginal=null;
+  clearMediaDrafts();
   stopVoicePlayback();
   dismissEntryEmotionUndo();
   resetIdeaSession();
@@ -14610,15 +14641,18 @@ function renderMediaRecovery(dates){
 function renderCarryMedia(){
   const wrap=document.getElementById('media-carry-wrap');
   if(!wrap)return;
+  const key=mediaContextKey();
+  const wasOpen=wrap.dataset.context===key&&wrap.querySelector('.mcph')?.getAttribute('aria-expanded')==='true';
+  wrap.dataset.context=key;
   const dates=Object.keys(S.days).sort().reverse();
   renderMediaRecovery(dates.filter(k=>S.days[k].mediaRecovery?.length));
-  const seen=new Set(readDayMedia(S.days[activeDay]).filter(m=>m.cat===mediaCat).map(m=>m.name.toLowerCase()));
+  const seen=new Set(readDayMedia(S.days[activeDay]).filter(m=>m.cat===mediaCat).map(m=>m.name.trim().toLowerCase()));
   const ua=[],up=[];
   for(const k of dates){
     if(k>=activeDay)continue;
     for(const m of readDayMedia(S.days[k])){
       if(m.cat!==mediaCat)continue;
-      const key=m.name.toLowerCase();
+      const key=m.name.trim().toLowerCase();
       if(seen.has(key))continue;
       // A more recent completion suppresses earlier suggestions for this title.
       seen.add(key);
@@ -14633,21 +14667,21 @@ function renderCarryMedia(){
     html+='</div>';
   }
   if(up.length){
-    html+=`<div style="margin-top:var(--s3);padding-top:var(--s2);border-top:1px solid var(--div)"><div class="mcph" style="display:flex;align-items:center;justify-content:space-between;cursor:pointer;padding:var(--s1) 0"><span style="font-size:10px;font-weight:600;color:var(--txf);text-transform:uppercase;letter-spacing:.04em">${t('media_paused')} (${up.length})</span><span class="mcpa" style="color:var(--txf);font-size:1rem;transition:transform .25s;display:inline-block">›</span></div><div class="mcpl" style="display:none">`;
+    html+=`<div style="margin-top:var(--s3);padding-top:var(--s2);border-top:1px solid var(--div)"><button type="button" class="mcph" aria-expanded="${!!wasOpen}" aria-controls="media-pause-list" style="display:flex;width:100%;border:0;background:none;align-items:center;justify-content:space-between;cursor:pointer;padding:var(--s1) 0"><span style="font-size:10px;font-weight:600;color:var(--txf);text-transform:uppercase;letter-spacing:.04em">${t('media_paused')} (${up.length})</span><span class="mcpa" style="color:var(--txf);font-size:1rem;transition:transform .25s;display:inline-block;transform:${wasOpen?'rotate(90deg)':''}">›</span></button><div class="mcpl" id="media-pause-list" ${wasOpen?'':'hidden'}>`;
     html+=up.map(m=>`<div class="media-item" style="opacity:.8"><div class="media-item-icon">${MCAT[m.cat].icon}</div><div style="flex:1;min-width:0"><div class="media-item-name">${esc(m.name)}</div><div class="media-item-status" style="font-size:10px;color:var(--txf)">${fmtLabel(m._day)}</div></div><button class="media-btn" data-mcarry="${esc(m.name)}" data-mcat="${esc(m.cat)}">${t('media_resume')}</button></div>`).join('');
     html+='</div></div>';
   }
   wrap.innerHTML=html;
   wrap.querySelectorAll('.mcph').forEach(h=>h.addEventListener('click',()=>{
-    const l=h.nextElementSibling,a=h.querySelector('.mcpa'),open=l.style.display==='none';
-    l.style.display=open?'':'none';a.style.transform=open?'rotate(90deg)':'';
+    const list=h.nextElementSibling,open=list.hidden;
+    list.hidden=!open;
+    h.setAttribute('aria-expanded',String(open));
+    h.querySelector('.mcpa').style.transform=open?'rotate(90deg)':'';
   }));
   wrap.querySelectorAll('[data-mcarry]').forEach(btn=>btn.addEventListener('click',()=>{
     const name=btn.dataset.mcarry,cat=btn.dataset.mcat;
-    const d=day();if(!d.media)d.media=[];
-    if(readDayMedia(d).some(x=>x.name.toLowerCase()===name.toLowerCase()&&x.cat===cat))return;
-    d.media.push({name,cat,status:'active',rating:0});
-    markNow();renderMediaList();renderCarryMedia();
+    if(dailyMediaTitleExists(name,cat))return;
+    addDailyMedia({name,cat,status:'active',rating:0});
   }));
 }
 
@@ -14661,177 +14695,297 @@ window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!_dlgCtl)closeIdeaDet
 </script>
 
   <script>
-    // ── MEDIA STEP 2 ──
-    const MCAT = {watch:{icon:'📺',get label(){return t('media_cat_watch');}}, read:{icon:'📚',get label(){return t('media_cat_read');}}, play:{icon:'🎮',get label(){return t('media_cat_play');}}};
-    let mediaCat = 'watch';
+    // ── DAILY MEDIA ──
+    const MCAT = {watch:{icon:'📺'},read:{icon:'📚'},play:{icon:'🎮'}};
+    const MEDIA_PAGE_SIZE = 3;
+    const mediaNameDrafts = new Map(), mediaPages = new Map();
+    const mediaNoteDrafts = new WeakMap();
+    let mediaCat = 'watch', mediaDraftRevision = 0;
+    const mediaInput = document.getElementById('media-in');
+    const mediaList = document.getElementById('media-list');
+    const mediaPager = document.getElementById('media-page-controls');
 
-    function mediaDay(){
-      if(!day().media) day().media = [];
-      return day().media;
+    function mediaContextKey(date=activeDay,cat=mediaCat){
+      return date+':'+cat;
+    }
+    function clearMediaDrafts(date){
+      for(const map of [mediaNameDrafts,mediaPages]){
+        if(!date)map.clear();
+        else for(const cat of Object.keys(MCAT))map.delete(mediaContextKey(date,cat));
+      }
+    }
+
+    function retainMediaCommentDrafts(previousDays,replacedDays){
+      for(const date of Object.keys(previousDays)){
+        if(Object.hasOwn(replacedDays,date)||!previousDays[date].media?.length)continue;
+        previousDays[date].media.forEach((row,index)=>{
+          const copy=S.days[date]?.media?.[index];
+          if(copy&&mediaNoteDrafts.has(row))mediaNoteDrafts.set(copy,mediaNoteDrafts.get(row));
+        });
+      }
+    }
+
+    // Only the media array changes here. Roll it back on a failed write so
+    // pending comments still reference the same rows and can be saved again.
+    function commitDailyMedia(date,rows){
+      if(_storageBlocked||!_writeReady||_writeBlocked||_importBusy)return false;
+      if(!flushAutosave())return false;
+      const previousDay=S.days[date], previousMedia=previousDay?.media;
+      const entry=previousDay||(S.days[date]={});
+      entry.media=rows;
+      if(markNow())return true;
+      if(!previousDay)delete S.days[date];
+      else if(previousMedia===undefined)delete entry.media;
+      else entry.media=previousMedia;
+      dirty=false;
+      hideFab();
+      return false;
+    }
+
+    function updateDailyMedia(index,row,changes,keepDraft=true){
+      const date=activeDay, rows=S.days[date]?.media;
+      if(rows?.[index]!==row)return false;
+      const nextRow={...row,...changes}, nextRows=rows.slice();
+      nextRows[index]=nextRow;
+      if(!commitDailyMedia(date,nextRows))return false;
+      if(keepDraft&&mediaNoteDrafts.has(row))mediaNoteDrafts.set(nextRow,mediaNoteDrafts.get(row));
+      mediaNoteDrafts.delete(row);
+      return true;
+    }
+
+    function refreshDailyMedia(){
+      renderMediaList();
+      renderCarryMedia();
+      renderStats();
+    }
+
+    function dailyMediaTitleExists(name,cat,exceptIndex=-1){
+      const key=name.trim().toLowerCase();
+      return readDayMedia(S.days[activeDay]).some(item=>
+        item.cat===cat&&item.sourceIndex!==exceptIndex&&item.name.trim().toLowerCase()===key);
+    }
+
+    function addDailyMedia(item,clearName=false){
+      const date=activeDay, rows=S.days[date]?.media||[];
+      if(!commitDailyMedia(date,[...rows,item]))return;
+      const key=mediaContextKey(date,item.cat);
+      if(clearName)mediaNameDrafts.delete(key);
+      const count=readDayMedia(S.days[date]).filter(m=>m.cat===item.cat).length;
+      mediaPages.set(key,Math.floor((count-1)/MEDIA_PAGE_SIZE));
+      refreshDailyMedia();
+    }
+
+    function renderMediaPager(key,page,total){
+      mediaPager.hidden=total<=1;
+      mediaPager.innerHTML=total<=1?'':`
+        <button type="button" class="summary-page-btn" data-media-page="-1" aria-label="${t('media_page_prev')}" ${page===0?'disabled':''}>‹</button>
+        <span class="event-page-label" role="status">${page+1} / ${total}</span>
+        <button type="button" class="summary-page-btn" data-media-page="1" aria-label="${t('media_page_next')}" ${page===total-1?'disabled':''}>›</button>`;
+      mediaPager.querySelectorAll('button').forEach(button=>button.onclick=()=>{
+        mediaPages.set(key,page+Number(button.dataset.mediaPage));
+        renderMediaList();
+        (mediaPager.querySelector(`[data-media-page="${button.dataset.mediaPage}"]:enabled`)||
+          mediaPager.querySelector('button:enabled'))?.focus({preventScroll:true});
+      });
+    }
+
+    function renderMediaNote(row,item,getRecord,focus=false){
+      const box=row.querySelector('.media-comment');
+      if(!mediaNoteDrafts.has(getRecord())){
+        const label=item.note?t('media_note_edit'):t('media_note_add');
+        box.innerHTML=`<button type="button" class="media-note-trigger" ${item.note?'title="'+label+'"':''}>${item.note?`<span class="media-note-line">${esc(item.note)}</span>`:label}</button>`;
+        box.firstElementChild.onclick=()=>{
+          mediaNoteDrafts.set(getRecord(),item.note);
+          renderMediaNote(row,item,getRecord,true);
+        };
+        if(focus)box.firstElementChild.focus({preventScroll:true});
+        return;
+      }
+      box.innerHTML=`
+        <div class="media-done-note">
+          <textarea class="txt-input media-note" rows="3" aria-label="${t('media_note_edit')}" placeholder="${t('media_note_placeholder')}"></textarea>
+          <div class="media-note-actions">
+            <button type="button" class="media-btn media-note-cancel">${t('edit_cancel')}</button>
+            <button type="button" class="media-btn media-note-save">${t('edit_save')}</button>
+          </div>
+        </div>`;
+      const input=box.querySelector('textarea');
+      input.value=mediaNoteDrafts.get(getRecord());
+      input.oninput=()=>{mediaNoteDrafts.set(getRecord(),input.value);mediaDraftRevision++;};
+      function cancel(){
+        mediaNoteDrafts.delete(getRecord());
+        mediaDraftRevision++;
+        renderMediaNote(row,item,getRecord,true);
+      }
+      box.querySelector('.media-note-cancel').onclick=cancel;
+      input.onkeydown=e=>{
+        if(e.key==='Escape'&&!e.isComposing){e.preventDefault();cancel();}
+      };
+      box.querySelector('.media-note-save').onclick=()=>{
+        const note=input.value.trim();
+        if(!updateDailyMedia(item.sourceIndex,getRecord(),{note},false))return;
+        renderMediaList();
+        mediaList.querySelector(`[data-media-index="${item.sourceIndex}"] .media-note-trigger`)?.focus({preventScroll:true});
+      };
+      if(focus){input.focus();input.setSelectionRange(input.value.length,input.value.length);}
+    }
+
+    function updateMediaStars(row,rating){
+      row.querySelectorAll('.media-star').forEach(button=>{
+        const value=Number(button.dataset.s);
+        button.classList.toggle('on',value<=rating);
+        button.setAttribute('aria-pressed',String(value===rating));
+      });
     }
 
     function renderMediaList(){
-      const items = readDayMedia(S.days[activeDay]).filter(m => m.cat === mediaCat);
-      const el = document.getElementById('media-list');
+      syncMediaCollapse();
+      const date=activeDay, key=mediaContextKey(date), dayData=S.days[date];
+      const items=readDayMedia(dayData).filter(m=>m.cat===mediaCat);
+      const total=Math.ceil(items.length/MEDIA_PAGE_SIZE);
+      const page=Math.max(0,Math.min(mediaPages.get(key)||0,total-1));
+      if(page)mediaPages.set(key,page);else mediaPages.delete(key);
+      const draft=mediaNameDrafts.get(key)||'';
+      if(mediaInput.value!==draft)mediaInput.value=draft;
+      renderMediaPager(key,page,total);
+      mediaList.replaceChildren();
       if(!items.length){
-        el.innerHTML = `<div class="media-empty">${t('media_empty')}</div>`;
+        mediaList.innerHTML=`<div class="media-empty">${t('media_empty')}</div>`;
         return;
       }
-      el.innerHTML = items.map(m => {
-        const ri = m.sourceIndex;
-        const st = m.status;
-        const stars = st==='done'
-          ? `<div class="media-stars">${[1,2,3,4,5].map(n =>
-              `<span class="media-star${(m.rating||0)>=n?' on':''}" data-ri="${esc(ri)}" data-s="${esc(n)}">⭐</span>`).join('')}</div>`
-          : '';
-        const noteLine = (st==='done' && m.note)
-          ? `<div class="media-note-line" data-ri="${esc(ri)}" style="margin-top:6px;font-size:var(--xs);color:var(--txm);line-height:1.45;cursor:pointer;max-width:100%;overflow-wrap:anywhere;word-break:break-word;white-space:pre-wrap">${esc(m.note)}</div>`
-          : '';
-        const noteField = st==='done'
-          ? `<div class="media-done-note" data-ri="${esc(ri)}" style="margin-top:8px;${m.note?'display:none;':''};padding:10px 10px 8px;border:1px solid var(--bdr);border-radius:var(--r3);background:var(--off)">
-               <textarea class="txt-input media-note" data-ri="${esc(ri)}" placeholder="${getLang()==='en'?'Short comment...':'Короткий коментар...'}" rows="4" style="width:100%;min-height:90px;max-height:170px;font-size:var(--xs);line-height:1.5;padding:0;background:transparent;border:none;resize:none;outline:none;overflow:auto;overflow-wrap:anywhere;word-break:break-word">${esc(m.note||'')}</textarea>
-               <div style="display:flex;justify-content:flex-end;margin-top:8px">
-                 <button class="media-note-save media-btn" data-ri="${esc(ri)}" style="padding:2px 10px;border-radius:var(--r2)">${getLang()==='en'?'Save':'Зберегти'}</button>
-               </div>
-             </div>`
-          : '';
-        const actRow = st==='done'
-          ? `<div style="display:flex;gap:var(--s2);margin-top:var(--s3)">
-               <button class="media-btn" data-ri="${esc(ri)}" data-a="active" style="flex:1">↩ ${getLang()==='en'?'Return':'Повернути'}</button>
-               <button class="media-btn del" data-ri="${esc(ri)}" data-a="del" style="flex:1">✕ ${getLang()==='en'?'Delete':'Видалити'}</button>
-             </div>`
-          : `<div style="display:flex;gap:var(--s2);margin-top:var(--s3)">
-               <button class="media-btn done" data-ri="${esc(ri)}" data-a="done" style="flex:1">${getLang()==='en'?'✓ Done':'Завершено'}</button>
-               ${st==='active'
-                 ? `<button class="media-btn pause" data-ri="${esc(ri)}" data-a="pause" style="flex:1">⏸ ${getLang()==='en'?'Pause':'Пауза'}</button>`
-                 : `<button class="media-btn" data-ri="${esc(ri)}" data-a="active" style="flex:1">▶ ${st==='planned'?t('media_start'):getLang()==='en'?'Resume':'Продовжити'}</button>`}
-               <button class="media-btn del" data-ri="${esc(ri)}" data-a="del" style="flex:1">✕</button>
-             </div>`;
-        return `<div class="media-item" style="flex-direction:column;align-items:stretch">
-          <div style="display:flex;align-items:center;gap:var(--s3)">
-            <div class="media-item-icon">${MCAT[m.cat].icon}</div>
-            <div style="flex:1;min-width:0">
-              <div class="media-item-name">${esc(m.name)}</div>
-              ${st==='planned'?'<div class="media-item-status">'+mediaStatusText(st)+'</div>':''}
+      const en=getLang()==='en';
+      for(const item of items.slice(page*MEDIA_PAGE_SIZE,(page+1)*MEDIA_PAGE_SIZE)){
+        const {sourceIndex,cat,status}=item;
+        const row=document.createElement('div');
+        row.className='media-item';
+        row.dataset.mediaIndex=sourceIndex;
+        const record=dayData.media[sourceIndex];
+        let current=record, rating=item.rating;
+        const done=status==='done';
+        const actions=done
+          ? `<button type="button" class="media-btn" data-a="active">${en?'Return':'Повернути'}</button>`
+          : `<button type="button" class="media-btn done" data-a="done">${en?'Finish':'Завершити'}</button>
+             ${status==='active'
+               ? `<button type="button" class="media-btn pause" data-a="pause">${t('media_pause')}</button>`
+               : `<button type="button" class="media-btn" data-a="active">${status==='planned'?t('media_start'):en?'Resume':'Продовжити'}</button>`}`;
+        row.innerHTML=`
+          <div class="media-item-header">
+            <span class="media-item-icon" aria-hidden="true">${MCAT[cat].icon}</span>
+            <div class="media-item-copy">
+              <div class="media-item-name">${esc(item.name)}</div>
+              ${status==='planned'?'<div class="media-item-status">'+mediaStatusText(status)+'</div>':''}
             </div>
-            <button type="button" class="entry-edit-btn" data-media-edit="${esc(ri)}" aria-label="${esc(t('edit_media'))}">✏️</button>
+            <button type="button" class="entry-edit-btn" data-media-edit="${sourceIndex}" aria-label="${t('edit_media')}">✏️</button>
           </div>
-          ${stars}
-          ${noteLine}
-          ${noteField}
-          ${actRow}
-        </div>`;
-      }).join('');
+          ${done?`
+            <div class="media-stars" role="group" aria-label="${t('media_rating_label')}">
+              ${[1,2,3,4,5].map(n=>`<button type="button" class="media-star" data-s="${n}" aria-label="${n} / 5">⭐</button>`).join('')}
+            </div>
+            <div class="media-comment"></div>`:''}
+          <div class="media-actions${done?' is-complete':''}">
+            ${actions}
+            <button type="button" class="media-btn del" data-a="del" aria-label="${t('media_delete')}">✕</button>
+          </div>`;
+        mediaList.append(row);
 
-      el.querySelectorAll('[data-media-edit]').forEach(btn=>btn.addEventListener('click',()=>{
-        const ri=parseInt(btn.dataset.mediaEdit),item=mediaDay()[ri];if(!item)return;
-        beginInlineTextEdit(btn.closest('.media-item'),item.name??item.title,value=>{
-          const row=mediaDay()[ri];
-          if(row.name===undefined)row.title=value;
-          else row.name=value;
-        },()=>{renderMediaList();renderCarryMedia();renderStats();},false);
-      }));
-
-      el.querySelectorAll('[data-a]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const ri = parseInt(btn.dataset.ri), a = btn.dataset.a;
-          const md = mediaDay();
-          if(a==='del'){ md.splice(ri,1); }
-          else { md[ri].status = a; if(a==='active'||a==='pause') md[ri].rating = 0; }
-          markNow(); renderMediaList(); renderCarryMedia();
+        function isCurrent(){
+          return row.isConnected&&activeDay===date&&S.days[date]?.media?.[sourceIndex]===current;
+        }
+        row.querySelector('[data-media-edit]').onclick=()=>{
+          if(!isCurrent())return;
+          beginInlineTextEdit(row,item.name,null,refreshDailyMedia,false,value=>{
+            if(!isCurrent())return false;
+            if(value===item.name)return true;
+            if(dailyMediaTitleExists(value,item.cat,sourceIndex)){
+              showToast(t('media_duplicate'));
+              return false;
+            }
+            const nameField=current.name===undefined?'title':'name';
+            return updateDailyMedia(sourceIndex,current,{[nameField]:value});
+          });
+        };
+        if(done){
+          updateMediaStars(row,item.rating);
+          renderMediaNote(row,item,()=>current);
+          row.querySelectorAll('.media-star').forEach(button=>button.onclick=()=>{
+            if(!isCurrent())return;
+            const nextRating=Number(button.dataset.s);
+            if(nextRating===rating)return;
+            if(!updateDailyMedia(sourceIndex,current,{rating:nextRating}))return;
+            current=S.days[date].media[sourceIndex];
+            rating=nextRating;
+            updateMediaStars(row,rating);
+          });
+        }
+        row.querySelectorAll('[data-a]').forEach(button=>{
+          button.dataset.ri=sourceIndex;
+          button.onclick=async()=>{
+            if(!isCurrent())return;
+            const action=button.dataset.a;
+            if(action==='del'){
+              const confirmed=await appConfirm({title:t('media_delete_title'),text:item.name,confirmLabel:t('media_delete'),danger:true});
+              if(!confirmed||!isCurrent())return;
+              const rows=S.days[date].media.slice();
+              rows.splice(sourceIndex,1);
+              if(!commitDailyMedia(date,rows))return;
+              mediaNoteDrafts.delete(current);
+            }else if(!updateDailyMedia(sourceIndex,current,{status:action}))return;
+            refreshDailyMedia();
+          };
         });
-      });
-
-      el.querySelectorAll('.media-star').forEach(s => {
-        s.addEventListener('click', () => {
-          const ri = parseInt(s.dataset.ri), n = parseInt(s.dataset.s);
-          mediaDay()[ri].rating = n;
-          markNow(); renderMediaList();
-        });
-      });
-
-      el.querySelectorAll('.media-note-save').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const ri = parseInt(btn.dataset.ri);
-          const ta = el.querySelector(`.media-note[data-ri="${ri}"]`);
-          const box = el.querySelector(`.media-done-note[data-ri="${ri}"]`);
-          const noteText = (ta?.value || '').trim();
-          mediaDay()[ri].note = noteText;
-          markNow();
-          if(box) box.style.display = 'none';
-          let line = el.querySelector(`.media-note-line[data-ri="${ri}"]`);
-          if(!line && noteText){
-            line = document.createElement('div');
-            line.className = 'media-note-line';
-            line.dataset.ri = ri;
-            line.style.cssText = 'margin-top:6px;font-size:var(--xs);color:var(--txm);line-height:1.45;cursor:pointer;max-width:100%;overflow-wrap:anywhere;word-break:break-word;white-space:pre-wrap';
-            box.insertAdjacentElement('beforebegin', line);
-          }
-          if(line){
-            line.textContent = noteText;
-            line.style.display = noteText ? 'block' : 'none';
-          }
-        });
-      });
-
-      el.querySelectorAll('.media-note-line').forEach(line => {
-        line.addEventListener('click', () => {
-          const ri = parseInt(line.dataset.ri);
-          const box = el.querySelector(`.media-done-note[data-ri="${ri}"]`);
-          const ta = box?.querySelector('.media-note');
-          line.style.display = 'none';
-          if(box) box.style.display = 'block';
-          if(ta) { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); }
-        });
-      });
-    }
-    // Collapse
-    (()=>{
-      const mc = document.getElementById('media-card');
-      const body = mc.querySelector('.media-body');
-      if(typeof S.mediaCollapsed!=='boolean') S.mediaCollapsed = true;
-      if(S.mediaCollapsed){ mc.classList.add('media-collapsed'); body.style.maxHeight='0px'; }
-      else { body.style.maxHeight='2000px'; }
-      mc.querySelector('.media-ch').addEventListener('click', ()=>{
-        const c = mc.classList.toggle('media-collapsed');
-        S.mediaCollapsed = c;
-        body.style.maxHeight = c ? '0px' : (body.scrollHeight+300)+'px';
-        save();
-      });
-    })();
-
-    // Tab switching
-    document.querySelectorAll('.media-tab').forEach(tab => {
-      tab.addEventListener('click', () => {
-        document.querySelectorAll('.media-tab').forEach(t => t.classList.remove('active'));
-        tab.classList.add('active');
-        mediaCat = tab.dataset.mcat;
-        renderMediaList();
-        renderCarryMedia();
-      });
-    });
-
-    // Add button
-    function mediaAdd(){
-      const inp = document.getElementById('media-in');
-      const name = inp.value.trim();
-      if(!name) return;
-      const md = mediaDay();
-      if(!readDayMedia(S.days[activeDay]).some(m => m.name === name && m.cat === mediaCat)){
-        md.push({name, cat: mediaCat, status:'active'});
-        markNow();
       }
-      inp.value = '';
-      renderMediaList();renderCarryMedia();
     }
-    document.getElementById('media-add-btn').addEventListener('click', mediaAdd);
-    document.getElementById('media-in').addEventListener('keydown', e => { if(e.key==='Enter') mediaAdd(); });
 
-    // Hook into renderToday so list re-renders on day change
-    const _origRenderToday = typeof renderToday === 'function' ? renderToday : null;
-    document.addEventListener('dayCh', renderMediaList);
+    const mediaCard=document.getElementById('media-card');
+    const mediaBody=document.getElementById('media-body');
+    const mediaHeader=mediaCard.querySelector('.media-ch');
+    function syncMediaCollapse(){
+      const collapsed=S.mediaCollapsed!==false;
+      mediaCard.classList.toggle('media-collapsed',collapsed);
+      mediaHeader.setAttribute('aria-expanded',String(!collapsed));
+      mediaBody.inert=collapsed;
+    }
+    if(typeof S.mediaCollapsed!=='boolean')S.mediaCollapsed=true;
+    mediaHeader.onclick=()=>{
+      S.mediaCollapsed=!mediaCard.classList.contains('media-collapsed');
+      syncMediaCollapse();
+      save();
+    };
+
+    document.querySelectorAll('.media-tab').forEach(tab=>tab.onclick=()=>{
+      const selected=tab.dataset.mcat;
+      if(mediaCat===selected)return;
+      mediaCat=selected;
+      document.querySelectorAll('.media-tab').forEach(button=>{
+        const active=button===tab;
+        button.classList.toggle('active',active);
+        button.setAttribute('aria-pressed',String(active));
+      });
+      renderMediaList();
+      renderCarryMedia();
+    });
+    document.getElementById('media-add-btn').setAttribute('aria-label',getLang()==='en'?'Add media':'Додати медіа');
+    mediaInput.oninput=()=>{
+      const key=mediaContextKey();
+      if(mediaInput.value)mediaNameDrafts.set(key,mediaInput.value);
+      else mediaNameDrafts.delete(key);
+      mediaDraftRevision++;
+    };
+    function mediaAdd(){
+      const name=mediaInput.value.trim();
+      if(!name)return;
+      if(dailyMediaTitleExists(name,mediaCat)){
+        showToast(t('media_duplicate'));
+        return;
+      }
+      addDailyMedia({name,cat:mediaCat,status:'active'},true);
+    }
+    document.getElementById('media-add-btn').onclick=mediaAdd;
+    mediaInput.onkeydown=e=>{
+      if(e.key==='Enter'&&!e.isComposing){e.preventDefault();mediaAdd();}
+    };
     renderMediaList();
-    if(typeof renderCarryMedia==='function') renderCarryMedia();
+    renderCarryMedia();
   </script>
 
   <script>

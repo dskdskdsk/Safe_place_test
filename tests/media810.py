@@ -67,6 +67,7 @@ def daily_use(p):
     p.tap('#media-list [data-a=active]')
     p.tap('#media-list [data-a=done]')
     p.tap('#media-list [data-s="4"]')
+    p.tap('.media-note-trigger')
     p.fill('#media-list textarea','Раджу 📚')
     p.tap('.media-note-save')
     p.reload();ready(p)
@@ -117,6 +118,8 @@ def chronology(p):
     const btn=q('[data-mcarry=Book]');assert(btn.textContent==='+ Цього дня','date label');btn.click();
     assert(names()==='Old,Pause'&&disk().days[TODAY].media[0].status==='done','copy only');
     q('#media-list [data-ri="1"][data-a=del]').click();
+    q('#err-dlg .ob-next').click();
+    await new Promise(resolve=>setTimeout(resolve,0));
     assert(names()==='Book,Old,Pause','refresh after removal');
     goEditDay(TODAY);assert(names()==='Old,Pause','latest wins');
     await renderDash();q('[data-mp=all]').click();
@@ -204,7 +207,140 @@ def archives(p):
     js(p,"assert(readDayMedia(day())[0].status==='active'&&day().media[2].sessionId==='xyz','reloaded')")
 
 
-cases=[reader,screens,chronology,invalid,recovery,archives,daily_use]
+def drafts(p):
+    p.tap('.media-ch')
+    p.fill('#media-in','Film draft')
+    p.tap('[data-mcat=read]')
+    assert p.input_value('#media-in')==''
+    p.fill('#media-in','My book')
+    js(p,"goEditDay(offset(-1))")
+    assert p.input_value('#media-in')==''
+    p.fill('#media-in','Yesterday')
+    js(p,"goEditDay(TODAY)")
+    assert p.input_value('#media-in')=='My book'
+    p.tap('[data-mcat=watch]')
+    assert p.input_value('#media-in')=='Film draft'
+    p.tap('[data-mcat=read]')
+    p.tap('#media-add-btn')
+    assert p.input_value('#media-in')==''
+    assert p.inner_text('#streak-count')=='1'
+    p.fill('#media-in','MY BOOK')
+    p.tap('#media-add-btn')
+    assert p.input_value('#media-in')=='MY BOOK'
+    assert p.locator('#media-list .media-item').count()==1
+    p.fill('#media-in','')
+    p.tap('#media-list [data-a=done]')
+    p.tap('.media-note-trigger')
+    p.fill('#media-list textarea','First draft 📝')
+    p.tap('#media-list [data-s="5"]')
+    assert p.input_value('#media-list textarea')=='First draft 📝'
+    js(p,"await safeImportJournal({days:{[offset(-1)]:{summary:'Other entry'}}});renderToday()")
+    assert p.input_value('#media-list textarea')=='First draft 📝'
+    p.tap('[data-mcat=watch]')
+    p.tap('[data-mcat=read]')
+    assert p.input_value('#media-list textarea')=='First draft 📝'
+    js(p,"goEditDay(offset(-1));goEditDay(TODAY)")
+    assert p.input_value('#media-list textarea')=='First draft 📝'
+    p.tap('.media-note-save')
+    p.tap('.media-note-trigger')
+    assert p.input_value('#media-list textarea')=='First draft 📝'
+    p.fill('#media-list textarea','')
+    p.tap('.media-note-save')
+    assert p.inner_text('.media-note-trigger')=='Додати коментар'
+    p.tap('.media-note-trigger')
+    p.fill('#media-list textarea','Saved')
+    p.tap('.media-note-save')
+    p.tap('#media-list [data-a=active]')
+    p.tap('#media-list [data-a=done]')
+    js(p,"assert(day().media[0].rating===5&&day().media[0].note==='Saved','review preserved')")
+
+
+def pagination(p):
+    p.set_viewport_size({'width':320,'height':750})
+    p.tap('.media-ch')
+    for n in range(1,8):
+        p.fill('#media-in',f'Long movie title {n}')
+        p.tap('#media-add-btn')
+    assert p.inner_text('#media-page-controls').find('3 / 3')>=0
+    assert p.locator('#media-list .media-item').count()==1
+    assert p.locator('#media-list .media-item-name').inner_text()=='Long movie title 7'
+    p.tap('#media-list [data-a=del]')
+    p.tap('#err-dlg .ob-skip')
+    assert p.locator('#media-list .media-item').count()==1
+    p.tap('#media-list [data-a=del]')
+    p.tap('#err-dlg .ob-next')
+    assert '2 / 2' in p.inner_text('#media-page-controls')
+    assert p.locator('#media-list .media-item').count()==3
+    p.locator('#media-list [data-a=pause]').first.tap()
+    js(p, """
+      const buttons=all('#media-list .media-item:first-child .media-actions button');
+      assert(buttons.length===3&&new Set(buttons.map(b=>b.offsetTop)).size===1,'compact paused actions');
+    """)
+    for _ in range(3):
+        p.locator('#media-list [data-a=done]').first.tap()
+    for _ in range(3):
+        p.locator('#media-list .media-note-trigger').first.tap()
+    js(p, """
+      const body=q('#media-body'), c=q('.media-reveal');
+      assert(c.scrollHeight<=body.clientHeight+1,'card does not clip');
+      assert(document.documentElement.scrollWidth===innerWidth,'no horizontal page overflow');
+    """)
+    p.tap('.media-ch')
+    p.wait_for_function("document.querySelector('#media-body').clientHeight===0")
+    p.tap('.media-ch')
+    p.locator('.media-note-save').last.tap()
+    assert p.locator('.media-note-trigger').last.is_visible()
+    p.set_viewport_size({'width':430,'height':880})
+    p.tap('#theme-btn')
+    p.locator('#media-page-controls button').first.tap()
+    assert '1 / 2' in p.inner_text('#media-page-controls')
+
+
+def failed_write(p):
+    js(p, """
+    const input=q('#media-in');
+    input.value='Retry';
+    input.dispatchEvent(new Event('input'));
+    const setItem=Storage.prototype.setItem;
+    let failing=true;
+    Storage.prototype.setItem=function(key,value){
+      if(failing&&key===SK)throw new DOMException('Storage full','QuotaExceededError');
+      setItem.call(this,key,value);
+    };
+    q('#media-add-btn').click();
+    assert(!readDayMedia(S.days[TODAY]).length&&input.value==='Retry','add rollback');
+    assert(q('#err-dlg'),'storage warning');
+    q('#err-dlg .ob-next').click();
+    failing=false;
+    q('#media-add-btn').click();
+    q('#media-list [data-a=done]').click();
+    q('.media-note-trigger').click();
+    const comment=q('.media-note');
+    comment.value='Retry comment';
+    comment.dispatchEvent(new Event('input'));
+    const before=localStorage.getItem(SK);
+    failing=true;
+    q('[data-s="4"]').click();
+    q('.media-note-save').click();
+    assert(localStorage.getItem(SK)===before&&day().media[0].note===undefined&&
+      !day().media[0].rating&&comment.value==='Retry comment','rating and note rollback');
+    q('[data-a=del]').click();
+    q('#err-dlg .ob-next').click();
+    await new Promise(resolve=>setTimeout(resolve,0));
+    assert(day().media.length===1&&q('.media-note').value==='Retry comment','delete rollback');
+    failing=false;
+    q('.media-note-save').click();
+    assert(disk().days[TODAY].media[0].note==='Retry comment','retry');
+    q('[data-a=del]').click();
+    q('#err-dlg .ob-next').click();
+    await new Promise(resolve=>setTimeout(resolve,0));
+    assert(q('#streak-count').textContent==='0'&&!disk().days[TODAY].media.length,'delete updates streak');
+    Storage.prototype.setItem=setItem;
+    """)
+
+
+
+cases=[reader,screens,chronology,invalid,recovery,archives,daily_use,drafts,pagination,failed_write]
 engine='webkit' if '--webkit' in sys.argv else 'chromium'
 selected=[v for v in sys.argv[1:] if v!='--webkit']
 root=Path(__file__).resolve().parents[1]

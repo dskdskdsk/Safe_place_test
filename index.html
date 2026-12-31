@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <!--
-  ЩОДЕННИК · ВЕРСІЯ 81.2
-  Файл: 81.2_media.html
+  ЩОДЕННИК · ВЕРСІЯ 81.3
+  Файл: 81.3_media.html
+  Зміни 81.3 — Медіа. Один рядок на історію в дашборді, пагінація та деталі в Записах.
   Зміни 81.2 — Медіа дня. Історія перегляду, читання й гри між датами, окремі повторні старти та сумісність архівів.
   Зміни 81.1 — Медіа дня. Чернетки, компактні коментарі, пагінація та захист дій.
   Зміни 81.0 — Медіа. Спільні статуси, сумісність зі старими записами, перевірка імпорту й відновлення локальних даних.
@@ -614,7 +615,7 @@ if(remBtn)remBtn.addEventListener('click',()=>{requirePinVerification(()=>{const
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Щоденник">
-<title>Safe Place · 81.2</title>
+<title>Safe Place · 81.3</title>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="rgb(250 249 245)">
 <link rel="apple-touch-icon" href="/icon-192.png">
@@ -1434,6 +1435,32 @@ button.habit-row{width:100%;min-height:44px;text-align:left;cursor:pointer}
     .notes-view.active{display:block;}
 
     /* ── MEDIA DASH ── */
+#media-dash-card .ins-ptab{font-family:inherit;border:0;background:transparent}
+#media-dash-card .ins-ptab.active{background:var(--surface)}
+.mdash-period{display:flex;align-items:center;justify-content:space-between;margin:var(--s2) 0 var(--s3);font-size:var(--sm);font-weight:600}
+.mdash-cat-block{border:1px solid var(--bdr);border-radius:var(--r3);overflow:hidden;margin-bottom:var(--s3)}
+.mdash-cat-hdr{display:flex;align-items:center;justify-content:space-between;width:100%;padding:var(--s3);border:0;background:var(--off);color:var(--tx);font:inherit;font-size:var(--sm);font-weight:600;cursor:pointer;text-align:start}
+.mdash-cat-end{display:flex;align-items:center;gap:var(--s3)}
+.mdash-count{background:var(--bg);border:1px solid var(--bdr);border-radius:var(--rf);padding:1px 7px;font-size:var(--xs)}
+.mdash-arrow{font-size:1.15em;color:var(--txm)}
+.mdash-cat-hdr[aria-expanded=true] .mdash-arrow{transform:rotate(90deg)}
+.mdash-cat-list{background:var(--bg)}
+.mdash-group{padding:var(--s3) var(--s3) var(--s1);font-size:var(--xs);color:var(--txm);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.mdash-item{border-top:1px solid var(--bdr)}
+.mdash-item-summary{display:flex;align-items:center;gap:var(--s2);min-height:38px;padding:var(--s2) var(--s3);cursor:pointer;list-style:none;font-size:var(--sm)}
+.mdash-item-summary::-webkit-details-marker{display:none}
+.mdash-name{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mdash-item-summary time,.mdash-item-summary .media-read-rating{flex-shrink:0;white-space:nowrap;font-size:var(--xs)}
+.mdash-item-summary time,.mdash-date,.media-read-status{color:var(--txm)}
+.mdash-detail{padding:0 var(--s3) var(--s3);overflow-wrap:anywhere}
+.mdash-full-title{font-size:var(--sm);font-weight:600}
+.mdash-date,.mdash-note,.media-read-status,.media-read-note{font-size:var(--xs)}
+.mdash-note,.media-read-note{margin-top:var(--s1);white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txm)}
+.mdash-pages{justify-content:center;padding:0 var(--s3)}
+.mdash-cat-hdr:focus-visible,.mdash-item-summary:focus-visible{outline:2px solid var(--pri);outline-offset:-2px}
+.media-read-row{overflow-wrap:anywhere}
+.media-read-row+.media-read-row{margin-top:var(--s2)}
+.media-read-rating{white-space:nowrap}
     .mdash-empty{color:var(--txf);font-size:var(--sm);text-align:center;padding:var(--s4) 0;}.mdash-topsp{height:var(--s3)}
 
     /* ── MEDIA ── */
@@ -2753,7 +2780,7 @@ import_cleanup:"Імпорт не збережено. Не вдалося при
   btn_back:'\u2190 Назад',btn_next:'Далі \u2192',btn_close:'\u2715 Закрити',
   no_data:'н/д',lbl_today:'Сьогодні',lbl_yesterday:'Вчора',
   today_note_ph:'Як пройшов день...',today_rec_ph:'Назва...',
-  settings_lang:'Мова',settings_show_ai:'✨ AI-функції',voice_finish_before_hiding:'Спершу надішли або скасуй незавершений запис.',settings_footer_local:'Записи зберігаються локально · Версія 81.2',settings_theme:'🌙 Темна тема',settings_show_streak:'🔥 Показувати стрік',settings_show_voice:'🎙️ Голосові повідомлення',
+  settings_lang:'Мова',settings_show_ai:'✨ AI-функції',voice_finish_before_hiding:'Спершу надішли або скасуй незавершений запис.',settings_footer_local:'Записи зберігаються локально · Версія 81.3',settings_theme:'🌙 Темна тема',settings_show_streak:'🔥 Показувати стрік',settings_show_voice:'🎙️ Голосові повідомлення',
       notes_empty:'Поки немає ідей',notesViewCal:'📅 Календар',notesViewList:'📋 Список',
   lbl_status_day:'📍 Статус дня',lbl_events:'📅 Події дня',lbl_note:'📝 Опис дня',
   lbl_ideas:'💡 Ідеї',lbl_emotions:'😘 Емоційний стан',lbl_habits:'✅ Звички & Хобі',
@@ -2779,7 +2806,7 @@ import_cleanup:"Імпорт не збережено. Не вдалося при
   habit_archive:'В архів',habit_archived:'В архіві',habit_archive_title:'Архів',habit_restore:'Повернути',habit_erase:'Видалити назавжди',
   habit_erase_title:'Видалити назавжди?',habit_erase_text:'«{name}» і всі відмітки буде видалено. Днів із відмітками — {count}. Скасувати цю дію неможливо.',
   habit_name:'Назва звички',habit_prev_month:'Попередній місяць',habit_next_month:'Наступний місяць',habit_prev_year:'Попередній рік',habit_next_year:'Наступний рік',
-  habit_daily:'Щодня',habit_goal_weekly:'З ціллю на тиждень',habit_times_week:'Скільки разів на тиждень?',habit_edit_title:'Редагувати звичку',habit_new_title:'Нова звичка',habit_save:'Зберегти',settings_cover_btn:'🖼️ Обрати обкладинку',settings_cover_remove:'🗑️ Видалити обкладинку',settings_group_export:'📤 Експорт',settings_group_import:'📥 Імпорт записів',settings_group_danger:'Видалення даних',ai_history:'Історичні AI-підсумки',settings_export:'📤 Експорт всього щоденника',settings_export_period_lbl:'📆 Період',settings_export_period_btn:'📤 Експортувати цей період',settings_import:'📥 Імпорт записів',settings_export_voice:'🎙️ Експорт голосових',settings_import_voice:'📥 Імпорт голосових',settings_clear:'🗑️ Очистити всі дані',settings_gemini_sub:'AI працює через Google Gemini: текст надсилається лише після підтвердження. Потрібен інтернет.',settings_gemini_link:'Отримати ключ',settings_gemini_save:'Зберегти ключ',settings_footer:'Записи зберігаються локально · AI використовує зовнішній сервіс · Версія 81.2',habit_daily:'Щодня',habit_times:'× на тиждень',
+  habit_daily:'Щодня',habit_goal_weekly:'З ціллю на тиждень',habit_times_week:'Скільки разів на тиждень?',habit_edit_title:'Редагувати звичку',habit_new_title:'Нова звичка',habit_save:'Зберегти',settings_cover_btn:'🖼️ Обрати обкладинку',settings_cover_remove:'🗑️ Видалити обкладинку',settings_group_export:'📤 Експорт',settings_group_import:'📥 Імпорт записів',settings_group_danger:'Видалення даних',ai_history:'Історичні AI-підсумки',settings_export:'📤 Експорт всього щоденника',settings_export_period_lbl:'📆 Період',settings_export_period_btn:'📤 Експортувати цей період',settings_import:'📥 Імпорт записів',settings_export_voice:'🎙️ Експорт голосових',settings_import_voice:'📥 Імпорт голосових',settings_clear:'🗑️ Очистити всі дані',settings_gemini_sub:'AI працює через Google Gemini: текст надсилається лише після підтвердження. Потрібен інтернет.',settings_gemini_link:'Отримати ключ',settings_gemini_save:'Зберегти ключ',settings_footer:'Записи зберігаються локально · AI використовує зовнішній сервіс · Версія 81.3',habit_daily:'Щодня',habit_times:'× на тиждень',
   em_modal_title:'Додати свою емоцію',em_example_ph:'Наприклад: натхненний 🚀',
   em_type_lbl:'Група емоції',
   em_pos:'Позитивна',em_neu:'Нейтральна',em_neg:'Негативна',
@@ -2912,7 +2939,7 @@ import_cleanup:"Import was not saved. New unlinked media could not be removed an
   btn_back:'\u2190 Back',btn_next:'Next \u2192',btn_close:'\u2715 Close',
   no_data:'n/a',lbl_today:'Today',lbl_yesterday:'Yesterday',
   today_note_ph:'How was your day...',today_rec_ph:'Name...',
-  settings_lang:'Language',settings_show_ai:'✨ AI features',voice_finish_before_hiding:'Send or cancel the unfinished recording first.',settings_footer_local:'Entries stored locally · Version 81.2',settings_theme:'🌙 Dark theme',settings_show_streak:'🔥 Show streak',settings_show_voice:'🎙️ Voice messages',
+  settings_lang:'Language',settings_show_ai:'✨ AI features',voice_finish_before_hiding:'Send or cancel the unfinished recording first.',settings_footer_local:'Entries stored locally · Version 81.3',settings_theme:'🌙 Dark theme',settings_show_streak:'🔥 Show streak',settings_show_voice:'🎙️ Voice messages',
       notes_empty:'No ideas yet',notesViewCal:'📅 Calendar',notesViewList:'📋 List',
   lbl_status_day:'📍 Day status',lbl_events:'📅 Day events',lbl_note:'📝 Day note',
   lbl_ideas:'💡 Ideas',lbl_emotions:'😘 Emotional state',lbl_habits:'✅ Habits & Hobbies',
@@ -2938,7 +2965,7 @@ import_cleanup:"Import was not saved. New unlinked media could not be removed an
   habit_archive:'Archive',habit_archived:'Archived',habit_archive_title:'Archive',habit_restore:'Restore',habit_erase:'Delete permanently',
   habit_erase_title:'Delete permanently?',habit_erase_text:'“{name}” and all its marks will be deleted. Days marked — {count}. This cannot be undone.',
   habit_name:'Habit name',habit_prev_month:'Previous month',habit_next_month:'Next month',habit_prev_year:'Previous year',habit_next_year:'Next year',
-  habit_daily:'Daily',habit_goal_weekly:'Weekly goal',habit_times_week:'How many times per week?',habit_edit_title:'Edit habit',habit_new_title:'New habit',habit_save:'Save',settings_cover_btn:'🖼️ Choose cover',settings_cover_remove:'🗑️ Remove cover',settings_group_export:'📤 Export',settings_group_import:'📥 Import',settings_group_danger:'Delete data',ai_history:'Historical AI summaries',settings_export:'📤 Export entire journal',settings_export_period_lbl:'📆 Period',settings_export_period_btn:'📤 Export this period',settings_import:'📥 Import entries',settings_export_voice:'🎙️ Export voice notes',settings_import_voice:'📥 Import voice notes',settings_clear:'🗑️ Clear all data',settings_gemini_sub:'AI uses Google Gemini: text is sent only after confirmation. Internet required.',settings_gemini_link:'Get API key',settings_gemini_save:'Save key',settings_footer:'Entries stored locally · AI uses an external service · Version 81.2',habit_daily:'Daily',habit_times:'× per week',
+  habit_daily:'Daily',habit_goal_weekly:'Weekly goal',habit_times_week:'How many times per week?',habit_edit_title:'Edit habit',habit_new_title:'New habit',habit_save:'Save',settings_cover_btn:'🖼️ Choose cover',settings_cover_remove:'🗑️ Remove cover',settings_group_export:'📤 Export',settings_group_import:'📥 Import',settings_group_danger:'Delete data',ai_history:'Historical AI summaries',settings_export:'📤 Export entire journal',settings_export_period_lbl:'📆 Period',settings_export_period_btn:'📤 Export this period',settings_import:'📥 Import entries',settings_export_voice:'🎙️ Export voice notes',settings_import_voice:'📥 Import voice notes',settings_clear:'🗑️ Clear all data',settings_gemini_sub:'AI uses Google Gemini: text is sent only after confirmation. Internet required.',settings_gemini_link:'Get API key',settings_gemini_save:'Save key',settings_footer:'Entries stored locally · AI uses an external service · Version 81.3',habit_daily:'Daily',habit_times:'× per week',
   em_modal_title:'Add custom emotion',em_example_ph:'E.g.: inspired 🚀',
   em_type_lbl:'Emotion group',
   em_pos:'Positive',em_neu:'Neutral',em_neg:'Negative',
@@ -8026,7 +8053,7 @@ function _voiceMime(){
 // ═══ UNIFIED DIALOGS & ERRORS ═══
 // One window (same look as the info slider, no picture) for errors, warnings, summaries and confirmations.
 // All text goes in via textContent, never as HTML.
-const APP_VERSION='81.2';
+const APP_VERSION='81.3';
 const _errLog=[];
 function _redact(s){
   return String(s==null?'':s).replace(/([?&]key=)[^&\s"']+/gi,'$1***').replace(/AIza[0-9A-Za-z_\-]{20,}/g,'AIza***');
@@ -9381,6 +9408,225 @@ function buildMoodChart(container){
   });
 }
 
+function mediaRatingMarkup(item){
+  if(!item.rating)return '';
+  return `<span class="media-read-rating" role="img" aria-label="${esc(t('media_rating_label'))} ${item.rating} / 5">${'⭐'.repeat(item.rating)}</span>`;
+}
+
+function mediaNoteExcerpt(note,query){
+  const text=note.trim().replace(/\s+/g,' ');
+  const needle=query.replace(/\s+/g,' ').toLowerCase();
+  const match=needle?text.toLowerCase().indexOf(needle):-1;
+  const from=Math.max(0,match-35);
+  const to=Math.min(text.length,Math.max(from+145,match+query.length+25));
+  return (from?'…':'')+text.slice(from,to)+(to<text.length?'…':'');
+}
+
+function renderReadOnlyMedia(items,query=''){
+  return items.map(item=>{
+    const note=item.note&&mediaNoteExcerpt(item.note,query);
+    return `<div class="media-read-row">
+      <div>${MCAT[item.cat].icon} ${esc(item.name)}</div>
+      <div class="media-read-status">${esc(mediaStatusText(item.status))} ${mediaRatingMarkup(item)}</div>
+      ${note?`<div class="media-read-note">${esc(note)}</div>`:''}
+    </div>`;
+  }).join('');
+}
+
+const mediaDashView={period:'month',month:null,year:null,category:null,page:0};
+const MEDIA_DASH_PAGE_SIZE=5;
+
+function mediaDashboardRows(days,{from,through}){
+  const histories=readMediaSessions(days,{through});
+  const isLegacy=item=>!item.id||item.id.startsWith('dm_legacy_');
+  const titleKey=item=>item.cat+':'+mediaTitleKey(item.name);
+  // Suppress old running copies of a legacy title once that history has an explicit continuation.
+  const resumedLegacy=new Map();
+  for(const history of histories){
+    const first=history.at(-1);
+    if(history.length<2||!isLegacy(first))continue;
+    const key=titleKey(first);
+    if(!resumedLegacy.has(key)||resumedLegacy.get(key)<first.date)resumedLegacy.set(key,first.date);
+  }
+
+  // Deduplicate legacy titles for display only. Preserve separately started histories.
+  const seenLegacy=new Set();
+  const rows=[];
+  for(const history of histories){
+    const latest=history[0];
+    if(from&&latest.date<from)continue;
+    if(history.length===1&&isLegacy(latest)){
+      const key=titleKey(latest);
+      if(seenLegacy.has(key))continue;
+      if(latest.status!=='done'&&latest.date<=(resumedLegacy.get(key)||''))continue;
+      seenLegacy.add(key);
+    }
+    rows.push(latest);
+  }
+  return rows;
+}
+
+function renderMediaDashboard(container){
+  const card=document.createElement('div');
+  card.className='card';
+  card.id='media-dash-card';
+  const en=getLang()==='en';
+  const periods={month:en?'Month':'Місяць',year:en?'Year':'Рік',all:en?'All time':'Весь час'};
+  card.innerHTML=`
+    <div class="ch mood-ch" id="mdash-ch"><span class="clabel">🎬 ${en?'Media':'Медіа'}</span><div class="mood-coll-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg></div></div>
+    <div class="cb mood-body" id="mdash-body-wrap">
+      <div class="ins-period-tabs" style="margin-bottom:var(--s3)">
+        ${Object.entries(periods).map(([period,label])=>`<button type="button" class="ins-ptab" data-mp="${period}">${label}</button>`).join('')}
+      </div>
+      <div id="mdash-body"></div>
+    </div>`;
+  container.appendChild(card);
+
+  const wrap=card.querySelector('#mdash-body-wrap'),body=card.querySelector('#mdash-body');
+  function syncOpen(){
+    wrap.style.display=mediaDashOpen?'':'none';
+    card.classList.toggle('mood-collapsed',!mediaDashOpen);
+  }
+  card.querySelector('#mdash-ch').onclick=()=>{
+    mediaDashOpen=!mediaDashOpen;
+    S.settings.mediaDashOpen=mediaDashOpen;
+    syncOpen();
+    save();
+  };
+
+  const tabs=card.querySelectorAll('[data-mp]');
+  const state=mediaDashView;
+  const labels=t('media_categories');
+  const order={done:0,active:1,pause:2,planned:3};
+  const symbols={done:'✅',active:'🔄',pause:'⏸',planned:'📌'};
+  const previousLabel=en?'Previous period':'Попередній період';
+  const nextLabel=en?'Next period':'Наступний період';
+
+  function periodRange(){
+    const today=todayKey(),month=today.slice(0,7),year=today.slice(0,4);
+    if(state.period==='month'){
+      const selected=state.month||month;
+      const label=MON[Number(selected.slice(5))-1]+' '+selected.slice(0,4);
+      const last=keyToUTCDate(selected+'-01');
+      last.setUTCMonth(last.getUTCMonth()+1,0);
+      const end=selected===month?today:last.toISOString().slice(0,10);
+      return {from:selected+'-01',through:end,label,atPresent:selected>=month};
+    }
+    if(state.period==='year'){
+      const selected=state.year||year;
+      return {from:selected+'-01-01',through:selected===year?today:selected+'-12-31',label:selected,atPresent:selected>=year};
+    }
+    return {through:today};
+  }
+
+  function shiftPeriod(delta,range){
+    if(delta>0&&range.atPresent)return;
+    const date=keyToUTCDate(range.from);
+    if(state.period==='month'){
+      date.setUTCMonth(date.getUTCMonth()+delta);
+      state.month=date.toISOString().slice(0,7);
+    }else{
+      state.year=String(date.getUTCFullYear()+delta).padStart(4,'0');
+    }
+    state.page=0;
+    render();
+  }
+
+  function renderRow(item){
+    const compactDate=item.date.slice(8)+'.'+item.date.slice(5,7)+(state.period==='all'?'.'+item.date.slice(0,4):'');
+    return `<details class="mdash-item">
+      <summary class="mdash-item-summary">
+        <span class="mdash-name">${esc(item.name)}</span>
+        ${mediaRatingMarkup(item)}
+        <time datetime="${item.date}">${compactDate}</time>
+      </summary>
+      <div class="mdash-detail">
+        <div class="mdash-full-title">${esc(item.name)}</div>
+        <div class="mdash-date">${esc(fmtBig(item.date))}</div>
+        ${item.note?`<div class="mdash-note">${esc(item.note)}</div>`:''}
+      </div>
+    </details>`;
+  }
+
+  function render(){
+    const focused=body.contains(document.activeElement)?document.activeElement:null;
+    const range=periodRange();
+    const rows=mediaDashboardRows(S.days,range);
+    tabs.forEach(tab=>{
+      const selected=tab.dataset.mp===state.period;
+      tab.classList.toggle('active',selected);
+      tab.setAttribute('aria-pressed',String(selected));
+    });
+    let html=range.label?`<div class="mdash-period">
+      <button type="button" class="summary-page-btn" id="mdash-prev" aria-label="${previousLabel}">‹</button>
+      <span>${esc(range.label)}</span>
+      <button type="button" class="summary-page-btn" id="mdash-next" aria-label="${nextLabel}" ${range.atPresent?'disabled':''}>›</button>
+    </div>`:'';
+    if(!rows.length)html+=`<div class="mdash-empty">${en?'No data yet 🎬':'Поки немає даних 🎬'}</div>`;
+    for(const category of ['watch','read','play']){
+      const items=rows.filter(item=>item.cat===category);
+      if(!items.length)continue;
+      const open=state.category===category;
+      html+=`<div class="mdash-cat-block">
+        <button type="button" class="mdash-cat-hdr" data-cat="${category}" aria-expanded="${open}" aria-controls="mdash-list-${category}">
+          <span>${MCAT[category].icon} ${esc(labels[category])}</span>
+          <span class="mdash-cat-end"><span class="mdash-count">${items.length}</span><span class="mdash-arrow" aria-hidden="true">›</span></span>
+        </button>
+        <div class="mdash-cat-list" id="mdash-list-${category}" ${open?'':'hidden'}>`;
+      if(open){
+        const sorted=items.sort((a,b)=>order[a.status]-order[b.status]||b.date.localeCompare(a.date));
+        const count=Math.ceil(sorted.length/MEDIA_DASH_PAGE_SIZE);
+        state.page=Math.min(state.page,count-1);
+        const first=state.page*MEDIA_DASH_PAGE_SIZE;
+        let group;
+        for(const item of sorted.slice(first,first+MEDIA_DASH_PAGE_SIZE)){
+          if(item.status!==group){
+            group=item.status;
+            html+=`<div class="mdash-group" data-status="${group}">${symbols[group]} ${esc(mediaStatusText(group))}</div>`;
+          }
+          html+=renderRow(item);
+        }
+        if(count>1)html+=`<div class="summary-page-controls mdash-pages">
+          <button type="button" class="summary-page-btn" data-media-page-step="-1" aria-label="${esc(t('media_page_prev'))}" ${state.page===0?'disabled':''}>‹</button>
+          <span class="event-page-label" role="status">${state.page+1} / ${count}</span>
+          <button type="button" class="summary-page-btn" data-media-page-step="1" aria-label="${esc(t('media_page_next'))}" ${state.page===count-1?'disabled':''}>›</button>
+        </div>`;
+      }
+      html+='</div></div>';
+    }
+    body.innerHTML=html;
+
+    body.querySelector('#mdash-prev')?.addEventListener('click',()=>shiftPeriod(-1,range));
+    body.querySelector('#mdash-next')?.addEventListener('click',()=>shiftPeriod(1,range));
+    body.querySelectorAll('.mdash-cat-hdr').forEach(button=>button.onclick=()=>{
+      state.category=state.category===button.dataset.cat?null:button.dataset.cat;
+      state.page=0;
+      render();
+    });
+    body.querySelectorAll('[data-media-page-step]').forEach(button=>button.onclick=()=>{
+      state.page+=Number(button.dataset.mediaPageStep);
+      render();
+    });
+    if(focused?.dataset.cat)body.querySelector(`.mdash-cat-hdr[data-cat="${focused.dataset.cat}"]`)?.focus({preventScroll:true});
+    else if(focused?.dataset.mediaPageStep){
+      (body.querySelector(`[data-media-page-step="${focused.dataset.mediaPageStep}"]:enabled`)||
+        body.querySelector('[data-media-page-step]:enabled'))?.focus({preventScroll:true});
+    }else if(focused?.id){
+      const button=body.querySelector('#'+focused.id);
+      (button?.disabled?body.querySelector('#mdash-prev'):button)?.focus({preventScroll:true});
+    }
+  }
+
+  tabs.forEach(tab=>tab.onclick=()=>{
+    if(state.period===tab.dataset.mp)return;
+    state.period=tab.dataset.mp;
+    state.page=0;
+    render();
+  });
+  syncOpen();
+  render();
+}
+
 async function renderDash(){
   captureIdeaBankDrafts();
   const cont=document.getElementById('dash-content');
@@ -9595,215 +9841,7 @@ async function renderDash(){
   })();
 
   // ── Media Dash Card ──
-  const mdCard = document.createElement('div');
-  mdCard.className = 'card';
-  mdCard.id = 'media-dash-card';
-  mdCard.innerHTML = `
-    <div class="ch mood-ch" id="mdash-ch"><span class="clabel">${getLang()==='en'?'🎬 Media':'🎬 Медіа'}</span><div class="mood-coll-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg></div></div>
-    <div class="cb mood-body" id="mdash-body-wrap">
-      <div class="ins-period-tabs" style="margin-bottom:var(--s3)">
-        <div class="ins-ptab active" data-mp="month">${getLang()==='en'?'Month':'Місяць'}</div>
-        <div class="ins-ptab" data-mp="year">${getLang()==='en'?'Year':'Рік'}</div>
-        <div class="ins-ptab" data-mp="all">${getLang()==='en'?'All time':'Весь час'}</div>
-      </div>
-      <div id="mdash-body"><div class="mdash-empty">${getLang()==='en'?'No data yet 🎬':'Поки немає даних 🎬'}</div></div>
-    </div>`;
-  cont.appendChild(mdCard);
-
-  document.getElementById('mdash-ch').addEventListener('click', () => {
-    const wrap = document.getElementById('mdash-body-wrap');
-    const isHidden = wrap.style.display === 'none';
-    wrap.style.display = isHidden ? '' : 'none';
-    mdCard.classList.toggle('mood-collapsed', !isHidden);
-    mediaDashOpen = isHidden;
-    S.settings.mediaDashOpen = mediaDashOpen;
-    save();
-  });
-
-  let mdashPeriod = 'month';
-  const _now = new Date();
-  let mdashMonth = _now.getMonth();
-  let mdashMonthYear = _now.getFullYear();
-  let mdashYear = _now.getFullYear();
-
-  function getMdashItems(period){
-    const keys = Object.keys(S.days);
-    const filtered = keys.filter(k => {
-      if(k>TODAY)return false;
-      if(period === 'all') return true;
-      const d = new Date(k + 'T12:00:00');
-      if(period === 'month') return d.getFullYear()===mdashMonthYear && d.getMonth()===mdashMonth;
-      if(period === 'year')  return d.getFullYear()===mdashYear;
-    });
-    const items = [];
-    filtered.forEach(k => {
-      readDayMedia(S.days[k]).forEach(m => items.push({...m, _date: k}));
-    });
-    return items;
-  }
-
-  function mdashNavLabel(){
-    if(mdashPeriod==='month') return MON[mdashMonth]+' '+mdashMonthYear;
-    if(mdashPeriod==='year')  return String(mdashYear);
-    return null;
-  }
-
-  let mdashOpenCat = null; // tracks which category is expanded
-
-  function renderMdash(){
-    const items = getMdashItems(mdashPeriod);
-    const body = document.getElementById('mdash-body');
-
-    // Nav bar for month/year
-    const label = mdashNavLabel();
-    const navHtml = label ? `<div style="height:var(--s2)"></div><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--s3)">
-      <button id="mdash-prev" style="background:var(--off);border:1px solid var(--bdr);border-radius:var(--r2);width:28px;height:28px;cursor:pointer;color:var(--txm);display:flex;align-items:center;justify-content:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg></button>
-      <span style="font-size:var(--sm);font-weight:600;color:var(--tx)">${label}</span>
-      <button id="mdash-next" style="background:var(--off);border:1px solid var(--bdr);border-radius:var(--r2);width:28px;height:28px;cursor:pointer;color:var(--txm);display:flex;align-items:center;justify-content:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></button>
-    </div>` : '';
-
-    if(!items.length){ body.innerHTML=navHtml+'<div class="mdash-empty">'+(getLang()==='en'?'No data yet 🎬':'Поки немає даних 🎬')+'</div>';
-      bindMdashNav(); return; }
-
-    const cats = ['watch','read','play'];
-    const icons = {watch:'📺', read:'📚', play:'🎮'};
-    const labels=t('media_categories');
-    const order={done:0,active:1,pause:2,planned:3};
-    const symbols={done:'✅',active:'🔄',pause:'⏸',planned:'📌'};
-
-    let h = navHtml + '<div style="display:flex;flex-direction:column;gap:var(--s2)">';
-
-    cats.forEach(cat => {
-      const catItems = items.filter(m => m.cat === cat);
-      if(!catItems.length) return;
-      const isOpen = mdashOpenCat === cat;
-      const sorted = catItems.sort((a,b)=>order[a.status]-order[b.status]||b._date.localeCompare(a._date));
-      h += `<div class="mdash-cat-block" data-cat="${esc(cat)}" style="border-radius:var(--r3);overflow:hidden;border:1px solid var(--bdr);margin-bottom:var(--s3)">`;
-
-      // Category header — clickable
-      h += `<div class="mdash-cat-hdr" data-cat="${esc(cat)}" style="display:flex;align-items:center;justify-content:space-between;padding:var(--s3) var(--s3);background:var(--off);cursor:pointer;user-select:none">
-        <div style="display:flex;align-items:center;gap:var(--s2)">
-          <span style="font-size:1.1rem">${icons[cat]}</span>
-          <span style="font-size:var(--sm);font-weight:600;color:var(--tx)">${labels[cat]}</span>
-        </div>
-        <div style="display:flex;align-items:center;gap:var(--s3)">
-          <div style="display:flex;gap:var(--s2)">
-            <span style="font-size:var(--xs);background:var(--bg);border:1px solid var(--bdr);border-radius:var(--rf);padding:1px 7px;color:var(--tx)">${sorted.length}</span>
-          </div>
-          <svg style="transition:transform .2s;transform:rotate(${isOpen?'90':'0'}deg);flex-shrink:0" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
-        </div>
-      </div>`;
-
-      // Expandable list
-      h += `<div class="mdash-cat-list" data-cat="${esc(cat)}" style="display:${isOpen?'block':'none'};background:var(--bg)">`;
-      let currentGroup = null;
-      sorted.forEach(m => {
-        const grp = symbols[m.status]+' '+mediaStatusText(m.status);
-        if(grp !== currentGroup){
-          currentGroup = grp;
-          h += `<div style="font-size:var(--xs);font-weight:600;color:var(--txm);text-transform:uppercase;letter-spacing:.05em;padding:var(--s3) var(--s3) var(--s1)">${grp}</div>`;
-        }
-        const stars = m.rating ? '⭐'.repeat(m.rating) : '';
-        const note = m.note ? `<div class="mdash-note" data-full="0" style="font-size:var(--xs);color:var(--txm);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;line-height:1.45">${esc(m.note)}</div>` : '';
-        const dateStr = m._date ? `<span style="font-size:var(--xs);color:var(--txf)">${(d=>d[1]+'.'+d[0])(m._date.slice(5).split('-'))}</span>` : '';
-        h += `<div class="mdash-item" style="padding:var(--s2) var(--s3);border-top:1px solid var(--bdr)">
-          <div style="min-width:0;display:flex;flex-direction:column;gap:4px">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:var(--s2)">
-              <span class="mdash-name" style="font-size:var(--sm);color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:${m.note?'pointer':'default'}">${esc(m.name)}</span>
-              <div style="display:flex;align-items:center;gap:var(--s1);flex-shrink:0">
-                ${stars ? `<span style="font-size:.8rem">${stars}</span>` : ''}
-                ${dateStr}
-              </div>
-            </div>
-            ${note}
-          </div>
-        </div>`;
-      });
-      h += '</div>'; // cat-list
-      h += '</div>'; // cat-block
-    });
-    h += '</div>';
-
-    body.innerHTML = h;
-    bindMdashNav();
-
-    // Bind category toggle clicks
-    body.querySelectorAll('.mdash-cat-hdr').forEach(hdr => {
-      hdr.addEventListener('click', () => {
-        const cat = hdr.dataset.cat;
-        mdashOpenCat = mdashOpenCat === cat ? null : cat;
-        renderMdash();
-      });
-    });
-    function collapseNote(noteEl){
-      noteEl.dataset.full = '0';
-      noteEl.style.whiteSpace = 'nowrap';
-      noteEl.style.overflow = 'hidden';
-      noteEl.style.textOverflow = 'ellipsis';
-    }
-    function expandNote(noteEl){
-      noteEl.dataset.full = '1';
-      noteEl.style.whiteSpace = 'pre-wrap';
-      noteEl.style.overflow = 'visible';
-      noteEl.style.textOverflow = 'clip';
-    }
-    body.querySelectorAll('.mdash-note, .media-note').forEach(noteEl => {
-      noteEl.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const open = noteEl.dataset.full === '1';
-        if(open) collapseNote(noteEl); else expandNote(noteEl);
-      });
-    });
-    body.querySelectorAll('.mdash-item').forEach(row => {
-      const nameEl = row.querySelector('.mdash-name');
-      const noteEl = row.querySelector('.mdash-note');
-      if(!nameEl || !noteEl) return;
-      nameEl.addEventListener('click', (e) => {
-        e.stopPropagation();
-        if(noteEl.dataset.full === '1') collapseNote(noteEl);
-      });
-    });
-    document.querySelectorAll('.media-day-item').forEach(row=>{
-      const name=row.querySelector('.media-day-name');
-      const note=row.querySelector('.media-note');
-      if(!name || !note) return;
-      const toggle=()=>{const open=note.dataset.full==='1'; if(open){collapseNote(note)} else {expandNote(note)}};
-      name.addEventListener('click', e=>{e.stopPropagation(); if(note.dataset.full==='1') collapseNote(note);});
-      note.addEventListener('click', e=>{e.stopPropagation(); toggle();});
-    });
-  }
-
-
-  function bindMdashNav(){
-    const prev = document.getElementById('mdash-prev');
-    const next = document.getElementById('mdash-next');
-    if(!prev) return;
-    prev.addEventListener('click', ()=>{
-      if(mdashPeriod==='month'){
-        mdashMonth--; if(mdashMonth<0){mdashMonth=11;mdashMonthYear--;}
-      } else if(mdashPeriod==='year'){ mdashYear--; }
-      renderMdash();
-    });
-    next.addEventListener('click', ()=>{
-      if(mdashPeriod==='month'){
-        mdashMonth++; if(mdashMonth>11){mdashMonth=0;mdashMonthYear++;}
-      } else if(mdashPeriod==='year'){ mdashYear++; }
-      renderMdash();
-    });
-  }
-
-  mdCard.querySelectorAll('.ins-ptab').forEach(t => {
-    t.addEventListener('click', () => {
-      mdCard.querySelectorAll('.ins-ptab').forEach(x => x.classList.remove('active'));
-      t.classList.add('active');
-      mdashPeriod = t.dataset.mp;
-      renderMdash();
-    });
-  });
-  renderMdash();
-
-  document.getElementById('mdash-body-wrap').style.display = mediaDashOpen ? '' : 'none';
-  if(!mediaDashOpen) mdCard.classList.add('mood-collapsed');
+  renderMediaDashboard(cont);
 
   // Recommendations
   renderRecDash(cont);
@@ -10304,7 +10342,8 @@ function renderNotesContent(){
   cont.innerHTML=days.map(k=>{
     const d=S.days[k]||{};
     const voiceCount=isVoiceEnabled()?countDayVoiceEntries(d):0;
-    const icons=[d.dayRating?'⭐':'',(d.emotions&&d.emotions.length)?'😘':'',(d.summary&&d.summary.trim())?'📝':'',voiceCount?'🎙️':'',(readDayMedia(d).length)?'🎬':'',((ideasByDay.get(k)||[]).length)?'💡':'',(d.events&&d.events.length)?'📅':'',(d.photoIds&&d.photoIds.length)?'📷':''].filter(Boolean).join(' ');
+    const mediaRows=readDayMedia(d);
+    const icons=[d.dayRating?'⭐':'',(d.emotions&&d.emotions.length)?'😘':'',(d.summary&&d.summary.trim())?'📝':'',voiceCount?'🎙️':'',mediaRows.length?'🎬':'',((ideasByDay.get(k)||[]).length)?'💡':'',(d.events&&d.events.length)?'📅':'',(d.photoIds&&d.photoIds.length)?'📷':''].filter(Boolean).join(' ');
     const sd=getStatusDefinition(d.status);const si=sd?esc(sd.icon+' '+sd.label):'';
     let b='';
     const marked=namesFor(k);
@@ -10325,6 +10364,7 @@ function renderNotesContent(){
     if(d.summary&&d.summary.trim()){const _entries=ensureSummaryEntries(d).filter(e=>e.text&&e.text.trim());b+='<div class="nsm"><div class="day-summary-list">'+_entries.map(e=>'<div class="day-summary-preview">'+esc(e.text)+'</div>').join('')+'</div></div>';}
     if((ideasByDay.get(k)||[]).length)b+='<div class="nsm"><div class="nsml">'+(getLang()==='en'?'Ideas':'Ідеї')+'</div><div class="nsmb">'+(ideasByDay.get(k)||[]).map(x=>'• '+esc(x)).join('<br>')+'</div></div>';
     if(d.events&&d.events.length)b+='<div class="nsm"><div class="nsml">'+(getLang()==='en'?'Events':'події')+'</div><div class="nsmb">'+renderEventRows(d)+'</div></div>';
+    if(mediaRows.length)b+=`<div class="nsm"><div class="nsml">🎬 ${lang==='en'?'Media':'Медіа'}</div><div class="nsmb">${renderReadOnlyMedia(mediaRows,searchTag?'':searchQuery)}</div></div>`;
     return '<div class="nday-compact" data-k="'+esc(k)+'"><div class="nday-compact-head"><div class="nday-compact-left"><div class="nday-compact-date">'+fmtLabel(k)+' '+si+'</div><div class="nday-compact-icons">'+icons+'</div></div><div class="nday-compact-right"><span class="nday-compact-arrow">›</span></div></div><div class="nday-compact-body">'+b+'<button class="nday-compact-edit" data-k="'+esc(k)+'">'+(getLang()==='en'?'✏️ Edit':'✏️ Редагувати')+'</button></div></div>';
   }).join('');
   if(total>1){
@@ -15307,8 +15347,7 @@ window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!_dlgCtl)closeIdeaDet
         }
         const mediaRows=readDayMedia(d);
         if(mediaRows.length){
-          const icons={watch:'📺',read:'📚',play:'🎮'};
-          h+=`<div class="drawer-row"><div class="drawer-row-label">🎬 ${getLang()==='en'?'Media':'Медіа'}</div><div class="drawer-row-text">${mediaRows.map(m=>`${icons[m.cat]} ${esc(m.name)} · ${esc(mediaStatusText(m.status))}`).join('<br>')}</div></div>`;
+          h+=`<div class="drawer-row"><div class="drawer-row-label">🎬 ${getLang()==='en'?'Media':'Медіа'}</div><div class="drawer-row-text">${renderReadOnlyMedia(mediaRows)}</div></div>`;
         }
         if(dayIdeasForDisplay(k).length){
           h+=`<div class="drawer-row"><div class="drawer-row-label">💡 ${getLang()==='en'?'Ideas':'Ідеї'}</div><div class="drawer-row-text">${dayIdeasForDisplay(k).map(x=>'• '+esc(x)).join('<br>')}</div></div>`;

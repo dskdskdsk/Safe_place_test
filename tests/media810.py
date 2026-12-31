@@ -1,4 +1,4 @@
-"""81.0–81.2 daily media. python tests/media810.py [--webkit] [case ...]"""
+"""81.0–81.3 daily media. python tests/media810.py [--webkit] [case ...]"""
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -56,12 +56,12 @@ def daily_use(p):
     p.tap('#media-add-btn')
     p.tap('[data-page=dash]')
     p.tap('#mdash-ch')
-    p.tap('.mdash-cat-hdr')
+    if p.get_attribute('.mdash-cat-hdr','aria-expanded')!='true': p.tap('.mdash-cat-hdr')
     assert 'В ПРОЦЕСІ' in p.inner_text('.mdash-cat-list').upper()
     p.tap('[data-page=today]')
     p.tap('#media-list [data-a=pause]')
     p.tap('[data-page=dash]')
-    p.tap('.mdash-cat-hdr')
+    if p.get_attribute('.mdash-cat-hdr','aria-expanded')!='true': p.tap('.mdash-cat-hdr')
     assert 'НА ПАУЗІ' in p.inner_text('.mdash-cat-list').upper()
     p.tap('[data-page=today]')
     p.tap('#media-list [data-a=active]')
@@ -72,7 +72,8 @@ def daily_use(p):
     p.tap('.media-note-save')
     p.reload();ready(p)
     p.tap('[data-page=dash]')
-    p.tap('.mdash-cat-hdr')
+    if p.get_attribute('.mdash-cat-hdr','aria-expanded')!='true': p.tap('.mdash-cat-hdr')
+    p.tap('.mdash-item-summary')
     contents=p.inner_text('.mdash-cat-list')
     assert all(value.upper() in contents.upper() for value in ('Завершено','Місто','⭐⭐⭐⭐','Раджу 📚')),contents
     saved=p.evaluate("S.days[TODAY].media[0]")
@@ -86,6 +87,7 @@ def screens(p):
         ['pause','На паузі'],['done','Завершено'],['planned','Заплановано']]){
       day().media=[{title:'Film <3',status:st,cat:'watch'}];
       renderMediaList();await renderDash();
+      if(q('.mdash-cat-hdr').getAttribute('aria-expanded')==='false')q('.mdash-cat-hdr').click();
       assert(q('.media-item-name').textContent==='Film <3','legacy title');
       assert(q('.mdash-name')?.textContent==='Film <3'&&q('.mdash-cat-list').textContent.includes(label),'dash '+st);
       const active=label==='В процесі';
@@ -98,7 +100,7 @@ def screens(p):
     }
     day().media=[record('Film'),record('Book','pause','read'),record('Game','done','play')];
     await renderDash();
-    assert(all('.mdash-cat-hdr').length===3&&all('.mdash-name').length===3,'mixed');
+    assert(all('.mdash-cat-hdr').length===3&&all('.mdash-name').length===1,'only open category rendered');
     day().media=[record('Book','pause','read'),{title:'Old',cat:'watch',status:'progress'}];
     renderMediaList();q('[data-media-edit]').click();
     q('.entry-inline-edit input').value='Updated';q('.entry-inline-action.save').click();
@@ -553,8 +555,119 @@ def history_drafts(p):
     """)
 
 
+def dash_history(p):
+    js(p, """
+    const row=(name,status,id,sessionId,cat='read')=>({...record(name,status,cat),id,sessionId});
+    const old=(name,status,cat='read')=>({title:name,status,cat});
+    const days={
+      '2023-12-27':{media:[old('Legacy','active')]},
+      '2023-12-28':{media:[old(' legacy ','pause'),old('Legacy','active','watch')]},
+      '2023-12-29':{media:[old('LEGACY','active'),row('Same','active','dec','s'),old('History','active')]},
+      '2023-12-30':{media:[{...old('History','active'),id:'dm_legacy_root',sessionId:'legacy-root'}]},
+      '2024-01-02':{media:[row('New name','pause','jan','legacy-root'),row('Same','done','jandone','s')]},
+      '2024-03-30':{media:[row('Same','active','restart','repeat')]},
+      '2024-04-01':{media:[row('New name','done','aprdone','legacy-root'),row('Same','active','aprst','repeat'),row('Same','done','again','separate')]},
+      '2024-04-02':{media:[row('Same','done','future','repeat')]}
+    };
+    await safeImportJournal({days});
+    const before=JSON.stringify(S.days);
+    const projection=(from,through)=>mediaDashboardRows(S.days,{from,through});
+    const december=projection('2023-12-01','2023-12-31');
+    assert(december.filter(m=>m.name.toLowerCase().trim()==='legacy').length===2,'fold old copies only per category');
+    assert(december.find(m=>m.id==='dec').status==='active'&&!december.some(m=>m.status==='done'),'completion reserved for January');
+    const january=projection('2024-01-01','2024-01-31');
+    assert(january.length===2&&january.some(m=>m.id==='jandone'),'activity in range only');
+    const allTime=projection(null,TODAY);
+    assert(allTime.filter(m=>m.name==='Same').length===3&&allTime.find(m=>m.sessionId==='repeat').status==='active','same name histories, future excluded');
+    assert(!allTime.some(m=>m.name==='History')&&allTime.find(m=>m.id==='aprdone').status==='done','older legacy copies hidden after explicit rename and finish');
+    assert(before===JSON.stringify(S.days),'projection does not modify days');
+    await renderDash();
+    assert(q('#mdash-next').disabled,'future month disabled');
+    q('.mdash-cat-hdr').click();
+    assert(all('.mdash-item').length===3&&all('.mdash-group[data-status=done]').length===1,'April UI');
+    q('#mdash-prev').click();assert(all('.mdash-item').length===1&&q('.mdash-group').dataset.status==='active','March UI');
+    await renderDash();
+    assert(all('.mdash-item').length===1&&q('.mdash-period span').textContent.includes('2024'),'period and category survive rerender');
+    q('[data-mp=year]').click();
+    assert(q('#mdash-next').disabled&&q('.mdash-period span').textContent==='2024','present year');
+    q('#mdash-prev').click();
+    assert(q('.mdash-period span').textContent==='2023'&&all('.mdash-item').length===3&&!q('.mdash-group[data-status=done]'),'December work remains in 2023');
+    q('#mdash-next').click();
+    assert(q('.mdash-period span').textContent==='2024'&&all('.mdash-item').length===4&&q('.mdash-group[data-status=done]'),'year boundary');
+    """)
+
+
+def dash_volume(p):
+    p.set_viewport_size({'width':320,'height':750})
+    js(p, """
+    const long='Дуже довга назва '.repeat(12);
+    const days={};
+    for(let i=0;i<365;i++)days[offset(-i)]={media:[
+      {...record(long+i,'done','read'),rating:5,note:'Рядок один\\nРядок два'},
+      record('Фільм '+i,'active','watch')
+    ]};
+    await safeImportJournal({days});q('[data-page=dash]').click();await renderDash();
+    q('[data-mp=all]').click();
+    assert(!q('.mdash-item')&&all('.mdash-count').map(el=>el.textContent).join()==='365,365','counts without rendering rows');
+    q('.mdash-cat-hdr[data-cat=read]').click();
+    assert(all('.mdash-item').length===5&&q('.mdash-pages [role=status]').textContent==='1 / 73','page size');
+    q('[data-media-page-step="1"]').click();
+    assert(q('.mdash-name').textContent===long+'5','next page');
+    q('[data-media-page-step="-1"]').click();
+    q('#mdash-ch').click();
+    """)
+    p.locator('.mdash-item-summary').first.tap()
+    js(p, """
+    assert(q('.mdash-item').open&&q('.mdash-full-title').textContent.endsWith('0'),'full title on tap');
+    assert(q('.mdash-item time').textContent.endsWith('.2024')&&q('.mdash-note').textContent.includes('Рядок два'),'date and review');
+    assert(q('.mdash-item [role=img]').getAttribute('aria-label').endsWith('5 / 5'),'rating');
+    assert(document.documentElement.scrollWidth===innerWidth,'no overflow at 320px');
+    q('.mdash-cat-hdr[data-cat=watch]').click();
+    assert(all('.mdash-item').length===5&&q('.mdash-name').textContent==='Фільм 0','new category page');
+    """)
+
+
+def entries_media(p):
+    js(p, """
+    const a=offset(-2),b=offset(-1);
+    await safeImportJournal({days:{
+      [a]:{media:[{...record('Стара назва','active','read'),id:'a',sessionId:'book'}]},
+      [b]:{media:[{...record('Нова назва <img>','done','read'),id:'b',sessionId:'book',rating:4,note:'Довгий текст '.repeat(30)+'Котобус <script>'}]}
+    }});
+    """)
+    p.tap('[data-page=notes]')
+    p.tap('#notes-search-btn')
+    p.fill('#notes-search-input','котобус')
+    js(p, """
+    assert(all('.nday-compact').length===1&&q('.nday-compact').dataset.k===offset(-1),'review search');
+    assert(q('.media-read-note').textContent.includes('Котобус <script>')&&q('.media-read-note').textContent.startsWith('…'),'matching excerpt');
+    assert(q('.media-read-row').textContent.includes('Нова назва <img>')&&!q('.media-read-row img,.media-read-row script'),'escaped title');
+    assert(q('.media-read-rating').textContent==='⭐⭐⭐⭐','rating visible');
+    """)
+    p.fill('#notes-search-input','стара назва')
+    js(p, """
+    assert(all('.nday-compact').length===1&&q('.nday-compact').dataset.k===offset(-2),'past title remains searchable');
+    assert(q('.media-read-status').textContent.includes('В процесі'),'daily status');
+    const before=JSON.stringify(S.days);
+    openDrawer(offset(-1));
+    assert(q('#drawer-content .media-read-rating').textContent==='⭐⭐⭐⭐','calendar rating');
+    closeDrawer();
+    const earlier=renderMemoryDay(readMemoryDay(S,offset(-2)));
+    const later=renderMemoryDay(readMemoryDay(S,offset(-1)));
+    assert(earlier.includes('Стара назва')&&!earlier.includes('Котобус')&&later.includes('Котобус'),'individual memory days');
+    assert(before===JSON.stringify(S.days),'reading does not alter media');
+    """)
+    p.evaluate("document.querySelector('#lang-en-btn').click()")
+    p.wait_for_function("_writeReady && getLang()==='en'")
+    js(p, """
+    await renderDash();
+    assert(q('[data-mp=all]').textContent==='All time'&&q('#mdash-prev').getAttribute('aria-label')==='Previous period','English dashboard');
+    """)
+
+
 cases=[reader,screens,chronology,invalid,recovery,archives,daily_use,drafts,pagination,failed_write,
-       sessions,same_title,legacy_history,period_history,identity_conflicts,failed_carry,history_drafts]
+       sessions,same_title,legacy_history,period_history,identity_conflicts,failed_carry,history_drafts,
+       dash_history,dash_volume,entries_media]
 engine='webkit' if '--webkit' in sys.argv else 'chromium'
 selected=[v for v in sys.argv[1:] if v!='--webkit']
 root=Path(__file__).resolve().parents[1]

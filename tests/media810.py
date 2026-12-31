@@ -1,4 +1,4 @@
-"""81.0–81.3.1 daily media. python tests/media810.py [--webkit] [case ...]"""
+"""81.0–81.4 daily media. python tests/media810.py [--webkit] [case ...]"""
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -704,9 +704,146 @@ def entries_media(p):
     """)
 
 
+def ai_media_prompts(p):
+    js(p, """
+    const sent=[];
+    callGemini=async prompt=>{sent.push(prompt);return 'Synthetic summary'};
+    q('#ai-day-btn').click();
+    assert(sent.length===0,'AI disabled');
+    setAiEnabled(true);
+    addSummaryEntry('PUBLIC');
+    const hidden=addSummaryEntry('HIDDEN_X');
+    toggleSummaryEntryDigest(hidden.id);
+    day().media=[
+      {...record('BOOK_X','done','read'),rating:5,note:'REVIEW_X',id:'ENTRY_X',sessionId:'SESSION_X'},
+      record('Paused_X','pause'),record('Planned_X','planned','play')
+    ];
+    const month='2024-03';
+    for(let i=1;i<=15;i++){
+      const rows=[{...record('BOOK_X',i===1?'done':'active','read'),id:'entry'+i,sessionId:'book'}];
+      if(i===2)rows.push(record('Other','active','read'));
+      if(i===3)rows.push(record('Plan','planned','watch'),record('Pause','pause','play'));
+      day(offset(-i)).media=rows;
+    }
+    day(offset(-4)).media.push({...record('Movie','done','watch'),id:'watch1',sessionId:'a'});
+    day(offset(-5)).media.push({...record('Movie','done','watch'),id:'watch2',sessionId:'a'});
+    day(offset(-5)).media.push({...record('Movie','done','watch'),id:'watch3',sessionId:'b'});
+    day(offset(-4)).media.push(record('Game','active','play'));
+    markNow();
+    for(let i=1;i<=15;i++)day(offset(-i)).digest='SYNTHETIC';
+    const privateText=/REVIEW_X|ENTRY_X|SESSION_X|HIDDEN_X/;
+    for(const lang of ['uk','en']){
+      S.settings.lang=lang;
+      q('#ai-day-btn').click();await Promise.resolve();
+      const digest=buildDigestPrompt(day(),TODAY).prompt;
+      for(const prompt of [sent.at(-1),digest]){
+        assert(prompt.includes('BOOK_X')&&prompt.includes('Paused_X')&&prompt.includes('Planned_X'),'media titles '+lang);
+        assert(!privateText.test(prompt),'no review, identifiers or hidden message');
+      }
+      const result=await generateMonthPanorama(month);
+      const prompt=sent.at(-1);
+      assert(result.ok&&!privateText.test(prompt)&&!prompt.includes('read:15'),'safe panorama');
+      assert(prompt.includes(lang==='en'?'Reading — days with activity: 15, completions: 1':'Читання — днів активності: 15, завершень: 1'),'reading days and completions');
+      assert(prompt.includes(lang==='en'?'Watching — days with activity: 2, completions: 2':'Перегляд — днів активності: 2, завершень: 2'),'distinct completed histories');
+      assert(prompt.includes(lang==='en'?'Gaming — days with activity: 1, completions: 0':'Ігри — днів активності: 1, завершень: 0'),'pause and plan excluded');
+    }
+    """)
+
+
+def ai_media_changes(p):
+    js(p, """
+    setAiEnabled(true);
+    addSummaryEntry('Visible');
+    day().media=[{...record('Original','done'),note:'REVIEW_X',rating:2,id:'MEDIA_ID',sessionId:'SESSION_ID'}];
+    markNow();
+    day().digest='Saved digest';
+    S.rollups={'2024-04':'April','2023-08':'Unrelated'};
+    S.aiRollupDependencies={'2024-04':['2024-04'],'2023-08':['2023-08']};
+    markNow();renderMediaList();
+    const rev=S.aiSourceRevision;
+    const source=aiSources();
+    assert(!/MEDIA_ID|SESSION_ID|REVIEW_X/.test(source),'internal data excluded from media dependencies');
+    const summary=aiRequestGuard(TODAY),digest=aiRequestGuard(TODAY,'digest'),period=aiRequestGuard();
+    const output=q('#ai-day-result');
+    output.style.display='block';
+    q('#media-list [data-s="5"]').click();
+    q('.media-note-trigger').click();q('.media-note').value='UPDATED';q('.media-note-save').click();
+    summary();digest();period();
+    assert(S.aiSourceRevision===rev&&day().digest==='Saved digest'&&S.rollups['2024-04']==='April','rating and review preserve AI');
+    assert(disk().days[TODAY].media[0].note==='UPDATED'&&day().media[0].rating===5,'local updates saved');
+    q('#media-list [data-a=active]').click();
+    summary();digest();
+    assert(day().digest==='Saved digest'&&output.style.display==='block'&&!S.rollups['2024-04'],'completion affects only panorama');
+    assert(S.aiLegacyHistory.rollups['2024-04']==='April'&&S.rollups['2023-08']==='Unrelated','selective invalidation');
+    const cancelled=guard=>{try{guard();return false}catch(e){return e.code==='aborted'}};
+    assert(cancelled(period),'stale panorama request rejected');
+    q('[data-media-edit]').click();q('.entry-inline-edit input').value='New';q('.entry-inline-action.save').click();
+    assert(cancelled(summary)&&cancelled(digest)&&!day().digest&&output.style.display==='none','title invalidates both requests');
+    assert(S.aiLegacyHistory.days[TODAY]==='Saved digest','retire old digest');
+    """)
+
+
+def media_access(p):
+    p.tap('.media-ch')
+    p.locator('#media-body').evaluate("el=>Promise.all(el.getAnimations().map(anim=>anim.finished)).then(()=>true)")
+    p.focus('.media-ch')
+    p.keyboard.press('Tab')
+    assert p.evaluate("document.activeElement.dataset.mcat==='watch'")
+    p.keyboard.press('Tab')
+    p.keyboard.press('Enter')
+    assert p.get_attribute('[data-mcat=read].media-tab','aria-pressed')=='true'
+    p.fill('#media-in','Місто')
+    p.press('#media-in','Enter')
+    p.tap('#media-list [data-a=done]')
+    p.focus('#media-list [data-s="3"]')
+    p.keyboard.press('Space')
+    assert p.get_attribute('#media-list [data-s="3"]','aria-pressed')=='true'
+    assert p.get_attribute('#media-list [data-s="3"]','aria-label')=='Обрана оцінка — 3 із 5'
+    js(p, """
+    day(offset(-2)).media=[{...record('Pending','pause','read'),id:'pending',sessionId:'s'}];
+    day(offset(-1)).media=[{...record('Another','active','read'),id:'other',sessionId:'r'}];
+    renderCarryMedia();
+    q('.mcph').click();
+    assert(q('[data-mcarry=Another]').ariaLabel.includes('Another')&&q('[data-mcarry=Pending]').ariaLabel.includes('Pending'),'identified continuation buttons');
+    """)
+    for width in [320,375,390,430]:
+        p.set_viewport_size({'width':width,'height':844})
+        js(p, """
+        for(const [lang,dark] of [['uk',false],['en',true],['en',false],['uk',true]]){
+          S.settings.lang=lang;applyTheme(dark);applyI18n();renderMediaList();renderCarryMedia();
+          assert(q('#media-in').ariaLabel===(lang==='en'?'Media title':'Назва медіа'),'input label');
+          assert(q('#media-add-btn').ariaLabel===(lang==='en'?'Add media':'Додати медіа'),'add label');
+          assert(q('#media-list [data-s="3"]').ariaLabel.includes(lang==='en'?'3 out of 5':'3 із 5'),'star label');
+          for(const size of [16,22]){
+            document.documentElement.style.fontSize=size+'px';
+            const card=q('#media-card'),body=q('#media-body');
+            const desc=lang+' '+innerWidth+' '+size;
+            assert(body.scrollWidth<=body.clientWidth+1&&card.scrollWidth<=card.clientWidth+1,'content fits '+desc);
+            assert(q('.media-reveal').scrollHeight<=body.clientHeight+1,'height '+desc);
+            assert(all('.media-star').every(b=>b.offsetWidth>=32&&b.offsetHeight>=44),'star area '+desc);
+          }
+        }
+        """)
+    p.tap('[data-page=dash]')
+    p.focus('#mdash-ch')
+    p.keyboard.press('Enter')
+    assert p.get_attribute('#mdash-ch','aria-expanded')=='true'
+    p.tap('.mdash-cat-hdr')
+    for width in [320,375,390,430]:
+        p.set_viewport_size({'width':width,'height':844})
+        js(p, """
+        const card=q('#media-dash-card');
+        assert(card.scrollWidth<=card.clientWidth+1&&q('.mdash-name').clientWidth>0,'dashboard width '+innerWidth);
+        """)
+    p.focus('#mdash-ch')
+    p.keyboard.press('Space')
+    assert p.get_attribute('#mdash-ch','aria-expanded')=='false'
+
+
 cases=[reader,screens,chronology,invalid,recovery,archives,daily_use,drafts,pagination,failed_write,
        sessions,same_title,legacy_history,period_history,identity_conflicts,failed_carry,history_drafts,
-       dash_history,dash_active_unique,dash_volume,entries_media]
+       dash_history,dash_active_unique,dash_volume,entries_media,
+       ai_media_prompts,ai_media_changes,media_access]
 engine='webkit' if '--webkit' in sys.argv else 'chromium'
 selected=[v for v in sys.argv[1:] if v!='--webkit']
 root=Path(__file__).resolve().parents[1]

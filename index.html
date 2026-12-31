@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <!--
-  ЩОДЕННИК · ВЕРСІЯ 81.3.1
-  Файл: 81.3.1_media.html
+  ЩОДЕННИК · ВЕРСІЯ 81.4
+  Файл: 81.4_media.html
+  Зміни 81.4 — Медіа. Дні активності й завершення в панорамі, збереження дайджестів і доступність.
   Зміни 81.3.1 — Медіа. Одна назва в «В процесі» на категорію, з останньою датою.
   Зміни 81.3 — Медіа. Один рядок на історію в дашборді, пагінація та деталі в Записах.
   Зміни 81.2 — Медіа дня. Історія перегляду, читання й гри між датами, окремі повторні старти та сумісність архівів.
@@ -616,7 +617,7 @@ if(remBtn)remBtn.addEventListener('click',()=>{requirePinVerification(()=>{const
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Щоденник">
-<title>Safe Place · 81.3.1</title>
+<title>Safe Place · 81.4</title>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="rgb(250 249 245)">
 <link rel="apple-touch-icon" href="/icon-192.png">
@@ -1466,10 +1467,10 @@ button.habit-row{width:100%;min-height:44px;text-align:left;cursor:pointer}
 
     /* ── MEDIA ── */
     .media-collapsed .media-coll-btn{transform:rotate(180deg);}
-    #media-card .media-ch{width:100%;border:0;background:transparent;text-align:start}
+    #media-card .media-ch,#media-dash-card #mdash-ch{width:100%;border:0;background:transparent;text-align:start}
     #media-card .media-body{display:grid;grid-template-rows:1fr;transition:grid-template-rows .3s ease}
     #media-card.media-collapsed .media-body{grid-template-rows:0fr;visibility:hidden}
-    #media-card .media-reveal{min-height:0;overflow:hidden}
+    #media-card .media-reveal{min-width:0;min-height:0;overflow:hidden}
     #media-card:not(.media-collapsed) .media-reveal{overflow:clip;display:flow-root}
     #media-card .media-reveal>.cb{padding-inline:var(--s4)}
     #media-card .media-item-header{display:flex;align-items:center;gap:var(--s3)}
@@ -1478,9 +1479,11 @@ button.habit-row{width:100%;min-height:44px;text-align:left;cursor:pointer}
     #media-card .media-tab{padding-inline:clamp(8px,2.4vw,var(--s4))}
     #media-list .media-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) 34px;gap:var(--s1)}
     #media-list .media-actions.is-complete{grid-template-columns:minmax(0,1fr) 34px}
-    #media-list .media-actions>button{min-height:32px;padding:3px 4px;font-size:.85rem;overflow-wrap:anywhere}
+    #media-list .media-actions>button{min-height:36px;padding:3px 4px;font-size:.85rem;overflow-wrap:anywhere}
     #media-list .media-actions>.del{border-color:var(--bdr);border-radius:var(--r2)}
     #media-page-controls[hidden]{display:none}
+    #media-page-controls .summary-page-btn{width:40px;min-height:40px}
+    #media-dash-card .summary-page-btn{min-width:40px;min-height:40px}
     #media-list .media-note-trigger{text-align:start;align-self:start;max-width:100%;padding:0;border:0;background:transparent;color:var(--txm);font-size:var(--xs)}
     #media-list .media-note-line{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.45}
     #media-list .media-done-note{padding:var(--s2);border:1px solid var(--bdr);border-radius:var(--r2)}
@@ -1500,6 +1503,24 @@ button.habit-row{width:100%;min-height:44px;text-align:left;cursor:pointer}
     .media-stars{display:flex;gap:2px;margin-top:2px;}
     .media-star{font-size:.85rem;cursor:pointer;opacity:.42;transition:opacity var(--tr);width:32px;min-height:32px;padding:0;border:0;background:transparent}
     .media-star.on{opacity:1;}
+    #media-list .media-star{width:44px;min-width:0;min-height:44px;flex-shrink:1}
+    #media-list .media-stars{gap:0;max-width:100%}
+    #media-list .entry-edit-btn{width:36px;height:36px;flex-shrink:0}
+    #media-list .media-note-trigger{min-height:36px}
+    #media-card .media-tab,#media-dash-card .ins-ptab{min-height:44px;overflow-wrap:anywhere}
+    #media-card .media-tabs{row-gap:var(--s1)}
+    #media-in{min-width:0}
+    #media-card .mcph{min-height:40px}
+    #media-card .mcpa{display:grid;place-items:center;width:1.5em;height:1.5em;line-height:1;flex-shrink:0}
+    #media-card :is(button,input,textarea):focus-visible,#media-dash-card :is(button,summary):focus-visible{outline:2px solid var(--pri);outline-offset:-2px}
+    #media-dash-card .mdash-item-summary{min-height:44px;flex-wrap:wrap}
+    #media-dash-card .mdash-name{min-width:min(6em,100%)}
+    #media-dash-card .mdash-item-summary time{margin-left:auto}
+    #media-dash-card .mdash-period span{min-width:0;overflow-wrap:anywhere;text-align:center}
+    #media-card .media-item>.media-btn{max-width:100%;overflow-wrap:anywhere}
+    #media-carry-wrap .media-carry-copy{flex:1 1 6em;min-width:0}
+    #media-card .media-note-actions{flex-wrap:wrap}
+    #media-card .media-note-actions button{max-width:100%;overflow-wrap:anywhere}
 
     .media-item{display:flex;align-items:center;gap:var(--s3);padding:var(--s3);background:var(--off);border-radius:var(--r3);border:1px solid oklch(from var(--tx) l c h/.06);margin-bottom:var(--s2);}
     .media-item-icon{font-size:1.1rem;flex-shrink:0;}
@@ -2491,7 +2512,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       </div>
     </div>
 
-<div class="sinfo" data-i18n="settings_footer">Дані зберігаються локально · Версія 3.0</div>
+<div class="sinfo" data-i18n="settings_footer">Дані зберігаються локально · Версія 81.4</div>
   </div>
 </div>
 
@@ -2781,7 +2802,7 @@ import_cleanup:"Імпорт не збережено. Не вдалося при
   btn_back:'\u2190 Назад',btn_next:'Далі \u2192',btn_close:'\u2715 Закрити',
   no_data:'н/д',lbl_today:'Сьогодні',lbl_yesterday:'Вчора',
   today_note_ph:'Як пройшов день...',today_rec_ph:'Назва...',
-  settings_lang:'Мова',settings_show_ai:'✨ AI-функції',voice_finish_before_hiding:'Спершу надішли або скасуй незавершений запис.',settings_footer_local:'Записи зберігаються локально · Версія 81.3.1',settings_theme:'🌙 Темна тема',settings_show_streak:'🔥 Показувати стрік',settings_show_voice:'🎙️ Голосові повідомлення',
+  settings_lang:'Мова',settings_show_ai:'✨ AI-функції',voice_finish_before_hiding:'Спершу надішли або скасуй незавершений запис.',settings_footer_local:'Записи зберігаються локально · Версія 81.4',settings_theme:'🌙 Темна тема',settings_show_streak:'🔥 Показувати стрік',settings_show_voice:'🎙️ Голосові повідомлення',
       notes_empty:'Поки немає ідей',notesViewCal:'📅 Календар',notesViewList:'📋 Список',
   lbl_status_day:'📍 Статус дня',lbl_events:'📅 Події дня',lbl_note:'📝 Опис дня',
   lbl_ideas:'💡 Ідеї',lbl_emotions:'😘 Емоційний стан',lbl_habits:'✅ Звички & Хобі',
@@ -2807,7 +2828,7 @@ import_cleanup:"Імпорт не збережено. Не вдалося при
   habit_archive:'В архів',habit_archived:'В архіві',habit_archive_title:'Архів',habit_restore:'Повернути',habit_erase:'Видалити назавжди',
   habit_erase_title:'Видалити назавжди?',habit_erase_text:'«{name}» і всі відмітки буде видалено. Днів із відмітками — {count}. Скасувати цю дію неможливо.',
   habit_name:'Назва звички',habit_prev_month:'Попередній місяць',habit_next_month:'Наступний місяць',habit_prev_year:'Попередній рік',habit_next_year:'Наступний рік',
-  habit_daily:'Щодня',habit_goal_weekly:'З ціллю на тиждень',habit_times_week:'Скільки разів на тиждень?',habit_edit_title:'Редагувати звичку',habit_new_title:'Нова звичка',habit_save:'Зберегти',settings_cover_btn:'🖼️ Обрати обкладинку',settings_cover_remove:'🗑️ Видалити обкладинку',settings_group_export:'📤 Експорт',settings_group_import:'📥 Імпорт записів',settings_group_danger:'Видалення даних',ai_history:'Історичні AI-підсумки',settings_export:'📤 Експорт всього щоденника',settings_export_period_lbl:'📆 Період',settings_export_period_btn:'📤 Експортувати цей період',settings_import:'📥 Імпорт записів',settings_export_voice:'🎙️ Експорт голосових',settings_import_voice:'📥 Імпорт голосових',settings_clear:'🗑️ Очистити всі дані',settings_gemini_sub:'AI працює через Google Gemini: текст надсилається лише після підтвердження. Потрібен інтернет.',settings_gemini_link:'Отримати ключ',settings_gemini_save:'Зберегти ключ',settings_footer:'Записи зберігаються локально · AI використовує зовнішній сервіс · Версія 81.3.1',habit_daily:'Щодня',habit_times:'× на тиждень',
+  habit_daily:'Щодня',habit_goal_weekly:'З ціллю на тиждень',habit_times_week:'Скільки разів на тиждень?',habit_edit_title:'Редагувати звичку',habit_new_title:'Нова звичка',habit_save:'Зберегти',settings_cover_btn:'🖼️ Обрати обкладинку',settings_cover_remove:'🗑️ Видалити обкладинку',settings_group_export:'📤 Експорт',settings_group_import:'📥 Імпорт записів',settings_group_danger:'Видалення даних',ai_history:'Історичні AI-підсумки',settings_export:'📤 Експорт всього щоденника',settings_export_period_lbl:'📆 Період',settings_export_period_btn:'📤 Експортувати цей період',settings_import:'📥 Імпорт записів',settings_export_voice:'🎙️ Експорт голосових',settings_import_voice:'📥 Імпорт голосових',settings_clear:'🗑️ Очистити всі дані',settings_gemini_sub:'AI працює через Google Gemini: текст надсилається лише після підтвердження. Потрібен інтернет.',settings_gemini_link:'Отримати ключ',settings_gemini_save:'Зберегти ключ',settings_footer:'Записи зберігаються локально · AI використовує зовнішній сервіс · Версія 81.4',habit_daily:'Щодня',habit_times:'× на тиждень',
   em_modal_title:'Додати свою емоцію',em_example_ph:'Наприклад: натхненний 🚀',
   em_type_lbl:'Група емоції',
   em_pos:'Позитивна',em_neu:'Нейтральна',em_neg:'Негативна',
@@ -2817,6 +2838,8 @@ import_cleanup:"Імпорт не збережено. Не вдалося при
   status_archived:'Статус в архіві. Минулі записи збережено.',status_archive_badge:'Архів',status_archive_action:'Архівувати статус',status_restore:'Відновити',status_restore_full:'Усі 7 місць зайняті. Спочатку архівуй інший статус.',
   media_cat_watch:'Дивлюсь',media_cat_read:'Читаю',media_cat_play:'Граю',
   media_empty:'Поки порожньо 🎬',
+  media_input_label:'Назва медіа',media_add_label:'Додати медіа',media_pages:'Сторінки медіа',
+  media_stars_label:'{n} із 5',media_current_rating:'Обрана оцінка — {n} із 5',
   media_categories:{watch:'Перегляд',read:'Читання',play:'Ігри'},
   media_note_add:'Додати коментар',media_note_edit:'Редагувати коментар',media_note_placeholder:'Короткий коментар…',
   media_delete:'Видалити медіа',media_delete_title:'Видалити цей запис?',media_rating_label:'Оцінка медіа',
@@ -2940,7 +2963,7 @@ import_cleanup:"Import was not saved. New unlinked media could not be removed an
   btn_back:'\u2190 Back',btn_next:'Next \u2192',btn_close:'\u2715 Close',
   no_data:'n/a',lbl_today:'Today',lbl_yesterday:'Yesterday',
   today_note_ph:'How was your day...',today_rec_ph:'Name...',
-  settings_lang:'Language',settings_show_ai:'✨ AI features',voice_finish_before_hiding:'Send or cancel the unfinished recording first.',settings_footer_local:'Entries stored locally · Version 81.3.1',settings_theme:'🌙 Dark theme',settings_show_streak:'🔥 Show streak',settings_show_voice:'🎙️ Voice messages',
+  settings_lang:'Language',settings_show_ai:'✨ AI features',voice_finish_before_hiding:'Send or cancel the unfinished recording first.',settings_footer_local:'Entries stored locally · Version 81.4',settings_theme:'🌙 Dark theme',settings_show_streak:'🔥 Show streak',settings_show_voice:'🎙️ Voice messages',
       notes_empty:'No ideas yet',notesViewCal:'📅 Calendar',notesViewList:'📋 List',
   lbl_status_day:'📍 Day status',lbl_events:'📅 Day events',lbl_note:'📝 Day note',
   lbl_ideas:'💡 Ideas',lbl_emotions:'😘 Emotional state',lbl_habits:'✅ Habits & Hobbies',
@@ -2966,7 +2989,7 @@ import_cleanup:"Import was not saved. New unlinked media could not be removed an
   habit_archive:'Archive',habit_archived:'Archived',habit_archive_title:'Archive',habit_restore:'Restore',habit_erase:'Delete permanently',
   habit_erase_title:'Delete permanently?',habit_erase_text:'“{name}” and all its marks will be deleted. Days marked — {count}. This cannot be undone.',
   habit_name:'Habit name',habit_prev_month:'Previous month',habit_next_month:'Next month',habit_prev_year:'Previous year',habit_next_year:'Next year',
-  habit_daily:'Daily',habit_goal_weekly:'Weekly goal',habit_times_week:'How many times per week?',habit_edit_title:'Edit habit',habit_new_title:'New habit',habit_save:'Save',settings_cover_btn:'🖼️ Choose cover',settings_cover_remove:'🗑️ Remove cover',settings_group_export:'📤 Export',settings_group_import:'📥 Import',settings_group_danger:'Delete data',ai_history:'Historical AI summaries',settings_export:'📤 Export entire journal',settings_export_period_lbl:'📆 Period',settings_export_period_btn:'📤 Export this period',settings_import:'📥 Import entries',settings_export_voice:'🎙️ Export voice notes',settings_import_voice:'📥 Import voice notes',settings_clear:'🗑️ Clear all data',settings_gemini_sub:'AI uses Google Gemini: text is sent only after confirmation. Internet required.',settings_gemini_link:'Get API key',settings_gemini_save:'Save key',settings_footer:'Entries stored locally · AI uses an external service · Version 81.3.1',habit_daily:'Daily',habit_times:'× per week',
+  habit_daily:'Daily',habit_goal_weekly:'Weekly goal',habit_times_week:'How many times per week?',habit_edit_title:'Edit habit',habit_new_title:'New habit',habit_save:'Save',settings_cover_btn:'🖼️ Choose cover',settings_cover_remove:'🗑️ Remove cover',settings_group_export:'📤 Export',settings_group_import:'📥 Import',settings_group_danger:'Delete data',ai_history:'Historical AI summaries',settings_export:'📤 Export entire journal',settings_export_period_lbl:'📆 Period',settings_export_period_btn:'📤 Export this period',settings_import:'📥 Import entries',settings_export_voice:'🎙️ Export voice notes',settings_import_voice:'📥 Import voice notes',settings_clear:'🗑️ Clear all data',settings_gemini_sub:'AI uses Google Gemini: text is sent only after confirmation. Internet required.',settings_gemini_link:'Get API key',settings_gemini_save:'Save key',settings_footer:'Entries stored locally · AI uses an external service · Version 81.4',habit_daily:'Daily',habit_times:'× per week',
   em_modal_title:'Add custom emotion',em_example_ph:'E.g.: inspired 🚀',
   em_type_lbl:'Emotion group',
   em_pos:'Positive',em_neu:'Neutral',em_neg:'Negative',
@@ -2976,6 +2999,8 @@ import_cleanup:"Import was not saved. New unlinked media could not be removed an
   status_archived:'Status archived. Past entries are preserved.',status_archive_badge:'Archive',status_archive_action:'Archive status',status_restore:'Restore',status_restore_full:'All 7 slots are occupied. Archive another status first.',
   media_cat_watch:'Watching',media_cat_read:'Reading',media_cat_play:'Playing',
   media_empty:'Nothing here yet 🎬',
+  media_input_label:'Media title',media_add_label:'Add media',media_pages:'Media pages',
+  media_stars_label:'{n} out of 5',media_current_rating:'Selected rating is {n} out of 5',
   media_categories:{watch:'Watching',read:'Reading',play:'Gaming'},
   media_note_add:'Add a comment',media_note_edit:'Edit comment',media_note_placeholder:'Short comment…',
   media_delete:'Delete media entry',media_delete_title:'Delete this entry?',media_rating_label:'Media rating',
@@ -4121,12 +4146,35 @@ function load(){
 let aiInsightCache=null, aiInsightPeriod=null;
 let aiSourceSnapshot=null;
 let aiPrivacyPurge=false;
-function aiSources(summaryDate=undefined){
+// One active day per category. Count a completed history once in each month.
+// Only the local calculation needs the session id.
+function mediaActivityForDay(items,month,completed){
+  const counts=new Map();
+  for(const item of items){
+    if(item.status!=='active'&&item.status!=='done')continue;
+    if(!counts.has(item.cat))counts.set(item.cat,0);
+    if(item.status!=='done')continue;
+    if(item.sessionId){
+      const key=month+':'+item.sessionId;
+      if(completed.has(key))continue;
+      completed.add(key);
+    }
+    counts.set(item.cat,counts.get(item.cat)+1);
+  }
+  return [...counts].sort(([a],[b])=>a.localeCompare(b));
+}
+function aiSummaryDaySource(value){
+  if(!value)return null;
+  const {mediaActivity,media,...other}=value;
+  return {...other,media:media.map(item=>item.name)};
+}
+function aiSources(summaryDate=undefined,kind='summary'){
   const scopedDay=typeof summaryDate==='string';
   const byDate=scopedDay?null:ideaTextsByDate(S);
   const marks=aiHabitCounts(S);
   const dates=scopedDay?[summaryDate]:journalDates(S,byDate,marks);
   const days={};
+  const completed=new Set();
   for(const key of dates){
     const d=S.days[key]||{}, entries=(d.summaryEntries||[]).map(e=>({
       id:e.id||null,type:e.type==='voice'?'voice':'text',text:e.type==='voice'?'':String(e.text||'').trim(),
@@ -4134,10 +4182,15 @@ function aiSources(summaryDate=undefined){
     }));
     // Compare the same emotion text and labels that the generators use.
     // Archive flags, comment timestamps and private links do not change that input.
+    const media=readDayMedia(d);
     const value={entries,summary:entries.length?'':(d.summary||''),emotions:readAiEmotions(d),
       status:d.status||'',statusNote:d.statusNote||'',rating:d.dayRatings||[],dayRating:d.dayRating||0,
-      events:d.events||[],gratitude:(d.gratitude||[]).filter(Boolean),media:(d.media||[]).map(({id,sessionId,...fields})=>fields),habitMarks:marks.get(key)||0};
-    if(byDate?.has(key)||entries.length||Object.values(value).some(v=>typeof v==='string'?!!v:Array.isArray(v)?!!v.length:typeof v==='number'?!!v:Object.keys(v).length))days[key]=value;
+      events:d.events||[],gratitude:(d.gratitude||[]).filter(Boolean),habitMarks:marks.get(key)||0,
+      media:media.map(({cat,name})=>({cat,name})),
+      mediaActivity:mediaActivityForDay(media,key.slice(0,7),completed)};
+    if(byDate?.has(key)||entries.length||Object.values(value).some(v=>typeof v==='string'?!!v:Array.isArray(v)?!!v.length:typeof v==='number'?!!v:Object.keys(v).length)){
+      days[key]=scopedDay?(kind==='digest'?aiDigestDaySource(value):aiSummaryDaySource(value)):value;
+    }
   }
   const eligible=summaryDate===null?null:summaryIdeaTextsByDate(S);
   const ideaTexts=summaryDate===undefined?Object.fromEntries(eligible):eligible?.get(summaryDate);
@@ -4179,6 +4232,7 @@ function panoramaSources(period,inherited=[]){
 }
 function clearAiDerived(preserveLegacy=false,changedDates=null,dependencies={}){
   const {digestDates=changedDates,rollupDates=changedDates,dayIdeasChanged=false}=dependencies;
+  const summaryChanged=dependencies.summaryChanged??changedDates?.has(activeDay);
   if(aiPrivacyPurge)delete S.aiLegacyHistory;
   for(const [key,d] of Object.entries(S.days||{})){
     if(!digestDates||digestDates.has(key)){
@@ -4198,7 +4252,7 @@ function clearAiDerived(preserveLegacy=false,changedDates=null,dependencies={}){
   S.aiRulesVersion=4;
   aiInsightCache=null;aiInsightPeriod=null;
   const summary=document.getElementById('ai-day-result');
-  if(summary&&(!changedDates||changedDates.has(activeDay)||dayIdeasChanged))summary.style.display='none';
+  if(summary&&(!changedDates||summaryChanged||dayIdeasChanged))summary.style.display='none';
   const analysis=document.getElementById('ai-ins-result');
   if(analysis)analysis.style.display='none';
   const digestPopup=document.getElementById('digest-view-popup');
@@ -4209,7 +4263,7 @@ function clearAiDerived(preserveLegacy=false,changedDates=null,dependencies={}){
 // Events and main ideas belong to the day summary, not to the digest.
 function aiDigestDaySource(value){
   if(!value)return null;
-  const {events,...facts}=value;
+  const {events,mediaActivity,...facts}=value;
   return Object.values(facts).some(v=>typeof v==='string'?!!v:Array.isArray(v)?!!v.length:
     typeof v==='number'?!!v:v&&typeof v==='object'?!!Object.keys(v).length:!!v)?facts:null;
 }
@@ -4260,24 +4314,27 @@ function syncAiSources(){
       JSON.stringify(aiDigestDaySource(oldDays[date]))!==JSON.stringify(aiDigestDaySource(newDays[date])))):null;
     // New/removed source days can affect panorama coverage and frequency denominators.
     const rollupDates=changedDates?new Set([...changedDates].filter(date=>
-      digestDates.has(date)||!!oldDays[date]!==!!newDays[date])):null;
+      digestDates.has(date)||!!oldDays[date]!==!!newDays[date]||
+      JSON.stringify(oldDays[date]?.mediaActivity)!==JSON.stringify(newDays[date]?.mediaActivity))):null;
+    const summaryChanged=JSON.stringify(aiSummaryDaySource(oldDays[activeDay]))!==
+      JSON.stringify(aiSummaryDaySource(newDays[activeDay]));
     if(changedDates?.size===0&&!aiPrivacyPurge){
       // Idea titles changed, but neither digest facts nor day coverage changed.
       if(dayIdeasChanged)document.getElementById('ai-day-result').style.display='none';
-    }else clearAiDerived(false,changedDates,{digestDates,rollupDates,dayIdeasChanged});
+    }else clearAiDerived(false,changedDates,{digestDates,rollupDates,dayIdeasChanged,summaryChanged});
   }
   aiSourceSnapshot=current;
 }
-function aiRequestGuard(summaryDate=null){
+function aiRequestGuard(summaryDate=null,kind='summary'){
   const featureRevision=aiFeatureRevision;
   syncAiSources();
-  const revision=S.aiSourceRevision,source=aiSources(summaryDate),date=activeDay;
+  const revision=S.aiSourceRevision,source=aiSources(summaryDate,kind),date=activeDay;
   const period=[insPeriod,insCustomFrom,insCustomTo,insCustomAll].join('|');
   return ()=>{
     assertAiEnabled();
     const periodChanged=summaryDate===null&&
       (revision!==S.aiSourceRevision||period!==[insPeriod,insCustomFrom,insCustomTo,insCustomAll].join('|'));
-    if(featureRevision!==aiFeatureRevision||source!==aiSources(summaryDate)||date!==activeDay||periodChanged)
+    if(featureRevision!==aiFeatureRevision||source!==aiSources(summaryDate,kind)||date!==activeDay||periodChanged)
       throw new AppError('aborted','Journal changed during AI request');
   };
 }
@@ -5920,6 +5977,9 @@ document.getElementById('ai-features-tog').addEventListener('click',()=>setAiEna
       var el=document.getElementById(id);
       if(el) el.placeholder=t(ph[id]);
     });
+    document.getElementById('media-in').setAttribute('aria-label',t('media_input_label'));
+    document.getElementById('media-add-btn').setAttribute('aria-label',t('media_add_label'));
+    document.getElementById('media-page-controls').setAttribute('aria-label',t('media_pages'));
     var emInp=document.getElementById('em-example-inp');
     if(emInp) emInp.placeholder=t('em_example_ph');
   }
@@ -7419,7 +7479,7 @@ setTimeout(()=>{ try { renderToday(); renderStats(); } catch(e) {} }, 50);
   if(digestBtn) digestBtn.addEventListener('click', async ()=>{
     if(!isAiEnabled())return;
     const date=activeDay;
-    const assertCurrent=aiRequestGuard(date);
+    const assertCurrent=aiRequestGuard(date,'digest');
     const d=day(date);
     const digestText = getDigestSourceText(d);
     if(!digestText || !digestText.trim()) return;
@@ -8054,7 +8114,7 @@ function _voiceMime(){
 // ═══ UNIFIED DIALOGS & ERRORS ═══
 // One window (same look as the info slider, no picture) for errors, warnings, summaries and confirmations.
 // All text goes in via textContent, never as HTML.
-const APP_VERSION='81.3.1';
+const APP_VERSION='81.4';
 const _errLog=[];
 function _redact(s){
   return String(s==null?'':s).replace(/([?&]key=)[^&\s"']+/gi,'$1***').replace(/AIza[0-9A-Za-z_\-]{20,}/g,'AIza***');
@@ -9481,7 +9541,7 @@ function renderMediaDashboard(container){
   const en=getLang()==='en';
   const periods={month:en?'Month':'Місяць',year:en?'Year':'Рік',all:en?'All time':'Весь час'};
   card.innerHTML=`
-    <div class="ch mood-ch" id="mdash-ch"><span class="clabel">🎬 ${en?'Media':'Медіа'}</span><div class="mood-coll-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg></div></div>
+    <button type="button" class="ch mood-ch" id="mdash-ch" aria-controls="mdash-body-wrap"><span class="clabel">🎬 ${en?'Media':'Медіа'}</span><span aria-hidden="true" class="mood-coll-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg></span></button>
     <div class="cb mood-body" id="mdash-body-wrap">
       <div class="ins-period-tabs" style="margin-bottom:var(--s3)">
         ${Object.entries(periods).map(([period,label])=>`<button type="button" class="ins-ptab" data-mp="${period}">${label}</button>`).join('')}
@@ -9493,6 +9553,7 @@ function renderMediaDashboard(container){
   const wrap=card.querySelector('#mdash-body-wrap'),body=card.querySelector('#mdash-body');
   function syncOpen(){
     wrap.style.display=mediaDashOpen?'':'none';
+    card.querySelector('#mdash-ch').setAttribute('aria-expanded',String(mediaDashOpen));
     card.classList.toggle('mood-collapsed',!mediaDashOpen);
   }
   card.querySelector('#mdash-ch').onclick=()=>{
@@ -13432,6 +13493,30 @@ let insCustomAll=false;
 const MIN_DAYS_FOR_PANORAMA = 15;
 const MONTH_PANO_MIN_CHARS = 1000, MONTH_PANO_MAX_CHARS = 1500;
 
+function monthMediaFacts(dates,lang){
+  const totals=new Map(),completed=new Set();
+  for(const date of dates){
+    const items=readDayMedia(S.days[date]);
+    for(const [category,count] of mediaActivityForDay(items,date.slice(0,7),completed)){
+      const total=totals.get(category)||{days:0,finished:0};
+      total.days++;
+      total.finished+=count;
+      totals.set(category,total);
+    }
+  }
+  if(!totals.size)return lang==='en'
+    ?'No active or completed media entries. A title alone does not establish a completion.'
+    :'Немає медіазаписів про активність чи завершення. Сама згадка назви не підтверджує завершення.';
+  const labels=(LANG[lang]||LANG.uk).media_categories;
+  const lines=Array.from(totals,([cat,total])=>lang==='en'
+    ?`${labels[cat]} — days with activity: ${total.days}, completions: ${total.finished}.`
+    :`${labels[cat]} — днів активності: ${total.days}, завершень: ${total.finished}.`);
+  lines.push(lang==='en'
+    ?'Use only the completion counts above. A title may recur across days. Paused and planned entries are excluded.'
+    :'Бери кількість завершень лише з наведених показників. Назва може повторюватися в різні дні. Паузи й плани пропущено.');
+  return lines.join('\n');
+}
+
 async function generateMonthPanorama(mo){
   assertAiEnabled();
   const assertCurrent=aiRequestGuard();
@@ -13455,9 +13540,7 @@ async function generateMonthPanorama(mo){
 
   const habitFacts=aiHabitTotals(marks,mo+'-01',mo+'-'+pad(daysInMonth));
 
-  const mediaCounts = {read:0, watch:0, play:0};
-  moDays.forEach(k=>{ readDayMedia(S.days[k]).forEach(m=>{ if(mediaCounts[m.cat]!==undefined) mediaCounts[m.cat]++; }); });
-  const mediaSummary = Object.entries(mediaCounts).filter(([,c])=>c>0).map(([c,n])=>`${c}:${n}`).join(', ');
+  const mediaSummary=monthMediaFacts(moDays,lang);
 
   const sortedRated = [...ratedDays].sort((a,b)=>dayScore(S.days[b])-dayScore(S.days[a]));
   const bestDay = sortedRated[0] ? `${sortedRated[0]} (${fmtScore(dayScore(S.days[sortedRated[0]]))}/10)` : null;
@@ -13480,7 +13563,7 @@ Average rating: ${avg!==null?avg.toFixed(1):'n/a'}/10. Ratings by day: ${ratings
 Best day: ${bestDay||'n/a'}. Worst day: ${worstDay||'n/a'}.
 Top emotions: ${topEmos||'none'}.
 ${aiHabitNote(habitFacts,'en')}
-Media activity this month: ${mediaSummary||'none'}.
+${mediaSummary}
 Previous month average: ${prevAvg!==null?prevAvg.toFixed(1):'n/a'}/10. ${prevRollup?('Previous month panorama: '+prevRollup):''}
 
 Daily digests for this month (chronological):
@@ -13511,7 +13594,7 @@ Output: the headline on its own line, then a blank line, then the prose paragrap
 Найкращий день: ${bestDay||'н/д'}. Найважчий день: ${worstDay||'н/д'}.
 Топ емоції: ${topEmos||'немає'}.
 ${aiHabitNote(habitFacts,'uk')}
-Медіа-активність за місяць: ${mediaSummary||'немає'}.
+${mediaSummary}
 Середня оцінка попереднього місяця: ${prevAvg!==null?prevAvg.toFixed(1):'н/д'}/10. ${prevRollup?('Панорама попереднього місяця: '+prevRollup):''}
 
 Денні дайджести за цей місяць (у хронологічному порядку):
@@ -14799,12 +14882,12 @@ function renderCarryMedia(){
   let html='';
   if(ua.length){
     html+=`<div style="margin-top:var(--s3);padding-top:var(--s3);border-top:1px solid var(--div)"><div style="font-size:10px;font-weight:600;color:var(--txf);text-transform:uppercase;letter-spacing:.04em;margin-bottom:var(--s2)">${t('media_continuing')}</div>`;
-    html+=ua.map(m=>`<div class="media-item"><div class="media-item-icon">${MCAT[m.cat].icon}</div><div style="flex:1;min-width:0"><div class="media-item-name">${esc(m.name)}</div><div class="media-item-status" style="font-size:10px;color:var(--txf)">${fmtLabel(m.date)}</div></div><button class="media-btn done" data-mcarry="${esc(m.name)}" data-mcat="${esc(m.cat)}" data-source-id="${esc(m.id)}">${t(activeDay===TODAY?'media_add_today':'media_add_day')}</button></div>`).join('');
+    html+=ua.map(m=>`<div class="media-item"><div class="media-item-icon">${MCAT[m.cat].icon}</div><div class="media-carry-copy"><div class="media-item-name">${esc(m.name)}</div><div class="media-item-status" style="font-size:10px;color:var(--txf)">${fmtLabel(m.date)}</div></div><button class="media-btn done" data-mcarry="${esc(m.name)}" data-mcat="${esc(m.cat)}" data-source-id="${esc(m.id)}">${t(activeDay===TODAY?'media_add_today':'media_add_day')}</button></div>`).join('');
     html+='</div>';
   }
   if(up.length){
     html+=`<div style="margin-top:var(--s3);padding-top:var(--s2);border-top:1px solid var(--div)"><button type="button" class="mcph" aria-expanded="${!!wasOpen}" aria-controls="media-pause-list" style="display:flex;width:100%;border:0;background:none;align-items:center;justify-content:space-between;cursor:pointer;padding:var(--s1) 0"><span style="font-size:10px;font-weight:600;color:var(--txf);text-transform:uppercase;letter-spacing:.04em">${t('media_paused')} (${up.length})</span><span class="mcpa" style="color:var(--txf);font-size:1rem;transition:transform .25s;display:inline-block;transform:${wasOpen?'rotate(90deg)':''}">›</span></button><div class="mcpl" id="media-pause-list" ${wasOpen?'':'hidden'}>`;
-    html+=up.map(m=>`<div class="media-item" style="opacity:.8"><div class="media-item-icon">${MCAT[m.cat].icon}</div><div style="flex:1;min-width:0"><div class="media-item-name">${esc(m.name)}</div><div class="media-item-status" style="font-size:10px;color:var(--txf)">${fmtLabel(m.date)}</div></div><button class="media-btn" data-mcarry="${esc(m.name)}" data-mcat="${esc(m.cat)}" data-source-id="${esc(m.id)}">${t('media_resume')}</button></div>`).join('');
+    html+=up.map(m=>`<div class="media-item" style="opacity:.8"><div class="media-item-icon">${MCAT[m.cat].icon}</div><div class="media-carry-copy"><div class="media-item-name">${esc(m.name)}</div><div class="media-item-status" style="font-size:10px;color:var(--txf)">${fmtLabel(m.date)}</div></div><button class="media-btn" data-mcarry="${esc(m.name)}" data-mcat="${esc(m.cat)}" data-source-id="${esc(m.id)}">${t('media_resume')}</button></div>`).join('');
     html+='</div></div>';
   }
   wrap.innerHTML=html;
@@ -14815,14 +14898,17 @@ function renderCarryMedia(){
     h.querySelector('.mcpa').style.transform=open?'rotate(90deg)':'';
   }));
   const byId=new Map([...ua,...up].map(item=>[item.id,item]));
-  wrap.querySelectorAll('[data-mcarry]').forEach(btn=>btn.addEventListener('click',()=>{
-    if(!btn.isConnected||activeDay!==targetDate||mediaCat!==btn.dataset.mcat)return;
+  wrap.querySelectorAll('[data-mcarry]').forEach(btn=>{
     const source=byId.get(btn.dataset.sourceId);
     if(!source?.sessionId)return;
     const {name,cat,sessionId}=source;
-    if(readDayMedia(S.days[targetDate]).some(row=>row.sessionId===sessionId))return;
-    addDailyMedia({name,cat,status:'active',rating:0,sessionId});
-  }));
+    btn.setAttribute('aria-label',btn.textContent+' · '+name+' · '+fmtLabel(source.date));
+    btn.onclick=()=>{
+      if(!btn.isConnected||activeDay!==targetDate||mediaCat!==cat)return;
+      if(readDayMedia(S.days[targetDate]).some(row=>row.sessionId===sessionId))return;
+      addDailyMedia({name,cat,status:'active',rating:0,sessionId});
+    };
+  });
 }
 
 document.addEventListener('click',e=>{
@@ -14969,6 +15055,8 @@ window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!_dlgCtl)closeIdeaDet
         const value=Number(button.dataset.s);
         button.classList.toggle('on',value<=rating);
         button.setAttribute('aria-pressed',String(value===rating));
+        const label=value===rating?'media_current_rating':'media_stars_label';
+        button.setAttribute('aria-label',t(label).replace('{n}',value));
       });
     }
 
@@ -14992,6 +15080,8 @@ window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!_dlgCtl)closeIdeaDet
         const {sourceIndex,cat,status}=item;
         const row=document.createElement('div');
         row.className='media-item';
+        row.setAttribute('role','group');
+        row.setAttribute('aria-label',item.name);
         row.dataset.mediaIndex=sourceIndex;
         const record=dayData.media[sourceIndex];
         let current=record, rating=item.rating;
@@ -15009,16 +15099,16 @@ window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!_dlgCtl)closeIdeaDet
               <div class="media-item-name">${esc(item.name)}</div>
               ${status==='planned'?'<div class="media-item-status">'+mediaStatusText(status)+'</div>':''}
             </div>
-            <button type="button" class="entry-edit-btn" data-media-edit="${sourceIndex}" aria-label="${t('edit_media')}">✏️</button>
+            <button type="button" class="entry-edit-btn" data-media-edit="${sourceIndex}" aria-label="${t('edit_media')} · ${esc(item.name)}">✏️</button>
           </div>
           ${done?`
             <div class="media-stars" role="group" aria-label="${t('media_rating_label')}">
-              ${[1,2,3,4,5].map(n=>`<button type="button" class="media-star" data-s="${n}" aria-label="${n} / 5">⭐</button>`).join('')}
+              ${[1,2,3,4,5].map(n=>`<button type="button" class="media-star" data-s="${n}" aria-label="${t('media_stars_label').replace('{n}',n)}">⭐</button>`).join('')}
             </div>
             <div class="media-comment"></div>`:''}
           <div class="media-actions${done?' is-complete':''}">
             ${actions}
-            <button type="button" class="media-btn del" data-a="del" aria-label="${t('media_delete')}">✕</button>
+            <button type="button" class="media-btn del" data-a="del" aria-label="${t('media_delete')} · ${esc(item.name)}">✕</button>
           </div>`;
         mediaList.append(row);
 
@@ -15098,7 +15188,6 @@ window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!_dlgCtl)closeIdeaDet
       renderMediaList();
       renderCarryMedia();
     });
-    document.getElementById('media-add-btn').setAttribute('aria-label',getLang()==='en'?'Add media':'Додати медіа');
     mediaInput.oninput=()=>{
       const key=mediaContextKey();
       if(mediaInput.value)mediaNameDrafts.set(key,mediaInput.value);
@@ -16257,7 +16346,7 @@ const OB_PAGES = {
       {title:'Синхронізація з модулем Емоції', text:'Емоції з повідомлень видно в блоці «Емоції». Там можна змінювати коментарі. Емоції, додані окремо до дня, не прикріплюються до повідомлень автоматично.', ph:'Скрін: синхронізація емоцій'},
       {title:'Перегляд коментаря до емоції', text:'Торкнися емоції під повідомленням, щоб побачити коментар. Торкнися ще раз або прокрути сторінку, щоб закрити його.', ph:'Скрін: один тап на емоцію під повідомленням'},
       {aiOnly:true,title:'Що враховує Digest', text:'Digest враховує дозволені текстові повідомлення й коментарі до них, окремі коментарі дня та інші дані дня, зокрема назви медіа.', voiceText:' Аудіозаписи не розшифровуються.', ph:'Скрін: джерела Digest'},
-      {aiOnly:true,title:'Медіа-назви англійською для AI', text:'Коли AI обробляє назви книг, фільмів чи ігор у Digest, він автоматично виправляє помилки та підтягує стандартну англійську назву — це спрощує подальший аналіз і пошук по темі.', ph:'Скрін: назва медіа англійською'},
+      {aiOnly:true,title:'Медіа в резюме й дайджесті', text:'Коли ти створюєш резюме дня або дайджест, Gemini отримує назви з «Медіа дня». Зірки й відгуки залишаються в щоденнику. У дайджесті назви можуть бути англійською.', ph:'Скрін: назва медіа англійською'},
       {aiOnly:true,title:'Виключення з Digest', text:'Кнопка під повідомленням виключає його та пов’язані коментарі з Digest. Окремі події вона не приховує. Події дня входять у резюме дня від AI, але не в Digest.', ph:'Скрін: кнопка виключення'},
       {aiOnly:true,title:'Перегляд готового дайджесту', text:'Коли Digest вже збережено, зʼявляється галочка біля кнопки — натисни на неї, щоб відкрити повний текст останнього дайджесту дня.', ph:'Скрін: тап на галочку дайджесту'},
       {title:'Захист від випадкового видалення', text:'Щоб видалити повідомлення, натисни на хрестик двічі. Перше натискання лише "заряджає" видалення — це захищає від випадкових дотиків.', ph:'Скрін: подвійне підтвердження видалення'},
@@ -16268,7 +16357,7 @@ const OB_PAGES = {
       {title:'Sync with the Emotions module', text:'Emotions from messages appear in Emotions, where you can edit their comments. Emotions added to the day are not automatically attached to messages.', ph:'Screenshot: emotion sync'},
       {title:'Viewing an emotion comment', text:'Tap an emotion below a message to read its comment. Tap again or scroll the page to close it.', ph:'Screenshot: single tap on an emotion below a message'},
       {aiOnly:true,title:'What Digest includes', text:'Digest uses included text messages and their comments, separate day comments and other daily data, including media titles.', voiceText:' Voice recordings are not transcribed.', ph:'Screenshot: Digest sources'},
-      {aiOnly:true,title:'Media titles in English for AI', text:'When AI processes book, movie, or game titles in the Digest, it automatically fixes typos and pulls the standard English title — this makes later analysis and topic search much easier.', ph:'Screenshot: English media title'},
+      {aiOnly:true,title:'Media in summaries and digests', text:'When you generate a day summary or digest, Gemini receives titles from Daily Media. Star ratings and reviews stay in your journal. Digests may use English titles.', ph:'Screenshot: English media title'},
       {aiOnly:true,title:'Exclude from Digest', text:'The button under a message excludes it and its linked comments from Digest. It does not hide separate events. Day events are included in the AI day summary, but not in Digest.', ph:'Screenshot: exclude button'},
       {aiOnly:true,title:'Viewing a saved digest', text:'Once a Digest is saved, a checkmark appears next to the button — tap it to open the full text of the day\'s latest digest.', ph:'Screenshot: tap the digest checkmark'},
       {title:'Accidental delete protection', text:'To delete a message, tap the cross icon twice. The first tap only "arms" the deletion — this prevents accidental taps.', ph:'Screenshot: double-tap delete confirmation'},

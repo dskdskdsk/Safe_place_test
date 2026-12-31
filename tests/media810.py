@@ -1,4 +1,4 @@
-"""81.0–81.3 daily media. python tests/media810.py [--webkit] [case ...]"""
+"""81.0–81.3.1 daily media. python tests/media810.py [--webkit] [case ...]"""
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -597,6 +597,45 @@ def dash_history(p):
     """)
 
 
+def dash_active_unique(p):
+    js(p, """
+    const older=offset(-7),yesterday=offset(-1);
+    const media=(name,status,cat,id,sessionId=id)=>({...record(name,status,cat),id,sessionId});
+    await safeImportJournal({days:{
+      [older]:{media:[
+        {title:'BD3',cat:'play',status:'progress'},
+        media('Та сама  книжка','active','read','book1')
+      ]},
+      [yesterday]:{media:[
+        media('bd3','active','play','game1'),
+        media('BD3','done','play','game2'),
+        media('BD3','active','watch','film1'),
+        media('Та сама книжка','active','read','book2')
+      ]},
+      [TODAY]:{media:[
+        media('BD3','active','play','game3','game1'),
+        media('BD3','active','play','game4'),
+        media('BD3','done','play','game5')
+      ]}
+    }});
+    const before=JSON.stringify(S.days);
+    const items=mediaDashboardRows(S.days,{through:TODAY});
+    const games=items.filter(m=>m.cat==='play'&&m.status==='active');
+    assert(games.length===1&&games[0].date===TODAY,'one game across legacy, new starts and continuation');
+    assert(items.filter(m=>m.cat==='read'&&m.status==='active').length===1,'same book with repeated whitespace');
+    assert(items.filter(m=>m.cat==='play'&&m.status==='done').length===2,'completed histories stay separate');
+    assert(items.some(m=>m.cat==='watch'&&m.status==='active'&&m.name==='BD3'),'same title in another category');
+    assert(mediaDashboardRows(S.days,{through:older}).some(m=>m.cat==='play'&&m.date===older),'older period unaffected');
+    assert(JSON.stringify(S.days)===before,'daily snapshots untouched');
+    await renderDash();
+    q('[data-mp=all]').click();
+    q('.mdash-cat-hdr[data-cat=play]').click();
+    const category=q('#mdash-list-play');
+    assert(category.querySelectorAll('.mdash-item').length===3,'two completions and one active in the dashboard');
+    assert(q('.mdash-cat-hdr[data-cat=play] .mdash-count').textContent==='3','count matches visible unique rows');
+    """)
+
+
 def dash_volume(p):
     p.set_viewport_size({'width':320,'height':750})
     js(p, """
@@ -667,7 +706,7 @@ def entries_media(p):
 
 cases=[reader,screens,chronology,invalid,recovery,archives,daily_use,drafts,pagination,failed_write,
        sessions,same_title,legacy_history,period_history,identity_conflicts,failed_carry,history_drafts,
-       dash_history,dash_volume,entries_media]
+       dash_history,dash_active_unique,dash_volume,entries_media]
 engine='webkit' if '--webkit' in sys.argv else 'chromium'
 selected=[v for v in sys.argv[1:] if v!='--webkit']
 root=Path(__file__).resolve().parents[1]

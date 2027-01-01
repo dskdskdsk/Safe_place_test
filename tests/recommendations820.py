@@ -1,4 +1,4 @@
-"""82.0 · Data safety and synchronized views. Run with --webkit or Chromium."""
+"""82.0–82.1 · Data safety, drafts and Today. Run with --webkit or Chromium."""
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -197,7 +197,146 @@ def failed_write(p):
     """)
 
 
-cases=[lifecycle,identity,validation,files,recovery,failed_write]
+def today_drafts(p):
+    p.tap('#rec-ch')
+    p.fill('#rec-input','Watch draft')
+    p.tap('.rec-cat-btn[data-rcat=read]')
+    assert p.input_value('#rec-input')==''
+    p.fill('#rec-input','Read draft')
+    js(p,"goEditDay(addDaysKey(TODAY,-1))")
+    assert p.input_value('#rec-input')==''
+    p.fill('#rec-input','Yesterday draft')
+    js(p,"goEditDay(TODAY)")
+    assert p.input_value('#rec-input')=='Read draft'
+    p.tap('.rec-cat-btn[data-rcat=watch]')
+    assert p.input_value('#rec-input')=='Watch draft'
+    p.tap('#rec-add-btn')
+    assert p.input_value('#rec-input')==''
+    p.tap('[data-rec-edit]')
+    p.fill('#rec-today-list input','Watch renamed')
+    p.tap('.rec-cat-btn[data-rcat=read]')
+    assert p.input_value('#rec-input')=='Read draft'
+    js(p,"goEditDay(addDaysKey(TODAY,-1))")
+    assert p.input_value('#rec-input')=='Yesterday draft'
+    js(p,"goEditDay(TODAY)")
+    p.tap('.rec-cat-btn[data-rcat=watch]')
+    assert p.input_value('#rec-today-list input')=='Watch renamed'
+    p.press('#rec-today-list input','Enter')
+    js(p,"""check(list()[0].name==='Watch renamed'&&countRecommendationDrafts()===2,'correct record saved');
+      const exported=await buildFullExportObj();
+      check(!JSON.stringify(exported).includes('Read draft')&&!JSON.stringify(exported).includes('Yesterday draft'),'session only');
+    """)
+
+
+def today_pages(p):
+    p.tap('#rec-ch')
+    for n in range(1,8):
+        p.fill('#rec-input',f'Film {n}')
+        p.press('#rec-input','Enter')
+    def names():
+        return p.locator('.rec-today-name').all_text_contents()
+    assert names()==['Film 7']
+    assert p.inner_text('#rec-page-controls span')=='3 / 3'
+    p.tap('[data-rec-edit]')
+    p.fill('#rec-today-list input','Draft 7')
+    p.tap('#rec-prev-page')
+    assert names()==['Film 4','Film 5','Film 6']
+    p.tap('.rec-cat-btn[data-rcat=read]')
+    assert p.locator('#rec-page-controls').is_hidden()
+    p.tap('.rec-cat-btn[data-rcat=watch]')
+    assert names()==['Film 4','Film 5','Film 6']
+    p.tap('#rec-next-page')
+    assert p.input_value('#rec-today-list input')=='Draft 7'
+    p.press('#rec-today-list input','Escape')
+    p.tap('[data-rid]')
+    p.wait_for_selector('#err-dlg')
+    assert p.inner_text('#err-dlg-text')=='Film 7'
+    p.tap('#err-dlg .ob-skip')
+    assert names()==['Film 7']
+    p.tap('[data-rid]')
+    p.tap('#err-dlg .ob-next')
+    assert names()==['Film 4','Film 5','Film 6']
+    assert p.inner_text('#rec-page-controls span')=='2 / 2'
+    js(p,"""
+      check(list().length===6,'delete only after confirmation');
+      const last=list().slice(3);
+      last.forEach(row=>check(commitRecommendation(TODAY,'complete',row),'dashboard completion'));
+      check(q('#rec-page-controls').hidden&&all('.rec-today-item').length===3,'clamped on completion');
+    """)
+
+
+def draft_import_and_language(p):
+    p.tap('#rec-ch')
+    p.fill('#rec-input','Composer')
+    p.tap('#rec-add-btn')
+    p.tap('[data-rec-edit]')
+    p.fill('#rec-today-list input','Edited name')
+    p.fill('#rec-input','Unsaved new')
+    js(p,"""
+      const other=addDaysKey(TODAY,-1);
+      goEditDay(other);q('#rec-input').value='Other day';goEditDay(TODAY);
+      check(countRecommendationDrafts()===3,'all scopes');
+      check(countRecommendationDrafts({[TODAY]:{}})===2,'replacement scope');
+    """)
+    p.tap('[data-page=settings]')
+    p.tap('#lang-en-btn')
+    assert 'чернетки рекомендацій' in p.inner_text('#err-dlg-text')
+    p.tap('#err-dlg .ob-skip')
+    p.tap('[data-page=today]')
+    assert p.input_value('#rec-input')=='Unsaved new'
+    assert p.input_value('#rec-today-list input')=='Edited name'
+    incoming={'days':{'2024-04-02':{'summary':'Replacement'}}}
+    raw={'name':'replacement.json','mimeType':'application/json','buffer':json.dumps(incoming).encode()}
+    p.set_input_files('#import-file',raw)
+    assert '— 2.' in p.inner_text('#err-dlg-text')
+    p.tap('#err-dlg .ob-skip')
+    p.wait_for_function("!document.querySelector('#import-file').disabled")
+    assert p.input_value('#rec-input')=='Unsaved new'
+    assert p.input_value('#rec-today-list input')=='Edited name'
+    p.set_input_files('#import-file',raw)
+    p.tap('#err-dlg .ob-next')
+    p.wait_for_function("!document.querySelector('#import-file').disabled")
+    js(p,"document.querySelector('#err-dlg .ob-next')?.click()")
+    assert p.input_value('#rec-input')==''
+    assert p.locator('#rec-today-list input').count()==0
+    js(p,"goEditDay(addDaysKey(TODAY,-1))")
+    assert p.input_value('#rec-input')=='Other day'
+    js(p,"""
+      const backup=await wipeAllData({undoable:true});renderAfterWipe();
+      check(!q('#rec-input').value&&!countRecommendationDrafts(),'wipe');
+      await undoWipe(backup);renderAfterWipe();goEditDay(addDaysKey(TODAY,-1));
+      check(!q('#rec-input').value&&!countRecommendationDrafts(),'wipe undo does not revive cleared text');
+    """)
+
+
+def today_long_name(p):
+    name='📖 https://example.test/'+('abcdefghijklmnop'*35)
+    p.set_viewport_size({'width':320,'height':768})
+    p.tap('#rec-ch')
+    p.fill('#rec-input',name)
+    p.tap('#rec-add-btn')
+    p.locator('#rec-body').evaluate("(body)=>body.style.fontSize='22px'")
+    js(p,"""
+      const box=q('.rec-today-item').getBoundingClientRect();
+      const bounds=all('.rec-today-item button').map(b=>b.getBoundingClientRect());
+      check(bounds.every(r=>r.right<=box.right&&r.left>=box.left)&&box.right<=innerWidth,'buttons fit');
+      check(q('.rec-today-name').scrollWidth<=q('.rec-today-name').clientWidth+1,'url wraps');
+    """)
+    p.tap('[data-rec-edit]')
+    assert p.input_value('#rec-today-list input')==name
+    p.fill('#rec-today-list input',name+' ✨')
+    p.press('#rec-today-list input','Enter')
+    assert p.inner_text('.rec-today-name')==name+' ✨'
+    p.tap('[data-rid]')
+    js(p,"check(q('#err-dlg-text').scrollWidth<=q('#err-dlg-text').clientWidth+1,'long name in confirmation')")
+    p.tap('#err-dlg .ob-skip')
+    p.reload()
+    ready(p)
+    assert p.inner_text('.rec-today-name')==name+' ✨'
+
+
+cases=[lifecycle,identity,validation,files,recovery,failed_write,
+       today_drafts,today_pages,draft_import_and_language,today_long_name]
 engine='webkit' if '--webkit' in sys.argv else 'chromium'
 selected=[v for v in sys.argv[1:] if v!='--webkit']
 root=Path(__file__).resolve().parents[1]

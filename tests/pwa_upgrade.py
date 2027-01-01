@@ -115,6 +115,11 @@ try:
           return child.text==='UPGRADE_CHILD' && getIdeaMeta(child.id).subtasks[0].done &&
             ideaStatus(child.id)==='pending' && setIdeaStatus(child.id,'done');
         }""")
+        assert page.evaluate("""() => {
+          const old=readDayRecommendations(day(),TODAY)[0];
+          return !navigator.onLine && commitRecommendation(TODAY,'complete',old) &&
+            commitRecommendation(TODAY,'add',null,'OFFLINE_REC','read');
+        }""")
         media=page.evaluate("day().media")
         page.evaluate("addSummaryEntry('OFFLINE_AFTER_UPGRADE')")
         page.reload()
@@ -127,7 +132,10 @@ try:
         assert page.evaluate("day().summary.includes('OFFLINE_AFTER_UPGRADE')")
         assert page.evaluate("""() => {
           const child=rootIdeas()[0].children[0];
-          return ideaStatus(child.id)==='done' && child.updatedAt>0;
+          const [old,added]=readDayRecommendations(day(),TODAY);
+          return ideaStatus(child.id)==='done' && child.updatedAt>0 &&
+            old.id==='old-rec' && old.done && old.doneDate===TODAY &&
+            added.name==='OFFLINE_REC' && !added.done && added.id!==old.id;
         }""")
         restored_context = browser.new_context()
         restored = restored_context.new_page()

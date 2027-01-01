@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <!--
-  ЩОДЕННИК · ВЕРСІЯ 81.4.1
-  Файл: 81.4.1_media.html
+  ЩОДЕННИК · ВЕРСІЯ 82.0
+  Файл: 82.0_recommendations.html
+  Зміни 82.0 — Рекомендації. Перевірка копій, відновлення локальних записів, надійне збереження, синхронізація та місцева дата виконання.
   Зміни 81.4.1 — Медіа. Захист чернеток, повторне збереження, порівняння назв, короткі підказки та скидання оцінки.
   Зміни 81.4 — Медіа. Дні активності й завершення в панорамі, збереження дайджестів і доступність.
   Зміни 81.3.1 — Медіа. Одна назва в «В процесі» на категорію, з останньою датою.
@@ -618,7 +619,7 @@ if(remBtn)remBtn.addEventListener('click',()=>{requirePinVerification(()=>{const
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Щоденник">
-<title>Safe Place · 81.4.1</title>
+<title>Safe Place · 82.0</title>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="rgb(250 249 245)">
 <link rel="apple-touch-icon" href="/icon-192.png">
@@ -2279,6 +2280,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
         <div class="rec-coll-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg></div>
       </div>
       <div class="rec-body"><div class="cb" id="rec-body">
+        <div id="rec-recovery" hidden></div>
         <div style="display:flex;gap:var(--s2);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px;margin-bottom:var(--s3)" id="rec-cat-chips">
           <button class="rec-cat-btn active" data-rcat="watch" data-i18n="rec_cat_watch">Подивитись</button>
           <button class="rec-cat-btn" data-rcat="play" data-i18n="rec_cat_play">Пограти</button>
@@ -2513,7 +2515,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       </div>
     </div>
 
-<div class="sinfo" data-i18n="settings_footer">Дані зберігаються локально · Версія 81.4.1</div>
+<div class="sinfo" data-i18n="settings_footer">Дані зберігаються локально · Версія 82.0</div>
   </div>
 </div>
 
@@ -2803,7 +2805,7 @@ import_cleanup:"Імпорт не збережено. Не вдалося при
   btn_back:'\u2190 Назад',btn_next:'Далі \u2192',btn_close:'\u2715 Закрити',
   no_data:'н/д',lbl_today:'Сьогодні',lbl_yesterday:'Вчора',
   today_note_ph:'Як пройшов день...',today_rec_ph:'Назва...',
-  settings_lang:'Мова',settings_show_ai:'✨ AI-функції',voice_finish_before_hiding:'Спершу надішли або скасуй незавершений запис.',settings_footer_local:'Записи зберігаються локально · Версія 81.4.1',settings_theme:'🌙 Темна тема',settings_show_streak:'🔥 Показувати стрік',settings_show_voice:'🎙️ Голосові повідомлення',
+  settings_lang:'Мова',settings_show_ai:'✨ AI-функції',voice_finish_before_hiding:'Спершу надішли або скасуй незавершений запис.',settings_footer_local:'Записи зберігаються локально · Версія 82.0',settings_theme:'🌙 Темна тема',settings_show_streak:'🔥 Показувати стрік',settings_show_voice:'🎙️ Голосові повідомлення',
       notes_empty:'Поки немає ідей',notesViewCal:'📅 Календар',notesViewList:'📋 Список',
   lbl_status_day:'📍 Статус дня',lbl_events:'📅 Події дня',lbl_note:'📝 Опис дня',
   lbl_ideas:'💡 Ідеї',lbl_emotions:'😘 Емоційний стан',lbl_habits:'✅ Звички & Хобі',
@@ -2829,7 +2831,7 @@ import_cleanup:"Імпорт не збережено. Не вдалося при
   habit_archive:'В архів',habit_archived:'В архіві',habit_archive_title:'Архів',habit_restore:'Повернути',habit_erase:'Видалити назавжди',
   habit_erase_title:'Видалити назавжди?',habit_erase_text:'«{name}» і всі відмітки буде видалено. Днів із відмітками — {count}. Скасувати цю дію неможливо.',
   habit_name:'Назва звички',habit_prev_month:'Попередній місяць',habit_next_month:'Наступний місяць',habit_prev_year:'Попередній рік',habit_next_year:'Наступний рік',
-  habit_daily:'Щодня',habit_goal_weekly:'З ціллю на тиждень',habit_times_week:'Скільки разів на тиждень?',habit_edit_title:'Редагувати звичку',habit_new_title:'Нова звичка',habit_save:'Зберегти',settings_cover_btn:'🖼️ Обрати обкладинку',settings_cover_remove:'🗑️ Видалити обкладинку',settings_group_export:'📤 Експорт',settings_group_import:'📥 Імпорт записів',settings_group_danger:'Видалення даних',ai_history:'Історичні AI-підсумки',settings_export:'📤 Експорт всього щоденника',settings_export_period_lbl:'📆 Період',settings_export_period_btn:'📤 Експортувати цей період',settings_import:'📥 Імпорт записів',settings_export_voice:'🎙️ Експорт голосових',settings_import_voice:'📥 Імпорт голосових',settings_clear:'🗑️ Очистити всі дані',settings_gemini_sub:'AI працює через Google Gemini: текст надсилається лише після підтвердження. Потрібен інтернет.',settings_gemini_link:'Отримати ключ',settings_gemini_save:'Зберегти ключ',settings_footer:'Записи зберігаються локально · AI використовує зовнішній сервіс · Версія 81.4.1',habit_daily:'Щодня',habit_times:'× на тиждень',
+  habit_daily:'Щодня',habit_goal_weekly:'З ціллю на тиждень',habit_times_week:'Скільки разів на тиждень?',habit_edit_title:'Редагувати звичку',habit_new_title:'Нова звичка',habit_save:'Зберегти',settings_cover_btn:'🖼️ Обрати обкладинку',settings_cover_remove:'🗑️ Видалити обкладинку',settings_group_export:'📤 Експорт',settings_group_import:'📥 Імпорт записів',settings_group_danger:'Видалення даних',ai_history:'Історичні AI-підсумки',settings_export:'📤 Експорт всього щоденника',settings_export_period_lbl:'📆 Період',settings_export_period_btn:'📤 Експортувати цей період',settings_import:'📥 Імпорт записів',settings_export_voice:'🎙️ Експорт голосових',settings_import_voice:'📥 Імпорт голосових',settings_clear:'🗑️ Очистити всі дані',settings_gemini_sub:'AI працює через Google Gemini: текст надсилається лише після підтвердження. Потрібен інтернет.',settings_gemini_link:'Отримати ключ',settings_gemini_save:'Зберегти ключ',settings_footer:'Записи зберігаються локально · AI використовує зовнішній сервіс · Версія 82.0',habit_daily:'Щодня',habit_times:'× на тиждень',
   em_modal_title:'Додати свою емоцію',em_example_ph:'Наприклад: натхненний 🚀',
   em_type_lbl:'Група емоції',
   em_pos:'Позитивна',em_neu:'Нейтральна',em_neg:'Негативна',
@@ -2848,6 +2850,11 @@ import_cleanup:"Імпорт не збережено. Не вдалося при
   media_delete:'Видалити медіа',media_delete_title:'Видалити цей запис?',media_rating_label:'Оцінка медіа',
   media_page_prev:'Попередня сторінка',media_page_next:'Наступна сторінка',media_duplicate:'У цій категорії вже є така назва.',
   media_start:'Почати',media_paused_label:'На паузі',media_add_day:'+ Цього дня',
+  rec_invalid_title:'Перевір рекомендації у копії',
+  rec_recovery:'Деякі рекомендації потребували відновлення. Оригінали збережено окремо.',
+  rec_lost:'Рекомендацій, яких немає в копії — {count}.',
+  rec_changed:'Рекомендацій, які зміняться — {count}.',
+  rec_added:'Додано до рекомендацій',
   media_invalid_title:'Перевір «Медіа дня» у копії',
   media_invalid_text:'Імпорт скасовано. Дані на пристрої не змінено.',
   media_recovery:'Частину записів «Медіа дня» не вдалося прочитати. Оригінали збережено окремо.',
@@ -2966,7 +2973,7 @@ import_cleanup:"Import was not saved. New unlinked media could not be removed an
   btn_back:'\u2190 Back',btn_next:'Next \u2192',btn_close:'\u2715 Close',
   no_data:'n/a',lbl_today:'Today',lbl_yesterday:'Yesterday',
   today_note_ph:'How was your day...',today_rec_ph:'Name...',
-  settings_lang:'Language',settings_show_ai:'✨ AI features',voice_finish_before_hiding:'Send or cancel the unfinished recording first.',settings_footer_local:'Entries stored locally · Version 81.4.1',settings_theme:'🌙 Dark theme',settings_show_streak:'🔥 Show streak',settings_show_voice:'🎙️ Voice messages',
+  settings_lang:'Language',settings_show_ai:'✨ AI features',voice_finish_before_hiding:'Send or cancel the unfinished recording first.',settings_footer_local:'Entries stored locally · Version 82.0',settings_theme:'🌙 Dark theme',settings_show_streak:'🔥 Show streak',settings_show_voice:'🎙️ Voice messages',
       notes_empty:'No ideas yet',notesViewCal:'📅 Calendar',notesViewList:'📋 List',
   lbl_status_day:'📍 Day status',lbl_events:'📅 Day events',lbl_note:'📝 Day note',
   lbl_ideas:'💡 Ideas',lbl_emotions:'😘 Emotional state',lbl_habits:'✅ Habits & Hobbies',
@@ -2992,7 +2999,7 @@ import_cleanup:"Import was not saved. New unlinked media could not be removed an
   habit_archive:'Archive',habit_archived:'Archived',habit_archive_title:'Archive',habit_restore:'Restore',habit_erase:'Delete permanently',
   habit_erase_title:'Delete permanently?',habit_erase_text:'“{name}” and all its marks will be deleted. Days marked — {count}. This cannot be undone.',
   habit_name:'Habit name',habit_prev_month:'Previous month',habit_next_month:'Next month',habit_prev_year:'Previous year',habit_next_year:'Next year',
-  habit_daily:'Daily',habit_goal_weekly:'Weekly goal',habit_times_week:'How many times per week?',habit_edit_title:'Edit habit',habit_new_title:'New habit',habit_save:'Save',settings_cover_btn:'🖼️ Choose cover',settings_cover_remove:'🗑️ Remove cover',settings_group_export:'📤 Export',settings_group_import:'📥 Import',settings_group_danger:'Delete data',ai_history:'Historical AI summaries',settings_export:'📤 Export entire journal',settings_export_period_lbl:'📆 Period',settings_export_period_btn:'📤 Export this period',settings_import:'📥 Import entries',settings_export_voice:'🎙️ Export voice notes',settings_import_voice:'📥 Import voice notes',settings_clear:'🗑️ Clear all data',settings_gemini_sub:'AI uses Google Gemini: text is sent only after confirmation. Internet required.',settings_gemini_link:'Get API key',settings_gemini_save:'Save key',settings_footer:'Entries stored locally · AI uses an external service · Version 81.4.1',habit_daily:'Daily',habit_times:'× per week',
+  habit_daily:'Daily',habit_goal_weekly:'Weekly goal',habit_times_week:'How many times per week?',habit_edit_title:'Edit habit',habit_new_title:'New habit',habit_save:'Save',settings_cover_btn:'🖼️ Choose cover',settings_cover_remove:'🗑️ Remove cover',settings_group_export:'📤 Export',settings_group_import:'📥 Import',settings_group_danger:'Delete data',ai_history:'Historical AI summaries',settings_export:'📤 Export entire journal',settings_export_period_lbl:'📆 Period',settings_export_period_btn:'📤 Export this period',settings_import:'📥 Import entries',settings_export_voice:'🎙️ Export voice notes',settings_import_voice:'📥 Import voice notes',settings_clear:'🗑️ Clear all data',settings_gemini_sub:'AI uses Google Gemini: text is sent only after confirmation. Internet required.',settings_gemini_link:'Get API key',settings_gemini_save:'Save key',settings_footer:'Entries stored locally · AI uses an external service · Version 82.0',habit_daily:'Daily',habit_times:'× per week',
   em_modal_title:'Add custom emotion',em_example_ph:'E.g.: inspired 🚀',
   em_type_lbl:'Emotion group',
   em_pos:'Positive',em_neu:'Neutral',em_neg:'Negative',
@@ -3011,6 +3018,11 @@ import_cleanup:"Import was not saved. New unlinked media could not be removed an
   media_delete:'Delete media entry',media_delete_title:'Delete this entry?',media_rating_label:'Media rating',
   media_page_prev:'Previous page',media_page_next:'Next page',media_duplicate:'This title is already in this category.',
   media_start:'Start',media_paused_label:'On pause',media_add_day:'+ This day',
+  rec_invalid_title:'Check the recommendations in this backup',
+  rec_recovery:'Some recommendations needed repair. The original entries were kept separately.',
+  rec_lost:'Recommendations missing from this backup — {count}.',
+  rec_changed:'Recommendations that will change — {count}.',
+  rec_added:'Added to recommendations',
   media_invalid_title:'Check daily media in this backup',
   media_invalid_text:'Import cancelled. Your journal is unchanged.',
   media_recovery:'Some daily media entries could not be read. The originals have been kept separately.',
@@ -3904,6 +3916,69 @@ function validateDayMedia(d,date,stored,index,baseDays){
   });
   d.media=valid;
 }
+// 82.0 · Recommendations belong to their original day. Only load/import
+// normalizes a legacy row. Reading a view never creates entries or IDs.
+const REC_CATEGORIES=Object.freeze({watch:'🎥',play:'🎮',listen:'🎵',read:'📖',todo:'✅'});
+function validRecId(id){
+  return typeof id==='string'&&!!id&&id===id.trim()&&!/[\x00-\x1f\x7f]/.test(id);
+}
+function readRecommendation(raw,date){
+  if(!raw||typeof raw!=='object'||Array.isArray(raw)||typeof raw.name!=='string'||!raw.name.trim()||
+     typeof raw.cat!=='string'||!Object.hasOwn(REC_CATEGORIES,raw.cat))return null;
+  const {addedDate=date,doneDate=null,done=doneDate!==null}=raw;
+  if(addedDate!==date||typeof done!=='boolean'||(doneDate!==null&&(!done||!insightDateKey(doneDate))))return null;
+  // Keep historical UTC completion dates, even when earlier than addedDate.
+  return {id:raw.id,name:raw.name,cat:raw.cat,addedDate,done,doneDate};
+}
+function readDayRecommendations(d,date){
+  if(!Array.isArray(d?.recs)||!insightDateKey(date))return [];
+  const rows=d.recs.map(raw=>readRecommendation(raw,date));
+  const seen=new Set(),duplicates=new Set();
+  for(const row of rows)if(row){
+    if(seen.has(row.id))duplicates.add(row.id);
+    seen.add(row.id);
+  }
+  return rows.filter(row=>row&&validRecId(row.id)&&!duplicates.has(row.id));
+}
+function validateRecommendations(d,date,stored){
+  function isolate(value,position){
+    if(!stored)throw new AppError('rec_invalid',null,{date,position});
+    (d.recRecovery??=[]).push({position,value});
+  }
+  if(d.recRecovery!==undefined&&(!Array.isArray(d.recRecovery)||d.recRecovery.some(r=>
+    !r||!Object.hasOwn(r,'value')||!(r.position===null||Number.isSafeInteger(r.position)&&r.position>0)))){
+    const bad=d.recRecovery;
+    delete d.recRecovery;
+    isolate(bad,null);
+  }
+  if(d.recs===undefined)return;
+  if(!Array.isArray(d.recs)||!insightDateKey(date)){
+    isolate(d.recs,null);
+    delete d.recs;
+    return;
+  }
+  const valid=[],used=new Set(),reserved=new Set(d.recs.map(r=>r?.id).filter(validRecId));
+  d.recs.forEach((raw,i)=>{
+    const row=readRecommendation(raw,date);
+    if(!row){isolate(raw,i+1);return;}
+    let id=row.id;
+    if(Number.isSafeInteger(id)&&id>=0)id=String(id);
+    if(id!==undefined&&(!validRecId(id)||used.has(id)||(id!==raw.id&&reserved.has(id)))){
+      // A duplicate inside an incoming file is ambiguous. Locally, retain both
+      // independent entries and keep a downloadable copy of the repaired one.
+      isolate(raw,i+1);
+      id=undefined;
+    }
+    if(id===undefined){
+      const base='rec_'+date+'_'+(i+1);
+      id=base;
+      for(let n=1;reserved.has(id)||used.has(id);n++)id=base+'_'+n;
+    }
+    used.add(id);
+    valid.push({...raw,...row,id});
+  });
+  d.recs=valid;
+}
 function validateJournal(input,{stored=false,mediaBase=null}={}){
   const obj=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
   const fail=()=>{throw new Error('Invalid journal structure');};
@@ -3950,11 +4025,16 @@ function validateJournal(input,{stored=false,mediaBase=null}={}){
   if(s.aiRollupDependencies!==undefined){
     if(!obj(s.aiRollupDependencies)||Object.values(s.aiRollupDependencies).some(v=>!Array.isArray(v)||v.some(p=>typeof p!=='string'||!/^\d{4}(?:-\d{2})?$/.test(p))))fail();
   }
+  if(s.uiRecCats!==undefined){
+    s.uiRecCats=Object.fromEntries(Object.entries(obj(s.uiRecCats)?s.uiRecCats:{}).filter(
+      ([date,cat])=>insightDateKey(date)&&typeof cat==='string'&&Object.hasOwn(REC_CATEGORIES,cat)));
+  }
   const mediaIndex=mediaIdentityIndex(mediaBase);
   for(const [date,d] of Object.entries(s.days)){
     if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!obj(d))fail();
     for(const k of ['emotions','dayRatings','ideas','events','photos','gratitude','summaryEntries','photoIds'])if(d[k]!==undefined&&!Array.isArray(d[k]))fail();
     validateDayMedia(d,date,stored,mediaIndex,mediaBase);
+    validateRecommendations(d,date,stored);
     normalizeDayEvents(d,date);
     if(d.draftText===undefined)d.draftText='';
     for(const k of ['summary','status','statusNote','statusNoteStatus','draftText'])if(d[k]!==undefined&&typeof d[k]!=='string')fail();
@@ -4102,13 +4182,13 @@ let _voiceMediaRecorder=null, _voiceStream=null, _voiceChunks=[];
 let _voiceRecStart=0, _voiceRecTimer=null;
 let _voicePreviewBlob=null, _voicePreviewDuration=0, _voicePreviewUrl=null;
 let _voiceStarting=false,_voiceSending=false,_voiceSession=null,_voicePreviewAudio=null;
-let emotionMigrationPending=false,habitArchiveRepaired=false,mediaMigrationPending=false;
+let emotionMigrationPending=false,habitArchiveRepaired=false,mediaMigrationPending=false,recMigrationPending=false;
 let S=load();
 document.documentElement.dataset.aiFeatures=S.settings.showAi===true?'on':'off';
 document.documentElement.dataset.voiceFeatures=S.settings.showVoice===true?'on':'off';
 _lastPersisted=_storageOriginal;
 if(!readPrefs().t)writePrefs({lang:S.settings.lang||'uk',dark:!!S.settings.dark});
-let dirty=emotionMigrationPending||habitArchiveRepaired||mediaMigrationPending;
+let dirty=emotionMigrationPending||habitArchiveRepaired||mediaMigrationPending||recMigrationPending;
 let TODAY=todayKey();
 let activeDay=TODAY;
 
@@ -4133,6 +4213,9 @@ function load(){
     if(_storageOriginal!==null){
       const original=JSON.parse(_storageOriginal);
       emotionMigrationPending=JSON.stringify(original.customEmotions||[])!==JSON.stringify(s.customEmotions);
+      recMigrationPending=Object.entries(original.days).some(([date,d])=>
+        JSON.stringify(d.recs)!==JSON.stringify(s.days[date].recs)||
+        JSON.stringify(d.recRecovery)!==JSON.stringify(s.days[date].recRecovery));
       mediaMigrationPending=Object.values(original.days).some(d=>
         Array.isArray(d.media)&&d.media.some(row=>(!row?.id||!row?.sessionId)&&readMediaItem(row)));
     }
@@ -4356,7 +4439,7 @@ function persist(){
   if(_storageBlocked)return false;
   if(!_writeReady||_writeBlocked){dirty=true;return false;}
   const aiBefore={snapshot:aiSourceSnapshot,purge:aiPrivacyPurge,revision:S.aiSourceRevision,rules:S.aiRulesVersion,
-    rollups:JSON.parse(JSON.stringify(S.rollups||{})),deps:JSON.parse(JSON.stringify(S.aiRollupDependencies||{})),
+    rollups:JSON.parse(JSON.stringify(S.rollups||{})),deps:S.aiRollupDependencies&&structuredClone(S.aiRollupDependencies),
     history:S.aiLegacyHistory?JSON.parse(JSON.stringify(S.aiLegacyHistory)):null,
     digests:Object.fromEntries(Object.entries(S.days||{}).filter(([,d])=>d.digest).map(([k,d])=>[k,d.digest]))};
   try{
@@ -4365,7 +4448,8 @@ function persist(){
     const serialized=JSON.stringify(S);localStorage.setItem(SK,serialized);_lastPersisted=serialized;
   }
   catch(e){
-    S.rollups=aiBefore.rollups;S.aiRollupDependencies=aiBefore.deps;
+    S.rollups=aiBefore.rollups;
+    if(aiBefore.deps)S.aiRollupDependencies=aiBefore.deps;else delete S.aiRollupDependencies;
     S.aiSourceRevision=aiBefore.revision;S.aiRulesVersion=aiBefore.rules;
     if(aiBefore.history)S.aiLegacyHistory=aiBefore.history;else delete S.aiLegacyHistory;
     for(const [key,d] of Object.entries(S.days||{})){delete d.digest;if(aiBefore.digests[key])d.digest=aiBefore.digests[key];}
@@ -8122,7 +8206,7 @@ function _voiceMime(){
 // ═══ UNIFIED DIALOGS & ERRORS ═══
 // One window (same look as the info slider, no picture) for errors, warnings, summaries and confirmations.
 // All text goes in via textContent, never as HTML.
-const APP_VERSION='81.4.1';
+const APP_VERSION='82.0';
 const _errLog=[];
 function _redact(s){
   return String(s==null?'':s).replace(/([?&]key=)[^&\s"']+/gi,'$1***').replace(/AIza[0-9A-Za-z_\-]{20,}/g,'AIza***');
@@ -8328,9 +8412,9 @@ function reportError(err,opts){
   logError(ctx,err);
   const tt=kind==='import_media'?{title:t('import_media_title'),text:t('import_media_detail')}:_errTexts(kind,ctx,en);
   const e=(err&&typeof err==='object')?err:{message:String(err||'')};
-  if(kind==='daily_media_invalid'&&e.info){
+  if((kind==='daily_media_invalid'||kind==='rec_invalid')&&e.info){
     const {date,position}=e.info;
-    tt.title=t('media_invalid_title');
+    tt.title=t(kind==='rec_invalid'?'rec_invalid_title':'media_invalid_title');
     tt.text=date+(position?' · '+(en?'Entry ':'Запис №')+position:'')+'\n\n'+t('media_invalid_text');
   }
   const details=ctx+' / '+kind+'\n'+(e.name?e.name+': ':'')+(e.message||'')+(e.info?'\n'+JSON.stringify(e.info):'');
@@ -8458,6 +8542,8 @@ function importReplacementWarning(impact){
   const fields=[
     ['import_replace_days',impact.days],
     ['media_lost',impact.lostMedia],
+    ['rec_lost',impact.lostRecs],
+    ['rec_changed',impact.changedRecs],
     ['import_replace_posts_missing',impact.missing],
     ['import_replace_posts_changed',impact.changed],
     ['import_replace_drafts',impact.drafts],
@@ -9931,22 +10017,65 @@ async function renderDash(){
 
 // ═══ RECOMMENDATIONS DASH ═══
 
+function sameRecommendation(a,b){
+  return a.id===b.id&&a.cat===b.cat&&a.name===b.name&&a.done===b.done&&
+    a.addedDate===b.addedDate&&a.doneDate===b.doneDate;
+}
+
+// Resolve the current row again on every attempt, including after another
+// module restored S from a snapshot. Never write through an old reference.
+function commitRecommendation(date,action,expected=null,value='',category=null){
+  if(_storageBlocked||!_writeReady||_writeBlocked||_importBusy||!insightDateKey(date))return false;
+  const d=S.days[date],previous=d?.recs;
+  if(previous!==undefined&&!Array.isArray(previous))return false;
+  const rows=(previous||[]).slice();
+  if(action==='add'){
+    const name=value.trim();
+    if(!name||typeof category!=='string'||!Object.hasOwn(REC_CATEGORIES,category))return false;
+    rows.push({id:'rec_'+crypto.randomUUID(),cat:category,name,done:false,doneDate:null,addedDate:date});
+  }else{
+    if(!expected||expected.addedDate!==date||!validRecId(expected.id))return false;
+    const i=rows.findIndex(r=>r?.id===expected.id);
+    if(i<0||rows.findIndex((r,j)=>j!==i&&r?.id===expected.id)!==-1)return false;
+    const current=readRecommendation(rows[i],date);
+    if(!current||!sameRecommendation(current,expected))return false;
+    if(action==='delete')rows.splice(i,1);
+    else if(action==='rename'&&!current.done&&value.trim())rows[i]={...rows[i],name:value.trim()};
+    else if(action==='complete'&&!current.done)rows[i]={...rows[i],done:true,doneDate:todayKey()};
+    else if(action==='restore'&&current.done)rows[i]={...rows[i],done:false,doneDate:null};
+    else return false;
+  }
+  if(!flushAutosave())return false;
+  const entry=d||(S.days[date]={});
+  entry.recs=rows;
+  if(!markNow()){
+    if(!d)delete S.days[date];
+    else if(previous===undefined)delete d.recs;
+    else d.recs=previous;
+    dirty=false;
+    hideFab();
+    return false;
+  }
+  if(date===activeDay&&(category||expected.cat)===currentRecCategory()){
+    // Completing a different row on the dashboard must not close an inline editor.
+    if(action==='complete'||action==='delete'){
+      document.querySelectorAll('#rec-today-list .rec-today-item').forEach(row=>{
+        if(row.dataset.recId===expected.id)row.remove();
+      });
+    }else renderRecList();
+  }
+  document.getElementById('rec-dash-card')?.refreshRecommendations();
+  return true;
+}
+
 function renderRecDash(cont){
-  const REC_CATS = [
-    {id:'watch', icon:'🎥', label:getLang()==='en'?'Watch':'Подивитись'},
-    {id:'play',  icon:'🎮', label:getLang()==='en'?'Play':'Пограти'},
-    {id:'listen',icon:'🎵', label:getLang()==='en'?'Listen':'Послухати'},
-    {id:'read',  icon:'📖', label:getLang()==='en'?'Read':'Почитати'},
-    {id:'todo',  icon:'✅', label:getLang()==='en'?'To-do':'Зробити'},
-  ];
+  const REC_CATS=Object.entries(REC_CATEGORIES).map(([id,icon])=>({id,icon,label:t('rec_cat_'+id)}));
 
   // Collect all rec items from all days
   function getAllRecs(){
     const items = [];
     Object.keys(S.days).forEach(dateKey => {
-      (S.days[dateKey].recs || []).forEach(r => {
-        items.push({...r, _date: dateKey});
-      });
+      for(const row of readDayRecommendations(S.days[dateKey],dateKey))items.push(row);
     });
     return items;
   }
@@ -9955,13 +10084,9 @@ function renderRecDash(cont){
   recCard.className = 'card';
   recCard.id = 'rec-dash-card';
 
-  const allRecs = getAllRecs();
-  const activeRecs = allRecs.filter(r => !r.done);
-  const totalActive = activeRecs.length;
-
   recCard.innerHTML = `
     <div class="ch mood-ch" id="recdash-ch">
-      <span class="clabel">📋 ${getLang()==='en'?'Recommendations':'Рекомендації'}${totalActive ? ' <span style="font-size:var(--xs);background:var(--off);border:1px solid var(--bdr);border-radius:var(--rf);padding:1px 7px;font-weight:600;color:var(--tx)">'+totalActive+'</span>' : ''}</span>
+      <span class="clabel"><span data-rec-title></span><span data-rec-count style="font-size:var(--xs);background:var(--off);border:1px solid var(--bdr);border-radius:var(--rf);padding:1px 7px;font-weight:600;color:var(--tx)"></span></span>
       <div class="mood-coll-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg></div>
     </div>
     <div class="cb mood-body" id="recdash-body-wrap">
@@ -9977,8 +10102,13 @@ function renderRecDash(cont){
     const allItems = getAllRecs();
     const active = allItems.filter(r => !r.done);
     const archived = allItems.filter(r => r.done);
-    const body = document.getElementById('recdash-body');
-    if(!body) return;
+    const body=recCard.querySelector('#recdash-body');
+    recCard.querySelector('[data-rec-title]').textContent=t('lbl_recs')+(active.length?' ':'');
+    const badge=recCard.querySelector('[data-rec-count]');
+    badge.textContent=active.length||'';
+    badge.hidden=!active.length;
+    if(recCard.classList.contains('mood-collapsed'))return;
+    const targets=[];
 
     let h = '<div style="display:flex;flex-direction:column;gap:var(--s2)">';
 
@@ -10008,11 +10138,11 @@ function renderRecDash(cont){
       if(isOpen){
         h += `<div class="rec-dash-cat-list open">`;
         pageItems.forEach((r, i) => {
-          const globalIdx = allItems.findIndex(x => x._date === r._date && x.id === r.id);
+          const globalIdx=targets.push(r)-1;
           h += `<div class="rec-item">
             <div class="rec-check" data-idx="${esc(globalIdx)}" title="${getLang()==='en'?'Done':'Виконано'}">○</div>
             <span style="font-size:var(--sm);color:var(--tx);flex:1">${esc(r.name)}</span>
-            <span style="font-size:var(--xs);color:var(--txf)">${(d=>d[1]+'.'+d[0])(r._date.slice(5).split('-'))}</span>
+            <span style="font-size:var(--xs);color:var(--txf)">${(d=>d[1]+'.'+d[0])(r.addedDate.slice(5).split('-'))}</span>
           </div>`;
         });
 
@@ -10044,7 +10174,7 @@ function renderRecDash(cont){
         </div>
         <div class="rec-dash-cat-list" id="rec-archive-list">`;
       archived.slice().reverse().forEach(r => {
-        const globalIdx = allItems.findIndex(x => x._date === r._date && x.id === r.id);
+        const globalIdx=targets.push(r)-1;
         const catInfo = REC_CATS.find(c => c.id === r.cat) || {icon:'📋'};
         const doneDate = r.doneDate ? (d=>d[1]+'.'+d[0])(r.doneDate.slice(5).split('-')) : '';
         h += `<div class="rec-item">
@@ -10087,31 +10217,11 @@ function renderRecDash(cont){
       });
     }
 
-    // Bind check buttons (mark done)
-    body.querySelectorAll('.rec-check').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const idx = parseInt(btn.dataset.idx);
-        const item = allItems[idx];
-        if(!item) return;
-        const dayRecs = S.days[item._date].recs || [];
-        const recIdx = dayRecs.findIndex(r => r.id === item.id);
-        if(recIdx === -1) return;
-        dayRecs[recIdx].done = true;
-        dayRecs[recIdx].doneDate = new Date().toISOString().slice(0,10);
-        save();
-        renderRecBody();
-      });
-    });
-
-    // Bind delete buttons (remove from archive)
-    body.querySelectorAll('.rec-delete-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const idx = parseInt(btn.dataset.idx);
-        const item = allItems[idx];
-        if(!item) return;
-        S.days[item._date].recs = (S.days[item._date].recs || []).filter(r => r.id !== item.id);
-        save();
-        renderRecBody();
+    body.querySelectorAll('.rec-check,.rec-delete-btn').forEach(btn=>{
+      const target=targets[Number(btn.dataset.idx)];
+      btn.addEventListener('click',()=>{
+        if(!btn.isConnected||!target)return;
+        commitRecommendation(target.addedDate,target.done?'delete':'complete',target);
       });
     });
 
@@ -10139,11 +10249,9 @@ function renderRecDash(cont){
     recBody.style.display = collapsed ? 'none' : '';
     recCard.classList.toggle('mood-collapsed', collapsed);
   }
-  if(S.dashCollapsed.recs){
-    applyRecCollapse(true);
-  } else {
-    renderRecBody();
-  }
+  recCard.refreshRecommendations=renderRecBody;
+  applyRecCollapse(S.dashCollapsed.recs);
+  renderRecBody();
   document.getElementById('recdash-ch').addEventListener('click', () => {
     if(!S.dashCollapsed) S.dashCollapsed = {};
     const c = !recCard.classList.contains('mood-collapsed');
@@ -10155,31 +10263,10 @@ function renderRecDash(cont){
 }
 
 // ═══ RECOMMENDATIONS TODAY ═══
-(function initRecToday(){
-  const REC_CATS = [
-    {id:'watch',  icon:'🎥', label:getLang()==='en'?'Watch':'Подивитись'},
-    {id:'play',   icon:'🎮', label:getLang()==='en'?'Play':'Пограти'},
-    {id:'listen', icon:'🎵', label:getLang()==='en'?'Listen':'Послухати'},
-    {id:'read',   icon:'📖', label:getLang()==='en'?'Read':'Почитати'},
-    {id:'todo',   icon:'✅', label:getLang()==='en'?'To-do':'Зробити'},
-  ];
-
-  const CAT_ICONS = {watch:'🎥',play:'🎮',listen:'🎵',read:'📖',todo:'🗒️'};
-  if(!S.uiRecCats) S.uiRecCats = {};
-
-  function getCurrentCat(){
-    return S.uiRecCats[activeDay] || 'watch';
-  }
-  function setCurrentCat(cat){
-    S.uiRecCats[activeDay] = cat;
-  }
-
-  function ensureDayRecs(){
-    const d = day(activeDay);
-    if(!Array.isArray(d.recs)) d.recs = [];
-    return d;
-  }
-
+function currentRecCategory(){
+  return S.uiRecCats?.[activeDay]||'watch';
+}
+function renderRecList(){
   function mountList(){
     const body = document.getElementById('rec-body');
     if(!body) return null;
@@ -10192,62 +10279,48 @@ function renderRecDash(cont){
     return listEl;
   }
 
-  function renderRecList(){
-    const d = ensureDayRecs();
-    const listEl = mountList();
-    if(!listEl) return;
-    const cat = getCurrentCat();
-    document.querySelectorAll('.rec-cat-btn').forEach(b => b.classList.toggle('active', b.dataset.rcat === cat));
-    const recs = d.recs.filter(r => !r.done && r.cat === cat);
-    if(!recs.length){
-      listEl.innerHTML = '';
-      return;
-    }
-    listEl.innerHTML = recs.map(r => `
-      <div class="rec-today-item" style="display:flex;align-items:center;gap:var(--s2);padding:var(--s2) var(--s2);background:var(--off);border-radius:var(--r2)">
-        <span>${CAT_ICONS[r.cat]||'📋'}</span>
-        <span style="font-size:var(--sm);color:var(--tx);flex:1">${esc(r.name)}</span>
-        <button type="button" class="entry-edit-btn" data-rec-edit="${esc(r.id)}" aria-label="${esc(t('edit_rec'))}">✏️</button>
-        <button data-rid="${esc(r.id)}" onclick="delRecToday(this.dataset.rid)" style="font-size:var(--xs);color:var(--txm);background:none;border:none;cursor:pointer;padding:2px 4px">✕</button>
-      </div>`).join('');
-    listEl.querySelectorAll('[data-rec-edit]').forEach(btn=>btn.addEventListener('click',()=>{
-      const item=d.recs.find(r=>r.id===btn.dataset.recEdit);if(!item)return;
-      beginInlineTextEdit(btn.closest('.rec-today-item'),item.name,value=>{item.name=value;},renderRecList,false);
-    }));
+  const date=activeDay;
+  const listEl = mountList();
+  if(!listEl) return;
+  const cat=currentRecCategory();
+  document.querySelectorAll('.rec-cat-btn').forEach(b => b.classList.toggle('active', b.dataset.rcat === cat));
+  const recs=readDayRecommendations(S.days[date],date).filter(r=>!r.done&&r.cat===cat);
+  if(!recs.length){
+    listEl.innerHTML = '';
+    return;
   }
+  listEl.innerHTML = recs.map(r => `
+    <div class="rec-today-item" style="display:flex;align-items:center;gap:var(--s2);padding:var(--s2) var(--s2);background:var(--off);border-radius:var(--r2)">
+      <span>${r.cat==='todo'?'🗒️':REC_CATEGORIES[r.cat]}</span>
+      <span style="font-size:var(--sm);color:var(--tx);flex:1">${esc(r.name)}</span>
+      <button type="button" class="entry-edit-btn" data-rec-edit="${esc(r.id)}" aria-label="${esc(t('edit_rec'))}">✏️</button>
+      <button data-rid="${esc(r.id)}" style="font-size:var(--xs);color:var(--txm);background:none;border:none;cursor:pointer;padding:2px 4px">✕</button>
+    </div>`).join('');
+  listEl.querySelectorAll('.rec-today-item').forEach((row,i)=>{
+    const target=recs[i];
+    row.dataset.recId=target.id;
+    const valid=()=>row.isConnected&&date===activeDay&&cat===currentRecCategory();
+    row.querySelector('[data-rid]').onclick=()=>{
+      if(valid())commitRecommendation(date,'delete',target);
+    };
+    row.querySelector('[data-rec-edit]').onclick=()=>{
+      if(!valid())return;
+      beginInlineTextEdit(row,target.name,null,renderRecList,false,
+        value=>valid()&&commitRecommendation(date,'rename',target,value));
+    };
+  });
+}
 
-  window.delRecToday = function(id){
-    const d = ensureDayRecs();
-    d.recs = d.recs.filter(r => r.id !== id);
-    save();
-    renderRecList();
-  };
-
+(function initRecToday(){
   function addRec(){
-    const input = document.getElementById('rec-input');
-    const name = input ? input.value.trim() : '';
-    if(!name) return;
-    const d = ensureDayRecs();
-    const cat = getCurrentCat();
-    d.recs.push({
-      id: Date.now().toString(),
-      cat,
-      name,
-      done: false,
-      doneDate: null,
-      addedDate: activeDay
-    });
-    save();
-    if(input){ input.value = ''; input.focus(); }
-    renderRecList();
-    showToast('Додано до рекомендацій');
+    const input=document.getElementById('rec-input');
+    if(!commitRecommendation(activeDay,'add',null,input.value,currentRecCategory()))return;
+    input.value='';input.focus();
+    showToast(t('rec_added'));
   }
-
-  document.querySelectorAll('.rec-cat-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.rec-cat-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      setCurrentCat(btn.dataset.rcat);
+  document.querySelectorAll('.rec-cat-btn').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      (S.uiRecCats??={})[activeDay]=btn.dataset.rcat;
       renderRecList();
     });
   });
@@ -10256,24 +10329,9 @@ function renderRecDash(cont){
   if(addBtn) addBtn.addEventListener('click', addRec);
 
   const recInput = document.getElementById('rec-input');
-  if(recInput) recInput.addEventListener('keydown', e => { if(e.key === 'Enter') addRec(); });
-
-  const _origRenderToday = window.renderToday;
-  window.renderToday = function(){
-    _origRenderToday();
-    renderRecList();
-  };
-
-  const navBtns = ['day-prev-btn','day-next-btn','back-to-today-btn'];
-  navBtns.forEach(id => {
-    const el = document.getElementById(id);
-    if(el){
-      el.addEventListener('click', () => setTimeout(renderRecList, 0));
-    }
+  if(recInput)recInput.addEventListener('keydown',e=>{
+    if(e.key==='Enter'&&!e.isComposing){e.preventDefault();addRec();}
   });
-
-  document.addEventListener('dayChanged', renderRecList);
-  renderRecList();
 })();
 
 // ═══ REC COLLAPSE TOGGLE ═══
@@ -12683,6 +12741,12 @@ function summarizeImportReplacement(localDays,incomingDays,ideaPlan=null){
     if(!local||!Object.entries(local).some(([key,value])=>!key.startsWith('_')&&hasSavedContent(value)))continue;
     impact.days++;
     const incomingIds=new Set(readDayMedia(incoming).map(m=>m.id));
+    const incomingRecs=new Map(readDayRecommendations(incoming,date).map(r=>[r.id,r]));
+    for(const row of readDayRecommendations(local,date)){
+      const next=incomingRecs.get(row.id);
+      if(!next)impact.lostRecs=(impact.lostRecs||0)+1;
+      else if(!sameRecommendation(row,next))impact.changedRecs=(impact.changedRecs||0)+1;
+    }
     impact.lostMedia+=readDayMedia(local).filter(m=>!incomingIds.has(m.id)).length;
     if(JSON.stringify(local.emotions||[])!==JSON.stringify(incoming.emotions||[]))impact.comments++;
     for(const next of incoming.summaryEntries||[]){
@@ -12725,7 +12789,7 @@ async function safeImportJournal(input,zip=null,voiceOnly=false,confirmReplaceme
     const unchanged=()=>_writeReady&&!_writeBlocked&&!_storageBlocked&&JSON.stringify(S)===before&&
       localStorage.getItem(SK)===diskBefore&&draftTexts()===draftsBefore;
     let imp;
-    try{imp=validateJournal(input,{mediaBase:S.days});}catch(e){if(e.code==='habit_invalid'||e.code==='daily_media_invalid')throw e;throw new AppError('bad_file');}
+    try{imp=validateJournal(input,{mediaBase:S.days});}catch(e){if(e.code==='habit_invalid'||e.code==='daily_media_invalid'||e.code==='rec_invalid')throw e;throw new AppError('bad_file');}
     const ideaPlan=voiceOnly?null:planIdeaImport(S,imp);
     const habitPlan=voiceOnly?null:await resolveHabitImport(S,imp,unchanged);
     if(!unchanged())throw new Error(t('import_changed'));
@@ -14816,6 +14880,9 @@ window.addEventListener('load',initDayMemories,{once:true});
 
 function renderToday(){
   customStatusTap=null;
+  renderRecList();
+  const recDates=Object.keys(S.days).filter(date=>S.days[date].recRecovery?.length);
+  renderEntryRecovery(recDates.sort().reverse(),'rec-recovery','recRecovery','recommendations-recovery.json','rec_recovery');
   const _aiR=document.getElementById('ai-day-result');if(_aiR)_aiR.style.display='none';
   initHeader();
   applyVoiceVisibility();
@@ -14843,20 +14910,20 @@ renderToday();
 renderStats();
 if(typeof renderDigestBadge==='function') renderDigestBadge();
 
-function renderMediaRecovery(dates){
-  const box=document.getElementById('media-recovery');
+function renderEntryRecovery(dates,boxId,key,filename,message){
+  const box=document.getElementById(boxId);
   box.replaceChildren();
   box.hidden=!dates.length;
   if(!dates.length)return;
   const save=document.createElement('button');
   save.type='button';save.className='sbtn';save.textContent=t('media_recovery_save');
   save.onclick=()=>{
-    const rows=dates.map(date=>({date,entries:S.days[date]?.mediaRecovery||[]}));
+    const rows=dates.map(date=>({date,entries:S.days[date]?.[key]||[]}));
     const url=URL.createObjectURL(new Blob([JSON.stringify(rows,null,2)],{type:'application/json'}));
-    const a=document.createElement('a');a.href=url;a.download='daily-media-recovery.json';
+    const a=document.createElement('a');a.href=url;a.download=filename;
     document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
   };
-  box.append(t('media_recovery')+' '+dates.slice(0,3).join(', ')+(dates.length>3?'…':''),save);
+  box.append(t(message)+' '+dates.slice(0,3).join(', ')+(dates.length>3?'…':''),save);
 }
 function mediaTitleKey(name){
   return name.trim().normalize('NFC').replace(/\s+/g,' ').toLowerCase();
@@ -14892,7 +14959,7 @@ function renderCarryMedia(){
   const expanded=wrap.dataset.context===key&&wrap.querySelector('[data-media-more]')?.getAttribute('aria-expanded')==='true';
   wrap.dataset.context=key;
   const recoveryDates=Object.keys(S.days).filter(k=>S.days[k].mediaRecovery?.length);
-  renderMediaRecovery(recoveryDates.sort().reverse());
+  renderEntryRecovery(recoveryDates.sort().reverse(),'media-recovery','mediaRecovery','daily-media-recovery.json','media_recovery');
   const targetDate=activeDay;
   const {active:ua,paused:up}=mediaSuggestions(S.days,targetDate,mediaCat);
   let html='';

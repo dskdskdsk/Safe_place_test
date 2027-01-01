@@ -64,6 +64,7 @@ try:
           day().draftText='KEEP_DRAFT';
           await _voicePut('upgrade_voice',new Blob(['AUDIO_BYTES'],{type:'audio/webm'}));
           addVoiceSummaryEntry('upgrade_voice',3);
+          day().recs=[{id:'old-rec',cat:'read',name:'KEEP_REC',addedDate:TODAY,done:false,doneDate:null}];
           day().media=[{title:'KEEP_MEDIA',cat:'read',status:'progress',note:'KEEP_NOTE'}];
           day().events=['UPGRADE_EVENT_LEGACY',{text:'UPGRADE_EVENT_TIME',time:'09:15',metadata:'keep'}];
           const idea=addRootIdea('UPGRADE_IDEA',TODAY);
@@ -101,6 +102,8 @@ try:
             text.includeInDigest===false && getEntryEmotionNote(d,text.id,'good')==='KEEP_COMMENT' &&
             d.draftText==='KEEP_DRAFT' && voice.duration===3 &&
             await (await _voiceGet(voice.audioId)).text()==='AUDIO_BYTES' &&
+            d.recs.length===1 && d.recs[0].id==='old-rec' && d.recs[0].name==='KEEP_REC' &&
+            d.recs[0].addedDate===TODAY && d.recs[0].done===false &&
             d.media[0].title==='KEEP_MEDIA' && d.media[0].note==='KEEP_NOTE' &&
             !!d.media[0].id && !!d.media[0].sessionId && readDayMedia(d)[0].status==='active' &&
             d.events.length===2 && d.events[0].text==='UPGRADE_EVENT_LEGACY' &&
@@ -144,6 +147,8 @@ try:
           return text.text.includes('UPGRADE_MARKER') && text.includeInDigest===false &&
             getEntryEmotionNote(d,text.id,'good')==='KEEP_COMMENT' && d.draftText==='KEEP_DRAFT' &&
             await (await _voiceGet(voice.audioId)).text()==='AUDIO_BYTES' &&
+            d.recs.length===1 && d.recs[0].id==='old-rec' && d.recs[0].name==='KEEP_REC' &&
+            d.recs[0].addedDate===TODAY && d.recs[0].done===false &&
             d.media[0].title==='KEEP_MEDIA' && d.media[0].note==='KEEP_NOTE' &&
             !!d.media[0].id && !!d.media[0].sessionId && readDayMedia(d)[0].status==='active' &&
             d.events.length===2 && d.events[0].text==='UPGRADE_EVENT_LEGACY' &&

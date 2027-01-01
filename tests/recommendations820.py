@@ -1,4 +1,4 @@
-"""82.0–82.1 · Data safety, drafts and Today. Run with --webkit or Chromium."""
+"""82.0–82.2 · Data safety, Today and the dashboard. Run with --webkit or Chromium."""
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -79,7 +79,8 @@ def identity(p):
       check(list().map(r=>+r.done).join()==='0,1,0'&&!day(old).recs[0].done,'date and identity');
       check(q('[data-rec-count]').textContent==='3','count');
       check(!commitRecommendation(TODAY,'delete',expected),'stale action');
-      click('#rec-archive-hdr');click('.rec-delete-btn');
+      click('#rec-archive-hdr');click('.rec-delete-btn');click('#err-dlg .ob-next');
+      await Promise.resolve();await Promise.resolve();
       check(list().length===2&&disk().days[old].recs.length===1,'delete exactly one');
       const edited=list()[1];day().recs.push({...day().recs[1],name:'Other'});
       check(!commitRecommendation(TODAY,'delete',edited)&&day().recs.length===3,'ambiguous');
@@ -335,8 +336,153 @@ def today_long_name(p):
     assert p.inner_text('.rec-today-name')==name+' ✨'
 
 
+def dash_pagination(p):
+    js(p,"""
+      await renderDash();click('#recdash-ch');
+      const body=q('#recdash-body'),bucket=key=>q('.rec-dash-cat-hdr[data-rcat="'+key+'"]'),
+        rows=key=>all('#rec-dash-'+key+'-list .rec-item'),
+        pager=(key,delta)=>q('.rec-page-btn[data-cat="'+key+'"][data-dir="'+delta+'"]'),
+        range=key=>q('#rec-dash-'+key+'-list .event-page-label')?.textContent,
+        name=row=>row.querySelector('.rec-item-title').textContent;
+      check(body.textContent.includes(t('rec_empty'))&&!bucket('archive'),'0');
+      for(const size of [1,5,6,10,11,20,365]){
+        const rowsForToday=Array.from({length:size},(_,i)=>rec('rec'+i,'Film '+(i+1)));
+        const archive=Array.from({length:size},(_,i)=>({...rec('archive'+i,'Archive '+(i+1)),done:true,doneDate:TODAY}));
+        day().recs=[...rowsForToday,...archive];markNow();
+        recDashView.category=null;recDashView.archive=false;recDashView.pages.clear();
+        q('#rec-dash-card').refreshRecommendations();
+        check(!rows('archive').length&&!rows('watch').length,'lazy '+size);
+        bucket('watch').click();bucket('archive').click();
+        check(rows('watch').length===Math.min(size,5)&&rows('archive').length===Math.min(size,5),'first page');
+        check(name(rows('watch')[0])==='Film '+size&&name(rows('archive')[0])==='Archive '+size,'newest first');
+        check(q('#recdash-body-wrap').clientHeight>=body.clientHeight,'no height cap');
+        if(size<=5){check(!pager('archive',1)&&!pager('watch',1),'no pager');continue;}
+        check(range('watch')==='1–5 з '+size&&pager('watch',-1).disabled,'first range');
+        pager('watch',1).click();
+        check(range('archive')==='1–5 з '+size,'archive page independent');
+        const end=Math.min(10,size),expected=end===6?'6':'6–'+end;
+        check(range('watch')===expected+' з '+size,'correct start');
+        while(!pager('archive',1).disabled)pager('archive',1).click();
+        check(name(rows('archive').at(-1))==='Archive 1','last archive row');
+        check(rows('archive').length<=5,'only visible archive rows');
+        pager('archive',-1).click();
+        check(name(rows('archive').at(-1))!=='Archive 1','Back works immediately');
+      }
+    """)
+
+
+def dash_actions(p):
+    js(p,"""
+      const older='2023-12-01',yesterday='2024-04-01';
+      day().recs=[rec('early','Earlier today'),rec('later','Later today')];
+      S.days[older]={recs:[{...rec('early','Old active'),addedDate:older},
+        {...rec('saved','Old done'),addedDate:older,done:true,doneDate:'2024-04-02'}]};
+      S.days[yesterday]={recs:[{...rec('finished','Yesterday done'),addedDate:yesterday,done:true,doneDate:yesterday},
+        {...rec('unknown','Unknown completion'),addedDate:yesterday,done:true}]};
+      markNow();renderToday();
+    """)
+    p.tap('[data-page=dash]')
+    p.tap('#recdash-ch')
+    p.tap('.rec-dash-cat-hdr[data-rcat=watch]')
+    assert p.locator('#rec-dash-watch-list .rec-item-title').all_text_contents()==['Later today','Earlier today','Old active']
+    assert p.locator('#rec-dash-watch-list time').last.inner_text()=='01.12.2023'
+    p.tap('#rec-archive-hdr')
+    archive=p.locator('#rec-dash-archive-list')
+    assert archive.locator('.rec-item-title').all_text_contents()==['Old done','Yesterday done','Unknown completion']
+    p.locator('#rec-dash-watch-list .rec-item-title').first.tap()
+    edit=p.locator('#rec-dash-watch-list .entry-inline-edit input')
+    edit.fill('Edited dashboard title')
+    js(p,"""
+      const reset=fail();click('#rec-dash-watch-list .entry-inline-action.save');reset();
+      check(q('#rec-dash-watch-list input').value==='Edited dashboard title'&&q('#err-dlg'),'rename retry');
+    """)
+    p.tap('#err-dlg .ob-next')
+    edit.press('Enter')
+    assert archive.locator('.rec-item').count()==3
+    assert p.locator('#rec-dash-watch-list .rec-item-title').first.inner_text()=='Edited dashboard title'
+    archive.locator('.rec-restore-btn').first.tap()
+    assert archive.is_visible()
+    assert archive.locator('.rec-item').count()==2
+    js(p,"""
+      const returned=disk().days['2023-12-01'].recs.find(r=>r.id==='saved');
+      check(!returned.done&&returned.doneDate===null&&returned.addedDate==='2023-12-01','same record restored');
+      check(!day().media?.length,'no media link');
+    """)
+    archive.locator('.rec-delete-btn').first.tap()
+    p.tap('#err-dlg .ob-skip')
+    assert archive.locator('.rec-item').count()==2
+    archive.locator('.rec-delete-btn').first.tap()
+    p.tap('#err-dlg .ob-next')
+    assert archive.locator('.rec-item-title').all_text_contents()==['Unknown completion']
+    assert p.inner_text('[data-rec-count]')=='4'
+    p.tap('[data-page=today]')
+    p.tap('[data-page=dash]')
+    assert archive.is_visible()
+    p.set_viewport_size({'width':320,'height':768})
+    js(p,"""
+      const row=q('#rec-dash-watch-list .rec-item-title');
+      row.textContent='https://example.test/'+('a'.repeat(240));
+      for(const item of all('#rec-dash-card .rec-item')){
+        const bounds=item.getBoundingClientRect();
+        check(bounds.right<=innerWidth&&item.scrollWidth<=item.clientWidth+1,'narrow row');
+        check([...item.querySelectorAll('button')].every(b=>b.getBoundingClientRect().right<=bounds.right),'buttons fit');
+      }
+    """)
+
+
+def dash_clamp_and_retry(p):
+    js(p,"""
+      day().recs=[...Array.from({length:11},(_,i)=>rec('v'+i,'Active '+(i+1))),
+        ...Array.from({length:6},(_,i)=>({...rec('d'+i,'Done '+(i+1)),done:true,doneDate:TODAY}))];
+      markNow();await renderDash();click('#recdash-ch');
+      click('.rec-dash-cat-hdr[data-rcat=watch]');click('#rec-archive-hdr');
+      click('.rec-page-btn[data-cat=watch][data-dir="1"]');
+      click('.rec-page-btn[data-cat=watch][data-dir="1"]');
+      check(q('#rec-dash-watch-list .event-page-label').textContent==='11 з 11','last active range');
+      click('#rec-dash-watch-list .rec-check');
+      check(q('#rec-dash-watch-list .event-page-label').textContent==='6–10 з 10','clamped active');
+      click('.rec-page-btn[data-cat=watch][data-dir="-1"]');
+      check(q('#rec-dash-watch-list .event-page-label').textContent==='1–5 з 10','Back once');
+      click('.rec-page-btn[data-cat=archive][data-dir="1"]');
+      const restore=q('.rec-restore-btn'),before=localStorage.getItem(SK),unfail=fail();
+      restore.click();unfail();
+      check(before===localStorage.getItem(SK)&&restore.isConnected,'failed restore leaves same page');
+      click('#err-dlg .ob-next');
+      restore.click();
+      check(q('#rec-dash-archive-list').classList.contains('open'),'archive stays expanded');
+      check(q('[data-rec-count]').textContent==='11','counter after restore');
+      click('.rec-restore-btn');
+      check(q('#rec-dash-archive-list .rec-item-title').textContent==='Done 6','clamped archive');
+      check(q('#rec-dash-archive-list .rec-item').parentElement.children.length===5,'no unnecessary pager');
+    """)
+
+
+def duplicate_choice(p):
+    p.tap('#rec-ch')
+    p.fill('#rec-input','A film')
+    p.tap('#rec-add-btn')
+    p.fill('#rec-input','  A film  ')
+    p.tap('#rec-add-btn')
+    assert p.get_by_text('Така рекомендація вже є в активних').is_visible()
+    p.get_by_role('button',name='Відкрити наявну').tap()
+    assert p.locator('#page-dash').evaluate("e=>e.classList.contains('active')")
+    assert p.inner_text('#rec-dash-watch-list .rec-item-title')=='A film'
+    p.wait_for_function("document.activeElement.matches('#rec-dash-watch-list .rec-item-title')")
+    p.tap('[data-page=today]')
+    assert p.input_value('#rec-input')=='  A film  '
+    p.tap('#rec-add-btn')
+    p.get_by_role('button',name='Додати окремо').tap()
+    js(p,"check(list().length===2&&list()[0].id!==list()[1].id,'separate deliberate duplicate')")
+    p.tap('.rec-cat-btn[data-rcat=read]')
+    p.fill('#rec-input','A film')
+    p.tap('#rec-add-btn')
+    assert not p.locator('#err-dlg').count()
+    js(p,"check(list().length===3&&list()[2].cat==='read','other category')")
+
+
 cases=[lifecycle,identity,validation,files,recovery,failed_write,
-       today_drafts,today_pages,draft_import_and_language,today_long_name]
+       today_drafts,today_pages,draft_import_and_language,today_long_name,
+       dash_pagination,dash_actions,dash_clamp_and_retry,duplicate_choice]
 engine='webkit' if '--webkit' in sys.argv else 'chromium'
 selected=[v for v in sys.argv[1:] if v!='--webkit']
 root=Path(__file__).resolve().parents[1]

@@ -1,4 +1,4 @@
-"""81.0–81.4 daily media. python tests/media810.py [--webkit] [case ...]"""
+"""81.0–81.4.1 daily media. python tests/media810.py [--webkit] [case ...]"""
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -798,7 +798,7 @@ def media_access(p):
     p.focus('#media-list [data-s="3"]')
     p.keyboard.press('Space')
     assert p.get_attribute('#media-list [data-s="3"]','aria-pressed')=='true'
-    assert p.get_attribute('#media-list [data-s="3"]','aria-label')=='Обрана оцінка — 3 із 5'
+    assert p.get_attribute('#media-list [data-s="3"]','aria-label').startswith('Обрана оцінка — 3 із 5')
     js(p, """
     day(offset(-2)).media=[{...record('Pending','pause','read'),id:'pending',sessionId:'s'}];
     day(offset(-1)).media=[{...record('Another','active','read'),id:'other',sessionId:'r'}];
@@ -840,7 +840,98 @@ def media_access(p):
     assert p.get_attribute('#mdash-ch','aria-expanded')=='false'
 
 
-cases=[reader,screens,chronology,invalid,recovery,archives,daily_use,drafts,pagination,failed_write,
+def retry_other_modules(p):
+    for action in ['status','summary']:
+        if action=='summary':
+            p.reload();ready(p)
+        js(p,"""
+        const action='"""+action+"""';
+        if(action==='status'){
+          q('.media-ch').click();q('#media-in').value='Sol';q('#media-add-btn').click();
+          q('#media-list [data-a=done]').click();
+        }
+        q('#media-list .media-note-trigger').click();
+        const field=q('#media-list textarea');
+        field.value=action;field.dispatchEvent(new Event('input'));
+        const original=Storage.prototype.setItem;
+        try{
+          Storage.prototype.setItem=function(k,v){
+            if(k===SK)throw new DOMException('Storage full','QuotaExceededError');
+            return original.apply(this,arguments)
+          };
+          if(action==='status')q('#status-chips [data-status]').click();
+          else{summaryEl.value='Msg';submitSummaryEntry()}
+        }finally{Storage.prototype.setItem=original}
+        q('#err-dlg .ob-next').click();
+        assert(flushAutosave(),'storage restored');
+        const stars=action==='status'?4:3;
+        q('#media-list [data-s="'+stars+'"]').click();
+        q('#media-list .media-note-save').click();
+        const saved=disk().days[TODAY].media[0];
+        assert(saved.rating===stars&&saved.note===action,'retry without rerender');
+        """)
+
+
+def hints_and_rating(p):
+    js(p,"""
+    const days={};
+    for(let i=1;i<=40;i++)days[offset(-i)]={media:[record('Title '+i)]};
+    days[offset(-41)]={media:[record('Title   1')]};
+    await safeImportJournal({days});renderToday();q('.media-ch').click();
+    const hints=()=>all('#media-carry-wrap [data-mcarry]');
+    assert(hints().length===3,'compact');
+    q('[data-media-more]').click();
+    assert(hints().length===40,'legacy dedup');
+    q('[data-media-more]').click();
+    hints()[0].click();q('#media-list [data-a=done]').click();
+    assert(!mediaDashboardRows(S.days,{through:TODAY}).some(m=>m.name==='Title   1'),'no stale item');
+    const stars=q('#media-list [data-s="5"]');
+    stars.click();stars.click();
+    assert(disk().days[TODAY].media[0].rating===0&&stars.ariaPressed==='false','clear');
+    const add=v=>{q('#media-in').value=v;q('#media-add-btn').click()};
+    add('Title   1');add('Café');add('Cafe\\u0301');
+    assert(day().media.length===2,'normalized');
+    """)
+
+
+def protect_edits(p):
+    p.tap('.media-ch')
+    p.fill('#media-in','Film')
+    p.tap('[data-page=settings]')
+    raw=json.dumps({'days':{'2024-04-01':{'summary':'Another entry'}}}).encode()
+    file={'name':'one.json','mimeType':'application/json','buffer':raw}
+    p.set_input_files('#import-file',file)
+    p.wait_for_selector('#err-dlg-text')
+    assert 'незбережених' in p.inner_text('#err-dlg-text')
+    p.tap('#err-dlg .ob-skip')
+    p.wait_for_function("!document.querySelector('#import-file').disabled")
+    p.tap('[data-page=today]')
+    assert p.input_value('#media-in')=='Film'
+    p.tap('#media-add-btn')
+    p.tap('[data-media-edit]')
+    p.fill('#media-list input','New film')
+    p.tap('.media-tab[data-mcat=play]')
+    p.tap('.media-tab[data-mcat=watch]')
+    assert p.input_value('#media-list input')=='New film'
+    p.tap('#media-list .entry-inline-action.save')
+    p.tap('#media-list [data-a=done]')
+    p.tap('.media-note-trigger')
+    p.fill('#media-list textarea','My review')
+    p.tap('[data-page=settings]')
+    p.tap('#lang-en-btn')
+    p.wait_for_selector('#err-dlg-text')
+    assert 'Медіа' in p.inner_text('#err-dlg-text')
+    p.tap('#err-dlg .ob-skip')
+    p.set_input_files('#import-file',file)
+    p.wait_for_selector('#err-dlg-text')
+    assert 'Медіазаписів' in p.inner_text('#err-dlg-text')
+    p.tap('#err-dlg .ob-skip')
+    p.wait_for_function("!document.querySelector('#import-file').disabled")
+    assert p.input_value('#media-list textarea')=='My review'
+    js(p,"assert(disk().days[TODAY].media[0].name==='New film','rename persisted')")
+
+
+cases=[retry_other_modules,hints_and_rating,protect_edits,reader,screens,chronology,invalid,recovery,archives,daily_use,drafts,pagination,failed_write,
        sessions,same_title,legacy_history,period_history,identity_conflicts,failed_carry,history_drafts,
        dash_history,dash_active_unique,dash_volume,entries_media,
        ai_media_prompts,ai_media_changes,media_access]

@@ -1,4 +1,4 @@
-"""82.0–82.2 · Data safety, Today and the dashboard. Run with --webkit or Chromium."""
+"""82.0–82.3 · Recommendation storage, dashboard, records and accessibility. Run with --webkit or Chromium."""
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -480,9 +480,143 @@ def duplicate_choice(p):
     js(p,"check(list().length===3&&list()[2].cat==='read','other category')")
 
 
+def records_find_recommendations(p):
+    js(p,"""
+      const old=addDaysKey(TODAY,-1);
+      const oldDay=day(old);
+      const before=aiSources();
+      const streak=calcStreakStats().current;
+      oldDay.recs=[{...rec('book','Літня читанка <3','read'),addedDate:old,done:true,doneDate:TODAY},
+        {...rec('game','Кольоровий світ','play'),addedDate:old}];
+      check(!hasRealContent(old)&&!readInsightDay(S,old,TODAY).flags.hasSubmittedData,'not counted as a journal day');
+      check(calcStreakStats().current===streak,'streak unchanged');
+      check(aiSources()===before,'AI input unchanged');
+      day(addDaysKey(TODAY,-2)).summary='Інший день';
+      markNow();renderToday();
+    """)
+    p.tap('[data-page=notes]')
+    p.tap('.notes-sw-btn[data-nview=cal]')
+    old_cell=p.locator('.cal-day[data-k="2024-04-01"]')
+    assert old_cell.locator('.cal-dot').evaluate("e=>e.style.opacity!=='0'")
+    assert 'Є рекомендації' in old_cell.get_attribute('aria-label')
+    old_cell.focus()
+    p.keyboard.press('Enter')
+    drawer=p.locator('#drawer-content .rec-day-section')
+    assert drawer.locator('.rec-read-title').all_text_contents()==['Літня читанка <3','Кольоровий світ']
+    assert drawer.locator('.rec-read-meta').all_text_contents()==['Почитати · Виконано','Пограти · Активна']
+    assert drawer.locator('button,input,textarea').count()==0
+    assert not p.locator('#drawer-content .drawer-empty').count()
+    p.keyboard.press('Escape')
+    p.tap('#notes-search-btn')
+    p.fill('#notes-search-input','ЛІТНЯ ЧИТАНКА')
+    hits=p.locator('.nday-compact')
+    assert hits.count()==1
+    assert hits.get_attribute('data-k')=='2024-04-01'
+    assert hits.locator('.rec-read-title').first.inner_text()=='Літня читанка <3'
+    header=hits.locator('.nday-compact-head')
+    header.focus()
+    p.keyboard.press('Space')
+    assert header.get_attribute('aria-expanded')=='false'
+    p.keyboard.press('Enter')
+    assert header.get_attribute('aria-expanded')=='true'
+    assert p.input_value('#notes-search-input')=='ЛІТНЯ ЧИТАНКА'
+
+
+def memory_recommendations(p):
+    js(p,"""
+      const month='2024-03-02',year='2023-04-02';
+      day(month).recs=[{...rec('month','Memory book','read'),addedDate:month}];
+      day(year).recs=[{...rec('year','Memory film','watch'),addedDate:year,done:true,doneDate:'2023-04-10'}];
+      markNow();
+      const before=JSON.stringify(S),targets=getMemoryTargets(S,TODAY);
+      check(targets.length===2&&targets[0].dateKey===month&&targets[1].dateKey===year,'exact dates');
+      const view=readMemoryDay(S,month);
+      view.recommendations[0].name='Changed copy';
+      check(JSON.stringify(S)===before,'detached memory');
+      window.memoryBefore=localStorage.getItem(SK);
+    """)
+    p.tap('#memory-launch')
+    assert p.locator('#memory-body .rec-read-title').inner_text()=='Memory book'
+    assert p.locator('#memory-body .rec-read-list button').count()==0
+    p.tap('#memory-next')
+    assert p.locator('#memory-body .rec-read-title').inner_text()=='Memory film'
+    assert 'Виконано' in p.inner_text('#memory-body .rec-read-meta')
+    p.tap('#memory-close')
+    assert p.evaluate("localStorage.getItem(SK)===window.memoryBefore")
+
+
+def recommendation_keyboard(p):
+    panel=p.locator('#rec-panel')
+    head=p.locator('#rec-ch')
+    assert panel.is_hidden() and head.get_attribute('aria-expanded')=='false'
+    head.focus()
+    p.keyboard.press('Tab')
+    assert not p.evaluate("!!document.activeElement.closest('#rec-panel')")
+    head.focus()
+    p.keyboard.press('Space')
+    assert panel.is_visible() and head.get_attribute('aria-expanded')=='true'
+    p.keyboard.press('Tab')
+    assert p.evaluate("document.activeElement.matches('.rec-cat-btn[aria-pressed=true]')")
+    p.fill('#rec-input','Keyboard film')
+    p.press('#rec-input','Enter')
+    p.tap('[data-page=dash]')
+    for selector in ['#recdash-ch','.rec-dash-cat-hdr[data-rcat=watch]']:
+        p.locator(selector).focus()
+        p.keyboard.press('Enter')
+        assert p.locator(selector).get_attribute('aria-expanded')=='true'
+    done=p.locator('.rec-check')
+    box=done.bounding_box()
+    assert box['width']>=44 and box['height']>=44
+    assert 'Keyboard film' in done.get_attribute('aria-label')
+    done.focus()
+    p.keyboard.press('Space')
+    assert p.locator('#rec-archive-hdr').is_visible()
+    assert p.evaluate("document.activeElement.id==='recdash-ch'")
+    p.locator('#rec-archive-hdr').focus()
+    p.keyboard.press('Enter')
+    p.locator('.rec-restore-btn').focus()
+    p.keyboard.press('Enter')
+    assert p.inner_text('[data-rec-count]')=='1'
+    p.tap('[data-page=today]')
+    head.focus()
+    p.keyboard.press('Enter')
+    assert panel.is_hidden()
+    p.reload()
+    ready(p)
+    assert panel.is_hidden() and head.get_attribute('aria-expanded')=='false'
+
+
+def recommendation_english(p):
+    p.tap('[data-page=settings]')
+    p.tap('#lang-en-btn')
+    p.wait_for_function("document.documentElement.lang==='en' && _writeReady")
+    p.tap('[data-page=today]')
+    p.tap('#rec-ch')
+    assert p.locator('#rec-input').get_attribute('aria-label')=='Recommendation title'
+    assert p.locator('#rec-add-btn').get_attribute('aria-label')=='Add recommendation'
+    assert p.locator('#rec-cat-chips').get_attribute('aria-label')=='Recommendation categories'
+    js(p,"""
+      day().recs=Array.from({length:6},(_,i)=>rec('en'+i,'English film '+i));
+      const old=addDaysKey(TODAY,-1);
+      day(old).recs=[{...rec('archive','English archive'),addedDate:old,done:true,doneDate:TODAY}];
+      markNow();renderToday();
+    """)
+    p.tap('[data-page=dash]')
+    p.tap('#recdash-ch')
+    p.tap('.rec-dash-cat-hdr[data-rcat=watch]')
+    assert p.inner_text('#rec-dash-watch-list .event-page-label')=='1–5 of 6'
+    assert 'Mark as done' in p.locator('.rec-check').first.get_attribute('aria-label')
+    assert 'Archive' in p.inner_text('#rec-archive-hdr')
+    p.tap('[data-page=notes]')
+    p.tap('#notes-search-btn')
+    p.fill('#notes-search-input','english archive')
+    assert p.locator('#notes-content .rec-read-meta').inner_text()=='Watch · Done'
+
+
 cases=[lifecycle,identity,validation,files,recovery,failed_write,
        today_drafts,today_pages,draft_import_and_language,today_long_name,
-       dash_pagination,dash_actions,dash_clamp_and_retry,duplicate_choice]
+       dash_pagination,dash_actions,dash_clamp_and_retry,duplicate_choice,
+       records_find_recommendations,memory_recommendations,recommendation_keyboard,recommendation_english]
 engine='webkit' if '--webkit' in sys.argv else 'chromium'
 selected=[v for v in sys.argv[1:] if v!='--webkit']
 root=Path(__file__).resolve().parents[1]

@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <!--
-  ЩОДЕННИК · ВЕРСІЯ 82.2
-  Файл: 82.2_recommendations.html
+  ЩОДЕННИК · ВЕРСІЯ 82.3
+  Файл: 82.3_recommendations.html
+  Зміни 82.3 — Рекомендації у «Записах» і спогадах, пошук за назвою, локалізація та керування з клавіатури.
   Зміни 82.2 — Рекомендації в дашборді. Сортування, окремі сторінки для архіву й активних записів та повернення з архіву.
   Зміни 82.1 — Рекомендації на «Сьогодні». Чернетки, сторінки по три записи, перенесення назв та підтвердження видалення.
   Зміни 82.0 — Рекомендації. Перевірка копій, відновлення локальних записів, надійне збереження, синхронізація та місцева дата виконання.
@@ -621,7 +622,7 @@ if(remBtn)remBtn.addEventListener('click',()=>{requirePinVerification(()=>{const
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Щоденник">
-<title>Safe Place · 82.2</title>
+<title>Safe Place · 82.3</title>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="rgb(250 249 245)">
 <link rel="apple-touch-icon" href="/icon-192.png">
@@ -965,11 +966,20 @@ button.rec-item-title{padding:0;border:0;background:transparent;text-align:start
 .rec-dash-cat-list{display:none;background:var(--bg)}
 .rec-dash-cat-list.open{display:block}
 .rec-item{display:flex;align-items:center;min-width:0;gap:var(--s2);padding:var(--s2) var(--s3);border-top:1px solid var(--bdr)}
-.rec-check{width:18px;height:18px;border-radius:50%;border:2px solid var(--bdr);background:transparent;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .15s;font-size:10px}
-.rec-check:hover{border-color:var(--pri);background:oklch(from var(--pri) l c h/.1)}
+.rec-check{width:44px;height:44px;padding:0;flex:0 0 44px;display:grid;place-items:center}
+.rec-check::before{content:'';box-sizing:border-box;width:18px;height:18px;border:2px solid var(--bdr);border-radius:50%}
+.rec-check:hover::before,.rec-check:focus-visible::before{border-color:var(--pri);background:oklch(from var(--pri) l c h/.1)}
+.rec-read-list{display:grid;gap:var(--s2);margin:0;padding:0;list-style:none}
+.rec-read-row{display:flex;align-items:flex-start;gap:var(--s2);min-width:0;padding:var(--s2);border-radius:var(--r2);background:var(--off)}
+.rec-read-copy{flex:1;min-width:0}
+.rec-read-title{color:var(--tx);white-space:pre-wrap;overflow-wrap:anywhere}
+.rec-read-meta{color:var(--txm);font-size:var(--xs)}
+.rec-day-section .drawer-row-text{min-width:0}
+#rec-ch,#rec-dash-card .rec-dash-header{min-height:44px}
+#rec-card :focus-visible,#rec-dash-card :focus-visible{outline:2px solid var(--pri);outline-offset:-2px}
 .rec-coll-btn{width:26px;height:26px;border-radius:var(--r2);display:flex;align-items:center;justify-content:center;color:var(--txm);background:var(--off);flex-shrink:0;transition:transform .25s ease;}
-.rec-body{overflow:hidden;transition:max-height .35s cubic-bezier(.16,1,.3,1);}
-.rec-collapsed .rec-body{max-height:0}
+#rec-ch{width:100%;text-align:start}
+.rec-body[hidden]{display:none}
 .rec-collapsed .rec-coll-btn{transform:rotate(180deg);}
 /* FAB */
 .fab{position:fixed;bottom:calc(68px + env(safe-area-inset-bottom) + 12px);right:16px;background:var(--fill);color:#fff;border-radius:var(--rf);padding:var(--s3) var(--s5);font-size:var(--sm);font-weight:600;box-shadow:var(--sh3);z-index:99;display:none;align-items:center;gap:var(--s2)}
@@ -1417,7 +1427,7 @@ button.habit-row{width:100%;min-height:44px;text-align:left;cursor:pointer}
     .cal-day.today .cal-num{background:var(--fill);color:#fff;border-radius:8px;min-width:22px;height:22px;padding:0 6px;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px oklch(from var(--pri) l c h/.14)}
     .cal-day.other-month{opacity:.45}.cal-day.other-month .cal-num{color:var(--txf)}
     .cal-num{font-size:13px;font-weight:700;color:var(--tx);line-height:1}
-    .cal-dot{width:100%;height:8px;border-radius:999px;flex-shrink:0;opacity:.95}
+    .cal-dot{display:block;width:100%;height:8px;border-radius:999px;flex-shrink:0;opacity:.95}
     .cal-day.selected{background:oklch(from var(--pri) l c h/.14);border-color:oklch(from var(--pri) l c h/.28);box-shadow:0 0 0 2px oklch(from var(--pri) l c h/.08) inset}
     .cal-future{opacity:0.25;cursor:default!important;pointer-events:none;filter:saturate(.8)}
 
@@ -1441,7 +1451,7 @@ button.habit-row{width:100%;min-height:44px;text-align:left;cursor:pointer}
 
     /* ── COMPACT LIST ── */
     .nday-compact{border-bottom:1px solid var(--div);}
-    .nday-compact-head{display:flex;align-items:center;justify-content:space-between;padding:var(--s3) var(--s4);gap:var(--s3);cursor:pointer;}
+    .nday-compact-head{display:flex;width:100%;text-align:start;align-items:center;justify-content:space-between;padding:var(--s3) var(--s4);gap:var(--s3);cursor:pointer;}
     .nday-compact-left{display:flex;flex-direction:column;gap:3px;min-width:0;}
     .nday-compact-date{font-size:var(--sm);font-weight:600;color:var(--tx);}
     .nday-compact-icons{font-size:.8rem;color:var(--txm);}
@@ -2300,13 +2310,13 @@ https://github.com/nodeca/pako/blob/main/LICENSE
 
     <!-- ══ RECOMMENDATIONS ══ -->
     <div class="card" id="rec-card" data-block="recommendations">
-      <div class="ch rec-ch" id="rec-ch" style="cursor:pointer;display:flex;align-items:center;justify-content:space-between;">
+      <button type="button" class="ch rec-ch" id="rec-ch" aria-expanded="false" aria-controls="rec-panel">
         <span class="clabel" data-i18n="lbl_recs">📋 Рекомендації</span>
-        <div class="rec-coll-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg></div>
-      </div>
-      <div class="rec-body"><div class="cb" id="rec-body">
+        <span class="rec-coll-btn" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg></span>
+      </button>
+      <div class="rec-body" id="rec-panel" hidden><div class="cb" id="rec-body">
         <div id="rec-recovery" hidden></div>
-        <div style="display:flex;gap:var(--s2);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px;margin-bottom:var(--s3)" id="rec-cat-chips">
+        <div style="display:flex;gap:var(--s2);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px;margin-bottom:var(--s3)" id="rec-cat-chips" role="group">
           <button class="rec-cat-btn active" data-rcat="watch" data-i18n="rec_cat_watch">Подивитись</button>
           <button class="rec-cat-btn" data-rcat="play" data-i18n="rec_cat_play">Пограти</button>
           <button class="rec-cat-btn" data-rcat="listen" data-i18n="rec_cat_listen">Послухати</button>
@@ -2546,7 +2556,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       </div>
     </div>
 
-<div class="sinfo" data-i18n="settings_footer">Дані зберігаються локально · Версія 82.2</div>
+<div class="sinfo" data-i18n="settings_footer">Дані зберігаються локально · Версія 82.3</div>
   </div>
 </div>
 
@@ -2836,7 +2846,7 @@ import_cleanup:"Імпорт не збережено. Не вдалося при
   btn_back:'\u2190 Назад',btn_next:'Далі \u2192',btn_close:'\u2715 Закрити',
   no_data:'н/д',lbl_today:'Сьогодні',lbl_yesterday:'Вчора',
   today_note_ph:'Як пройшов день...',today_rec_ph:'Назва...',
-  settings_lang:'Мова',settings_show_ai:'✨ AI-функції',voice_finish_before_hiding:'Спершу надішли або скасуй незавершений запис.',settings_footer_local:'Записи зберігаються локально · Версія 82.2',settings_theme:'🌙 Темна тема',settings_show_streak:'🔥 Показувати стрік',settings_show_voice:'🎙️ Голосові повідомлення',
+  settings_lang:'Мова',settings_show_ai:'✨ AI-функції',voice_finish_before_hiding:'Спершу надішли або скасуй незавершений запис.',settings_footer_local:'Записи зберігаються локально · Версія 82.3',settings_theme:'🌙 Темна тема',settings_show_streak:'🔥 Показувати стрік',settings_show_voice:'🎙️ Голосові повідомлення',
       notes_empty:'Поки немає ідей',notesViewCal:'📅 Календар',notesViewList:'📋 Список',
   lbl_status_day:'📍 Статус дня',lbl_events:'📅 Події дня',lbl_note:'📝 Опис дня',
   lbl_ideas:'💡 Ідеї',lbl_emotions:'😘 Емоційний стан',lbl_habits:'✅ Звички & Хобі',
@@ -2862,7 +2872,7 @@ import_cleanup:"Імпорт не збережено. Не вдалося при
   habit_archive:'В архів',habit_archived:'В архіві',habit_archive_title:'Архів',habit_restore:'Повернути',habit_erase:'Видалити назавжди',
   habit_erase_title:'Видалити назавжди?',habit_erase_text:'«{name}» і всі відмітки буде видалено. Днів із відмітками — {count}. Скасувати цю дію неможливо.',
   habit_name:'Назва звички',habit_prev_month:'Попередній місяць',habit_next_month:'Наступний місяць',habit_prev_year:'Попередній рік',habit_next_year:'Наступний рік',
-  habit_daily:'Щодня',habit_goal_weekly:'З ціллю на тиждень',habit_times_week:'Скільки разів на тиждень?',habit_edit_title:'Редагувати звичку',habit_new_title:'Нова звичка',habit_save:'Зберегти',settings_cover_btn:'🖼️ Обрати обкладинку',settings_cover_remove:'🗑️ Видалити обкладинку',settings_group_export:'📤 Експорт',settings_group_import:'📥 Імпорт записів',settings_group_danger:'Видалення даних',ai_history:'Історичні AI-підсумки',settings_export:'📤 Експорт всього щоденника',settings_export_period_lbl:'📆 Період',settings_export_period_btn:'📤 Експортувати цей період',settings_import:'📥 Імпорт записів',settings_export_voice:'🎙️ Експорт голосових',settings_import_voice:'📥 Імпорт голосових',settings_clear:'🗑️ Очистити всі дані',settings_gemini_sub:'AI працює через Google Gemini: текст надсилається лише після підтвердження. Потрібен інтернет.',settings_gemini_link:'Отримати ключ',settings_gemini_save:'Зберегти ключ',settings_footer:'Записи зберігаються локально · AI використовує зовнішній сервіс · Версія 82.2',habit_daily:'Щодня',habit_times:'× на тиждень',
+  habit_daily:'Щодня',habit_goal_weekly:'З ціллю на тиждень',habit_times_week:'Скільки разів на тиждень?',habit_edit_title:'Редагувати звичку',habit_new_title:'Нова звичка',habit_save:'Зберегти',settings_cover_btn:'🖼️ Обрати обкладинку',settings_cover_remove:'🗑️ Видалити обкладинку',settings_group_export:'📤 Експорт',settings_group_import:'📥 Імпорт записів',settings_group_danger:'Видалення даних',ai_history:'Історичні AI-підсумки',settings_export:'📤 Експорт всього щоденника',settings_export_period_lbl:'📆 Період',settings_export_period_btn:'📤 Експортувати цей період',settings_import:'📥 Імпорт записів',settings_export_voice:'🎙️ Експорт голосових',settings_import_voice:'📥 Імпорт голосових',settings_clear:'🗑️ Очистити всі дані',settings_gemini_sub:'AI працює через Google Gemini: текст надсилається лише після підтвердження. Потрібен інтернет.',settings_gemini_link:'Отримати ключ',settings_gemini_save:'Зберегти ключ',settings_footer:'Записи зберігаються локально · AI використовує зовнішній сервіс · Версія 82.3',habit_daily:'Щодня',habit_times:'× на тиждень',
   em_modal_title:'Додати свою емоцію',em_example_ph:'Наприклад: натхненний 🚀',
   em_type_lbl:'Група емоції',
   em_pos:'Позитивна',em_neu:'Нейтральна',em_neg:'Негативна',
@@ -2886,6 +2896,12 @@ import_cleanup:"Імпорт не збережено. Не вдалося при
   rec_lost:'Рекомендацій, яких немає в копії — {count}.',
   rec_changed:'Рекомендацій, які зміняться — {count}.',
   rec_added:'Додано до рекомендацій',
+  rec_add_label:'Додати рекомендацію',
+  rec_name_label:'Назва рекомендації',
+  rec_categories:'Категорії рекомендацій',
+  rec_status_active:'Активна',
+  rec_status_done:'Виконано',
+  rec_day_present:'Є рекомендації',
   rec_delete:'Видалити рекомендацію',
   rec_delete_title:'Видалити цю рекомендацію?',
   rec_pages:'Сторінки рекомендацій',
@@ -3015,7 +3031,7 @@ import_cleanup:"Import was not saved. New unlinked media could not be removed an
   btn_back:'\u2190 Back',btn_next:'Next \u2192',btn_close:'\u2715 Close',
   no_data:'n/a',lbl_today:'Today',lbl_yesterday:'Yesterday',
   today_note_ph:'How was your day...',today_rec_ph:'Name...',
-  settings_lang:'Language',settings_show_ai:'✨ AI features',voice_finish_before_hiding:'Send or cancel the unfinished recording first.',settings_footer_local:'Entries stored locally · Version 82.2',settings_theme:'🌙 Dark theme',settings_show_streak:'🔥 Show streak',settings_show_voice:'🎙️ Voice messages',
+  settings_lang:'Language',settings_show_ai:'✨ AI features',voice_finish_before_hiding:'Send or cancel the unfinished recording first.',settings_footer_local:'Entries stored locally · Version 82.3',settings_theme:'🌙 Dark theme',settings_show_streak:'🔥 Show streak',settings_show_voice:'🎙️ Voice messages',
       notes_empty:'No ideas yet',notesViewCal:'📅 Calendar',notesViewList:'📋 List',
   lbl_status_day:'📍 Day status',lbl_events:'📅 Day events',lbl_note:'📝 Day note',
   lbl_ideas:'💡 Ideas',lbl_emotions:'😘 Emotional state',lbl_habits:'✅ Habits & Hobbies',
@@ -3041,7 +3057,7 @@ import_cleanup:"Import was not saved. New unlinked media could not be removed an
   habit_archive:'Archive',habit_archived:'Archived',habit_archive_title:'Archive',habit_restore:'Restore',habit_erase:'Delete permanently',
   habit_erase_title:'Delete permanently?',habit_erase_text:'“{name}” and all its marks will be deleted. Days marked — {count}. This cannot be undone.',
   habit_name:'Habit name',habit_prev_month:'Previous month',habit_next_month:'Next month',habit_prev_year:'Previous year',habit_next_year:'Next year',
-  habit_daily:'Daily',habit_goal_weekly:'Weekly goal',habit_times_week:'How many times per week?',habit_edit_title:'Edit habit',habit_new_title:'New habit',habit_save:'Save',settings_cover_btn:'🖼️ Choose cover',settings_cover_remove:'🗑️ Remove cover',settings_group_export:'📤 Export',settings_group_import:'📥 Import',settings_group_danger:'Delete data',ai_history:'Historical AI summaries',settings_export:'📤 Export entire journal',settings_export_period_lbl:'📆 Period',settings_export_period_btn:'📤 Export this period',settings_import:'📥 Import entries',settings_export_voice:'🎙️ Export voice notes',settings_import_voice:'📥 Import voice notes',settings_clear:'🗑️ Clear all data',settings_gemini_sub:'AI uses Google Gemini: text is sent only after confirmation. Internet required.',settings_gemini_link:'Get API key',settings_gemini_save:'Save key',settings_footer:'Entries stored locally · AI uses an external service · Version 82.2',habit_daily:'Daily',habit_times:'× per week',
+  habit_daily:'Daily',habit_goal_weekly:'Weekly goal',habit_times_week:'How many times per week?',habit_edit_title:'Edit habit',habit_new_title:'New habit',habit_save:'Save',settings_cover_btn:'🖼️ Choose cover',settings_cover_remove:'🗑️ Remove cover',settings_group_export:'📤 Export',settings_group_import:'📥 Import',settings_group_danger:'Delete data',ai_history:'Historical AI summaries',settings_export:'📤 Export entire journal',settings_export_period_lbl:'📆 Period',settings_export_period_btn:'📤 Export this period',settings_import:'📥 Import entries',settings_export_voice:'🎙️ Export voice notes',settings_import_voice:'📥 Import voice notes',settings_clear:'🗑️ Clear all data',settings_gemini_sub:'AI uses Google Gemini: text is sent only after confirmation. Internet required.',settings_gemini_link:'Get API key',settings_gemini_save:'Save key',settings_footer:'Entries stored locally · AI uses an external service · Version 82.3',habit_daily:'Daily',habit_times:'× per week',
   em_modal_title:'Add custom emotion',em_example_ph:'E.g.: inspired 🚀',
   em_type_lbl:'Emotion group',
   em_pos:'Positive',em_neu:'Neutral',em_neg:'Negative',
@@ -3065,6 +3081,12 @@ import_cleanup:"Import was not saved. New unlinked media could not be removed an
   rec_lost:'Recommendations missing from this backup — {count}.',
   rec_changed:'Recommendations that will change — {count}.',
   rec_added:'Added to recommendations',
+  rec_add_label:'Add recommendation',
+  rec_name_label:'Recommendation title',
+  rec_categories:'Recommendation categories',
+  rec_status_active:'Active',
+  rec_status_done:'Done',
+  rec_day_present:'Has recommendations',
   rec_delete:'Delete recommendation',
   rec_delete_title:'Delete this recommendation?',
   rec_pages:'Recommendation pages',
@@ -6107,6 +6129,7 @@ document.getElementById('ai-features-tog').addEventListener('click',()=>setAiEna
 
   // ── Apply i18n to static DOM ──
   function applyI18n(){
+    document.documentElement.lang=getLang();
     document.querySelectorAll('[data-i18n]').forEach(function(el){ el.textContent=t(el.dataset.i18n); });
     var ph={
       'day-summary':'today_note_full_ph',
@@ -6123,6 +6146,9 @@ document.getElementById('ai-features-tog').addEventListener('click',()=>setAiEna
       var el=document.getElementById(id);
       if(el) el.placeholder=t(ph[id]);
     });
+    document.getElementById('rec-input').setAttribute('aria-label',t('rec_name_label'));
+    document.getElementById('rec-add-btn').setAttribute('aria-label',t('rec_add_label'));
+    document.getElementById('rec-cat-chips').setAttribute('aria-label',t('rec_categories'));
     document.getElementById('media-in').setAttribute('aria-label',t('media_input_label'));
     document.getElementById('media-add-btn').setAttribute('aria-label',t('media_add_label'));
     document.getElementById('media-page-controls').setAttribute('aria-label',t('media_pages'));
@@ -8260,7 +8286,7 @@ function _voiceMime(){
 // ═══ UNIFIED DIALOGS & ERRORS ═══
 // One window (same look as the info slider, no picture) for errors, warnings, summaries and confirmations.
 // All text goes in via textContent, never as HTML.
-const APP_VERSION='82.2';
+const APP_VERSION='82.3';
 const _errLog=[];
 function _redact(s){
   return String(s==null?'':s).replace(/([?&]key=)[^&\s"']+/gi,'$1***').replace(/AIza[0-9A-Za-z_\-]{20,}/g,'AIza***');
@@ -10229,11 +10255,11 @@ function renderRecDash(cont){
                 <span class="rec-item-title">${name}</span>
                 <div class="rec-archive-actions">
                   ${dateLabel(row.doneDate)}
-                  <button type="button" class="rec-restore-btn" data-rec-action="restore" data-idx="${id}" title="${esc(t('rec_restore'))}" aria-label="${esc(t('rec_restore'))}">↩</button>
-                  <button type="button" class="rec-delete-btn" data-rec-action="delete" data-idx="${id}" aria-label="${esc(t('rec_delete'))}">✕</button>
+                  <button type="button" class="rec-restore-btn" data-rec-action="restore" data-idx="${id}" title="${esc(t('rec_restore'))}" aria-label="${esc(t('rec_restore'))} · ${name}">↩</button>
+                  <button type="button" class="rec-delete-btn" data-rec-action="delete" data-idx="${id}" aria-label="${esc(t('rec_delete'))} · ${name}">✕</button>
                 </div></div>`
             : `<div class="rec-item">
-                <button type="button" class="rec-check" data-rec-action="complete" data-idx="${id}" title="${esc(t('rec_complete'))}" aria-label="${esc(t('rec_complete'))}">○</button>
+                <button type="button" class="rec-check" data-rec-action="complete" data-idx="${id}" title="${esc(t('rec_complete'))}" aria-label="${esc(t('rec_complete'))} · ${name}"></button>
                 <button type="button" class="rec-item-title" data-rec-action="rename" data-idx="${id}" data-date="${row.addedDate}" data-id="${esc(row.id)}" title="${esc(t('edit_rec'))}">${name}</button>
                 ${dateLabel(row.addedDate)}</div>`;
         }
@@ -10279,13 +10305,23 @@ function renderRecDash(cont){
       button.onclick=async()=>{
         const target=targets[Number(button.dataset.idx)],action=button.dataset.recAction;
         if(!button.isConnected||!target)return;
+        const key=target.done?'archive':target.cat;
+        const list=button.closest('.rec-dash-cat-list');
+        const index=Array.from(list.querySelectorAll(`[data-rec-action="${action}"]`)).indexOf(button);
+        const focusAfterAction=()=>{
+          const section=body.querySelector('#rec-dash-'+key+'-list');
+          const actions=section?.querySelectorAll(`[data-rec-action="${action}"]`);
+          const next=actions?.[Math.min(index,actions.length-1)]
+            ||body.querySelector(`.rec-dash-cat-hdr[data-rcat="${key}"]`)||header;
+          next.focus({preventScroll:true});
+        };
         if(action==='rename'){
           const draft=readRecommendationDrafts().get(recSessionKey(target.addedDate,target.cat,target.id));
           const current=draft?.text??target.name;
           const row=button.closest('.rec-item');
           beginInlineTextEdit(row,current,null,()=>{},/[\r\n]/.test(current),
             value=>row.isConnected&&commitRecommendation(target.addedDate,'rename',target,value),
-            true,{cancel:renderRecBody,maxLength:null});
+            true,{cancel:()=>{renderRecBody();focusAfterAction();},maxLength:null});
           return;
         }
         if(action==='delete'){
@@ -10293,7 +10329,8 @@ function renderRecDash(cont){
             confirmLabel:t('rec_delete'),danger:true});
           if(!confirmed||!button.isConnected)return;
         }
-        commitRecommendation(target.addedDate,action,target);
+        const focused=document.activeElement===button;
+        if(commitRecommendation(target.addedDate,action,target)&&focused)focusAfterAction();
       };
     });
   }
@@ -10365,7 +10402,9 @@ function renderRecList(){
     restoreEventDraft(composer,drafts.get(scope));
   }
   document.querySelectorAll('.rec-cat-btn').forEach(button=>{
-    button.classList.toggle('active',button.dataset.rcat===cat);
+    const selected=button.dataset.rcat===cat;
+    button.classList.toggle('active',selected);
+    button.setAttribute('aria-pressed',String(selected));
   });
   const items=readDayRecommendations(S.days[date],date).filter(row=>!row.done&&row.cat===cat);
   const pages=Math.max(1,Math.ceil(items.length/REC_TODAY_PAGE_SIZE));
@@ -10449,7 +10488,6 @@ function renderRecList(){
     input.focus();
     showToast(t('rec_added'));
   }
-  add.setAttribute('aria-label',getLang()==='en'?'Add recommendation':'Додати рекомендацію');
   add.addEventListener('click',addRec);
   input.addEventListener('keydown',e=>{
     if(e.key==='Enter'&&!e.isComposing){e.preventDefault();addRec();}
@@ -10474,24 +10512,17 @@ function renderRecList(){
   controls.querySelector('#rec-next-page').setAttribute('aria-label',t('event_page_next'));
 })();
 
-// ═══ REC COLLAPSE TOGGLE ═══
-(()=>{
-  const card = document.querySelector('[data-block="recommendations"]');
-  const btn  = card && card.querySelector('.rec-coll-btn');
-  const head = card && card.querySelector('.rec-ch');
-  if(!card || !btn) return;
-  if(!S.settings)S.settings={};
-  if(typeof S.settings.recCollapsed!=='boolean')S.settings.recCollapsed=true;
-  if(S.settings.recCollapsed) card.classList.add('rec-collapsed');
-  const toggle = () => {
-    const collapsed = card.classList.toggle('rec-collapsed');
-    if(!S.settings) S.settings = {};
-    S.settings.recCollapsed = collapsed;
-    save();
-  };
-  btn.addEventListener('click', e => { e.stopPropagation(); toggle(); });
-  head.addEventListener('click', toggle);
-})();
+function renderRecCollapse(){
+  const collapsed=S.settings.recCollapsed!==false;
+  document.getElementById('rec-card').classList.toggle('rec-collapsed',collapsed);
+  document.getElementById('rec-panel').hidden=collapsed;
+  document.getElementById('rec-ch').setAttribute('aria-expanded',String(!collapsed));
+}
+document.getElementById('rec-ch').addEventListener('click',()=>{
+  S.settings.recCollapsed=S.settings.recCollapsed===false;
+  renderRecCollapse();
+  save();
+});
 
 // ═══ IDEA BANK ═══
 
@@ -10523,7 +10554,7 @@ document.addEventListener('click', (e) => {
   const bar = document.getElementById('notes-search-bar');
   const btn = document.getElementById('notes-search-btn');
   if (bar.style.display === 'none') return;
-  if (!bar.contains(e.target) && e.target !== btn && !btn.contains(e.target)) {
+  if(!bar.contains(e.target)&&!btn.contains(e.target)&&!document.getElementById('notes-content').contains(e.target)){
     bar.style.display = 'none';
     searchQuery = '';
     document.getElementById('notes-search-input').value = '';
@@ -10569,6 +10600,17 @@ function renderTagsRow(){
 
 function renderNotesList(){ renderTagsRow(); renderNotesContent(); }
 
+function renderReadOnlyRecommendations(rows){
+  if(!rows.length)return '';
+  return '<ul class="rec-read-list" role="list">'+rows.map(row=>`<li class="rec-read-row">
+    <span aria-hidden="true">${REC_CATEGORIES[row.cat]}</span>
+    <div class="rec-read-copy">
+      <div class="rec-read-title">${esc(row.name)}</div>
+      <div class="rec-read-meta">${esc(t('rec_cat_'+row.cat))} · ${esc(t(row.done?'rec_status_done':'rec_status_active'))}</div>
+    </div>
+  </li>`).join('')+'</ul>';
+}
+
 function findEmotionCommentExcerpt(emotions,query){
   if(!query)return null;
   const needle=query.toLowerCase();
@@ -10587,19 +10629,24 @@ function findEmotionCommentExcerpt(emotions,query){
 function renderNotesContent(){
   const PER=10,cont=document.getElementById('notes-content');
   const searchTag=isCompleteTag(searchQuery)?toCanonicalTag(searchQuery):null;
+  const normalizedQuery=searchQuery.normalize('NFC');
   const ideasByDay=ideaTextsByDate(S);
-  const excerpts=new Map();
+  const excerpts=new Map(),recommendationsByDay=new Map();
   const habitIndex=readHabitIndex(S),today=todayKey();
   const habitNamesById=new Map((S.habits||[]).map(h=>[h.id,h.name]));
   const namesFor=k=>habitDayNames(habitNamesById,habitIndex.get(k));
   const allDays=journalDates(S,ideasByDay,habitIndex).reverse().filter(k=>{
-    if(k>today||!hasRealContent(k,ideasByDay.has(k),S,habitIndex))return false;
+    if(k>today)return false;
     const d=S.days[k]||{};
+    const recommendations=readDayRecommendations(d,k);
+    if(!recommendations.length&&!hasRealContent(k,ideasByDay.has(k),S,habitIndex))return false;
+    if(recommendations.length)recommendationsByDay.set(k,recommendations);
     const text=[d.summary||'',getStatusDefinition(d.status)?.label||'',readStatusNote(d),readDayEvents(d).map(e=>e.text).join(' '),(ideasByDay.get(k)||[]).join(' '),(d.emotions||[]).map(e=>emotionLabel(e.id)).join(' '),readDayMedia(d).map(m=>m.name+' '+m.note).join(' '),(d.gratitude||[]).filter(x=>x&&x.trim()).join(' '),(d.photoIds||[]).length?('photos '+(d.photoIds||[]).length):'',...namesFor(k)].join(' ').toLowerCase();
     if(searchQuery&&!searchTag){
       const excerpt=findEmotionCommentExcerpt(d.emotions||[],searchQuery);
       if(excerpt)excerpts.set(k,excerpt);
-      if(!excerpt&&!text.includes(searchQuery))return false;
+      if(!excerpt&&!text.includes(searchQuery)&&!recommendations.some(row=>
+        row.name.normalize('NFC').toLowerCase().includes(normalizedQuery)))return false;
     }
     if(!activeTag&&!searchTag)return true;
     const tags=extractTags(readDayTagText(d));
@@ -10622,7 +10669,8 @@ function renderNotesContent(){
     const d=S.days[k]||{};
     const voiceCount=isVoiceEnabled()?countDayVoiceEntries(d):0;
     const mediaRows=readDayMedia(d);
-    const icons=[d.dayRating?'⭐':'',(d.emotions&&d.emotions.length)?'😘':'',(d.summary&&d.summary.trim())?'📝':'',voiceCount?'🎙️':'',mediaRows.length?'🎬':'',((ideasByDay.get(k)||[]).length)?'💡':'',(d.events&&d.events.length)?'📅':'',(d.photoIds&&d.photoIds.length)?'📷':''].filter(Boolean).join(' ');
+    const recommendations=recommendationsByDay.get(k)||[];
+    const icons=[d.dayRating?'⭐':'',(d.emotions&&d.emotions.length)?'😘':'',(d.summary&&d.summary.trim())?'📝':'',voiceCount?'🎙️':'',mediaRows.length?'🎬':'',recommendations.length?'📋':'',((ideasByDay.get(k)||[]).length)?'💡':'',(d.events&&d.events.length)?'📅':'',(d.photoIds&&d.photoIds.length)?'📷':''].filter(Boolean).join(' ');
     const sd=getStatusDefinition(d.status);const si=sd?esc(sd.icon+' '+sd.label):'';
     let b='';
     const marked=namesFor(k);
@@ -10644,7 +10692,15 @@ function renderNotesContent(){
     if((ideasByDay.get(k)||[]).length)b+='<div class="nsm"><div class="nsml">'+(getLang()==='en'?'Ideas':'Ідеї')+'</div><div class="nsmb">'+(ideasByDay.get(k)||[]).map(x=>'• '+esc(x)).join('<br>')+'</div></div>';
     if(d.events&&d.events.length)b+='<div class="nsm"><div class="nsml">'+(getLang()==='en'?'Events':'події')+'</div><div class="nsmb">'+renderEventRows(d)+'</div></div>';
     if(mediaRows.length)b+=`<div class="nsm"><div class="nsml">🎬 ${lang==='en'?'Media':'Медіа'}</div><div class="nsmb">${renderReadOnlyMedia(mediaRows,searchTag?'':searchQuery)}</div></div>`;
-    return '<div class="nday-compact" data-k="'+esc(k)+'"><div class="nday-compact-head"><div class="nday-compact-left"><div class="nday-compact-date">'+fmtLabel(k)+' '+si+'</div><div class="nday-compact-icons">'+icons+'</div></div><div class="nday-compact-right"><span class="nday-compact-arrow">›</span></div></div><div class="nday-compact-body">'+b+'<button class="nday-compact-edit" data-k="'+esc(k)+'">'+(getLang()==='en'?'✏️ Edit':'✏️ Редагувати')+'</button></div></div>';
+    if(recommendations.length)b+=`<div class="nsm rec-day-section"><div class="nsml">${esc(t('lbl_recs'))}</div><div class="nsmb">${renderReadOnlyRecommendations(recommendations)}</div></div>`;
+    const bodyId='notes-day-'+k;
+    return `<div class="nday-compact${searchQuery?' open':''}" data-k="${esc(k)}">
+      <button type="button" class="nday-compact-head" aria-expanded="${!!searchQuery}" aria-controls="${esc(bodyId)}">
+        <span class="nday-compact-left"><span class="nday-compact-date">${fmtLabel(k)} ${si}</span><span class="nday-compact-icons">${icons}</span></span>
+        <span class="nday-compact-right" aria-hidden="true"><span class="nday-compact-arrow">›</span></span>
+      </button>
+      <div class="nday-compact-body" id="${esc(bodyId)}">${b}<button class="nday-compact-edit" data-k="${esc(k)}">${getLang()==='en'?'✏️ Edit':'✏️ Редагувати'}</button></div>
+    </div>`;
   }).join('');
   if(total>1){
     const from=pg*PER+1,to=Math.min((pg+1)*PER,allDays.length);
@@ -10657,8 +10713,10 @@ function renderNotesContent(){
     pd.querySelector('#np-prev')?.addEventListener('click',()=>{window._np=pg-1;renderNotesContent();});
     pd.querySelector('#np-next')?.addEventListener('click',()=>{window._np=pg+1;renderNotesContent();});
   }
-  if(searchQuery)cont.querySelectorAll('.nday-compact').forEach(el=>el.classList.add('open'));
-  cont.querySelectorAll('.nday-compact-head').forEach(h=>h.addEventListener('click',()=>h.closest('.nday-compact').classList.toggle('open')));
+  cont.querySelectorAll('.nday-compact-head').forEach(button=>button.addEventListener('click',()=>{
+    const expanded=button.closest('.nday-compact').classList.toggle('open');
+    button.setAttribute('aria-expanded',String(expanded));
+  }));
   cont.querySelectorAll('.nday-compact-edit').forEach(btn=>btn.addEventListener('click',e=>{e.stopPropagation();goEditDay(btn.dataset.k);}));
 }
 
@@ -14862,9 +14920,12 @@ function readMemoryDay(snapshot,dateKey){
     ideas.push(value);ideaDepths.push(0);
   });
   const statusDef=getStatusDefinition(profile.status.id,snapshot);
-  return copy({dateKey,profile,entries,emotions:list(d.emotions),statusNote:readStatusNote(d),gratitude:list(d.gratitude),events:list(d.events),ideas,ideaDepths,media:readDayMedia(d),photoIds:list(d.photoIds),photos:list(d.photos),habits:profile.habits.markedIds.map(id=>{const h=getHabitById(snapshot,id),goal=h&&habitGoalAt(h,dateKey);return{id,name:h?.name||t('habit_unnamed'),freq:goal?.hasGoal?goal.freq:null,hasGoal:goal?.hasGoal??null};}),statusDef});
+  return copy({dateKey,profile,entries,emotions:list(d.emotions),statusNote:readStatusNote(d),gratitude:list(d.gratitude),events:list(d.events),ideas,ideaDepths,media:readDayMedia(d),recommendations:readDayRecommendations(d,dateKey),photoIds:list(d.photoIds),photos:list(d.photos),habits:profile.habits.markedIds.map(id=>{const h=getHabitById(snapshot,id),goal=h&&habitGoalAt(h,dateKey);return{id,name:h?.name||t('habit_unnamed'),freq:goal?.hasGoal?goal.freq:null,hasGoal:goal?.hasGoal??null};}),statusDef});
 }
-function hasMemoryContent(snapshot,key){return readInsightDay(snapshot,key,key).flags.hasSubmittedData;}
+function hasMemoryContent(snapshot,key){
+  return readDayRecommendations(snapshot.days?.[key],key).length>0||
+    readInsightDay(snapshot,key,key).flags.hasSubmittedData;
+}
 function getMemoryTargets(snapshot,anchor){return ['month','year'].map(kind=>({kind,dateKey:getExactMemoryDate(anchor,kind)})).filter(x=>x.dateKey&&hasMemoryContent(snapshot,x.dateKey));}
 let memorySession=null,memoryToken=0,memoryUrls=[];
 function disposeMemoryMedia(){
@@ -14918,6 +14979,7 @@ function renderMemoryDay(p){
   html+=card('😘','memory_emotions',emotions);
   html+=card('✅','memory_habits',habits);
   html+=card('🎬','memory_media',media);
+  html+=card('','lbl_recs',renderReadOnlyRecommendations(p.recommendations));
   html+=card('🙏','memory_gratitude',gratitude);
   html+=card('⭐','memory_ratings',ratings,'memory-rating-card',ratingAverage);
   html+=card('📷','memory_photos',p.photoIds.length||p.photos.length?'<div id="memory-photos" class="photo-row"><span class="memory-loader">'+esc(t('memory_loading'))+'</span></div>':'');
@@ -15024,6 +15086,7 @@ window.addEventListener('load',initDayMemories,{once:true});
 
 function renderToday(){
   customStatusTap=null;
+  renderRecCollapse();
   renderRecList();
   const recDates=Object.keys(S.days).filter(date=>S.days[date].recRecovery?.length);
   renderEntryRecovery(recDates.sort().reverse(),'rec-recovery','recRecovery','recommendations-recovery.json','rec_recovery');
@@ -15628,23 +15691,27 @@ window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!_dlgCtl)closeIdeaDet
         const isToday = k === todayKey_;
         const isFuture = k > todayKey_;
         const dayData = S.days[k]||{};
-        const hasData = !isFuture&&hasRealContent(k,ideaDates.has(k),S,habitIndex);
+        const hasRecommendations=!isFuture&&readDayRecommendations(dayData,k).length>0;
+        const hasData=!isFuture&&(hasRecommendations||hasRealContent(k,ideaDates.has(k),S,habitIndex));
         const dotColor = hasData
           ? (dayData.dayRating ? DOT_COLORS[dayData.dayRating] : NO_RATING_COLOR)
           : null;
-        const dot = dotColor ? `<div class="cal-dot" style="background:${esc(dotColor)}"></div>` : '<div class="cal-dot" style="opacity:0"></div>';
+        const dot = dotColor ? `<span class="cal-dot" style="background:${esc(dotColor)}"></span>` : '<span class="cal-dot" style="opacity:0"></span>';
         const count = dayData ? ((dayData.summaryEntries&&dayData.summaryEntries.length)||0) : 0;
-        const badge = count ? `<div style="font-size:9px;font-weight:700;color:var(--txm);line-height:1">${count}</div>` : '<div style="height:9px"></div>';
+        const badge = count ? `<span style="display:block;font-size:9px;font-weight:700;color:var(--txm);line-height:1">${count}</span>` : '<span style="display:block;height:9px"></span>';
         const statusId=dayData?.status;
         const statusDef=getStatusDefinition(statusId);
         const statusSticker=statusDef?.icon&&!isToday?`<span class="cal-status-icon" aria-hidden="true">${esc(statusDef.icon)}</span>`:'';
         const cellBg = dotColor ? `background:color-mix(in oklch, ${dotColor} 14%, var(--off));` : '';
         const cellBorder = dotColor ? `border-color:color-mix(in oklch, ${dotColor} 30%, transparent);` : '';
-        html += `<div class="cal-day${isToday?' today':''} ${isFuture?'cal-future':''}" data-k="${esc(k)}" style="${esc(cellBg)}${esc(cellBorder)}">
+        const label=fmtBig(k)+(hasRecommendations?' · '+t('rec_day_present'):'');
+        html+=`<button type="button" class="cal-day${isToday?' today':''}${isFuture?' cal-future':''}" data-k="${esc(k)}"
+          aria-label="${esc(label)}" ${isToday?'aria-current="date"':''} ${isFuture?'disabled':''}
+          style="${esc(cellBg)}${esc(cellBorder)}">
           <span class="cal-num">${d}</span>
           ${statusSticker}
-          <div style="margin-top:auto;width:100%">${badge}${dot}</div>
-        </div>`;
+          <span aria-hidden="true" style="display:block;margin-top:auto;width:100%">${badge}${dot}</span>
+        </button>`;
       }
       grid.innerHTML = html;
 
@@ -15692,7 +15759,8 @@ window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!_dlgCtl)closeIdeaDet
 
       const habitIndex=readHabitIndex(S);
       const marked=habitDayNames(new Map((S.habits||[]).map(h=>[h.id,h.name])),habitIndex.get(k));
-      if(!hasRealContent(k,undefined,S,habitIndex)){
+      const recommendations=readDayRecommendations(d,k);
+      if(!recommendations.length&&!hasRealContent(k,undefined,S,habitIndex)){
         h += `<div class="drawer-empty">${getLang()==='en'?'This day is not filled yet':'Цей день ще не заповнений'}</div>
           <button class="drawer-btn" data-gk="${esc(k)}" onclick="goEditDay(this.dataset.gk)">${getLang()==='en'?'✏️ Fill in':'✏️ Заповнити'}</button>`;
       } else {
@@ -15717,6 +15785,9 @@ window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!_dlgCtl)closeIdeaDet
         const mediaRows=readDayMedia(d);
         if(mediaRows.length){
           h+=`<div class="drawer-row"><div class="drawer-row-label">🎬 ${getLang()==='en'?'Media':'Медіа'}</div><div class="drawer-row-text">${renderReadOnlyMedia(mediaRows)}</div></div>`;
+        }
+        if(recommendations.length){
+          h+=`<div class="drawer-row rec-day-section"><div class="drawer-row-label">${esc(t('lbl_recs'))}</div><div class="drawer-row-text">${renderReadOnlyRecommendations(recommendations)}</div></div>`;
         }
         if(dayIdeasForDisplay(k).length){
           h+=`<div class="drawer-row"><div class="drawer-row-label">💡 ${getLang()==='en'?'Ideas':'Ідеї'}</div><div class="drawer-row-text">${dayIdeasForDisplay(k).map(x=>'• '+esc(x)).join('<br>')}</div></div>`;

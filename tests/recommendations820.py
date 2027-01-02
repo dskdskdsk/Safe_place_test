@@ -1,4 +1,4 @@
-"""82.0–82.3 · Recommendation storage, dashboard, records and accessibility. Run with --webkit or Chromium."""
+"""82.0–82.4 · Recommendation storage, dashboard, records and accessibility. Run with --webkit or Chromium."""
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -735,11 +735,217 @@ def memory_paged_assets(p):
     """)
 
 
+def rec_media_start(p):
+    p.tap('#media-card .media-ch')
+    p.fill('#media-in','Моя чернетка')
+    p.tap('#rec-ch')
+    p.fill('#rec-input','Дюна')
+    p.press('#rec-input','Enter')
+    p.fill('#rec-input','Ще одна чернетка')
+    button='#rec-today-list .rec-media-btn'
+    state=p.evaluate('[localStorage.getItem(SK),JSON.stringify(S)]')
+    p.tap(button)
+    assert p.input_value('#rec-media-name')=='Дюна'
+    assert 'Дивлюсь · Сьогодні' in p.inner_text('#err-dlg-text')
+    p.fill('#rec-media-name','Інша назва')
+    p.touchscreen.tap(6,70)
+    p.wait_for_selector('#err-dlg',state='detached')
+    assert p.evaluate('[localStorage.getItem(SK),JSON.stringify(S)]')==state
+    p.focus(button)
+    p.keyboard.press('Enter')
+    p.keyboard.press('Escape')
+    p.wait_for_function("document.activeElement?.matches('.rec-media-btn')")
+    p.tap(button)
+    assert p.input_value('#rec-media-name')=='Дюна'
+    p.fill('#rec-media-name','  ')
+    assert p.is_disabled('#err-dlg .ob-next')
+    p.fill('#rec-media-name','  Дюна 2 ')
+    p.tap('#err-dlg .ob-next')
+    assert p.input_value('#media-in')=='Моя чернетка'
+    assert p.input_value('#rec-input')=='Ще одна чернетка'
+    assert p.inner_text('#media-list .media-item-name')=='Дюна 2'
+    js(p,"""
+      const {media,recs}=disk().days[TODAY],row=media[0];
+      check(media.length===1&&row.id&&row.sessionId&&row.status==='active'&&row.cat==='watch','new history');
+      check(recs.length===1&&recs[0].name==='Дюна'&&!recs[0].done,'original unchanged');
+      check(validateJournal(disk()).days[TODAY].media[0].sessionId===row.sessionId,'backup round trip');
+    """)
+    p.tap(button)
+    p.fill('#rec-media-name','ДЮНА    2')
+    assert p.is_disabled('#err-dlg .ob-next') and 'вже є' in p.inner_text('#rec-media-info')
+    p.tap('#err-dlg .ob-skip')
+    p.reload()
+    ready(p)
+    js(p,"""
+      const row=list()[0];
+      check(day().media.length===1&&day().media[0].name==='Дюна 2','reload');
+      check(commitRecommendation(TODAY,'rename',row,'Дюна 3'),'rename recommendation');
+      check(commitRecommendation(TODAY,'delete',list()[0]),'delete recommendation');
+      check(disk().days[TODAY].media[0].name==='Дюна 2','media independent');
+    """)
+
+
+def rec_media_history(p):
+    js(p,"""
+      const put=(n,id,status='active',cat='read',sessionId=id)=>{
+        (day(addDaysKey(TODAY,n)).media??=[]).push({name:'Дюна',id,sessionId,status,cat,note:'old',rating:4});
+      };
+      put(-5,'older');put(-4,'ended');put(-3,'paused','pause');put(-2,'newer');
+      put(-1,'last','done','read','ended');put(-1,'film','active','watch');
+      day().recs=[rec('novel','ДЮНА','read')];markNow();
+      click('#rec-ch');click('.rec-cat-btn[data-rcat=read]');
+    """)
+    p.tap('#rec-today-list .rec-media-btn')
+    assert p.locator('#rec-media-options label').count()==4
+    assert 'Продовжити' in p.inner_text('#err-dlg .ob-next')
+    p.locator('#rec-media-options label',has_text='На паузі').tap()
+    js(p,"""
+      const save=q('#err-dlg .ob-next');save.click();save.click();
+      const saved=disk().days[TODAY].media;
+      check(saved.length===1&&saved[0].sessionId==='paused'&&saved[0].id!=='paused','specific source and double tap');
+      check(saved[0].status==='active'&&!saved[0].note&&!saved[0].rating,'fresh snapshot');
+      const history=readMediaSessions(S.days).find(h=>h[0].sessionId==='paused');
+      check(history.length===2&&history[1].status==='pause'&&history[1].note==='old','previous day unchanged');
+      check(!list()[0].done,'no automatic completion');
+    """)
+    p.tap('#rec-today-list .rec-media-btn')
+    assert p.is_disabled('#err-dlg .ob-next') and p.is_hidden('#rec-media-options')
+    p.tap('#err-dlg .ob-x')
+    js(p,"""
+      click('.media-tab[data-mcat=read]');click('#media-list [data-a=del]');click('#err-dlg .ob-next');
+      await new Promise(resolve=>setTimeout(resolve,30));
+      check(!day().media.length&&list().length===1,'media deletion independent');
+    """)
+    p.tap('#rec-today-list .rec-media-btn')
+    p.locator('#rec-media-options label').last.tap()
+    assert p.inner_text('#err-dlg .ob-next')=='Почати'
+    p.tap('#err-dlg .ob-next')
+    js(p,"""
+      const row=disk().days[TODAY].media[0];
+      check(row.cat==='read'&&readMediaSessions(S.days).find(h=>h[0].sessionId===row.sessionId).length===1,'independent restart');
+    """)
+
+
+def rec_media_dashboard(p):
+    js(p,"""
+      const past=addDaysKey(TODAY,-12);
+      day(past).recs=['watch','read','play','listen','todo'].map(cat=>({...rec(cat,'A title',cat),addedDate:past}));
+      day(past).recs.push({...rec('archive','Closed'),addedDate:past,done:true,doneDate:TODAY});
+      day(past).media=[{name:'A title',id:'book',cat:'read',sessionId:'book-session',status:'active'}];
+      markNow();goEditDay(past);window.old=JSON.stringify(disk().days[past]);
+    """)
+    p.tap('#rec-ch')
+    for cat in ['listen','todo']:
+        p.tap('.rec-cat-btn[data-rcat='+cat+']')
+        assert not p.locator('#rec-today-list .rec-media-btn').count()
+    p.tap('.rec-cat-btn[data-rcat=read]')
+    p.tap('#rec-today-list .rec-media-btn')
+    assert 'Сьогодні' in p.inner_text('#err-dlg-text')
+    p.tap('#err-dlg .ob-next')
+    p.tap('[data-page=dash]')
+    p.tap('#recdash-ch')
+    p.tap('#rec-archive-hdr')
+    assert not p.locator('#rec-archive-block .rec-media-btn').count()
+    for cat in ['listen','todo','watch','play']:
+        p.tap('.rec-dash-cat-hdr[data-rcat='+cat+']')
+        button=p.locator('#rec-dash-'+cat+'-list .rec-media-btn')
+        if cat in ['listen','todo']:
+            assert button.count()==0
+            continue
+        button.tap()
+        assert p.is_hidden('#rec-media-options')
+        p.tap('#err-dlg .ob-next')
+        assert p.locator('#mdash-body .mdash-cat-hdr[data-cat='+cat+']').count()==1
+        assert p.inner_text('[data-rec-count]')=='5'
+    p.tap('.rec-dash-cat-hdr[data-rcat=read]')
+    p.tap('#rec-dash-read-list .rec-media-btn')
+    assert p.is_disabled('#err-dlg .ob-next')
+    p.tap('#err-dlg .ob-x')
+    js(p,"""
+      const past=addDaysKey(TODAY,-12),rows=disk().days[TODAY].media;
+      check(activeDay===past&&JSON.stringify(disk().days[past])===old,'preserve source date');
+      check(rows.map(r=>r.cat).join()==='read,watch,play'&&rows[0].sessionId==='book-session','local today and categories');
+      check(new Set(rows.map(r=>r.sessionId)).size===3,'category sessions');
+      check(q('#stat-days .statnum').textContent===String(journalDayStats(S).total),'days refreshed');
+      goEditDay(TODAY);
+      check(q('#media-list .media-item-name').textContent==='A title','today refreshed');
+    """)
+
+
+def rec_media_guards(p):
+    js(p,"""
+      day().recs=[rec('a','Same'),rec('b','Same')];
+      const past=addDaysKey(TODAY,-1);
+      day(past).media=[{name:'Same',cat:'watch',status:'active',id:'original',sessionId:'s'}];
+      markNow();click('#rec-ch');renderRecList();
+      const launch=()=>all('#rec-today-list .rec-media-btn')[1].click();
+      launch();day().recs[1].done=true;click('#err-dlg .ob-next');
+      check(q('#err-dlg .ob-next').disabled&&!day().media?.length,'stale source');
+      click('#err-dlg .ob-x');day().recs[1].done=false;
+      launch();day(past).media[0].status='done';click('#err-dlg .ob-next');
+      check(q('#err-dlg .ob-next').disabled&&!day().media?.length,'session was finished');
+      click('#err-dlg .ob-x');launch();
+      const original=todayKey;
+      todayKey=()=>addDaysKey(TODAY,1);click('#err-dlg .ob-next');todayKey=original;
+      check(q('#err-dlg .ob-next').disabled&&!day().media?.length,'midnight');
+      click('#err-dlg .ob-x');launch();
+      const before=localStorage.getItem(SK),restore=fail();
+      click('#err-dlg .ob-next');restore();
+      check(!day().media?.length&&before===localStorage.getItem(SK)&&list().length===2,'failed save rolled back');
+      q('#err-dlg .ob-x')?.click();launch();
+      check(q('#rec-media-options').hidden,'completed session excluded');
+      click('#err-dlg .ob-next');
+      check(disk().days[TODAY].media.length===1&&day().media[0].sessionId!=='s','retry');
+    """)
+
+
+def rec_media_layout(p):
+    p.tap('[data-page=settings]')
+    p.tap('#lang-en-btn')
+    p.wait_for_function("document.documentElement.lang==='en' && _writeReady")
+    p.tap('[data-page=today]')
+    js(p,r"""
+      const name='A <test> & "title"\n'+'https://example.test/'+'x'.repeat(250);
+      day().recs=[rec('a',name)];
+      day(addDaysKey(TODAY,-1)).media=[{name,cat:'watch',status:'active',id:'id',sessionId:'sid'}];
+      renderRecList();click('#rec-ch');
+    """)
+    for w in [320,375,390,430]:
+        p.set_viewport_size({'width':w,'height':568 if w==320 else 812})
+        js(p,"""
+          document.documentElement.style.fontSize=innerWidth<390?'22px':'16px';
+          document.documentElement.dataset.theme=innerWidth<390?'dark':'light';
+          const row=q('.rec-today-item'),arrow=q('#rec-today-list .rec-media-btn');
+          check(row.scrollWidth<=row.clientWidth+1&&arrow.getBoundingClientRect().right<=q('[data-rec-edit]').getBoundingClientRect().left,'row width');
+          check(arrow.getAttribute('aria-label').startsWith('Add to media'),'translated action');
+        """)
+        p.tap('#rec-today-list .rec-media-btn')
+        assert p.inner_text('#err-dlg-title')=='Add to media'
+        assert p.inner_text('#err-dlg .ob-next')=='Continue'
+        assert p.input_value('#rec-media-name').startswith('A <test> & "title"\n')
+        js(p,"""
+          const card=q('#err-dlg .err-card'),body=q('#err-dlg .ob-body');
+          check(card.scrollWidth<=card.clientWidth+1&&body.scrollWidth<=body.clientWidth+1,'modal fits');
+          check(q('#err-dlg .ob-next').getBoundingClientRect().bottom<=innerHeight+1,'action visible');
+        """)
+        p.tap('#err-dlg .ob-skip')
+    p.tap('[data-page=dash]')
+    p.tap('#recdash-ch')
+    p.tap('.rec-dash-cat-hdr[data-rcat=watch]')
+    p.set_viewport_size({'width':320,'height':568})
+    js(p,"""
+      document.documentElement.style.fontSize='22px';
+      const row=q('.rec-item');
+      check(row.scrollWidth<=row.clientWidth+1&&row.querySelector('.reading-fold').clientWidth>=48,'compact dashboard');
+    """)
+
+
 cases=[lifecycle,identity,validation,files,recovery,failed_write,
        today_drafts,today_pages,draft_import_and_language,today_long_name,
        dash_pagination,dash_actions,dash_clamp_and_retry,duplicate_choice,
        records_find_recommendations,memory_recommendations,recommendation_keyboard,recommendation_english,
-       recommendation_text_folds,memory_section_paging,memory_paged_assets]
+       recommendation_text_folds,memory_section_paging,memory_paged_assets,
+       rec_media_start,rec_media_history,rec_media_dashboard,rec_media_guards,rec_media_layout]
 engine='webkit' if '--webkit' in sys.argv else 'chromium'
 selected=[v for v in sys.argv[1:] if v!='--webkit']
 root=Path(__file__).resolve().parents[1]

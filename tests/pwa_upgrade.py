@@ -120,7 +120,16 @@ try:
           return !navigator.onLine && commitRecommendation(TODAY,'complete',old) &&
             commitRecommendation(TODAY,'add',null,'OFFLINE_REC','read');
         }""")
+        # A recommendation should never create media until the explicit save.
+        assert page.evaluate("day().media.length") == 1
+        page.locator('#rec-ch').click()
+        page.locator('.rec-cat-btn[data-rcat="read"]').click()
+        page.locator('#rec-today-list .rec-media-btn').click()
+        assert page.input_value('#rec-media-name') == 'OFFLINE_REC'
+        page.locator('#err-dlg .ob-next').click()
         media=page.evaluate("day().media")
+        assert len(media) == 2 and media[1]['name'] == 'OFFLINE_REC' and media[1]['cat'] == 'read'
+        assert media[1]['sessionId'] != media[0]['sessionId']
         page.evaluate("addSummaryEntry('OFFLINE_AFTER_UPGRADE')")
         page.reload()
         page.wait_for_function('_writeReady')
@@ -129,6 +138,7 @@ try:
         page.close()
         page=context.new_page();page.goto(url);page.wait_for_function('_writeReady')
         assert page.evaluate('APP_VERSION') == CURRENT_VERSION
+        assert page.evaluate("day().media")==media
         assert page.evaluate("day().summary.includes('OFFLINE_AFTER_UPGRADE')")
         assert page.evaluate("""() => {
           const child=rootIdeas()[0].children[0];

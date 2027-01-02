@@ -504,7 +504,7 @@ def records_find_recommendations(p):
     drawer=p.locator('#drawer-content .rec-day-section')
     assert drawer.locator('.rec-read-title').all_text_contents()==['Літня читанка <3','Кольоровий світ']
     assert drawer.locator('.rec-read-meta').all_text_contents()==['Почитати · Виконано','Пограти · Активна']
-    assert drawer.locator('button,input,textarea').count()==0
+    assert drawer.locator('button:visible,input,textarea').count()==0
     assert not p.locator('#drawer-content .drawer-empty').count()
     p.keyboard.press('Escape')
     p.tap('#notes-search-btn')
@@ -537,7 +537,7 @@ def memory_recommendations(p):
     """)
     p.tap('#memory-launch')
     assert p.locator('#memory-body .rec-read-title').inner_text()=='Memory book'
-    assert p.locator('#memory-body .rec-read-list button').count()==0
+    assert p.locator('#memory-body .rec-read-list button:visible').count()==0
     p.tap('#memory-next')
     assert p.locator('#memory-body .rec-read-title').inner_text()=='Memory film'
     assert 'Виконано' in p.inner_text('#memory-body .rec-read-meta')
@@ -613,10 +613,133 @@ def recommendation_english(p):
     assert p.locator('#notes-content .rec-read-meta').inner_text()=='Watch · Done'
 
 
+def recommendation_text_folds(p):
+    p.set_viewport_size({'width':320,'height':768})
+    p.tap('#rec-ch')
+    p.fill('#rec-input','A short title')
+    p.tap('#rec-add-btn')
+    p.fill('#rec-input','https://example.test/'+'paragraph'*70)
+    p.tap('#rec-add-btn')
+    short=p.locator('#rec-today-list .reading-fold').first
+    fold=p.locator('#rec-today-list .reading-fold').last
+    assert short.locator('button').is_hidden()
+    text=fold.locator('.reading-fold-text')
+    toggle=fold.locator('button')
+    assert text.evaluate("el=>el.classList.contains('is-collapsed')&&getComputedStyle(el).maskImage!=='none'")
+    before=text.bounding_box()['height']
+    text.tap()
+    assert toggle.get_attribute('aria-expanded')=='true'
+    assert text.bounding_box()['height']>before
+    js(p,"""
+      const text=all('#rec-today-list .reading-fold-text').at(-1),range=document.createRange();
+      range.selectNodeContents(text);getSelection().removeAllRanges();getSelection().addRange(range);text.click();
+      check(!text.classList.contains('is-collapsed'),'copy selection does not toggle');
+      getSelection().removeAllRanges();
+    """)
+    toggle.focus()
+    p.keyboard.press('Enter')
+    assert toggle.get_attribute('aria-expanded')=='false'
+    p.tap('[data-page=dash]')
+    p.tap('#recdash-ch')
+    p.tap('.rec-dash-cat-hdr[data-rcat=watch]')
+    action=p.locator('#rec-dash-watch-list .reading-fold').first
+    action.locator('.reading-fold-toggle').tap()
+    assert action.locator('.reading-fold-toggle').get_attribute('aria-expanded')=='true'
+    action.locator('.rec-item-title').tap()
+    assert p.locator('#rec-dash-watch-list .entry-inline-edit input').input_value().startswith('https://example.test/')
+
+
+def memory_section_paging(p):
+    js(p,"""
+      const month='2024-03-02',year='2023-04-02',seq=fn=>Array.from({length:6},(_,i)=>fn(i+1));
+      const d=day(month);
+      d.recs=seq(n=>({...rec('rec'+n,'Memory recommendation '+n,'read'),addedDate:month}));
+      d.media=seq(n=>({name:'Memory film '+n,cat:'watch',status:'active'}));
+      d.events=seq(n=>({id:'ev'+n,text:'Memory event '+n}));
+      d.summaryEntries=seq(n=>({id:'note'+n,type:'text',text:n===1?'Long post '.repeat(130):'Memory post '+n}));
+      d.emotions=[{id:'good',comments:seq(n=>({cid:'c'+n,text:'Memory comment '+n}))}];
+      d.dayRatings=seq(n=>({v:n,t:'12:00'}));
+      S.habits=seq(n=>({id:'h'+n,name:'Memory habit '+n}));
+      S.habitLog=Object.fromEntries(seq(n=>['h'+n+'_'+month,true]));
+      day(year).summary='Other memory';
+      markNow();window.before=localStorage.getItem(SK);
+    """)
+    p.tap('#memory-launch')
+    section=lambda key:p.locator(f'#memory-body [data-memory-section="{key}"]')
+    recs=section('lbl_recs')
+    notes=section('memory_notes')
+    assert recs.locator('.rec-read-row').count()==5
+    assert notes.locator('.summary-entry').count()==5
+    assert notes.locator('.reading-fold-text').first.evaluate("e=>e.classList.contains('is-collapsed')")
+    date=p.inner_text('#memory-date')
+    checks=[
+        ('memory_events','.eitem','Memory event 6'),
+        ('memory_media','.memory-media-item','Memory film 6'),
+        ('memory_habits','.memory-habit-row','Memory habit 6'),
+        ('memory_emotions','.emotion-from-entry-item','Memory comment 6'),
+        ('memory_ratings','.memory-rating-chip','6'),
+        ('lbl_recs','.rec-read-row','Memory recommendation 6'),
+    ]
+    for key,selector,last in checks:
+        card=section(key)
+        assert card.locator(selector).count()==5,key
+        card.locator('[data-memory-delta="1"]').tap()
+        assert card.locator(selector).count()==1,key
+        assert last in card.locator(selector).inner_text(),key
+        assert p.inner_text('#memory-date')==date
+    assert notes.locator('.summary-entry').count()==5
+    notes.locator('[data-memory-delta="1"]').tap()
+    assert notes.locator('.summary-entry-text').all_text_contents()==['Memory post 6']
+    assert recs.locator('.rec-read-row').count()==1
+    p.tap('#memory-next')
+    assert p.inner_text('#memory-date')!=date
+    assert not p.locator('.memory-page-controls').count()
+    p.tap('#memory-back')
+    assert recs.locator('.rec-read-row').count()==1
+    recs.locator('[data-memory-delta="-1"]').tap()
+    assert recs.locator('.rec-read-row').count()==5
+    assert notes.locator('.summary-entry').count()==1
+    p.tap('#memory-close')
+    assert p.evaluate("localStorage.getItem(SK)===window.before")
+
+
+def memory_paged_assets(p):
+    js(p,"""
+      const date='2024-03-02',d=day(date),seq=fn=>Array.from({length:6},(_,i)=>fn(i+1));
+      setVoiceEnabled(true);
+      d.summaryEntries=seq(n=>({id:'voice'+n,type:'voice',audioId:'voice'+n,time:'12:00'}));
+      d.photoIds=seq(n=>'photo'+n);
+      d.recs=seq(n=>({...rec('rec'+n,'Memory rec '+n),addedDate:date}));
+      window.volumeReads=[];window.photoReads=[];window.pendingVoices=[];window.pendingPhotos=[];
+      _voiceGet=id=>{volumeReads.push(id);return new Promise(resolve=>pendingVoices.push(resolve));};
+      _photoGet=ids=>{photoReads.push(ids);return new Promise(resolve=>pendingPhotos.push(resolve));};
+      markNow();check(openMemorySession(),'open memory');
+      check(volumeReads.length===5&&photoReads[0].length===5,'first page reads only');
+      const oldPhoto=q('#memory-photos'),oldAudio=q('#memory-body [data-memory-audio]');
+      click('[data-memory-section="lbl_recs"] [data-memory-delta="1"]');
+      check(q('#memory-photos')===oldPhoto&&q('#memory-body [data-memory-audio]')===oldAudio,'unrelated sections untouched');
+      click('[data-memory-section="memory_notes"] [data-memory-delta="1"]');
+      click('[data-memory-section="memory_photos"] [data-memory-delta="1"]');
+      check(!oldPhoto.isConnected&&!oldAudio.isConnected,'old slots detached');
+      check(volumeReads.join(',')==='voice1,voice2,voice3,voice4,voice5,voice6','only visible voices');
+      check(photoReads.length===2&&photoReads[1].join(',')==='photo6','only visible photos');
+      pendingVoices.slice(0,5).forEach(resolve=>resolve(null));
+      pendingPhotos[0](Array(5).fill(null));
+      await new Promise(resolve=>setTimeout(resolve,30));
+      check(!q('#memory-body .memory-media-missing')&&q('#memory-photos .memory-loader'),'ignore stale results');
+      pendingPhotos[1]([null]);pendingVoices[5](null);
+      await new Promise(resolve=>setTimeout(resolve,30));
+      check(q('#memory-photos').textContent===t('memory_missing_photo'),'new photo result');
+      check(q('#memory-body .memory-media-missing').textContent===t('memory_missing_audio'),'new voice result');
+      closeMemorySession();
+    """)
+
+
 cases=[lifecycle,identity,validation,files,recovery,failed_write,
        today_drafts,today_pages,draft_import_and_language,today_long_name,
        dash_pagination,dash_actions,dash_clamp_and_retry,duplicate_choice,
-       records_find_recommendations,memory_recommendations,recommendation_keyboard,recommendation_english]
+       records_find_recommendations,memory_recommendations,recommendation_keyboard,recommendation_english,
+       recommendation_text_folds,memory_section_paging,memory_paged_assets]
 engine='webkit' if '--webkit' in sys.argv else 'chromium'
 selected=[v for v in sys.argv[1:] if v!='--webkit']
 root=Path(__file__).resolve().parents[1]

@@ -827,7 +827,16 @@ def media_access(p):
           }
         }
         """)
+    p.set_viewport_size({'width':320,'height':844})
     p.tap('#media-list .media-note-add')
+    js(p,"""
+      const buttons=all('#media-list .media-note-actions button');
+      assert(buttons.every(button=>{
+        const range=document.createRange();
+        range.selectNodeContents(button);
+        return range.getClientRects().length===1;
+      }),'comment labels fit on one line');
+    """)
     p.fill('#media-list .media-note','Test comment')
     p.tap('#media-list .media-note-cancel')
     assert p.locator('#media-list .media-note-add').is_visible()

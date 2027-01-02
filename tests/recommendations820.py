@@ -480,6 +480,32 @@ def duplicate_choice(p):
     js(p,"check(list().length===3&&list()[2].cat==='read','other category')")
 
 
+def duplicate_dialog_layout(p):
+    p.tap('#rec-ch')
+    p.fill('#rec-input','A film')
+    p.tap('#rec-add-btn')
+    p.fill('#rec-input','A film')
+    for lang in ['uk','en']:
+        js(p,f"S.settings.lang='{lang}';applyI18n()")
+        for width in [320,375,390,430]:
+            p.set_viewport_size({'width':width,'height':660})
+            p.tap('#rec-add-btn')
+            p.locator('#err-dlg .err-card').evaluate("e=>Promise.all(e.getAnimations().map(anim=>anim.finished)).then(()=>true)")
+            js(p,"""
+              const footer=q('#err-dlg .ob-foot'),bounds=footer.getBoundingClientRect();
+              const rects=Array.from(footer.children,button=>button.getBoundingClientRect());
+              check(rects.length===3&&rects.every((r,i)=>
+                Math.abs(r.top-rects[0].top)<1&&Math.abs(r.width-rects[0].width)<1&&
+                r.height>=44&&r.left>=bounds.left&&r.right<=bounds.right&&
+                (!i||r.left>=rects[i-1].right)),'equal buttons on one row');
+              check(Math.abs((rects[0].left+rects[2].right)-(bounds.left+bounds.right))<2,'centered');
+              check(Array.from(footer.children).every(b=>b.scrollWidth<=b.clientWidth+1),'labels fit');
+            """)
+            p.keyboard.press('Escape')
+            p.wait_for_selector('#err-dlg',state='detached')
+            assert p.input_value('#rec-input')=='A film'
+
+
 def records_find_recommendations(p):
     js(p,"""
       const old=addDaysKey(TODAY,-1);
@@ -657,48 +683,59 @@ def memory_section_paging(p):
       d.media=seq(n=>({name:'Memory film '+n,cat:'watch',status:'active'}));
       d.events=seq(n=>({id:'ev'+n,text:'Memory event '+n}));
       d.summaryEntries=seq(n=>({id:'note'+n,type:'text',text:n===1?'Long post '.repeat(130):'Memory post '+n}));
-      d.emotions=[{id:'good',comments:seq(n=>({cid:'c'+n,text:'Memory comment '+n}))}];
+      const chips=Array.from({length:11},(_,i)=>({id:'c_'+String(i+1).padStart(2,'0')}));
+      d.emotions=chips.map((chip,i)=>({...chip,comments:i===0?seq(n=>({cid:'c'+n,text:'Memory comment '+n})):[]}));
       d.dayRatings=seq(n=>({v:n,t:'12:00'}));
       S.habits=seq(n=>({id:'h'+n,name:'Memory habit '+n}));
       S.habitLog=Object.fromEntries(seq(n=>['h'+n+'_'+month,true]));
       day(year).summary='Other memory';
+      day(year).emotions=chips.slice(0,10);
       markNow();window.before=localStorage.getItem(SK);
     """)
     p.tap('#memory-launch')
     section=lambda key:p.locator(f'#memory-body [data-memory-section="{key}"]')
     recs=section('lbl_recs')
     notes=section('memory_notes')
-    assert recs.locator('.rec-read-row').count()==5
-    assert notes.locator('.summary-entry').count()==5
+    assert recs.locator('.rec-read-row').count()==3
+    assert notes.locator('.summary-entry').count()==4
     assert notes.locator('.reading-fold-text').first.evaluate("e=>e.classList.contains('is-collapsed')")
     date=p.inner_text('#memory-date')
     checks=[
-        ('memory_events','.eitem','Memory event 6'),
-        ('memory_media','.memory-media-item','Memory film 6'),
-        ('memory_habits','.memory-habit-row','Memory habit 6'),
-        ('memory_emotions','.emotion-from-entry-item','Memory comment 6'),
-        ('memory_ratings','.memory-rating-chip','6'),
-        ('lbl_recs','.rec-read-row','Memory recommendation 6'),
+        ('memory_events','.eitem',3,3,'Memory event 6'),
+        ('memory_media','.memory-media-item',3,3,'Memory film 6'),
+        ('memory_habits','.memory-habit-row',5,1,'Memory habit 6'),
+        ('memory_emotions','.emotion-group-chips .echip',10,1,'11'),
+        ('memory_ratings','.memory-rating-chip',5,1,'6'),
+        ('lbl_recs','.rec-read-row',3,3,'Memory recommendation 6'),
     ]
-    for key,selector,last in checks:
+    emotions=section('memory_emotions')
+    assert emotions.locator('.emotion-from-entry-item').count()==6
+    for width in [320,430]:
+        p.set_viewport_size({'width':width,'height':812})
+        assert emotions.locator('.emotion-group-chips').evaluate("""grid=>{
+          const [a,b]=Array.from(grid.children,e=>e.getBoundingClientRect());
+          return a.top===b.top&&a.right<b.left&&grid.scrollWidth<=grid.clientWidth;
+        }""")
+    for key,selector,first_size,last_size,last in checks:
         card=section(key)
-        assert card.locator(selector).count()==5,key
+        assert card.locator(selector).count()==first_size,key
         card.locator('[data-memory-delta="1"]').tap()
-        assert card.locator(selector).count()==1,key
-        assert last in card.locator(selector).inner_text(),key
+        assert card.locator(selector).count()==last_size,key
+        assert last in card.locator(selector).last.inner_text(),key
         assert p.inner_text('#memory-date')==date
-    assert notes.locator('.summary-entry').count()==5
+    assert notes.locator('.summary-entry').count()==4
     notes.locator('[data-memory-delta="1"]').tap()
-    assert notes.locator('.summary-entry-text').all_text_contents()==['Memory post 6']
-    assert recs.locator('.rec-read-row').count()==1
+    assert notes.locator('.summary-entry-text').all_text_contents()==['Memory post 5','Memory post 6']
+    assert recs.locator('.rec-read-row').count()==3
     p.tap('#memory-next')
     assert p.inner_text('#memory-date')!=date
     assert not p.locator('.memory-page-controls').count()
+    assert emotions.locator('.echip').count()==10
     p.tap('#memory-back')
-    assert recs.locator('.rec-read-row').count()==1
+    assert recs.locator('.rec-read-title').first.inner_text()=='Memory recommendation 4'
     recs.locator('[data-memory-delta="-1"]').tap()
-    assert recs.locator('.rec-read-row').count()==5
-    assert notes.locator('.summary-entry').count()==1
+    assert recs.locator('.rec-read-title').first.inner_text()=='Memory recommendation 1'
+    assert notes.locator('.summary-entry').count()==2
     p.tap('#memory-close')
     assert p.evaluate("localStorage.getItem(SK)===window.before")
 
@@ -714,7 +751,7 @@ def memory_paged_assets(p):
       _voiceGet=id=>{volumeReads.push(id);return new Promise(resolve=>pendingVoices.push(resolve));};
       _photoGet=ids=>{photoReads.push(ids);return new Promise(resolve=>pendingPhotos.push(resolve));};
       markNow();check(openMemorySession(),'open memory');
-      check(volumeReads.length===5&&photoReads[0].length===5,'first page reads only');
+      check(volumeReads.length===4&&photoReads[0].length===5,'first page reads only');
       const oldPhoto=q('#memory-photos'),oldAudio=q('#memory-body [data-memory-audio]');
       click('[data-memory-section="lbl_recs"] [data-memory-delta="1"]');
       check(q('#memory-photos')===oldPhoto&&q('#memory-body [data-memory-audio]')===oldAudio,'unrelated sections untouched');
@@ -723,11 +760,11 @@ def memory_paged_assets(p):
       check(!oldPhoto.isConnected&&!oldAudio.isConnected,'old slots detached');
       check(volumeReads.join(',')==='voice1,voice2,voice3,voice4,voice5,voice6','only visible voices');
       check(photoReads.length===2&&photoReads[1].join(',')==='photo6','only visible photos');
-      pendingVoices.slice(0,5).forEach(resolve=>resolve(null));
+      pendingVoices.slice(0,4).forEach(resolve=>resolve(null));
       pendingPhotos[0](Array(5).fill(null));
       await new Promise(resolve=>setTimeout(resolve,30));
       check(!q('#memory-body .memory-media-missing')&&q('#memory-photos .memory-loader'),'ignore stale results');
-      pendingPhotos[1]([null]);pendingVoices[5](null);
+      pendingPhotos[1]([null]);pendingVoices[4](null);pendingVoices[5](null);
       await new Promise(resolve=>setTimeout(resolve,30));
       check(q('#memory-photos').textContent===t('memory_missing_photo'),'new photo result');
       check(q('#memory-body .memory-media-missing').textContent===t('memory_missing_audio'),'new voice result');
@@ -942,7 +979,7 @@ def rec_media_layout(p):
 
 cases=[lifecycle,identity,validation,files,recovery,failed_write,
        today_drafts,today_pages,draft_import_and_language,today_long_name,
-       dash_pagination,dash_actions,dash_clamp_and_retry,duplicate_choice,
+       dash_pagination,dash_actions,dash_clamp_and_retry,duplicate_choice,duplicate_dialog_layout,
        records_find_recommendations,memory_recommendations,recommendation_keyboard,recommendation_english,
        recommendation_text_folds,memory_section_paging,memory_paged_assets,
        rec_media_start,rec_media_history,rec_media_dashboard,rec_media_guards,rec_media_layout]

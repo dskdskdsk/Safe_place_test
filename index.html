@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <!--
-  ЩОДЕННИК · ВЕРСІЯ 82.4
-  Файл: 82.4_recommendations.html
+  ЩОДЕННИК · ВЕРСІЯ 82.4.1
+  Файл: 82.4.1_recommendations.html
+  Зміни 82.4.1 — Компактні оцінки медіа, окремі розміри сторінок у спогадах і кнопки вікна дубліката в одному ряду.
   Зміни 82.4 — Стрілка біля рекомендації відкриває вікно додавання до сьогоднішніх медіа або продовження історії.
   Зміни 82.3.1 — Згортання довгих рекомендацій і сторінки всередині спогадів.
   Зміни 82.3 — Рекомендації у «Записах» і спогадах, пошук за назвою, локалізація та керування з клавіатури.
@@ -624,7 +625,7 @@ if(remBtn)remBtn.addEventListener('click',()=>{requirePinVerification(()=>{const
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Щоденник">
-<title>Safe Place · 82.4</title>
+<title>Safe Place · 82.4.1</title>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="rgb(250 249 245)">
 <link rel="apple-touch-icon" href="/icon-192.png">
@@ -1534,6 +1535,7 @@ button.habit-row{width:100%;min-height:44px;text-align:left;cursor:pointer}
     #media-card .media-item-header{display:flex;align-items:center;gap:var(--s3)}
     #media-card .media-item-copy{flex:1;min-width:0}
     #media-list .media-item{flex-direction:column;align-items:stretch}
+    #media-list .media-item.is-complete{row-gap:var(--s1)}
     #media-card .media-tab{padding-inline:clamp(8px,2.4vw,var(--s4))}
     #media-list .media-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) 34px;gap:var(--s1)}
     #media-list .media-actions.is-complete{grid-template-columns:minmax(0,1fr) 34px}
@@ -1543,10 +1545,13 @@ button.habit-row{width:100%;min-height:44px;text-align:left;cursor:pointer}
     #media-page-controls .summary-page-btn{width:40px;min-height:40px}
     #media-dash-card .summary-page-btn{min-width:40px;min-height:40px}
     #media-list .media-note-trigger{text-align:start;align-self:start;max-width:100%;padding:0;border:0;background:transparent;color:var(--txm);font-size:var(--xs)}
+    #media-list :is(.media-note-add,.media-note-cancel,.media-note-save){min-height:36px;padding:4px var(--s3);border:1px solid var(--pri);border-radius:var(--r2);font-weight:600}
+    #media-list :is(.media-note-add,.media-note-cancel){color:var(--pri);background:var(--prilo)}
+    #media-list .media-note-save{color:#fff;background:var(--fill);border-color:var(--fill)}
     #media-list .media-note-line{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.45}
     #media-list .media-done-note{padding:var(--s2);border:1px solid var(--bdr);border-radius:var(--r2)}
     #media-list .media-note{width:100%;min-height:4.5em;max-height:12em;font-size:var(--xs);line-height:1.5;resize:vertical;overflow-wrap:anywhere}
-    #media-list .media-note-actions{display:flex;justify-content:flex-end;gap:var(--s2);margin-top:var(--s2)}
+    #media-list .media-note-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2);margin-top:var(--s2)}
     @media(prefers-reduced-motion:reduce){#media-card .media-body{transition:none}}
     .media-coll-btn{width:26px;height:26px;border-radius:var(--r2);display:flex;align-items:center;justify-content:center;color:var(--txm);background:var(--off);flex-shrink:0;transition:transform .25s ease;}
 
@@ -1561,8 +1566,8 @@ button.habit-row{width:100%;min-height:44px;text-align:left;cursor:pointer}
     .media-stars{display:flex;gap:2px;margin-top:2px;}
     .media-star{font-size:.85rem;cursor:pointer;opacity:.42;transition:opacity var(--tr);width:32px;min-height:32px;padding:0;border:0;background:transparent}
     .media-star.on{opacity:1;}
-    #media-list .media-star{width:44px;min-width:0;min-height:44px;flex-shrink:1}
-    #media-list .media-stars{gap:0;max-width:100%}
+    #media-list .media-star{width:32px;min-height:44px;display:grid;place-items:start center;padding-top:5px}
+    #media-list .media-stars{gap:0;margin-top:0;max-width:100%}
     #media-list .entry-edit-btn{width:36px;height:36px;flex-shrink:0}
     #media-list .media-note-trigger{min-height:36px}
     #media-card .media-tab,#media-dash-card .ins-ptab{min-height:44px;overflow-wrap:anywhere}
@@ -1577,8 +1582,7 @@ button.habit-row{width:100%;min-height:44px;text-align:left;cursor:pointer}
     #media-dash-card .mdash-period span{min-width:0;overflow-wrap:anywhere;text-align:center}
     #media-card .media-item>.media-btn{max-width:100%;overflow-wrap:anywhere}
     #media-carry-wrap .media-carry-copy{flex:1 1 6em;min-width:0}
-    #media-card .media-note-actions{flex-wrap:wrap}
-    #media-card .media-note-actions button{max-width:100%;overflow-wrap:anywhere}
+    #media-card .media-note-actions button{min-width:0;max-width:100%;overflow-wrap:anywhere}
 
     .media-item{display:flex;align-items:center;gap:var(--s3);padding:var(--s3);background:var(--off);border-radius:var(--r3);border:1px solid oklch(from var(--tx) l c h/.06);margin-bottom:var(--s2);}
     .media-item-icon{font-size:1.1rem;flex-shrink:0;}
@@ -1722,6 +1726,8 @@ button.habit-row{width:100%;min-height:44px;text-align:left;cursor:pointer}
 .err-ov[data-kind="rec-media"] .ob-x{background:var(--dyn);color:var(--txm);top:10px;right:10px}
 .err-ov[data-kind="rec-media"] .ob-foot button{padding-inline:12px;flex:1}
 .err-ov[data-kind="rec-media"] .ob-next:disabled{opacity:.45;cursor:default}
+.err-ov[data-kind="rec-duplicate"] .ob-foot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:6px;padding-inline:clamp(10px,4vw,22px)}
+.err-ov[data-kind="rec-duplicate"] .ob-foot button{min-width:0;padding:6px 4px;text-align:center;text-wrap:balance;overflow-wrap:anywhere;font-size:clamp(12px,3.55vw,14px);line-height:1.25}
 #rec-media-name{display:block;min-height:44px;font-size:max(16px,var(--sm));line-height:1.4;margin-top:var(--s3);padding:10px 12px}
 #rec-media-info:not(:empty){margin-top:var(--s3);font-size:var(--sm);color:var(--txm)}
 #rec-media-options{border:0;min-width:0;margin-top:var(--s3);font-size:var(--sm)}
@@ -2588,7 +2594,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       </div>
     </div>
 
-<div class="sinfo" data-i18n="settings_footer">Дані зберігаються локально · Версія 82.4</div>
+<div class="sinfo" data-i18n="settings_footer">Дані зберігаються локально · Версія 82.4.1</div>
   </div>
 </div>
 
@@ -2878,7 +2884,7 @@ import_cleanup:"Імпорт не збережено. Не вдалося при
   btn_back:'\u2190 Назад',btn_next:'Далі \u2192',btn_close:'\u2715 Закрити',
   no_data:'н/д',lbl_today:'Сьогодні',lbl_yesterday:'Вчора',
   today_note_ph:'Як пройшов день...',today_rec_ph:'Назва...',
-  settings_lang:'Мова',settings_show_ai:'✨ AI-функції',voice_finish_before_hiding:'Спершу надішли або скасуй незавершений запис.',settings_footer_local:'Записи зберігаються локально · Версія 82.4',settings_theme:'🌙 Темна тема',settings_show_streak:'🔥 Показувати стрік',settings_show_voice:'🎙️ Голосові повідомлення',
+  settings_lang:'Мова',settings_show_ai:'✨ AI-функції',voice_finish_before_hiding:'Спершу надішли або скасуй незавершений запис.',settings_footer_local:'Записи зберігаються локально · Версія 82.4.1',settings_theme:'🌙 Темна тема',settings_show_streak:'🔥 Показувати стрік',settings_show_voice:'🎙️ Голосові повідомлення',
       notes_empty:'Поки немає ідей',notesViewCal:'📅 Календар',notesViewList:'📋 Список',
   lbl_status_day:'📍 Статус дня',lbl_events:'📅 Події дня',lbl_note:'📝 Опис дня',
   lbl_ideas:'💡 Ідеї',lbl_emotions:'😘 Емоційний стан',lbl_habits:'✅ Звички & Хобі',
@@ -2904,7 +2910,7 @@ import_cleanup:"Імпорт не збережено. Не вдалося при
   habit_archive:'В архів',habit_archived:'В архіві',habit_archive_title:'Архів',habit_restore:'Повернути',habit_erase:'Видалити назавжди',
   habit_erase_title:'Видалити назавжди?',habit_erase_text:'«{name}» і всі відмітки буде видалено. Днів із відмітками — {count}. Скасувати цю дію неможливо.',
   habit_name:'Назва звички',habit_prev_month:'Попередній місяць',habit_next_month:'Наступний місяць',habit_prev_year:'Попередній рік',habit_next_year:'Наступний рік',
-  habit_daily:'Щодня',habit_goal_weekly:'З ціллю на тиждень',habit_times_week:'Скільки разів на тиждень?',habit_edit_title:'Редагувати звичку',habit_new_title:'Нова звичка',habit_save:'Зберегти',settings_cover_btn:'🖼️ Обрати обкладинку',settings_cover_remove:'🗑️ Видалити обкладинку',settings_group_export:'📤 Експорт',settings_group_import:'📥 Імпорт записів',settings_group_danger:'Видалення даних',ai_history:'Історичні AI-підсумки',settings_export:'📤 Експорт всього щоденника',settings_export_period_lbl:'📆 Період',settings_export_period_btn:'📤 Експортувати цей період',settings_import:'📥 Імпорт записів',settings_export_voice:'🎙️ Експорт голосових',settings_import_voice:'📥 Імпорт голосових',settings_clear:'🗑️ Очистити всі дані',settings_gemini_sub:'AI працює через Google Gemini: текст надсилається лише після підтвердження. Потрібен інтернет.',settings_gemini_link:'Отримати ключ',settings_gemini_save:'Зберегти ключ',settings_footer:'Записи зберігаються локально · AI використовує зовнішній сервіс · Версія 82.4',habit_daily:'Щодня',habit_times:'× на тиждень',
+  habit_daily:'Щодня',habit_goal_weekly:'З ціллю на тиждень',habit_times_week:'Скільки разів на тиждень?',habit_edit_title:'Редагувати звичку',habit_new_title:'Нова звичка',habit_save:'Зберегти',settings_cover_btn:'🖼️ Обрати обкладинку',settings_cover_remove:'🗑️ Видалити обкладинку',settings_group_export:'📤 Експорт',settings_group_import:'📥 Імпорт записів',settings_group_danger:'Видалення даних',ai_history:'Історичні AI-підсумки',settings_export:'📤 Експорт всього щоденника',settings_export_period_lbl:'📆 Період',settings_export_period_btn:'📤 Експортувати цей період',settings_import:'📥 Імпорт записів',settings_export_voice:'🎙️ Експорт голосових',settings_import_voice:'📥 Імпорт голосових',settings_clear:'🗑️ Очистити всі дані',settings_gemini_sub:'AI працює через Google Gemini: текст надсилається лише після підтвердження. Потрібен інтернет.',settings_gemini_link:'Отримати ключ',settings_gemini_save:'Зберегти ключ',settings_footer:'Записи зберігаються локально · AI використовує зовнішній сервіс · Версія 82.4.1',habit_daily:'Щодня',habit_times:'× на тиждень',
   em_modal_title:'Додати свою емоцію',em_example_ph:'Наприклад: натхненний 🚀',
   em_type_lbl:'Група емоції',
   em_pos:'Позитивна',em_neu:'Нейтральна',em_neg:'Негативна',
@@ -3073,7 +3079,7 @@ import_cleanup:"Import was not saved. New unlinked media could not be removed an
   btn_back:'\u2190 Back',btn_next:'Next \u2192',btn_close:'\u2715 Close',
   no_data:'n/a',lbl_today:'Today',lbl_yesterday:'Yesterday',
   today_note_ph:'How was your day...',today_rec_ph:'Name...',
-  settings_lang:'Language',settings_show_ai:'✨ AI features',voice_finish_before_hiding:'Send or cancel the unfinished recording first.',settings_footer_local:'Entries stored locally · Version 82.4',settings_theme:'🌙 Dark theme',settings_show_streak:'🔥 Show streak',settings_show_voice:'🎙️ Voice messages',
+  settings_lang:'Language',settings_show_ai:'✨ AI features',voice_finish_before_hiding:'Send or cancel the unfinished recording first.',settings_footer_local:'Entries stored locally · Version 82.4.1',settings_theme:'🌙 Dark theme',settings_show_streak:'🔥 Show streak',settings_show_voice:'🎙️ Voice messages',
       notes_empty:'No ideas yet',notesViewCal:'📅 Calendar',notesViewList:'📋 List',
   lbl_status_day:'📍 Day status',lbl_events:'📅 Day events',lbl_note:'📝 Day note',
   lbl_ideas:'💡 Ideas',lbl_emotions:'😘 Emotional state',lbl_habits:'✅ Habits & Hobbies',
@@ -3099,7 +3105,7 @@ import_cleanup:"Import was not saved. New unlinked media could not be removed an
   habit_archive:'Archive',habit_archived:'Archived',habit_archive_title:'Archive',habit_restore:'Restore',habit_erase:'Delete permanently',
   habit_erase_title:'Delete permanently?',habit_erase_text:'“{name}” and all its marks will be deleted. Days marked — {count}. This cannot be undone.',
   habit_name:'Habit name',habit_prev_month:'Previous month',habit_next_month:'Next month',habit_prev_year:'Previous year',habit_next_year:'Next year',
-  habit_daily:'Daily',habit_goal_weekly:'Weekly goal',habit_times_week:'How many times per week?',habit_edit_title:'Edit habit',habit_new_title:'New habit',habit_save:'Save',settings_cover_btn:'🖼️ Choose cover',settings_cover_remove:'🗑️ Remove cover',settings_group_export:'📤 Export',settings_group_import:'📥 Import',settings_group_danger:'Delete data',ai_history:'Historical AI summaries',settings_export:'📤 Export entire journal',settings_export_period_lbl:'📆 Period',settings_export_period_btn:'📤 Export this period',settings_import:'📥 Import entries',settings_export_voice:'🎙️ Export voice notes',settings_import_voice:'📥 Import voice notes',settings_clear:'🗑️ Clear all data',settings_gemini_sub:'AI uses Google Gemini: text is sent only after confirmation. Internet required.',settings_gemini_link:'Get API key',settings_gemini_save:'Save key',settings_footer:'Entries stored locally · AI uses an external service · Version 82.4',habit_daily:'Daily',habit_times:'× per week',
+  habit_daily:'Daily',habit_goal_weekly:'Weekly goal',habit_times_week:'How many times per week?',habit_edit_title:'Edit habit',habit_new_title:'New habit',habit_save:'Save',settings_cover_btn:'🖼️ Choose cover',settings_cover_remove:'🗑️ Remove cover',settings_group_export:'📤 Export',settings_group_import:'📥 Import',settings_group_danger:'Delete data',ai_history:'Historical AI summaries',settings_export:'📤 Export entire journal',settings_export_period_lbl:'📆 Period',settings_export_period_btn:'📤 Export this period',settings_import:'📥 Import entries',settings_export_voice:'🎙️ Export voice notes',settings_import_voice:'📥 Import voice notes',settings_clear:'🗑️ Clear all data',settings_gemini_sub:'AI uses Google Gemini: text is sent only after confirmation. Internet required.',settings_gemini_link:'Get API key',settings_gemini_save:'Save key',settings_footer:'Entries stored locally · AI uses an external service · Version 82.4.1',habit_daily:'Daily',habit_times:'× per week',
   em_modal_title:'Add custom emotion',em_example_ph:'E.g.: inspired 🚀',
   em_type_lbl:'Emotion group',
   em_pos:'Positive',em_neu:'Neutral',em_neg:'Negative',
@@ -8339,7 +8345,7 @@ function _voiceMime(){
 // ═══ UNIFIED DIALOGS & ERRORS ═══
 // One window (same look as the info slider, no picture) for errors, warnings, summaries and confirmations.
 // All text goes in via textContent, never as HTML.
-const APP_VERSION='82.4';
+const APP_VERSION='82.4.1';
 const _errLog=[];
 function _redact(s){
   return String(s==null?'':s).replace(/([?&]key=)[^&\s"']+/gi,'$1***').replace(/AIza[0-9A-Za-z_\-]{20,}/g,'AIza***');
@@ -10735,7 +10741,7 @@ function renderRecList(){
       add.disabled=true;
       let choice;
       try{
-        choice=await showDialog({kind:'confirm',title:t('rec_duplicate'),text:duplicate.name,
+        choice=await showDialog({kind:'rec-duplicate',title:t('rec_duplicate'),text:duplicate.name,
           actions:[{label:t('edit_cancel'),value:null},
             {label:t('rec_add_separately'),value:'add'},
             {label:t('rec_open_existing'),value:'open',primary:true}]});
@@ -15190,6 +15196,9 @@ function hasMemoryContent(snapshot,key){
 }
 function getMemoryTargets(snapshot,anchor){return ['month','year'].map(kind=>({kind,dateKey:getExactMemoryDate(anchor,kind)})).filter(x=>x.dateKey&&hasMemoryContent(snapshot,x.dateKey));}
 const MEMORY_PAGE_SIZE=5;
+const MEMORY_SECTION_PAGE_SIZES={
+  memory_events:3,memory_notes:4,memory_emotions:10,memory_media:3,lbl_recs:3
+};
 let memorySession=null,memoryToken=0,memoryUrls=[];
 function disposeMemoryMedia(section=null){
   if(!section)memoryToken++;
@@ -15217,11 +15226,12 @@ function renderMemoryDay(p,pages=new Map(),only=null){
   const text=v=>typeof v==='string'?v:v&&typeof v==='object'?(v.text||v.name||v.title||''):'';
   function card(icon,key,items,render,cls='',headerExtra=''){
     if((only&&only!==key)||!items.length)return '';
-    const count=Math.ceil(items.length/MEMORY_PAGE_SIZE);
+    const size=MEMORY_SECTION_PAGE_SIZES[key]??MEMORY_PAGE_SIZE;
+    const count=Math.ceil(items.length/size);
     const page=Math.min(pages.get(key)??0,count-1);
-    const start=page*MEMORY_PAGE_SIZE;
+    const start=page*size;
     const sectionLabel=t(key);
-    const content=render(items.slice(start,start+MEMORY_PAGE_SIZE),start);
+    const content=render(items.slice(start,start+size),start);
     if(!content)return '';
     const controls=count>1?`<nav class="event-page-controls memory-page-controls" aria-label="${esc(t('memory_section_pages').replace('{section}',sectionLabel))}">
       <button type="button" class="summary-page-btn" data-memory-delta="-1" aria-label="${esc(t('reading_page_previous'))}" ${page===0?'disabled':''}>‹</button>
@@ -15259,20 +15269,12 @@ function renderMemoryDay(p,pages=new Map(),only=null){
       ${chips?`<div class="se-emo-chips-row">${chips}</div>`:''}</article>`;
   }).join('');
   const status=p.statusDef?`<div class="status-bar memory-status-bar"><div class="status-chip ${esc(p.statusDef.cls)}"${p.statusDef.color?` style="background:${esc(p.statusDef.color)}22;border-color:${esc(p.statusDef.color)};color:${esc(p.statusDef.color)}"`:''}>${esc(p.statusDef.icon)} <span>${esc(p.statusDef.label)}</span></div></div>${p.statusNote?`<div class="memory-readonly-field">${esc(p.statusNote)}</div>`:''}`:'';
-  const memoryEmotions=p.profile.emotions.uniqueIds.flatMap(id=>{
-    const comments=emotionComments(id);
-    return comments.length?comments.map(comment=>({id,comment})):[{id,comment:null}];
-  }).sort((a,b)=>Number(!!a.comment)-Number(!!b.comment));
+  const memoryEmotions=p.profile.emotions.uniqueIds.map(id=>({id,comments:emotionComments(id)}));
   const renderEmotions=items=>{
-    const chips=items.filter(item=>!item.comment).map(item=>emotionChip(item.id)).join('');
-    const groups=new Map();
-    for(const {id,comment} of items)if(comment){
-      if(!groups.has(id))groups.set(id,[]);
-      groups.get(id).push(comment);
-    }
-    const comments=Array.from(groups,([id,rows])=>`<div class="memory-emotion-group"><div class="memory-emotion-heading">${emotionChip(id)}</div><div class="emotion-from-entries">${rows.map(comment=>
+    const chips=items.map(({id})=>emotionChip(id)).join('');
+    const comments=items.filter(({comments})=>comments.length).map(({id,comments})=>`<div class="memory-emotion-group"><div class="emotion-note-heading" style="--emotion-accent:${esc(emotionColor(id))}">${esc(emotionLabel(id))}</div><div class="emotion-from-entries">${comments.map(comment=>
       `<div class="emotion-from-entry-item"><span class="emotion-from-entry-time">${esc(comment.time||'')}</span>${renderReadingFold(esc(comment.text),3,'emotion-from-entry-text')}</div>`).join('')}</div></div>`).join('');
-    return `<div class="memory-emotion-grid">${chips?`<div class="egrid">${chips}</div>`:''}${comments}</div>`;
+    return `<div class="memory-emotion-grid"><div class="emotion-group-chips">${chips}</div>${comments}</div>`;
   };
   const ratingRows=p.profile.ratings.entries;
   const renderRatings=rows=>{
@@ -15421,7 +15423,7 @@ function initDayMemories(){
     .memory-readonly-field{width:100%;background:var(--off);border:1px solid var(--bdr);border-radius:var(--r3);padding:var(--s3);font-size:var(--sm);line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
     .memory-status-bar{grid-template-columns:minmax(0,1fr);padding:0 0 var(--s3)}.memory-status-bar .status-chip{cursor:default;width:100%}
     .memory-summary-card .summary-entry{margin-bottom:var(--s2)}.memory-summary-card .summary-entry:last-child{margin-bottom:0}.memory-summary-card .summary-entry-text,.memory-summary-card .memory-audio-slot{order:1}.memory-summary-card .se-emo-chips-row{order:2}.memory-summary-card .summary-entry-head{order:3;justify-content:flex-end}.memory-summary-card .summary-entry-time:empty{display:none}.memory-emotion-tag{cursor:default;padding-right:10px}
-    .memory-emotion-grid{margin-bottom:var(--s2)}.memory-emotion-grid .echip{cursor:default}.memory-emotion-group+.memory-emotion-group{margin-top:var(--s3)}.memory-emotion-heading{margin-bottom:var(--s1)}.memory-emotion-heading .echip{cursor:default}
+    .memory-emotion-grid{margin-bottom:var(--s2)}.memory-emotion-grid .echip{cursor:default}.memory-emotion-group{margin-top:var(--s3)}
     .memory-habit-row{cursor:default}.memory-habit-row .habit-cb{cursor:default}.memory-media-item{align-items:flex-start}.memory-media-copy{flex:1;min-width:0}.memory-media-note{margin-top:6px;font-size:var(--xs);color:var(--txm);line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
     .memory-last{margin-bottom:0}.memory-rating-card>.ch{justify-content:flex-start;gap:8px}.memory-rating-scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:8px 0}.memory-rating-scale .rating-value{display:flex;align-items:center;justify-content:center;cursor:default}.memory-rating-chips{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:center;gap:6px;margin-top:8px}.memory-rating-wrap{display:inline-flex;flex-direction:column;align-items:center;gap:2px}.memory-rating-wrap small{font-size:9px;color:var(--txf)}.memory-rating-chip,.memory-rating-average{display:inline-flex;align-items:center;justify-content:center;padding:4px 10px;border-radius:var(--r3);border:1.5px solid;font-size:var(--sm);font-weight:700}.memory-rating-average{background:var(--off);border-color:var(--bdr);color:var(--txm)}
     .memory-photo{display:inline-flex;padding:0;border:0;border-radius:var(--r2);background:transparent}.memory-photo .photo-thumb{cursor:pointer}.memory-photo-lightbox{position:absolute;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:64px 16px 24px;background:oklch(0% 0 0/.9)}.memory-photo-lightbox.open{display:flex}.memory-photo-lightbox img{display:block;max-width:100%;max-height:100%;object-fit:contain;border-radius:var(--r2)}.memory-photo-close{position:absolute;top:calc(env(safe-area-inset-top) + 10px);right:12px;width:44px;height:44px;border-radius:50%;background:oklch(100% 0 0/.14);color:#fff;font-size:25px}.memory-loader,.memory-media-missing{font-size:var(--xs);color:var(--txm);line-height:1.5}.memory-media-missing{padding:var(--s3);background:var(--off);border:1px solid var(--bdr);border-radius:var(--r2)}.memory-voice-audio{display:none}
@@ -15695,7 +15697,7 @@ window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!_dlgCtl)closeIdeaDet
       const draftKey=item.id??getRecord();
       if(!mediaNoteDrafts.has(draftKey)){
         const label=item.note?t('media_note_edit'):t('media_note_add');
-        box.innerHTML=`<button type="button" class="media-note-trigger" ${item.note?'title="'+label+'"':''}>${item.note?`<span class="media-note-line">${esc(item.note)}</span>`:label}</button>`;
+        box.innerHTML=`<button type="button" class="media-note-trigger${item.note?'':' media-note-add'}" ${item.note?'title="'+label+'"':''}>${item.note?`<span class="media-note-line">${esc(item.note)}</span>`:label}</button>`;
         box.firstElementChild.onclick=()=>{
           mediaNoteDrafts.set(draftKey,item.note);
           renderMediaNote(row,item,getRecord,true);
@@ -15761,7 +15763,7 @@ window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!_dlgCtl)closeIdeaDet
       for(const item of items.slice(page*MEDIA_PAGE_SIZE,(page+1)*MEDIA_PAGE_SIZE)){
         const {sourceIndex,cat,status}=item;
         const row=document.createElement('div');
-        row.className='media-item';
+        row.className=item.status==='done'?'media-item is-complete':'media-item';
         row.setAttribute('role','group');
         row.setAttribute('aria-label',item.name);
         row.dataset.mediaIndex=sourceIndex;

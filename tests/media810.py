@@ -820,10 +820,21 @@ def media_access(p):
             const desc=lang+' '+innerWidth+' '+size;
             assert(body.scrollWidth<=body.clientWidth+1&&card.scrollWidth<=card.clientWidth+1,'content fits '+desc);
             assert(q('.media-reveal').scrollHeight<=body.clientHeight+1,'height '+desc);
-            assert(all('.media-star').every(b=>b.offsetWidth>=32&&b.offsetHeight>=44),'star area '+desc);
+            assert(all('.media-star').every(b=>b.offsetWidth===32&&b.offsetHeight>=44),'compact star area '+desc);
+            assert(q('.media-stars').offsetTop-(q('.media-item-header').offsetTop+q('.media-item-header').offsetHeight)<=8,'compact heading '+desc);
+            const add=q('.media-note-add'),bg=node=>getComputedStyle(node).backgroundColor;
+            assert(add&&bg(add)!=='rgba(0, 0, 0, 0)','highlighted comment action '+desc);
           }
         }
         """)
+    p.tap('#media-list .media-note-add')
+    p.fill('#media-list .media-note','Test comment')
+    p.tap('#media-list .media-note-cancel')
+    assert p.locator('#media-list .media-note-add').is_visible()
+    p.tap('#media-list .media-note-add')
+    p.fill('#media-list .media-note','Saved comment')
+    p.tap('#media-list .media-note-save')
+    assert p.inner_text('#media-list .media-note-line')=='Saved comment'
     p.tap('[data-page=dash]')
     p.focus('#mdash-ch')
     p.keyboard.press('Enter')
